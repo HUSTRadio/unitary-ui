@@ -61,7 +61,7 @@ export const NAV_ITEM_STATE_ACTIVE = "bg-gray-100 font-medium text-gray-1000";
 export const NAV_ITEM_STATE_IDLE = "text-gray-900 hover:bg-gray-100 hover:text-gray-1000";
 /** 选中指示条：3×14px、垂直居中；14px 前导留白中左侧 6px、内容侧 5px。 */
 export const NAV_ITEM_INDICATOR =
-  "pointer-events-none absolute top-1/2 left-1.5 h-3.5 w-0.75 -translate-y-1/2 rounded-full bg-theme-accent";
+  "pointer-events-none absolute z-1 top-1/2 left-1.5 h-3.5 w-0.75 -translate-y-1/2 rounded-full bg-theme-accent";
 
 /**
  * 条目行高（值见 index.css 的 --uni-nav-item-height*）：
