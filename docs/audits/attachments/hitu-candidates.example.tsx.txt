@@ -1,0 +1,57 @@
+import { useState } from "react";
+import { Button, useI18n } from "@hustradio/unitary-ui";
+import wave from "../../assets/cc-character-review/animatedom-wave-normal.mp4?url";
+import waveSlow from "../../assets/cc-character-review/animatedom-wave-quarter.mp4?url";
+import walk from "../../assets/cc-character-review/animatedom-walk-normal.mp4?url";
+import walkSlow from "../../assets/cc-character-review/animatedom-walk-quarter.mp4?url";
+import tenLoops from "../../assets/cc-character-review/animatedom-walk-ten-loops.mp4?url";
+import wavePoster from "../../assets/cc-character-review/animatedom-wave-poster.png?url";
+import walkPoster from "../../assets/cc-character-review/animatedom-walk-poster.png?url";
+
+const candidates = [
+  ["Walk Cycle", "animatedom", "9779-18650-walk-cycle", "未采用：行走未获认可；挥手保留米色现版。此原作比例修长，含位图部件，未转为生产 Lottie。", "Not adopted: the walk was not accepted; the beige-shirt greeting is retained. This original has elongated proportions and bitmap parts, with no production Lottie conversion."],
+  ["Walking Character", "Sutrisno_88", "21534-40466-walking-character", "淘汰：花朵吉祥物，不是人物插画。", "Excluded: a flower mascot rather than a human illustration."],
+  ["Nala Waving Animation", "jade-944RX", "21248-39923-nala-waving-animation", "淘汰：拟人动物，不符合成人插画。", "Excluded: an anthropomorphic animal, outside the adult illustration style."],
+  ["Wave, Hear and talk", "japarj", "5628-11215-wave-hear-and-talk", "淘汰：雪怪半身吉祥物。", "Excluded: a half-body yeti mascot."],
+  ["Assistant Character", "HaiDo", "20733-39021-assistant-character", "淘汰：立体猫形吉祥物。", "Excluded: a shaded cat-like mascot."],
+  ["Working man", "emanuelcabezas", "21529-40731-working-man", "淘汰：夸张卡通人物，带公文包与披风。", "Excluded: exaggerated cartoon proportions with a briefcase and cape."],
+  ["RP Walk Cycle", "paulogomescsf", "18020-33806-rp-walk-cycle", "淘汰：大头短肢，鞋手夸张。", "Excluded: oversized head, short limbs and exaggerated hands and shoes."],
+  ["Moving Character", "parthasarathy.g.developer", "22587-42260-moving-character", "淘汰：Q 版男孩半身，原动作是悬停交互。", "Excluded: a chibi half-body boy with a hover interaction."],
+  ["Character Walk", "alisketch", "26246-49068-character-walk", "追加筛除：Q 版女巫，持火把与披风。", "Additional exclusion: a chibi witch carrying a torch and wearing a cape."],
+  ["Yellow Old man", "crixantus1", "5704-11148-yellow-old-man", "追加未采用：侧身老者，但细腿、靴子和抬腿幅度夸张，不作为普通人物步行成品。", "Additional work not adopted: a side-view older man with exaggerated thin legs, boots and leg lift; not selected as ordinary walking."],
+  ["The Happy Walker", "Akitha_Madusanga", "16154-30424-the-happy-walker", "追加筛除：教程式大头短肢，鞋手简化。", "Additional exclusion: tutorial-style oversized head and short limbs with simplified hands and shoes."],
+  ["Walking cycle", "Skyl4rk", "4233-8769-walking-cycle", "追加筛除：方块机器人，非成人插画。", "Additional exclusion: a block robot rather than an adult illustration."],
+  ["little walk", "faurafaure", "20006-37641-little-walk", "追加未采用：夸张靴子、抽象拆分头部与弹跳风格，尚不符合普通侧身步行。", "Additional work not adopted: exaggerated boots, an abstract separated head and bouncy styling, outside ordinary side-view walking."],
+] as const;
+
+function OriginalClip({ action, zh }: { action: "wave" | "walk"; zh: boolean }) {
+  const [slow, setSlow] = useState(false);
+  const title = action === "wave" ? (zh ? "原作挥手" : "Original wave") : (zh ? "原作行走" : "Original walk");
+  const source = action === "wave" ? (slow ? waveSlow : wave) : (slow ? walkSlow : walk);
+  return <figure data-cc-original={action} className="min-w-0 rounded-lg border border-gray-200 bg-background p-4">
+    <video key={source} src={source} poster={action === "wave" ? wavePoster : walkPoster} controls playsInline preload="none" aria-label={title}
+      className="aspect-square w-full" />
+    <figcaption className="mt-2 text-label-14 font-medium">{title}</figcaption>
+    <div className="mt-3 flex gap-2">
+      <Button size="small" type={slow ? "secondary" : "default"} onClick={() => setSlow(false)}>{zh ? "原速" : "Original speed"}</Button>
+      <Button size="small" type={slow ? "default" : "secondary"} onClick={() => setSlow(true)}>{zh ? "¼ 慢放" : "¼ speed"}</Button>
+    </div>
+  </figure>;
+}
+
+export default function HituCandidatesExample() {
+  const zh = useI18n().locale === "zh-CN";
+  return <div data-cc-candidate-review className="w-full space-y-4">
+    <p className="text-copy-14 text-muted-foreground">{zh
+      ? "早期 CC 原作筛选记录。当前人物示例采用米色人物挥手与 Haider 的侧身行走；下面的橙衣原作及十三项筛选结果保留作历史对照。"
+      : "Earlier CC source screening. The current character examples use the beige-shirt greeting and Haider’s side-view walk. The orange-shirt original and thirteen screening results below remain historical comparisons."}</p>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2"><OriginalClip action="wave" zh={zh} /><OriginalClip action="walk" zh={zh} /></div>
+    <details><summary className="cursor-pointer text-label-14">{zh ? "原作行走：十轮连续播放" : "Original walk: ten continuous cycles"}</summary>
+      <video src={tenLoops} controls playsInline preload="none" className="w-full" aria-label={zh ? "十轮原作步态" : "Ten original walk cycles"} />
+    </details>
+    <p className="text-label-12 text-muted-foreground"><a className="underline" href="https://rive.app/marketplace/9779-18650-walk-cycle/">Walk Cycle — animatedom</a>{" · "}<a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{zh ? "；仅离线渲染与慢放，无动作改编。" : "; offline captures and slow review only, without motion adaptation."}</p>
+    <div className="overflow-x-auto"><table className="w-full text-copy-14"><thead><tr><th className="p-2 text-left">{zh ? "原作／作者" : "Work / creator"}</th><th className="p-2 text-left">{zh ? "筛选结果" : "Screening result"}</th></tr></thead><tbody>
+      {candidates.map(([title, author, slug, reasonZh, reasonEn]) => <tr key={slug} className="border-t border-gray-200"><td className="p-2"><a href={`https://rive.app/marketplace/${slug}/`} className="underline">{title}</a><br />{author}<br /><span className="text-muted-foreground">CC BY 4.0</span></td><td className="p-2">{zh ? reasonZh : reasonEn}</td></tr>)}
+    </tbody></table></div>
+  </div>;
+}

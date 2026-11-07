@@ -1,7 +1,7 @@
 {
   "$schema": "rsc-boundaries/v1",
   "version": 1,
-  "updatedAt": "2026-10-30",
+  "updatedAt": "2026-11-07",
   "policy": {
     "clientRule": "client 指标模块必须以 \"use client\" 指令开头；纯展示/纯逻辑模块保持 Server Component 可导入",
     "barrels": "src/lib/index.ts 与 src/lib/bundle.ts 保持无指令（barrel 不得整体 client）",
@@ -15,7 +15,7 @@
       "reason": "client directive; composes client Table primitives"
     },
     {
-      "file": "src/components/ui/date-picker.tsx",      "file": "src/components/ui/activity-view.tsx",
+      "file": "src/components/ui/activity-view.tsx",
       "classification": "client",
       "indicators": [
         "event:onClick",
@@ -762,6 +762,26 @@
         "hook:useSubFrame"
       ],
       "reason": "client indicators: dom, event, hook"
+    },
+    {
+      "file": "src/components/ui/hitu-character-runtime.ts",
+      "classification": "server-pure",
+      "indicators": [],
+      "reason": "No client indicators; initialization and deferred helpers support Node SSR"
+    },
+    {
+      "file": "src/components/ui/hitu-character.tsx",
+      "classification": "client",
+      "indicators": [
+        "hook:useCallback",
+        "hook:useEffect",
+        "hook:useImperativeHandle",
+        "hook:useMotionReduced",
+        "hook:useReducer",
+        "hook:useRef",
+        "hook:useState"
+      ],
+      "reason": "Character playback hooks require a client boundary"
     },
     {
       "file": "src/components/ui/hitu-player.tsx",
@@ -1712,6 +1732,18 @@
       "classification": "server-pure",
       "indicators": [],
       "reason": "no client indicators; renderable from Server Components"
+    },
+    {
+      "file": "src/lib/prism-global.ts",
+      "classification": "server-pure",
+      "indicators": [],
+      "reason": "No client indicators; initialization and deferred helpers support Node SSR"
+    },
+    {
+      "file": "src/lib/prism-init.ts",
+      "classification": "server-pure",
+      "indicators": [],
+      "reason": "No client indicators; initialization and deferred helpers support Node SSR"
     },
     {
       "file": "src/lib/scroll-animation.ts",

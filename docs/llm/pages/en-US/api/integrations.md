@@ -174,13 +174,13 @@ import { CodeBlock } from "@hustradio/unitary-ui/code";
 import { Button } from "@hustradio/unitary-ui";
 ```
 
-One current fact matters: subpaths do not reduce download size yet. The four entries measure 301–328 KB gzip against 301 KB for the root, because they are facade re-exports of the same bundle. Treat subpaths as explicit entry intent, not as a size lever; real reduction waits for module-boundary preservation in the bundler.
+The root and four feature facades share one module graph, preserving component, context and store identity. Internal module boundaries let ESM consumers discard unused implementations. Bundlers, dependencies and actual usage determine the resulting size.
 
 ## Preconditions for tree-shaking
 
-The package declares sideEffects: \["\*\*/\*.css"\], and modules have no top-level side effects of their own (font metrics are installed explicitly through installFontMetrics()). The published artifact still contains component-level displayName assignments, though, so consumers cannot safely drop unused exports: a Button-only consumer measures 301 KB gzip, the same order as the whole package.
+With module boundaries preserved, the same Button-only budget fixture drops from 301,075 B to 73,189 B gzip. The root explicitly calls installFontMetrics(), while highlighted code uses ordered Prism language registration. Those initializers and CSS have precise sideEffects declarations.
 
-Until that converges, budget against the whole package and do not assume that importing a few components yields a smaller bundle. The repository's pnpm run test:budgets tracks these numbers, with thresholds and known gaps recorded in tests/fixtures/package-budgets.json; thresholds tighten as the gaps close.
+The charts, motion, device and code budget fixtures measure 183,041, 94,848, 73,226 and 120,588 B gzip, including each fixture's lazy JS. CSS, fonts and the tarball are measured separately. pnpm run test:budgets tracks the full results, with thresholds and historical gaps in tests/fixtures/package-budgets.json.
 
 ## Verification after adoption
 

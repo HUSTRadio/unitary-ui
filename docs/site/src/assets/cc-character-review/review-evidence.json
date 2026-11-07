@@ -1,0 +1,873 @@
+{
+  "date": "2026-10-29",
+  "status": "beige greeting accepted; no walk replacement accepted",
+  "candidates": [
+    {
+      "key": "animatedom",
+      "title": "Walk Cycle",
+      "author": "animatedom",
+      "source": "https://rive.app/marketplace/9779-18650-walk-cycle/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/9779-18650-walk-cycle.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/9779-18650-walk-cycle.png",
+      "videoUrl": "https://public.rive.app/community/videos/9779-18650-walk-cycle.mp4",
+      "artboard": "Walk cycle",
+      "animation": "State Machine 1",
+      "isStateMachine": true,
+      "bytes": 107226,
+      "sha256": "9b1662a5110833d1f29d9267802cd3aaa48a0434024188000f3ed1e29b544707"
+    },
+    {
+      "key": "sutrisno",
+      "title": "Walking Character",
+      "author": "Sutrisno_88",
+      "source": "https://rive.app/marketplace/21534-40466-walking-character/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/21534-40466-walking-character.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/21534-40466-walking-character.png",
+      "videoUrl": "https://public.rive.app/community/videos/21534-40466-walking-character.mp4",
+      "artboard": "Walking",
+      "animation": "State Machine 1",
+      "isStateMachine": true,
+      "bytes": 526212,
+      "sha256": "cedb6d2905cdf8b6a4168fafa32e101c78c78dc5660167dea55593f5b94bf30b"
+    },
+    {
+      "key": "nala",
+      "title": "Nala Waving Animation",
+      "author": "jade-944RX",
+      "source": "https://rive.app/marketplace/21248-39923-nala-waving-animation/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/21248-39923-nala-waving-animation.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/21248-39923-nala-waving-animation.png",
+      "videoUrl": "https://public.rive.app/community/videos/21248-39923-nala-waving-animation.mp4",
+      "artboard": "Artboard",
+      "animation": "State Machine 1",
+      "isStateMachine": true,
+      "bytes": 54544,
+      "sha256": "07ac5efca49dba826653c5f37da39af639eb1fb31af9298cbd36b6eabf15c2a0"
+    },
+    {
+      "key": "wave-hear-talk",
+      "title": "Wave, Hear and talk",
+      "author": "japarj",
+      "source": "https://rive.app/marketplace/5628-11215-wave-hear-and-talk/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/5628-11215-wave-hear-and-talk.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/5628-11215-wave-hear-and-talk.png",
+      "videoUrl": "https://public.rive.app/community/videos/5628-11215-wave-hear-and-talk.mp4",
+      "artboard": "Artboard",
+      "animation": "State Machine 1",
+      "isStateMachine": true,
+      "bytes": 61132,
+      "sha256": "16ced6e6cd690c56d442462580798e34ad4aacf45fe571b9dd3de636dedf7408"
+    },
+    {
+      "key": "assistant",
+      "title": "Assistant Character",
+      "author": "HaiDo",
+      "source": "https://rive.app/marketplace/20733-39021-assistant-character/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/20733-39021-assistant-character.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/20733-39021-assistant-character.png",
+      "videoUrl": "https://public.rive.app/community/videos/20733-39021-assistant-character.mp4",
+      "artboard": "Main",
+      "animation": "State Machine 1",
+      "isStateMachine": true,
+      "bytes": 1646088,
+      "sha256": "c1ddaf20db21c8c825c62a3c609bd524f5273fb69ae34d88e31c1e54618fcfa9"
+    },
+    {
+      "key": "working-man",
+      "title": "Working man",
+      "author": "emanuelcabezas",
+      "source": "https://rive.app/marketplace/21529-40731-working-man/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/21529-40731-working-man.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/21529-40731-working-man.png",
+      "videoUrl": "https://public.rive.app/community/videos/21529-40731-working-man.mp4",
+      "artboard": "Character AB",
+      "animation": "State Machine Walking",
+      "isStateMachine": true,
+      "bytes": 100859,
+      "sha256": "3beb6bd0c8836f912b25be1e32e19266a9a6cf81cec5f6415815659f70ab1c2a"
+    },
+    {
+      "key": "rp-walk",
+      "title": "RP Walk Cycle",
+      "author": "paulogomescsf",
+      "source": "https://rive.app/marketplace/18020-33806-rp-walk-cycle/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/18020-33806-rp-walk-cycle.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/18020-33806-rp-walk-cycle.png",
+      "videoUrl": "https://public.rive.app/community/videos/18020-33806-rp-walk-cycle.mp4",
+      "artboard": "Artboard",
+      "animation": "State Machine 1",
+      "isStateMachine": true,
+      "bytes": 8248,
+      "sha256": "8165d015fb1e0c1d6c2fe5d201fb542d089952de6be009e37edc4828f1efdc2a"
+    },
+    {
+      "key": "moving-character",
+      "title": "Moving Character",
+      "author": "parthasarathy.g.developer",
+      "source": "https://rive.app/marketplace/22587-42260-moving-character/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/22587-42260-moving-character.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/22587-42260-moving-character.png",
+      "videoUrl": "https://public.rive.app/community/videos/22587-42260-moving-character.mp4",
+      "artboard": "Little Boy",
+      "animation": "Hover",
+      "isStateMachine": false,
+      "bytes": 59082,
+      "sha256": "1afee02318cf5181a85e0f0e1f9aaa6944699ef25dc78a813a4b513cb664dff8"
+    }
+  ],
+  "nativeInspection": [
+    {
+      "key": "animatedom",
+      "animations": [
+        "Blink",
+        "Blink_idle",
+        "Idle",
+        "Wave",
+        "Stop",
+        "Walk"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Wave",
+              "type": 58
+            },
+            {
+              "name": "Stop",
+              "type": 59
+            },
+            {
+              "name": "Blink",
+              "type": 58
+            }
+          ]
+        }
+      ],
+      "name": "Wave",
+      "start": 0,
+      "duration": 2.9208333333333734,
+      "errors": []
+    },
+    {
+      "key": "sutrisno",
+      "animations": [
+        "Run_Press",
+        "Walk_Press",
+        "Stop_Press",
+        "Walk ",
+        "Stop",
+        "Run"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Action",
+              "type": 56
+            }
+          ]
+        }
+      ],
+      "name": "Walk_Press",
+      "start": 0,
+      "duration": 1.0041666666666644,
+      "errors": []
+    },
+    {
+      "key": "nala",
+      "animations": [
+        "Waving",
+        "Blinking"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": []
+        }
+      ],
+      "name": "Waving",
+      "start": 0,
+      "duration": 3.004166666666711,
+      "errors": []
+    },
+    {
+      "key": "wave-hear-talk",
+      "animations": [
+        "hands_down",
+        "hands_hear_start",
+        "hands_hear_stop",
+        "hands_up ",
+        "fail ",
+        "wave",
+        "success",
+        "look_idle",
+        "Talk",
+        "Look_down_right",
+        "Look_down_left",
+        "idle"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Talk",
+              "type": 59
+            },
+            {
+              "name": "Hear",
+              "type": 59
+            },
+            {
+              "name": "Check",
+              "type": 59
+            },
+            {
+              "name": "Look",
+              "type": 56
+            },
+            {
+              "name": "success",
+              "type": 58
+            },
+            {
+              "name": "fail",
+              "type": 58
+            }
+          ]
+        }
+      ],
+      "name": "wave",
+      "start": 0,
+      "duration": 4.00416666666676,
+      "errors": []
+    },
+    {
+      "key": "assistant",
+      "animations": [
+        "idle face",
+        "talk face",
+        "hello hand",
+        "idle body"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "talk",
+              "type": 58
+            },
+            {
+              "name": "idle",
+              "type": 58
+            }
+          ]
+        }
+      ],
+      "name": "hello hand",
+      "start": 0,
+      "duration": 1.9999999999999942,
+      "errors": []
+    },
+    {
+      "key": "working-man",
+      "animations": [
+        "Fly Speed Lines",
+        "Fly Clouds",
+        "Fly Body",
+        "Fly Cape",
+        "Fly Blink",
+        "Jump",
+        "Idle",
+        "Walk",
+        "Crazy",
+        "Blink",
+        "Eyes Y",
+        "Eyes X"
+      ],
+      "machines": [
+        {
+          "name": "State Machine Walking",
+          "inputs": [
+            {
+              "name": "Trigger 1",
+              "type": 58
+            },
+            {
+              "name": "Number 1",
+              "type": 56
+            }
+          ]
+        },
+        {
+          "name": "State Machine Flying",
+          "inputs": []
+        }
+      ],
+      "name": "Walk",
+      "start": 1,
+      "duration": 0.8374999999999982,
+      "errors": []
+    },
+    {
+      "key": "rp-walk",
+      "animations": [
+        "Idle",
+        "Walk"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Number 1",
+              "type": 56
+            }
+          ]
+        }
+      ],
+      "name": "Walk",
+      "start": 1.5333333015441895,
+      "duration": 1.0708333333333309,
+      "errors": []
+    },
+    {
+      "key": "moving-character",
+      "animations": [
+        "Hover",
+        "unHover",
+        "Follow Y",
+        "Follow X",
+        "Idle",
+        "Blink",
+        "Hair Wind"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Hover",
+              "type": 59
+            }
+          ]
+        }
+      ],
+      "name": "Hover",
+      "start": 0,
+      "duration": 1.0041666666666644,
+      "errors": []
+    }
+  ],
+  "extraTimelines": [
+    {
+      "key": "animatedom",
+      "animations": [
+        "Blink",
+        "Blink_idle",
+        "Idle",
+        "Wave",
+        "Stop",
+        "Walk"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Wave",
+              "type": 58
+            },
+            {
+              "name": "Stop",
+              "type": 59
+            },
+            {
+              "name": "Blink",
+              "type": 58
+            }
+          ]
+        }
+      ],
+      "name": "Walk",
+      "start": 2,
+      "duration": 1.0041666666666644,
+      "errors": []
+    },
+    {
+      "key": "animatedom",
+      "animations": [
+        "Blink",
+        "Blink_idle",
+        "Idle",
+        "Wave",
+        "Stop",
+        "Walk"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Wave",
+              "type": 58
+            },
+            {
+              "name": "Stop",
+              "type": 59
+            },
+            {
+              "name": "Blink",
+              "type": 58
+            }
+          ]
+        }
+      ],
+      "name": "Stop",
+      "start": 2,
+      "duration": 2.004166666666661,
+      "errors": []
+    },
+    {
+      "key": "animatedom",
+      "animations": [
+        "Blink",
+        "Blink_idle",
+        "Idle",
+        "Wave",
+        "Stop",
+        "Walk"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Wave",
+              "type": 58
+            },
+            {
+              "name": "Stop",
+              "type": 59
+            },
+            {
+              "name": "Blink",
+              "type": 58
+            }
+          ]
+        }
+      ],
+      "name": "Idle",
+      "start": 0,
+      "duration": 0.08333333333333333,
+      "errors": []
+    }
+  ],
+  "capture": [
+    {
+      "name": "animatedom-wave-normal",
+      "frames": 175,
+      "outputFps": 60,
+      "sourceRate": 1,
+      "source": {
+        "name": "Wave",
+        "start": 0,
+        "duration": 2.9208333333333734
+      }
+    },
+    {
+      "name": "animatedom-wave-quarter",
+      "frames": 700,
+      "outputFps": 60,
+      "sourceRate": 0.25,
+      "source": {
+        "name": "Wave",
+        "start": 0,
+        "duration": 2.9208333333333734
+      }
+    },
+    {
+      "name": "animatedom-walk-normal",
+      "frames": 60,
+      "outputFps": 60,
+      "sourceRate": 1,
+      "source": {
+        "name": "Walk",
+        "start": 2,
+        "duration": 1.0041666666666644
+      }
+    },
+    {
+      "name": "animatedom-walk-quarter",
+      "frames": 240,
+      "outputFps": 60,
+      "sourceRate": 0.25,
+      "source": {
+        "name": "Walk",
+        "start": 2,
+        "duration": 1.0041666666666644
+      }
+    },
+    {
+      "name": "animatedom-walk-ten-loops",
+      "frames": 600,
+      "outputFps": 60,
+      "nativeCycles": 10
+    }
+  ],
+  "conversionProbe": {
+    "result": {
+      "key": "animatedom",
+      "animations": [
+        "Blink",
+        "Blink_idle",
+        "Idle",
+        "Wave",
+        "Stop",
+        "Walk"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Wave",
+              "type": 58
+            },
+            {
+              "name": "Stop",
+              "type": 59
+            },
+            {
+              "name": "Blink",
+              "type": 58
+            }
+          ]
+        }
+      ],
+      "name": "Wave",
+      "start": 0,
+      "duration": 2.9208333333333734
+    },
+    "counts": {
+      "fill": 2356,
+      "stroke": 0,
+      "image": 155,
+      "text": 0,
+      "gradient": 0
+    },
+    "images": [
+      {
+        "type": "HTMLImageElement",
+        "width": 286,
+        "height": 526,
+        "target": "canvas"
+      },
+      {
+        "type": "HTMLImageElement",
+        "width": 258,
+        "height": 107,
+        "target": "canvas"
+      },
+      {
+        "type": "HTMLImageElement",
+        "width": 286,
+        "height": 526,
+        "target": "canvas"
+      },
+      {
+        "type": "HTMLImageElement",
+        "width": 258,
+        "height": 107,
+        "target": "canvas"
+      },
+      {
+        "type": "HTMLImageElement",
+        "width": 167,
+        "height": 473,
+        "target": "canvas"
+      },
+      {
+        "type": "HTMLImageElement",
+        "width": 286,
+        "height": 526,
+        "target": "canvas"
+      }
+    ]
+  },
+  "files": [
+    {
+      "file": "animatedom-walk-normal.mp4",
+      "bytes": 42824,
+      "sha256": "3a09450f0cc9c126222f07a47b4e355816ec06260f91b444c59565488a7dc299"
+    },
+    {
+      "file": "animatedom-walk-poses.png",
+      "bytes": 103372,
+      "sha256": "6a0fd7b19fbbd2c185888548445204eaf882f4a64f834df0f2cb58fb77752837"
+    },
+    {
+      "file": "animatedom-walk-poster.png",
+      "bytes": 27951,
+      "sha256": "44ec0d213e7d046cad2fda02c55646bfbb14812e49678c31133fcce114bd3ee0"
+    },
+    {
+      "file": "animatedom-walk-quarter.mp4",
+      "bytes": 65870,
+      "sha256": "8e8df77c4cd75a072840c53c3c91c9d46ce08b0ca0271562b88b13490dd66c81"
+    },
+    {
+      "file": "animatedom-walk-ten-loops.mp4",
+      "bytes": 402126,
+      "sha256": "fc757dfa403fd0b13e3ab66ebf532a883977f560617aa90ced442c9631041b57"
+    },
+    {
+      "file": "animatedom-wave-normal.mp4",
+      "bytes": 52010,
+      "sha256": "5d8b18f2c2849989b758cc2008b0f7645661db5537f296d3032055a3e8e3cae0"
+    },
+    {
+      "file": "animatedom-wave-poses.png",
+      "bytes": 66351,
+      "sha256": "5dc09a2eeb8148f772c9ab3b7d40e22fa2b5d66655d6f9f25892e2f504046970"
+    },
+    {
+      "file": "animatedom-wave-poster.png",
+      "bytes": 21535,
+      "sha256": "ff84c7addff39b8b2c84a79ee473c28bc37b096e9c6aafdfc64384b30e1737d0"
+    },
+    {
+      "file": "animatedom-wave-quarter.mp4",
+      "bytes": 94906,
+      "sha256": "b12f29c8c12610548156e43d391642d06999f6398ebced9c4b27dc09226796bd"
+    }
+  ],
+  "currentPoster": {
+    "source": "src/vendor/hitu/characters/lottie-study/wave-vector.json",
+    "sourceSha256": "d14b911db39b0ecca3195e3b63043cf930306df2cba126085cd3fdeb52c6ca9d",
+    "marker": "rest",
+    "frame": 91,
+    "outputSha256": "5f66286229f49050cf356cee0d8e877a6ff272d7741c756a2529d7bd32cf3326"
+  },
+  "additionalCandidates": [
+    {
+      "key": "alisketch",
+      "title": "Character Walk",
+      "author": "alisketch",
+      "source": "https://rive.app/marketplace/26246-49068-character-walk/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/26246-49068-character-walk.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/26246-49068-character-walk.png",
+      "videoUrl": "https://public.rive.app/community/videos/26246-49068-character-walk.mp4",
+      "artboard": "Artboard",
+      "animation": "State Machine 1",
+      "isStateMachine": true,
+      "bytes": 34966,
+      "sha256": "58a0b12eb9d5446394bfd59d0147933868e12a96291d3863cf6e053a7f44b0c0"
+    },
+    {
+      "key": "yellow-man",
+      "title": "Yellow Old man",
+      "author": "crixantus1",
+      "source": "https://rive.app/marketplace/5704-11148-yellow-old-man/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/5704-11148-yellow-old-man.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/5704-11148-yellow-old-man.png",
+      "videoUrl": "https://public.rive.app/community/videos/5704-11148-yellow-old-man.mp4",
+      "artboard": "yellow man_Lau",
+      "animation": "walking cycle",
+      "isStateMachine": false,
+      "bytes": 66367,
+      "sha256": "50a956a3f83cc6a120b6293f9f92b5beb8eb58929ad904fed6ef386f945085f2"
+    },
+    {
+      "key": "happy-walker",
+      "title": "The Happy Walker",
+      "author": "Akitha_Madusanga",
+      "source": "https://rive.app/marketplace/16154-30424-the-happy-walker/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/16154-30424-the-happy-walker.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/16154-30424-the-happy-walker.png",
+      "videoUrl": "https://public.rive.app/community/videos/16154-30424-the-happy-walker.mp4",
+      "artboard": "Artboard",
+      "animation": "State Machine 1",
+      "isStateMachine": true,
+      "bytes": 7987,
+      "sha256": "a1c2b3108d6dc037ce05e3995d9f12e5eef38b4c291bfec6ed5153e297118dca"
+    },
+    {
+      "key": "skylark",
+      "title": "Walking cycle",
+      "author": "Skyl4rk",
+      "source": "https://rive.app/marketplace/4233-8769-walking-cycle/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/4233-8769-walking-cycle.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/4233-8769-walking-cycle.png",
+      "videoUrl": "https://public.rive.app/community/videos/4233-8769-walking-cycle.mp4",
+      "artboard": "Character",
+      "animation": "State Machine 1",
+      "isStateMachine": true,
+      "bytes": 11690,
+      "sha256": "6ba06dd04b78c5ed72e57480c07fcb316680693b54fa99ff430e6a47be5cdb4c"
+    },
+    {
+      "key": "little-walk",
+      "title": "little walk",
+      "author": "faurafaure",
+      "source": "https://rive.app/marketplace/20006-37641-little-walk/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "fileUrl": "https://public.rive.app/community/runtime-files/20006-37641-little-walk.riv",
+      "thumbnailUrl": "https://public.rive.app/community/video-thumbnails/20006-37641-little-walk.png",
+      "videoUrl": "https://public.rive.app/community/videos/20006-37641-little-walk.mp4",
+      "artboard": "02",
+      "animation": "State Machine 1",
+      "isStateMachine": true,
+      "bytes": 9355,
+      "sha256": "d06589385d552d6212080ac69637a9ea1191dadb67352a1e7e9ee186ed741be7"
+    }
+  ],
+  "additionalNativeInspection": [
+    {
+      "key": "alisketch",
+      "animations": [
+        "combined walk",
+        "walk",
+        "face"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": []
+        }
+      ],
+      "name": "walk",
+      "start": 0,
+      "duration": 1.0041666666666644,
+      "errors": []
+    },
+    {
+      "key": "yellow-man",
+      "animations": [
+        " boxing cycle",
+        "jumping cycle",
+        "walking cycle"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Walk",
+              "type": 58
+            },
+            {
+              "name": "Jump",
+              "type": 58
+            },
+            {
+              "name": "Boxing",
+              "type": 58
+            }
+          ]
+        }
+      ],
+      "name": "walking cycle",
+      "start": 1,
+      "duration": 0.9999999999999977,
+      "errors": []
+    },
+    {
+      "key": "happy-walker",
+      "animations": [
+        "Idie",
+        "Wark"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Number 1",
+              "type": 56
+            }
+          ]
+        }
+      ],
+      "name": "Wark",
+      "start": 1.5,
+      "duration": 1.0041666666666644,
+      "errors": []
+    },
+    {
+      "key": "skylark",
+      "animations": [
+        "Main animation",
+        "Idle",
+        "Transform back",
+        "Transform",
+        "Second tap",
+        "First tap",
+        "Walk"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": [
+            {
+              "name": "Tap",
+              "type": 58
+            }
+          ]
+        }
+      ],
+      "name": "Walk",
+      "start": 0,
+      "duration": 1.33333333333333,
+      "errors": []
+    },
+    {
+      "key": "little-walk",
+      "animations": [
+        "Blink",
+        "LIneFloor",
+        "Arms",
+        "Bounce",
+        "Example",
+        "Walk"
+      ],
+      "machines": [
+        {
+          "name": "State Machine 1",
+          "inputs": []
+        }
+      ],
+      "name": "Walk",
+      "start": 1,
+      "duration": 0.9999999999999977,
+      "errors": []
+    }
+  ],
+  "userDecision": {
+    "date": "2026-10-29",
+    "wave": "retain accepted beige-shirt current character",
+    "walk": "current and animatedom gait not accepted",
+    "walkRequirements": [
+      "side view",
+      "prefer facing right",
+      "centered relative to a following camera",
+      "ordinary empty-handed adult walk"
+    ]
+  }
+}

@@ -364,7 +364,7 @@ hitu-player
 
 ### Hitu 插画播放器
 
-通过显式播放控制展示按帧编排的 SVG 插画。
+通过显式播放控制展示 HiTu SVG 插画与 CC 许可的人物动画。
 
 ](#/components/hitu-player)[
 

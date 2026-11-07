@@ -1,5 +1,7 @@
 import MotionDemo from "../../docs/site/src/examples/motion/default.example";
 import HituDemo from "../../docs/site/src/examples/hitu-player/default.example";
+import HituPeopleDemo from "../../docs/site/src/examples/hitu-player/people.example";
+import HituCharactersDemo from "../../docs/site/src/examples/hitu-player/characters.example";
 
 export function MotionExample() {
   return (
@@ -14,6 +16,14 @@ export function MotionExample() {
       <section className="space-y-3">
         <h2 className="text-heading-24">Hitu 插画 · Hitu illustration</h2>
         <HituDemo />
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-heading-24">人物原画 · Character artwork</h2>
+        <HituPeopleDemo />
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-heading-24">人物动画试播 · Character motion preview</h2>
+        <HituCharactersDemo />
       </section>
     </div>
   );

@@ -1,0 +1,607 @@
+{
+  "canvas": [
+    512,
+    512
+  ],
+  "provenance": {
+    "renderer": "Official Rive CLI 1.7.0 native headless renderer",
+    "renderedAt": "2026-10-24T18:21:38.298Z",
+    "sourceRmlSha256": "a828c3554591cd54602db0be79ae68bbc82a19d0526fb87e2547f1ecb4c5c338",
+    "rigSourceSha256": "6935cf175920046f66517ea497a788b724f7cd80b45abc8cf523a3a6069b12e8",
+    "sourceUnchangedAtRenderEnd": true,
+    "canvas": [
+      512,
+      512
+    ],
+    "artboard": "Walk",
+    "frames": [
+      14,
+      15,
+      16,
+      17,
+      22,
+      25,
+      28,
+      31,
+      37,
+      40,
+      43,
+      46,
+      48,
+      71,
+      72,
+      73,
+      131,
+      132,
+      133
+    ],
+    "command": "rive <copied-project> --screenshot=<fresh-file> --artboard=Walk --advance=<frame> --data=playing=fire --data=loop=true --viewport=512x512 --fit=contain",
+    "auditedAt": "2026-10-24T18:21:39.293Z",
+    "sourceUnchangedAtAudit": true,
+    "pngSha256": {
+      "14": "7efb2f0988ff9c07b8febaef7dfea45840dd3c8f16e2870b797b9397bf6a3f29",
+      "15": "e20b154b7f225be28dd376d623a1b88a050bfc76a8ded82805e62ee7816b9756",
+      "16": "cc7a7f53b40950321b180f5012cdffe2e95686a76dbf84da06b20f1c95bc6900",
+      "17": "928c18167328a1dd342e611998747d768a6f85a7247357ec9d95a70b7c6d15f7",
+      "22": "10d2d5eaf9f8eba07952ebc93192510c94a332917f5c580f921f9455d73968d5",
+      "25": "a112a3942b31235545d0b23a962a64e36d34ddfc0d9b3d01028bac6259ec307d",
+      "28": "ad4753ac1ad5be37e6d566c9c844bc85cfab970d2664f90fd9dec089ca8427aa",
+      "31": "f800962b1c30f4652cbc8da73f9df0135b27f4a3338318d91cd0b46f55a0458d",
+      "37": "2098c65c5902d0042ca2301d37e1cd5c75a9c8d66858ed3ed5348adbecf4487d",
+      "40": "64cbeab210c9cc9a3b695c147144447d81ebc16e4797f061c685c24e737292d8",
+      "43": "03ee002a8eb839bc1bf78555aae8a109d88b1f054c1a41cfda9ea1fedbc7bd50",
+      "46": "b1ccfb3f445766808f5e7c73e85b19afec935f2e2f6f6f292a67475e29f7eb9a",
+      "48": "7aac6e0514c2b0f054e42b0c50b282a19f61fc9ddc05efd5073a634e2bfc9a27",
+      "71": "c62e93637daf9a9467e0abc485cda7087a1cefbda6b2a29b7f9baa2f2cb8f490",
+      "72": "93673e960fdac08632ffd4a9f388a40b4da17c4f87d7f9b08ce3dfb0e4f1ce52",
+      "73": "be9717c72923755997bd9a4054df692ea94d83275f770f6fdb01994d82a5deb0",
+      "131": "4b5b3903ac9b9acabe65654532f9138a7a3882d80e2c14f639926f1b60fabc81",
+      "132": "690a165a6dd3055bb3ee6495033713ba28aa10854f9120c0963cbbb48b9b94a6",
+      "133": "976a3dba3d46dd8f9fc2da9d58472243d30574c8e0ce0d4d94d6190827b1b382"
+    }
+  },
+  "sample": "Native PNG contact pixels of the far shoe relative to the same rendered moving ground marker, including heel strike, flat stance, and toe support.",
+  "method": {
+    "coordinates": "Pixel centres, in output-canvas pixels. Bottom contact row is selected by scanning actual shoe-coloured pixels inside each documented ROI. Heel selects the lowest row's leftmost pixel; toe selects its rightmost pixel; flat stance selects its centroid. Marker X is the centroid of the actual grayscale marker pixels at row 425.",
+    "shoeColor": "#7D4556",
+    "antiAliasInclusion": "Brown hue match: R-G>=12, B-G>=4, abs(17*(R-G)-56*(B-G))<60. This includes partly covered edge pixels and excludes skin. Exact #7D4556 interior-pixel measurements are also retained as sensitivity evidence.",
+    "sourceMathUsage": "Source foot target and transform only define a search ROI and identify the same marker. Contact positions and marker centroids are measured from the fresh PNG pixels; curve coordinates are not used as measured values.",
+    "phaseMapping": "Cycle phase = (native advance frame - 13) / 60 after the Start segment.",
+    "comparison": "Drift is the peak-to-peak relative X range within each contact stage. Heel, sole centroid and toe are different physical points and are not compared against each other."
+  },
+  "samples": [
+    {
+      "frame": 14,
+      "phase": 0.016666666666666666,
+      "stage": "heel",
+      "roi": {
+        "xMin": 284,
+        "xMax": 299,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        291.5,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 6,
+      "bottomXRange": [
+        291,
+        296
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 388.5
+      },
+      "relativeX": -97,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          292.5,
+          418.5
+        ],
+        "relativeX": -96
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 15,
+      "phase": 0.03333333333333333,
+      "stage": "heel",
+      "roi": {
+        "xMin": 282,
+        "xMax": 297,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        289.5,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 8,
+      "bottomXRange": [
+        289,
+        296
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 386.5
+      },
+      "relativeX": -97,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          290.5,
+          418.5
+        ],
+        "relativeX": -96
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 16,
+      "phase": 0.05,
+      "stage": "heel",
+      "roi": {
+        "xMin": 280,
+        "xMax": 295,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        287.5,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 9,
+      "bottomXRange": [
+        287,
+        295
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 384.5
+      },
+      "relativeX": -97,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          288.5,
+          418.5
+        ],
+        "relativeX": -96
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 17,
+      "phase": 0.06666666666666667,
+      "stage": "heel",
+      "roi": {
+        "xMin": 278,
+        "xMax": 293,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        285.5,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 9,
+      "bottomXRange": [
+        285,
+        293
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 382.5
+      },
+      "relativeX": -97,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          286.5,
+          418.5
+        ],
+        "relativeX": -96
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 22,
+      "phase": 0.15,
+      "stage": "flat",
+      "roi": {
+        "xMin": 274,
+        "xMax": 312,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        293,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 34,
+      "bottomXRange": [
+        276,
+        309
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 373.5
+      },
+      "relativeX": -80.5,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          293,
+          419.5
+        ],
+        "relativeX": -80.5
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 25,
+      "phase": 0.2,
+      "stage": "flat",
+      "roi": {
+        "xMin": 268,
+        "xMax": 306,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        287,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 34,
+      "bottomXRange": [
+        270,
+        303
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 367.5
+      },
+      "relativeX": -80.5,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          287,
+          419.5
+        ],
+        "relativeX": -80.5
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 28,
+      "phase": 0.25,
+      "stage": "flat",
+      "roi": {
+        "xMin": 262,
+        "xMax": 300,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        281,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 34,
+      "bottomXRange": [
+        264,
+        297
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 361.5
+      },
+      "relativeX": -80.5,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          281,
+          419.5
+        ],
+        "relativeX": -80.5
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 31,
+      "phase": 0.3,
+      "stage": "flat",
+      "roi": {
+        "xMin": 256,
+        "xMax": 294,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        275,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 34,
+      "bottomXRange": [
+        258,
+        291
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 355.5
+      },
+      "relativeX": -80.5,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          275,
+          419.5
+        ],
+        "relativeX": -80.5
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 37,
+      "phase": 0.4,
+      "stage": "toe",
+      "roi": {
+        "xMin": 273,
+        "xMax": 288,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        280.5,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 8,
+      "bottomXRange": [
+        273,
+        280
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 344.5
+      },
+      "relativeX": -64,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          279.5,
+          418.5
+        ],
+        "relativeX": -65
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 40,
+      "phase": 0.45,
+      "stage": "toe",
+      "roi": {
+        "xMin": 267,
+        "xMax": 282,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        274.5,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 8,
+      "bottomXRange": [
+        267,
+        274
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 338.5
+      },
+      "relativeX": -64,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          273.5,
+          418.5
+        ],
+        "relativeX": -65
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 43,
+      "phase": 0.5,
+      "stage": "toe",
+      "roi": {
+        "xMin": 261,
+        "xMax": 276,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        268.5,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 8,
+      "bottomXRange": [
+        261,
+        268
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 332.5
+      },
+      "relativeX": -64,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          267.5,
+          418.5
+        ],
+        "relativeX": -65
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 46,
+      "phase": 0.55,
+      "stage": "toe",
+      "roi": {
+        "xMin": 255,
+        "xMax": 270,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        262.5,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 3,
+      "bottomXRange": [
+        260,
+        262
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 326.5
+      },
+      "relativeX": -64,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          262.5,
+          418.5
+        ],
+        "relativeX": -64
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    },
+    {
+      "frame": 48,
+      "phase": 0.5833333333333334,
+      "stage": "toe",
+      "roi": {
+        "xMin": 252,
+        "xMax": 267,
+        "yMin": 408,
+        "yMax": 422
+      },
+      "contactPixelCenter": [
+        259.5,
+        419.5
+      ],
+      "bottomRow": 419,
+      "bottomPixelCount": 3,
+      "bottomXRange": [
+        257,
+        259
+      ],
+      "renderedMarker": {
+        "id": "ground marker i=10",
+        "row": 425,
+        "pixelCount": 9,
+        "pixelCenterX": 322.5
+      },
+      "relativeX": -63,
+      "exactColorSensitivity": {
+        "contactPixelCenter": [
+          258.5,
+          418.5
+        ],
+        "relativeX": -64
+      },
+      "occlusion": "No other shoe shares the sampled bottom-row ROI in the selected native frame."
+    }
+  ],
+  "stages": {
+    "heel": {
+      "sampleCount": 4,
+      "maxRelativeDriftPx": 0,
+      "verticalDriftPx": 0,
+      "exactColorSensitivityMaxRelativeDriftPx": 0
+    },
+    "flat": {
+      "sampleCount": 4,
+      "maxRelativeDriftPx": 0,
+      "verticalDriftPx": 0,
+      "exactColorSensitivityMaxRelativeDriftPx": 0
+    },
+    "toe": {
+      "sampleCount": 5,
+      "maxRelativeDriftPx": 1,
+      "verticalDriftPx": 0,
+      "exactColorSensitivityMaxRelativeDriftPx": 1
+    }
+  },
+  "maxRelativeDriftPx": 1,
+  "verticalDriftPx": 0,
+  "exactColorSensitivityVerticalRangePx": 1,
+  "loopSeamComparisons": [
+    {
+      "frames": [
+        71,
+        131
+      ],
+      "meanAbsoluteChannelDelta": 0.00002765655517578125,
+      "changedPixels": 29,
+      "changedChannels": 29,
+      "channelsOver10": 0,
+      "maxChannelDelta": 1
+    },
+    {
+      "frames": [
+        72,
+        132
+      ],
+      "meanAbsoluteChannelDelta": 0.0000057220458984375,
+      "changedPixels": 6,
+      "changedChannels": 6,
+      "channelsOver10": 0,
+      "maxChannelDelta": 1
+    },
+    {
+      "frames": [
+        73,
+        133
+      ],
+      "meanAbsoluteChannelDelta": 0.0000019073486328125,
+      "changedPixels": 2,
+      "changedChannels": 2,
+      "channelsOver10": 0,
+      "maxChannelDelta": 1
+    }
+  ],
+  "limits": [
+    "Thirteen selected far-leg contact samples only; this is not an exhaustive frame-by-frame or both-leg contact guarantee.",
+    "The brown edge and gray marker measurements are quantized by 512px rasterization. Subpixel physical-contact accuracy cannot be certified from these discrete pixel coordinates.",
+    "Selected bottom-row ROIs were visually checked for near-foot overlap. Same-colour occlusion in other frames remains outside this measurement scope.",
+    "The loop pairs compare the same three rendered phases one cycle apart. They do not by themselves establish velocity continuity or naturalness; normal/quarter-speed playback and kinematic checks remain separate evidence.",
+    "Scratch PNGs and the reproducible audit helpers are local review evidence, not distributable runtime assets."
+  ]
+}

@@ -25,6 +25,7 @@ import {
 } from "./lib/package-artifact.mjs";
 import { templateApplications } from "./lib/templates.mjs";
 import { verificationBrowserEvidence } from "./lib/verification.mjs";
+import { startDocsPreview } from "./lib/docs-preview.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const output = path.join(root, ".scratch/template-package");
@@ -118,23 +119,33 @@ try {
     });
   }
   // Exercise the copied, production-built applications with the same browser contracts.
-  await runConsumerCommand(
-    process.execPath,
-    [
-      path.join(root, "node_modules/@playwright/test/cli.js"),
-      "test",
-      "-c",
-      "playwright.templates.config.ts",
-      "--grep",
-      "portable package",
-      "--reporter=list,json",
-    ],
-    root,
-    {
-      UNITARY_TEMPLATE_ARTIFACTS: consumerRoot,
-      PLAYWRIGHT_JSON_OUTPUT_FILE: path.join(output, "browser.json"),
-    },
-  );
+  const previews = [];
+  try {
+    const urls = {};
+    for (const app of templateApplications(root)) {
+      const preview = await startDocsPreview(path.join(consumerRoot, app.id, "dist"));
+      previews.push(preview);
+      urls[app.id] = preview.url;
+    }
+    await runConsumerCommand(
+      process.execPath,
+      [
+        path.join(root, "node_modules/@playwright/test/cli.js"),
+        "test",
+        "-c",
+        "playwright.templates.config.ts",
+        "--grep",
+        "portable package",
+        "--reporter=list,json",
+      ],
+      root,
+      {
+        UNITARY_TEMPLATE_ARTIFACTS: consumerRoot,
+        UNITARY_TEMPLATE_PREVIEW_URLS: JSON.stringify(urls),
+        PLAYWRIGHT_JSON_OUTPUT_FILE: path.join(output, "browser.json"),
+      },
+    );
+  } finally { await Promise.all(previews.map(preview => preview.close())); }
   const browser = verificationBrowserEvidence(
     root,
     JSON.parse(readFileSync(path.join(output, "browser.json"), "utf8")),

@@ -1,0 +1,56 @@
+{
+  "sourceSha256": "ace7715ced6d3d37e4a4930b6f70e751921bf4c611007d5b82216cd557328157",
+  "runtimeVersion": "2.45.0",
+  "coordinateTolerance": 0.002,
+  "animations": [
+    {
+      "label": "wave",
+      "count": 106,
+      "drawCounts": [
+        54,
+        57,
+        59,
+        56
+      ],
+      "paths": 59,
+      "stableTopology": true,
+      "states": [
+        {
+          "frame": 0,
+          "state": "Hello"
+        },
+        {
+          "frame": 91,
+          "state": "Idle"
+        }
+      ]
+    },
+    {
+      "label": "walk",
+      "count": 128,
+      "drawCounts": [
+        54
+      ],
+      "paths": 54,
+      "stableTopology": true,
+      "states": [
+        {
+          "frame": 0,
+          "state": "Walk Start"
+        },
+        {
+          "frame": 18,
+          "state": "Walk"
+        },
+        {
+          "frame": 79,
+          "state": "Walk Stop"
+        },
+        {
+          "frame": 109,
+          "state": "Idle"
+        }
+      ]
+    }
+  ]
+}

@@ -25,3 +25,8 @@
 *.7z binary
 *.exe binary
 *.dll binary
+
+# Preserve downloaded authoring bytes for the recorded source hashes.
+src/vendor/hitu/characters/expressive-study/2234581.svg -text whitespace=-blank-at-eol,cr-at-eol
+src/vendor/hitu/characters/expressive-study/original-source/2234581.svg -text whitespace=-blank-at-eol,cr-at-eol
+src/vendor/hitu/characters/expressive-study/original-source/scene.rml -text whitespace=-blank-at-eol,cr-at-eol

@@ -220,8 +220,8 @@ export function IntegrationsPage({ language }: { language: DocsLanguage }) {
       <CodeBlock language="tsx">{subpathExample}</CodeBlock>
       <DocsParagraph>
         {zh
-          ? "需要明确的现状：子路径目前不减少下载体积。四个入口实测 301–328 KB（gzip），根入口 301 KB——门面重导出共享同一份 bundle。请把子路径当作显式导入意图使用，不要当作体积手段；体积优化要等打包器支持保留模块边界后再评估。"
-          : "One current fact matters: subpaths do not reduce download size yet. The four entries measure 301–328 KB gzip against 301 KB for the root, because they are facade re-exports of the same bundle. Treat subpaths as explicit entry intent, not as a size lever; real reduction waits for module-boundary preservation in the bundler."}
+          ? "根入口与四个子路径复用同一模块图，组件、上下文与 store 保持同一实例。发布产物保留内部模块边界，ESM 消费端可以按实际使用的导出剔除其他实现。具体体积由构建器、依赖和用法共同决定。"
+          : "The root and four feature facades share one module graph, preserving component, context and store identity. Internal module boundaries let ESM consumers discard unused implementations. Bundlers, dependencies and actual usage determine the resulting size."}
       </DocsParagraph>
     </DocsSection>
 
@@ -229,13 +229,13 @@ export function IntegrationsPage({ language }: { language: DocsLanguage }) {
       <DocsSectionTitle>{zh ? "Tree-shaking 的前提" : "Preconditions for tree-shaking"}</DocsSectionTitle>
       <DocsParagraph>
         {zh
-          ? "包在 package.json 声明 sideEffects: [\"**/*.css\"]，模块自身没有顶层副作用（字体度量已改为入口显式 installFontMetrics()）。但当前发布产物里仍有组件顶层的 displayName 赋值，消费端无法安全丢弃未使用导出：只导入 Button 的消费端实测 301 KB gzip，与整包同量级。"
-          : "The package declares sideEffects: [\"**/*.css\"], and modules have no top-level side effects of their own (font metrics are installed explicitly through installFontMetrics()). The published artifact still contains component-level displayName assignments, though, so consumers cannot safely drop unused exports: a Button-only consumer measures 301 KB gzip, the same order as the whole package."}
+          ? "保留模块边界后，同一体积预算夹具中的 Button-only 用例从 301,075 B 降至 73,189 B gzip。根入口显式调用 installFontMetrics()，高亮组件通过有序初始化注册 Prism 语言。这些初始化与 CSS 在 sideEffects 中精确声明。"
+          : "With module boundaries preserved, the same Button-only budget fixture drops from 301,075 B to 73,189 B gzip. The root explicitly calls installFontMetrics(), while highlighted code uses ordered Prism language registration. Those initializers and CSS have precise sideEffects declarations."}
       </DocsParagraph>
       <DocsParagraph>
         {zh
-          ? "在 tree-shaking 收敛之前，请按整包体积做预算，不要假设「只导入几个组件就会更小」。仓库内的 pnpm run test:budgets 持续跟踪这组数字，阈值与已知缺口记录在 tests/fixtures/package-budgets.json；缺口修复后阈值会同步收紧。"
-          : "Until that converges, budget against the whole package and do not assume that importing a few components yields a smaller bundle. The repository's pnpm run test:budgets tracks these numbers, with thresholds and known gaps recorded in tests/fixtures/package-budgets.json; thresholds tighten as the gaps close."}
+          ? "charts、motion、device、code 四类预算用例分别为 183,041、94,848、73,226、120,588 B gzip，包含各用例的惰性 JS。CSS、字体与 tarball 分别计量。pnpm run test:budgets 跟踪完整结果，阈值与历史缺口保存在 tests/fixtures/package-budgets.json。"
+          : "The charts, motion, device and code budget fixtures measure 183,041, 94,848, 73,226 and 120,588 B gzip, including each fixture's lazy JS. CSS, fonts and the tarball are measured separately. pnpm run test:budgets tracks the full results, with thresholds and historical gaps in tests/fixtures/package-budgets.json."}
       </DocsParagraph>
     </DocsSection>
 

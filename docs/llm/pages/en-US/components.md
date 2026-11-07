@@ -364,7 +364,7 @@ hitu-player
 
 ### Hitu Player
 
-Plays frame-based SVG illustrations with explicit playback controls.
+Plays HiTu SVG illustrations and CC-licensed character animation with explicit playback controls.
 
 ](#/components/hitu-player)[
 

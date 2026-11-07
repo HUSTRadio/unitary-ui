@@ -38,3 +38,5 @@ function File(props: React.SVGProps<SVGSVGElement>) {
 
 export const HituBox = Object.assign(Box, { width: 1024, height: 1024 });
 export const HituFile = Object.assign(File, { width: 1024, height: 1024 });
+
+export { HituGreeting, HituWorking, HituWalking, HituCelebrating } from "./people";

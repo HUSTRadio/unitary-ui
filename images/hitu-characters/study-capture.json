@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-27",
+  "status": "local-review-only",
+  "formalExport": "watermarked",
+  "renderer": "@rive-app/canvas-lite 2.45.0, actual 512px raster frames",
+  "sourceSha256": "d2375261eaa16fc89bcb39c734d1dd5224c1c74c43ca1e8c8aa9f14521a13b43",
+  "runtimeSha256": "2f76a388ed78a72cd7225d2f1d5cec52003ac69b09248e0bb2d5d8769072de4f",
+  "files": [
+    {
+      "file": "images/hitu-characters/study-wave-normal.mp4",
+      "bytes": 23303,
+      "sha256": "b53ab5bf63b1b75455c6b46728da5be5eec15a6f9e8a79bfb6893ab2a8d2d28c"
+    },
+    {
+      "file": "images/hitu-characters/study-wave-quarter.mp4",
+      "bytes": 56995,
+      "sha256": "089cf9e64bab520c34a82ee2f237af70662802d37ac748f8cd79b5efdb48e684"
+    },
+    {
+      "file": "images/hitu-characters/study-walk-normal.mp4",
+      "bytes": 39548,
+      "sha256": "cd8b906fa4d51f111359233a544eda5eaf433d5342c181af73579d134665fc9f"
+    },
+    {
+      "file": "images/hitu-characters/study-walk-quarter.mp4",
+      "bytes": 105034,
+      "sha256": "8b9094d9bf71951bfcd4eaf54141b66c69716179d17f211046d34bebe0c36915"
+    },
+    {
+      "file": "images/hitu-characters/study-walk-ten-loops.mp4",
+      "bytes": 220320,
+      "sha256": "cc7ec946cd4b40babb999805297e7cabcef81f6d0e885a343808d5ccaff23a71"
+    }
+  ],
+  "humanFootageIncluded": false,
+  "tools": {
+    "riveCli": "1.7.0",
+    "riveCanvasLite": "2.45.0",
+    "canvasRaster": "0.1.100",
+    "ffmpeg": "2026-04-19-git-de18feb0f0-full_build-www.gyan.dev"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "sourceSha256": "b09c8799dbba60e96555606ea2ccc5745060bad0ef5de0222f8aac4ddd240116",
+  "fps": 25,
+  "fadeInFrames": 4,
+  "cycleFrames": 30,
+  "fadeOutFrames": 4,
+  "completedAt": 38,
+  "posterAt": 4,
+  "motion": "Original layers unchanged; native time advances through both fades and the complete loop",
+  "boundaries": "start/stop markers drive final-canvas opacity only; internal artwork stays opaque; completion hides the canvas",
+  "naturalStanding": false
+}

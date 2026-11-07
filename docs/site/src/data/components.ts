@@ -31,8 +31,8 @@ const COMPONENTS_EN: ComponentMeta[] = [
   name: "hitu-player",
   label: "Hitu Player",
   labelZh: "Hitu 插画播放器",
-  description: "Plays frame-based SVG illustrations with explicit playback controls.",
-  descriptionZh: "通过显式播放控制展示按帧编排的 SVG 插画。",
+  description: "Plays HiTu SVG illustrations and CC-licensed character animation with explicit playback controls.",
+  descriptionZh: "通过显式播放控制展示 HiTu SVG 插画与 CC 许可的人物动画。",
   bestPractices: ["Keep decorative illustrations hidden from assistive technology; use aria-label for meaningful content.", "Provide playback controls and reserve the illustration dimensions before mounting."],
 },
 {

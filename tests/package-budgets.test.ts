@@ -64,7 +64,7 @@ describe("package budgets fixture", () => {
       expect(gap.detail.trim().length, gap.id).toBeGreaterThanOrEqual(24);
     }
     const chartsGap = fixture.knownGaps.find(gap => gap.id === "root.button.excludes-charts");
-    expect(chartsGap?.status).toBe("deferred");
+    expect(chartsGap?.status).toBe("resolved");
   });
 
   it("rejects thresholds that shrink below the recorded baseline", () => {

@@ -1,0 +1,14 @@
+{
+  "floor": 394.5,
+  "velocity": 112,
+  "entryPhase": 0.9,
+  "frames": {
+    "idle": 120,
+    "wave": 90,
+    "start": 18,
+    "walk": 60,
+    "stop": 30
+  },
+  "source": "Raihan_DesignPX",
+  "noRuntimeScripts": true
+}

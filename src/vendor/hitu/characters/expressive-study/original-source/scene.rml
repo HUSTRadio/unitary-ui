@@ -1,0 +1,2540 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:0" includeInExport="false" width="500" height="500" id="0:8129">
+        <Node x="246" y="240.88347" styleValue="target" name="Body" id="0:8674">
+            <Node x="0.28807068" y="-77.375687" styleValue="target" name="Head" id="0:8692"/>
+            <Node x="-32.277573" y="151.6449" styleValue="target" name="Left Leg Feet" id="0:8679">
+                <Node x="18.398926" styleValue="target" name="Left Leg Heel" id="0:8678"/>
+            </Node>
+            <Node x="35.912651" y="151.03937" styleValue="target" name="Right Leg Feet" id="0:8677">
+                <Node x="-18.398956" styleValue="target" name="Right Leg Heel" id="0:8676"/>
+            </Node>
+            <Node x="-28.472702" y="30.200943" styleValue="target" name="Left Thums" id="0:8688">
+                <Node x="-7.3413696" y="-12.084412" styleValue="target" name="Left Hand" id="0:8689"/>
+            </Node>
+            <Node x="33.411499" y="28.89061" styleValue="target" name="Right Thums" id="0:8684">
+                <Node x="5.5000916" y="-12.551483" styleValue="target" name="Right Hand" id="0:8686"/>
+            </Node>
+        </Node>
+        <RootBone x="245.96237" y="254.06122" length="79.027893" rotation="-1.5707964" name="Body Bone" complexDependency="true" id="0:8667">
+            <Node x="52.518841" y="-0.15774697" rotation="1.567941" scaleX="0.99999994" scaleY="0.99999994" name="Two" id="0:10976">
+                <Shape x="-3.5999999" y="16.299999" id="0:10977">
+                    <PointsPath isClosed="true" id="0:10978">
+                        <CubicDetachedVertex x="29.15" y="-5.5500002" id="0:10979"/>
+                        <CubicDetachedVertex inRotation="-0.39479113" inDistance="9.1000004" outRotation="2.7378733" outDistance="11.200446" x="-8.8500004" y="6.3499999" id="0:10980"/>
+                        <CubicDetachedVertex inRotation="1.0441691" inDistance="4.9739323" outRotation="-2.1025205" outDistance="3.9446166" x="-26.25" y="4.75" id="0:10981"/>
+                        <CubicDetachedVertex inRotation="1.4711276" inDistance="6.0299253" outRotation="0.026309717" outDistance="3.8013155" x="-29.15" y="-6.25" id="0:10982"/>
+                        <CubicDetachedVertex inRotation="3.0475314" inDistance="5.3235326" x="-16.049999" y="-6.6500001" id="0:10983"/>
+                        <CubicDetachedVertex inRotation="3.0617626" inDistance="10.031949" outRotation="-0.076188117" outDistance="13.138112" x="9.3500004" y="-9.75" id="0:10984"/>
+                        <CubicDetachedVertex inRotation="-2.1815224" inDistance="3.6619668" x="29.15" y="-5.5500002" id="0:10985"/>
+                    </PointsPath>
+                    <Fill version="0" id="0:10986">
+                        <SolidColor colorValue="FFFBC0A4" id="0:10987"/>
+                    </Fill>
+                </Shape>
+                <Shape x="7.1999998" y="15.2" id="0:10988">
+                    <PointsPath isClosed="true" id="0:10989">
+                        <CubicDetachedVertex outRotation="0.124355" outDistance="1.6124516" x="-13.65" y="4.75" id="0:10990"/>
+                        <CubicDetachedVertex inRotation="-2.9849908" inDistance="1.9235384" outRotation="-0.43508396" outDistance="7.8294315" x="-8.3500004" y="5.5500002" id="0:10991"/>
+                        <CubicDetachedVertex inRotation="1.4337301" inDistance="2.9274561" x="13.25" y="-5.4499998" id="0:10992"/>
+                        <StraightVertex x="8.3500004" y="-5.5500002" id="0:10993"/>
+                    </PointsPath>
+                    <Fill version="0" id="0:10994">
+                        <SolidColor colorValue="FFF69D7D" id="0:10995"/>
+                    </Fill>
+                </Shape>
+                <Shape x="10.4" y="16.65" id="0:10996">
+                    <PointsPath isClosed="true" id="0:10997">
+                        <CubicDetachedVertex inRotation="2.796037" inDistance="2.6570661" outRotation="1.5707964" outDistance="6.5" x="22.85" y="-8" id="0:10998"/>
+                        <CubicDetachedVertex inRotation="-0.75683451" inDistance="2.4758837" outRotation="2.3765998" outDistance="3.4655447" x="20.15" y="5.5999999" id="0:10999"/>
+                        <CubicDetachedVertex inRotation="0.15354379" inDistance="8.5" outRotation="-2.9862285" outDistance="8.4011908" x="2.1500001" y="6.1999998" id="0:11000"/>
+                        <CubicDetachedVertex x="-22.85" y="2.5" id="0:11001"/>
+                        <CubicDetachedVertex inRotation="2.9574289" inDistance="10.375452" outRotation="-0.19321148" outDistance="4.6872168" x="-0.15000001" y="-6.3000002" id="0:11002"/>
+                        <CubicDetachedVertex inRotation="-3.026716" inDistance="2.6172504" outRotation="0.099668652" outDistance="3.0149627" x="10.65" y="-6.9000001" id="0:11003"/>
+                        <CubicDetachedVertex outRotation="-0.21406068" outDistance="2.3537204" x="15.15" y="-5.9000001" id="0:11004"/>
+                    </PointsPath>
+                    <Fill version="0" id="0:11005">
+                        <SolidColor colorValue="FFFBC0A4" id="0:11006"/>
+                    </Fill>
+                </Shape>
+                <Node x="-27.6" y="-7.3000002" id="0:11007">
+                    <Shape id="0:11008">
+                        <PointsPath isClosed="true" id="0:11009">
+                            <CubicDetachedVertex inRotation="3.0477514" inDistance="8.5375643" x="7.9499998" y="17.049999" id="0:11010"/>
+                            <CubicDetachedVertex inRotation="1.5817848" inDistance="9.1005497" outRotation="-1.2490457" outDistance="0.63245553" x="8.75" y="-7.9499998" id="0:11011"/>
+                            <CubicDetachedVertex inRotation="1.5707964" inDistance="0.69999999" outRotation="-1.5707964" outDistance="4.3000002" x="9.0500002" y="-9.9499998" id="0:11012"/>
+                            <CubicDetachedVertex inDistance="4.4000001" outRotation="3.1415927" outDistance="3.5999999" x="1.15" y="-17.85" id="0:11013"/>
+                            <CubicDetachedVertex inRotation="-1.3045443" inDistance="3.4205263" outRotation="1.8692952" outDistance="6.8007355" x="-6.3499999" y="-12.15" id="0:11014"/>
+                            <CubicDetachedVertex inRotation="-1.5786701" inDistance="12.700394" x="-8.9499998" y="17.25" id="0:11015"/>
+                        </PointsPath>
+                        <Fill version="0" id="0:11016">
+                            <SolidColor colorValue="FFF8E8D8" id="0:11017"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+                <Shape x="26.450001" y="-7.75" id="0:11018">
+                    <PointsPath isClosed="true" id="0:11019">
+                        <CubicDetachedVertex inRotation="-0.14189705" inDistance="1.4142135" outRotation="-1.7083831" outDistance="6.5620117" x="-5.1999998" y="19.299999" id="0:11020"/>
+                        <CubicDetachedVertex inRotation="1.3597029" inDistance="8.5906925" outRotation="-1.8925469" outDistance="0.63245553" x="-9.8999996" y="-9.3999996" id="0:11021"/>
+                        <CubicDetachedVertex inRotation="1.5707964" inDistance="0.69999999" outRotation="-1.5707964" outDistance="4.3000002" x="-10.2" y="-11.4" id="0:11022"/>
+                        <CubicDetachedVertex inRotation="3.1415927" inDistance="4.4000001" outDistance="3.5999999" x="-2.3" y="-19.299999" id="0:11023"/>
+                        <CubicDetachedVertex inRotation="-1.8370484" inDistance="3.4205263" outRotation="1.2722974" outDistance="6.8007355" x="5.1999998" y="-13.6" id="0:11024"/>
+                        <CubicDetachedVertex inRotation="-1.7055676" inDistance="11.907981" outRotation="2.5940304" outDistance="4.802083" x="10.2" y="14.8" id="0:11025"/>
+                    </PointsPath>
+                    <Fill version="0" id="0:11026">
+                        <SolidColor colorValue="FFF8E8D8" id="0:11027"/>
+                    </Fill>
+                </Shape>
+            </Node>
+            <RootBone x="72.553116" y="-29.056181" length="41.311974" rotation="-2.971945" scaleX="0.99999994" scaleY="0.99999994" name="Left Hand Bone" id="0:8663">
+                <Bone length="36.876095" rotation="-0.063685879" complexDependency="true" id="0:8664">
+                    <Bone length="13.806261" rotation="-0.62000579" complexDependency="true" id="0:8665">
+                        <Node x="6.6452174" y="-0.34436002" rotation="-0.95045865" name="Left Thums" id="0:8220">
+                            <Shape x="0.1" y="1.75" id="0:8221">
+                                <PointsPath isClosed="true" id="0:8222">
+                                    <CubicDetachedVertex outRotation="1.2977877" outDistance="2.5961511" x="-0.75" y="-8" id="0:8223"/>
+                                    <CubicDetachedVertex inRotation="-2.3217254" inDistance="2.0518284" outRotation="0.81986725" outDistance="2.0518284" x="6.1500001" y="-2.5999999" id="0:8224"/>
+                                    <CubicDetachedVertex x="6.5500002" y="1.4" id="0:8225"/>
+                                    <CubicDetachedVertex inRotation="-1.4940244" inDistance="1.3038405" outRotation="1.6475682" outDistance="1.3038405" x="6.9499998" y="4.9000001" id="0:8226"/>
+                                    <CubicDetachedVertex inRotation="0.51238948" inDistance="1.8357559" outRotation="-2.6779451" outDistance="1.7888544" x="3.95" y="5.6999998" id="0:8227"/>
+                                    <CubicDetachedVertex inDistance="1.8" outRotation="3.1415927" outDistance="1.8" x="0.44999999" y="6.9000001" id="0:8228"/>
+                                    <CubicDetachedVertex inRotation="-0.62548506" inDistance="2.2203603" outRotation="2.5535901" outDistance="2.1633308" x="-3.95" y="6.8000002" id="0:8229"/>
+                                    <CubicDetachedVertex x="-7.5500002" y="-7.3000002" id="0:8230"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8231">
+                                    <SolidColor colorValue="FFFBC0A4" id="0:8232"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="-4.1500001" y="-6.25" id="0:8233">
+                                <PointsPath isClosed="true" id="0:8234">
+                                    <CubicDetachedVertex inRotation="-1.5707964" inDistance="2" outRotation="1.5707964" outDistance="1.9" x="3.5" id="0:8235"/>
+                                    <CubicDetachedVertex inDistance="2" outRotation="3.1415927" outDistance="1.9" y="3.5" id="0:8236"/>
+                                    <CubicDetachedVertex inRotation="1.5707964" inDistance="2" outRotation="-1.5707964" outDistance="2" x="-3.5" id="0:8237"/>
+                                    <CubicDetachedVertex inRotation="3.1415927" inDistance="2" outDistance="1.9" y="-3.5" id="0:8238"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8239">
+                                    <SolidColor colorValue="FFFBC0A4" id="0:8240"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <IKConstraint targetId="0:8688" id="0:8690"/>
+                    </Bone>
+                    <Node x="16.433199" y="-0.69992739" rotation="-1.5704644" name="Left Arm01" id="0:8198">
+                        <Shape x="0.050000001" y="2" id="0:8199">
+                            <PointsPath isClosed="true" id="0:8200">
+                                <CubicDetachedVertex outRotation="-1.6614562" outDistance="4.4181442" x="2.75" y="16.4" id="0:8201"/>
+                                <CubicDetachedVertex inRotation="1.729933" inDistance="8.2036581" outRotation="-1.418147" outDistance="7.891768" x="5.4499998" y="-4.8000002" id="0:8202"/>
+                                <CubicDetachedVertex x="6.6500001" y="-17.200001" id="0:8203"/>
+                                <CubicDetachedVertex x="-6.6500001" y="-17.200001" id="0:8204"/>
+                                <CubicDetachedVertex inRotation="-1.7771202" inDistance="4.3931766" x="-4.0500002" y="17.200001" id="0:8205"/>
+                            </PointsPath>
+                            <Fill version="0" id="0:8206">
+                                <SolidColor colorValue="FFFBC0A4" id="0:8207"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="-0.69999999" y="18.4" id="0:8208">
+                            <PointsPath isClosed="true" id="0:8209">
+                                <CubicDetachedVertex inRotation="-1.5707964" inDistance="2" outRotation="1.5707964" outDistance="1.9" x="3.5" id="0:8210"/>
+                                <CubicDetachedVertex inDistance="2" outRotation="3.1415927" outDistance="1.9" y="3.5" id="0:8211"/>
+                                <CubicDetachedVertex inRotation="1.5707964" inDistance="2" outRotation="-1.5707964" outDistance="1.9" x="-3.5" id="0:8212"/>
+                                <CubicDetachedVertex inRotation="3.1415927" inDistance="2" outDistance="1.9" y="-3.5" id="0:8213"/>
+                            </PointsPath>
+                            <Fill version="0" id="0:8214">
+                                <SolidColor colorValue="FFFBC0A4" id="0:8215"/>
+                            </Fill>
+                        </Shape>
+                        <Shape y="-15.2" id="0:8216">
+                            <Ellipse width="13.4" height="13.4" id="0:8217"/>
+                            <Fill version="0" id="0:8218">
+                                <SolidColor colorValue="FFFBC0A4" id="0:8219"/>
+                            </Fill>
+                        </Shape>
+                    </Node>
+                    <IKConstraint parentBoneCount="1" targetId="0:8689" id="0:8691"/>
+                </Bone>
+                <Node x="19.725243" y="-1.5174977" rotation="-1.6341503" scaleX="0.99999994" scaleY="0.99999994" name="Left Arm02" complexDependency="true" id="0:8420">
+                    <Shape x="-0.57577974" y="-5.719667" id="0:8421">
+                        <PointsPath isClosed="true" id="0:8422">
+                            <CubicDetachedVertex x="6.9000001" y="18.9" id="0:8423"/>
+                            <CubicDetachedVertex inRotation="1.7932436" inDistance="8.6122007" outRotation="-1.2490457" outDistance="0.63245553" x="10.3" y="-9.8000002" id="0:8424"/>
+                            <CubicDetachedVertex inRotation="1.5707964" inDistance="0.69999999" outRotation="-1.5707964" outDistance="4.3000002" x="10.6" y="-11.8" id="0:8425"/>
+                            <CubicDetachedVertex inDistance="4.4000001" outRotation="3.1415927" outDistance="3.5999999" x="2.7" y="-19.700001" id="0:8426"/>
+                            <CubicDetachedVertex inRotation="-1.3045443" inDistance="3.4205263" outRotation="1.8692952" outDistance="6.8007355" x="-4.8000002" y="-14" id="0:8427"/>
+                            <CubicDetachedVertex inRotation="-1.5707964" inDistance="10.9" outRotation="2.3561945" outDistance="0.14142136" x="-10.5" y="14.3" id="0:8428"/>
+                            <CubicDetachedVertex inRotation="3.0477514" inDistance="8.5375643" x="6.9000001" y="18.9" id="0:8429"/>
+                        </PointsPath>
+                        <Fill version="0" id="0:8430">
+                            <SolidColor colorValue="FFF8E8D8" id="0:8431"/>
+                        </Fill>
+                    </Shape>
+                    <Node x="1.15" id="0:8432">
+                        <Shape x="-0.6757797" y="0.18033294" id="0:8433">
+                            <PointsPath isClosed="true" id="0:8434">
+                                <CubicDetachedVertex outRotation="1.786154" outDistance="13.102672" x="9.25" y="-15.7" id="0:8435"/>
+                                <CubicDetachedVertex inRotation="-1.5019399" inDistance="2.9068885" x="4.0500002" y="19.799999" id="0:8436"/>
+                                <CubicDetachedVertex x="-9.25" y="19.799999" id="0:8437"/>
+                                <CubicDetachedVertex inRotation="1.8622531" inDistance="11.484337" x="-5.8499999" y="-19.799999" id="0:8438"/>
+                            </PointsPath>
+                            <Fill version="0" id="0:8439">
+                                <SolidColor colorValue="FFFBC0A4" id="0:8440"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="-3.3257797" y="19.880333" id="0:8441">
+                            <Ellipse width="13.4" height="13.4" id="0:8442"/>
+                            <Fill version="0" id="0:8443">
+                                <SolidColor colorValue="FFFBC0A4" id="0:8444"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="0.96448517" y="-17.519039" rotation="-1.4103163" scaleX="1.0000499" scaleY="1.0000499" id="0:8445">
+                            <Ellipse width="15.8" height="15.8" id="0:8446"/>
+                            <Fill version="0" id="0:8447">
+                                <SolidColor colorValue="FFFBC0A4" id="0:8448"/>
+                            </Fill>
+                        </Shape>
+                    </Node>
+                </Node>
+            </RootBone>
+            <RootBone x="84.91584" y="0.11582018" length="17.55995" rotation="-0.0086359885" name="Head Bone" complexDependency="true" id="0:8666">
+                <Node x="26.308264" y="-2.1225302" rotation="1.550391" name="Head" id="0:8241">
+                    <Node x="3.7019124" y="-8.0103092" rotation="0.026185934" name="Group" id="0:10975">
+                        <Shape x="5.2119446" y="0.060699463" id="0:10930">
+                            <PointsPath isClosed="true" id="0:10931">
+                                <CubicDetachedVertex outRotation="-0.87605804" outDistance="2.3430748" x="-3.6500001" y="0.80000001" id="0:10932"/>
+                                <CubicDetachedVertex inRotation="3.1058936" inDistance="2.8017852" outRotation="0.98279375" outDistance="0.72111028" x="3.25" y="-2.0999999" id="0:10933"/>
+                                <CubicDetachedVertex inRotation="-0.8960554" inDistance="0.64031243" outRotation="2.3561945" outDistance="0.70710677" x="2.95" y="-0.1" id="0:10934"/>
+                                <CubicDetachedVertex inRotation="-0.27829966" inDistance="0.72801101" outRotation="2.7928216" outDistance="1.17047" x="1.15" y="0.89999998" id="0:10935"/>
+                                <CubicDetachedVertex inRotation="-0.26625204" inDistance="1.1401755" outRotation="2.7828219" outDistance="0.8544004" x="-2.05" y="1.8" id="0:10936"/>
+                                <CubicDetachedVertex inRotation="1.5707964" inDistance="0.80000001" x="-3.6500001" y="0.80000001" id="0:10937"/>
+                            </PointsPath>
+                            <Fill version="0" id="0:10938">
+                                <SolidColor colorValue="FF403433" id="0:10939"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="-4.8880615" y="0.11070251" id="0:10940">
+                            <PointsPath isClosed="true" id="0:10941">
+                                <CubicDetachedVertex inRotation="1.6951513" inDistance="0.80622578" outRotation="-2.0647378" outDistance="1.4764823" x="3.95" y="0.94999999" id="0:10942"/>
+                                <CubicDetachedVertex inRotation="0.064426839" inDistance="3.1064448" outRotation="2.1587989" outDistance="0.72111028" x="-3.55" y="-2.3499999" id="0:10943"/>
+                                <CubicDetachedVertex inRotation="-2.2655346" inDistance="0.78102499" outRotation="0.87605804" outDistance="0.78102499" x="-3.25" y="-0.25" id="0:10944"/>
+                                <CubicDetachedVertex inRotation="-2.8632929" inDistance="0.72801101" outRotation="0.39479113" outDistance="1.3" x="-1.35" y="0.85000002" id="0:10945"/>
+                                <CubicDetachedVertex inRotation="-2.8198421" inDistance="1.2649111" outRotation="0.35877067" outDistance="0.8544004" x="2.25" y="2.05" id="0:10946"/>
+                            </PointsPath>
+                            <Fill version="0" id="0:10947">
+                                <SolidColor colorValue="FF403433" id="0:10948"/>
+                            </Fill>
+                        </Shape>
+                    </Node>
+                    <Node y="-8.9499998" id="0:8242">
+                        <Shape x="2.8439631" y="14.631345" rotation="0.026185934" name="Angry Mouth" id="0:10949">
+                            <PointsPath isClosed="true" id="0:10950">
+                                <CubicDetachedVertex outRotation="2.5535901" outDistance="0.36055514" x="3.55" y="1.6" id="0:10951"/>
+                                <CubicDetachedVertex inRotation="0.35299039" inDistance="2.0248456" outRotation="-2.7886024" outDistance="2.0248456" x="0.050000001" id="0:10952"/>
+                                <CubicDetachedVertex inRotation="1.3258177" inDistance="0.41231057" outRotation="-1.5707964" outDistance="0.2" x="-3.6500001" y="-1" id="0:10953"/>
+                                <CubicDetachedVertex inRotation="3.0172377" inDistance="0.80622578" outRotation="-0.24497867" outDistance="0.82462114" x="-2.45" y="-1.6" id="0:10954"/>
+                                <CubicDetachedVertex inRotation="-2.7928216" inDistance="1.17047" outRotation="0.34877101" outDistance="1.17047" x="0.55000001" y="-1.3" id="0:10955"/>
+                                <CubicDetachedVertex inRotation="-2.2655346" inDistance="0.78102499" outRotation="0.87605804" outDistance="0.78102499" x="3.05" y="0.40000001" id="0:10956"/>
+                                <CubicDetachedVertex inRotation="-0.78539819" inDistance="0.14142136" x="3.55" y="1.6" id="0:10957"/>
+                            </PointsPath>
+                            <Fill version="0" id="0:10958">
+                                <SolidColor colorValue="FFF69D7D" id="0:10959"/>
+                            </Fill>
+                        </Shape>
+                        <Node x="2.7621651" y="16.374836" rotation="0.026185991" name="Happy Mouth" id="0:9179">
+                            <Node x="-0.44999999" y="-1.45" id="0:9180">
+                                <Shape id="0:9181">
+                                    <PointsPath isClosed="true" id="0:9182">
+                                        <CubicDetachedVertex outRotation="-3.0702851" outDistance="2.8071337" x="2.9000001" id="0:9183"/>
+                                        <CubicDetachedVertex x="-2.5999999" y="-1.3" id="0:9184"/>
+                                        <CubicDetachedVertex inRotation="-1.5707964" inDistance="0.80000001" outRotation="0.30587888" outDistance="1.9924859" x="-2.9000001" y="0.1" id="0:9185"/>
+                                        <CubicDetachedVertex inRotation="-3.041924" inDistance="2.0099752" outRotation="-1.5707964" outDistance="0.40000001" x="2.9000001" y="1.3" id="0:9186"/>
+                                        <CubicDetachedVertex inRotation="1.5707964" inDistance="0.5" x="2.9000001" y="1.4210855e-14" id="0:9187"/>
+                                    </PointsPath>
+                                    <Fill version="0" id="0:9188">
+                                        <SolidColor colorValue="FFFFFFFF" id="0:9189"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                            <Node x="-1.25" y="-0.30000001" id="0:9190">
+                                <Shape id="0:9191">
+                                    <PointsPath isClosed="true" id="0:9192">
+                                        <CubicDetachedVertex outRotation="-2.2455373" outDistance="0.64031243" x="2.2" y="-0.34999999" id="0:9193"/>
+                                        <CubicDetachedVertex inRotation="0.67474097" inDistance="0.64031243" outRotation="-2.8809903" outDistance="1.5524175" x="0.80000001" y="-1.65" id="0:9194"/>
+                                        <CubicDetachedVertex x="-1.9" y="-2.55" id="0:9195"/>
+                                        <CubicDetachedVertex inRotation="-3.0197501" inDistance="4.9365978" outRotation="0.090659887" outDistance="1.1045361" x="1.2" y="2.45" id="0:9196"/>
+                                        <CubicDetachedVertex inRotation="2.8198421" inDistance="0.63245553" outRotation="-1.8925469" outDistance="0.94868332" x="3.7" y="2.25" id="0:9197"/>
+                                        <CubicDetachedVertex inRotation="0.85196632" inDistance="1.0630146" x="2.2" y="-0.34999999" id="0:9198"/>
+                                    </PointsPath>
+                                    <Fill version="0" id="0:9199">
+                                        <SolidColor colorValue="FFDD5664" id="0:9200"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                            <Node x="0.050000001" y="0.050000001" id="0:9201">
+                                <Shape id="0:9202">
+                                    <PointsPath isClosed="true" id="0:9203">
+                                        <StraightVertex x="-3.0999999" y="-2.8" id="0:9204"/>
+                                        <CubicDetachedVertex inRotation="3.0172377" inDistance="3.2249031" x="4" y="-1.5" id="0:9205"/>
+                                        <CubicDetachedVertex inRotation="0.12184244" inDistance="4.9365978" outRotation="-3.0197501" outDistance="4.9365978" y="2.2" id="0:9206"/>
+                                    </PointsPath>
+                                    <Fill version="0" id="0:9207">
+                                        <SolidColor colorValue="FFCB4453" id="0:9208"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                        </Node>
+                        <Node x="3.0999999" y="14.7" name="Mouth" id="0:8243">
+                            <Node id="0:8244">
+                                <Shape id="0:8245">
+                                    <PointsPath isClosed="true" id="0:8246">
+                                        <CubicDetachedVertex inRotation="-2.1587989" inDistance="0.36055514" outRotation="1.1071488" outDistance="0.2236068" x="3.2" y="0.40000001" id="0:8247"/>
+                                        <CubicDetachedVertex inRotation="-0.40489179" inDistance="0.76157731" outRotation="2.7367008" outDistance="0.76157731" x="2.3" y="1.3" id="0:8248"/>
+                                        <CubicDetachedVertex inRotation="0.34877101" inDistance="1.17047" outRotation="-2.7928216" outDistance="1.17047" x="-0.60000002" y="1.4" id="0:8249"/>
+                                        <CubicDetachedVertex inRotation="1.0516502" inDistance="0.80622578" outRotation="-2.0899425" outDistance="0.80622578" x="-2.9000001" y="-0.40000001" id="0:8250"/>
+                                        <CubicDetachedVertex inRotation="2.6779451" inDistance="0.2236068" outRotation="-0.4636476" outDistance="0.44721359" x="-3.0999999" y="-1.6" id="0:8251"/>
+                                        <CubicDetachedVertex inRotation="-2.8387077" inDistance="1.6763054" outRotation="0.33929262" outDistance="1.8027756" x="-0.2" y="0.1" id="0:8252"/>
+                                    </PointsPath>
+                                    <Fill version="0" id="0:8253">
+                                        <SolidColor colorValue="FFF69D7D" id="0:8254"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                        </Node>
+                        <Node x="-17.1" y="8.1000004" id="0:8255">
+                            <Shape id="0:8256">
+                                <PointsPath isClosed="true" id="0:8257">
+                                    <CubicDetachedVertex outRotation="1.8417432" outDistance="1.8681542" x="-1.8" y="-2.8" id="0:8258"/>
+                                    <CubicDetachedVertex inRotation="-1.9614034" inDistance="1.8384776" outRotation="1.19029" outDistance="0.53851646" x="-0.89999998" y="2.5999999" id="0:8259"/>
+                                    <CubicDetachedVertex inRotation="-2.4980915" inDistance="0.5" outRotation="0.54041952" outDistance="0.58309519" y="4" id="0:8260"/>
+                                    <CubicDetachedVertex inRotation="2.1112158" inDistance="0.58309519" outRotation="-1.19029" outDistance="0.53851646" x="1.5" y="3.8" id="0:8261"/>
+                                    <CubicDetachedVertex inRotation="1.0303768" inDistance="0.58309519" outRotation="-2.1112158" outDistance="0.58309519" x="1.1" y="2.3" id="0:8262"/>
+                                    <CubicDetachedVertex inRotation="2.4980915" inDistance="0.5" outRotation="-0.4636476" outDistance="0.2236068" x="1.1" y="0.80000001" id="0:8263"/>
+                                    <CubicDetachedVertex inRotation="2.6779451" inDistance="0.2236068" outRotation="-0.54041952" outDistance="0.58309519" x="1.8" y="0.60000002" id="0:8264"/>
+                                    <CubicDetachedVertex inRotation="1.4056476" inDistance="0.60827625" outRotation="-1.8490959" outDistance="0.72801101" x="2.2" y="-0.89999998" id="0:8265"/>
+                                    <CubicDetachedVertex inRotation="1.0516502" inDistance="0.80622578" outRotation="-2.1587989" outDistance="0.72111028" x="1.4" y="-3" id="0:8266"/>
+                                    <CubicDetachedVertex inDistance="0.80000001" outRotation="3.1415927" outDistance="0.69999999" x="-0.30000001" y="-4.3000002" id="0:8267"/>
+                                    <CubicDetachedVertex inRotation="-1.2924967" inDistance="0.72801101" x="-1.8" y="-2.8" id="0:8268"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8269">
+                                    <SolidColor colorValue="FFF9B092" id="0:8270"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Node x="-6.3499999" y="12.35" id="0:8271">
+                            <Shape id="0:8272">
+                                <PointsPath isClosed="true" id="0:8273">
+                                    <CubicDetachedVertex inRotation="-1.5707964" inDistance="2" outRotation="1.5208379" outDistance="2.0024984" x="3.6500001" y="-0.15000001" id="0:8274"/>
+                                    <CubicDetachedVertex inDistance="2" outRotation="3.0916343" outDistance="2.0024984" x="0.15000001" y="3.6500001" id="0:8275"/>
+                                    <CubicDetachedVertex inRotation="1.5707964" inDistance="2" outRotation="-1.6207547" outDistance="2.0024984" x="-3.6500001" y="0.15000001" id="0:8276"/>
+                                    <CubicDetachedVertex inRotation="3.1415927" inDistance="2" outRotation="-0.049958397" outDistance="2.0024984" x="-0.15000001" y="-3.6500001" id="0:8277"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8278">
+                                    <SolidColor colorValue="FFF9B092" id="0:8279"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Node x="12.35" y="11.85" id="0:8280">
+                            <Shape id="0:8281">
+                                <PointsPath isClosed="true" id="0:8282">
+                                    <CubicDetachedVertex inRotation="-1.6207547" inDistance="2.0024984" outRotation="1.5208379" outDistance="2.0024984" x="3.6500001" y="-0.15000001" id="0:8283"/>
+                                    <CubicDetachedVertex inDistance="2" outRotation="3.0916343" outDistance="2.0024984" x="0.15000001" y="3.6500001" id="0:8284"/>
+                                    <CubicDetachedVertex inRotation="1.5707964" inDistance="2" outRotation="-1.6207547" outDistance="2.0024984" x="-3.6500001" y="0.15000001" id="0:8285"/>
+                                    <CubicDetachedVertex inRotation="3.1415927" inDistance="2" outRotation="-0.049958397" outDistance="2.0024984" x="-0.15000001" y="-3.6500001" id="0:8286"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8287">
+                                    <SolidColor colorValue="FFF9B092" id="0:8288"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Node x="8.4499998" y="5.25" id="0:8289">
+                            <Shape id="0:8290">
+                                <PointsPath isClosed="true" id="0:8291">
+                                    <CubicDetachedVertex inRotation="-1.5707964" inDistance="1.1" outRotation="1.5707964" outDistance="1.1" x="-1.95" y="-0.050000001" id="0:8292"/>
+                                    <CubicDetachedVertex inRotation="3.1415927" inDistance="1.1" outDistance="1.1" x="-0.050000001" y="1.95" id="0:8293"/>
+                                    <CubicDetachedVertex inRotation="1.5707964" inDistance="1.1" outRotation="-1.5707964" outDistance="1.1" x="1.95" y="0.050000001" id="0:8294"/>
+                                    <CubicDetachedVertex inDistance="1.1" outRotation="3.1415927" outDistance="1" x="0.050000001" y="-1.95" id="0:8295"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8296">
+                                    <SolidColor colorValue="FF403433" id="0:8297"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Node x="-1.95" y="5.25" id="0:8298">
+                            <Shape id="0:8299">
+                                <PointsPath isClosed="true" id="0:8300">
+                                    <CubicDetachedVertex inRotation="-1.4801364" inDistance="1.1045361" outRotation="1.5707964" outDistance="1.1" x="-1.95" y="-0.050000001" id="0:8301"/>
+                                    <CubicDetachedVertex inRotation="3.1415927" inDistance="1.1" outDistance="1.1" x="-0.050000001" y="1.95" id="0:8302"/>
+                                    <CubicDetachedVertex inRotation="1.5707964" inDistance="1.1" outRotation="-1.5707964" outDistance="1.1" x="1.95" y="0.050000001" id="0:8303"/>
+                                    <CubicDetachedVertex inDistance="1.1" outRotation="3.1415927" outDistance="1" x="0.050000001" y="-1.95" id="0:8304"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8305">
+                                    <SolidColor colorValue="FF403433" id="0:8306"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Node x="4.3402481" y="-0.22353096" name="boro" id="0:11184">
+                            <Node x="5.9597492" y="-0.4264755" id="0:8307">
+                                <Shape id="0:8308">
+                                    <PointsPath isClosed="true" id="0:8309">
+                                        <CubicDetachedVertex outRotation="-0.38831872" outDistance="2.3769729" x="-3.5999999" y="-0.85000002" id="0:8310"/>
+                                        <CubicDetachedVertex inRotation="-2.6779451" inDistance="2.9068885" outRotation="1.5707964" outDistance="0.69999999" x="3.9000001" y="-0.050000001" id="0:8311"/>
+                                        <CubicDetachedVertex inRotation="-0.27829966" inDistance="0.72801101" outRotation="2.8632929" outDistance="0.72801101" x="2.5999999" y="1.55" id="0:8312"/>
+                                        <CubicDetachedVertex inRotation="0.16514868" inDistance="0.60827625" outRotation="-2.9617391" outDistance="1.118034" x="0.60000002" y="1.65" id="0:8313"/>
+                                        <CubicDetachedVertex inRotation="0.29145679" inDistance="1.0440307" outRotation="-2.9229238" outDistance="0.92195445" x="-2.5999999" y="0.94999999" id="0:8314"/>
+                                        <CubicDetachedVertex inRotation="1.9756881" inDistance="0.76157731" x="-3.5999999" y="-0.85000002" id="0:8315"/>
+                                    </PointsPath>
+                                    <Fill version="0" id="0:8316">
+                                        <SolidColor colorValue="FF403433" id="0:8317"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                            <Node x="-6.2902479" y="-0.07647267" id="0:8318">
+                                <Shape id="0:8319">
+                                    <PointsPath isClosed="true" id="0:8320">
+                                        <CubicDetachedVertex inRotation="1.1071488" inDistance="0.89442718" outRotation="-2.6476512" outDistance="1.4764823" x="3.8499999" y="-1.2" id="0:8321"/>
+                                        <CubicDetachedVertex inRotation="-0.5070985" inDistance="3.0886891" outRotation="1.5707964" outDistance="0.69999999" x="-4.25" y="0.1" id="0:8322"/>
+                                        <CubicDetachedVertex inRotation="-2.8966141" inDistance="0.82462114" outRotation="0.27829966" outDistance="0.72801101" x="-2.8499999" y="1.7" id="0:8323"/>
+                                        <CubicDetachedVertex inRotation="2.8632929" inDistance="0.72801101" outRotation="-0.15264933" outDistance="1.3152946" x="-0.64999998" y="1.6" id="0:8324"/>
+                                        <CubicDetachedVertex inRotation="2.8198421" inDistance="1.2649111" outRotation="-0.14189705" outDistance="0.70710677" x="3.05" y="0.60000002" id="0:8325"/>
+                                    </PointsPath>
+                                    <Fill version="0" id="0:8326">
+                                        <SolidColor colorValue="FF403433" id="0:8327"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                        </Node>
+                        <Node x="5.1999998" y="11.5" id="0:8328">
+                            <Node id="0:8329">
+                                <Shape id="0:8330">
+                                    <PointsPath isClosed="true" id="0:8331">
+                                        <CubicDetachedVertex outRotation="0.4636476" outDistance="0.2236068" x="0.89999998" y="-0.69999999" id="0:8332"/>
+                                        <CubicDetachedVertex inRotation="-1.2490457" inDistance="0.31622776" outRotation="1.8925469" outDistance="0.31622776" x="1.1" y="-0.1" id="0:8333"/>
+                                        <CubicDetachedVertex inRotation="-0.38050637" inDistance="0.53851646" outRotation="2.6779451" outDistance="0.44721359" x="0.30000001" y="0.69999999" id="0:8334"/>
+                                        <CubicDetachedVertex inRotation="0.32175055" inDistance="0.31622776" outRotation="-2.8198421" outDistance="0.31622776" x="-0.80000001" y="0.80000001" id="0:8335"/>
+                                        <CubicDetachedVertex inRotation="1.5707964" inDistance="0.2" outRotation="-1.3258177" outDistance="0.41231057" x="-1.2" y="0.30000001" id="0:8336"/>
+                                        <CubicDetachedVertex inRotation="2.6779451" inDistance="0.44721359" outRotation="-0.4636476" outDistance="0.44721359" x="-0.30000001" y="-0.5" id="0:8337"/>
+                                        <CubicDetachedVertex inRotation="-2.6779451" inDistance="0.44721359" x="0.89999998" y="-0.69999999" id="0:8338"/>
+                                    </PointsPath>
+                                    <Fill version="0" id="0:8339">
+                                        <SolidColor colorValue="FFF69D7D" id="0:8340"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                        </Node>
+                        <Node y="-8.8500004" id="0:8341">
+                            <Shape id="0:8342">
+                                <PointsPath isClosed="true" id="0:8343">
+                                    <CubicDetachedVertex outRotation="-0.70449406" outDistance="5.2497621" x="16.799999" y="-0.55000001" id="0:8344"/>
+                                    <CubicDetachedVertex inRotation="1.3090829" inDistance="5.7974133" outRotation="2.7149651" outDistance="2.4166093" x="21.700001" y="-14.35" id="0:8345"/>
+                                    <CubicDetachedVertex inRotation="-0.42662749" inDistance="2.4166093" outRotation="-0.73997486" outDistance="3.1144824" x="15.3" y="-11.55" id="0:8346"/>
+                                    <CubicDetachedVertex inRotation="1.5019399" inDistance="2.9068885" x="17.9" y="-18.35" id="0:8347"/>
+                                    <CubicDetachedVertex inRotation="-0.64630222" inDistance="7.140028" outRotation="2.4887459" outDistance="2.1400936" x="-14.7" y="-8.25" id="0:8348"/>
+                                    <CubicDetachedVertex inRotation="-1.1383885" inDistance="1.4317821" x="-17.9" y="-4.4499998" id="0:8349"/>
+                                    <CubicDetachedVertex x="-22" y="-9.4499998" id="0:8350"/>
+                                    <CubicDetachedVertex inRotation="-2.721396" inDistance="5.1478152" outRotation="2.5308666" outDistance="1.2206556" x="-19.700001" y="-1.25" id="0:8351"/>
+                                    <CubicDetachedVertex inRotation="-1.3134726" inDistance="1.9646883" outRotation="1.815775" outDistance="5.3600373" x="-22.200001" y="2.55" id="0:8352"/>
+                                    <CubicDetachedVertex x="-19.700001" y="11.85" id="0:8353"/>
+                                    <CubicDetachedVertex inRotation="-2.8049178" inDistance="2.118962" outRotation="0.33929262" outDistance="1.8027756" x="-16.299999" y="11.55" id="0:8354"/>
+                                    <CubicDetachedVertex inRotation="-1.5385494" inDistance="3.1016126" x="-12.7" y="18.35" id="0:8355"/>
+                                    <StraightVertex x="-11.1" y="18.15" id="0:8356"/>
+                                    <CubicDetachedVertex x="-11.3" y="11.75" id="0:8357"/>
+                                    <CubicDetachedVertex inRotation="1.8981966" inDistance="5.5973206" outRotation="0.4636476" outDistance="3.1304951" x="-7.4000001" y="4.8499999" id="0:8358"/>
+                                    <CubicDetachedVertex inRotation="2.9889433" inDistance="2.6305892" x="1.5" y="6.5500002" id="0:8359"/>
+                                    <CubicDetachedVertex outRotation="0.63274884" outDistance="5.5803227" x="-3.5" y="1.75" id="0:8360"/>
+                                    <CubicDetachedVertex inRotation="-3.0871012" inDistance="5.5081758" outRotation="0.054491457" outDistance="5.5081758" x="10.1" y="6.5500002" id="0:8361"/>
+                                    <CubicDetachedVertex inRotation="2.114274" inDistance="5.6080298" outRotation="-3.0509329" outDistance="2.2090721" x="24.4" y="-0.34999999" id="0:8362"/>
+                                    <CubicDetachedVertex inRotation="-0.04164258" inDistance="2.4020824" x="16.799999" y="-0.55000001" id="0:8363"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8364">
+                                    <SolidColor colorValue="FF403433" id="0:8365"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Node x="-1.3" y="4.3000002" id="0:8366">
+                            <Shape id="0:8367">
+                                <PointsPath isClosed="true" id="0:8368">
+                                    <CubicDetachedVertex outRotation="-1.592532" outDistance="4.6010866" x="17.6" y="1.3" id="0:8369"/>
+                                    <CubicDetachedVertex inRotation="1.2120256" inDistance="5.1264024" outRotation="-1.9347752" outDistance="2.2472205" x="16" y="-14.6" id="0:8370"/>
+                                    <CubicDetachedVertex inRotation="0.52479577" inDistance="2.1954498" outRotation="-2.5308666" outDistance="2.4413111" x="12.1" y="-19.5" id="0:8371"/>
+                                    <CubicDetachedVertex inRotation="0.071307465" inDistance="4.2107005" outRotation="-3.0622144" outDistance="8.8277969" x="3.0999999" y="-22.200001" id="0:8372"/>
+                                    <CubicDetachedVertex inRotation="-0.98279375" inDistance="6.8505473" outRotation="2.1479886" outDistance="5.1312766" x="-15.2" y="-13.9" id="0:8373"/>
+                                    <CubicDetachedVertex inRotation="-1.815775" inDistance="2.0615528" outRotation="3.0791738" outDistance="1.603122" x="-16.299999" y="-2" id="0:8374"/>
+                                    <CubicDetachedVertex inRotation="-1.6814536" inDistance="4.5276928" outRotation="1.4536875" outDistance="6.8468971" x="-19.700001" y="3.5999999" id="0:8375"/>
+                                    <CubicDetachedVertex inRotation="-2.9441972" inDistance="1.5297059" x="-12.5" y="10.8" id="0:8376"/>
+                                    <CubicDetachedVertex inRotation="3.0612292" inDistance="14.948244" outRotation="-0.079303533" outDistance="15.147607" x="5.0999999" y="21.700001" id="0:8377"/>
+                                    <CubicDetachedVertex inRotation="1.5578101" inDistance="7.7006493" x="17.6" y="1.3" id="0:8378"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8379">
+                                    <SolidColor colorValue="FFFBC0A4" id="0:8380"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                    </Node>
+                    <Shape x="0.40000001" y="28.35" id="0:8381">
+                        <PointsPath isClosed="true" id="0:8382">
+                            <CubicDetachedVertex x="-6.6999998" y="-7.6999998" id="0:8383"/>
+                            <CubicDetachedVertex inRotation="2.9078496" inDistance="2.1587033" outRotation="-0.23374318" outDistance="2.1587033" x="2.8" y="2.8421709e-14" id="0:8384"/>
+                            <CubicDetachedVertex x="5.8000002" y="-7.8000002" id="0:8385"/>
+                            <CubicDetachedVertex inRotation="-2.0778949" inDistance="1.0295631" outRotation="1.0636978" outDistance="1.0295631" x="10.8" y="-5.9000001" id="0:8386"/>
+                            <CubicDetachedVertex inRotation="-0.78539819" inDistance="2.1213202" outRotation="2.3239477" outDistance="2.1931713" x="10.1" y="5.1999998" id="0:8387"/>
+                            <CubicDetachedVertex x="3.5999999" y="2.3" id="0:8388"/>
+                            <CubicDetachedVertex inRotation="0.21406068" inDistance="2.3537204" outRotation="-2.9361973" outDistance="2.4515302" x="-3" y="7.3000002" id="0:8389"/>
+                            <CubicDetachedVertex inRotation="1.2722974" inDistance="1.360147" outRotation="-1.8692952" outDistance="1.360147" x="-11.2" y="-5" id="0:8390"/>
+                            <CubicDetachedVertex x="-6.6999998" y="-7.6999998" id="0:8391"/>
+                        </PointsPath>
+                        <Fill version="0" id="0:8392">
+                            <SolidColor colorValue="FFFFFFFF" id="0:8393"/>
+                        </Fill>
+                    </Shape>
+                    <Node x="-0.69999999" y="16.700001" id="0:8394">
+                        <Node y="-5.0999999" name="XMLID_361_" id="0:8395">
+                            <Node name="XMLID_362_" id="0:8396">
+                                <Shape id="0:8397">
+                                    <PointsPath isClosed="true" id="0:8398">
+                                        <StraightVertex x="6.9000001" y="7.0500002" id="0:8399"/>
+                                        <StraightVertex x="7.1999998" y="1.05" id="0:8400"/>
+                                        <StraightVertex x="7.3000002" y="0.34999999" id="0:8401"/>
+                                        <StraightVertex x="-7.3000002" y="-7.0500002" id="0:8402"/>
+                                        <CubicDetachedVertex outRotation="0.97704667" outDistance="4.8259716" x="-6.4000001" y="1.95" id="0:8403"/>
+                                        <CubicDetachedVertex inRotation="3.1415927" inDistance="5.5" x="6.9000001" y="7.0500002" id="0:8404"/>
+                                    </PointsPath>
+                                    <Fill version="0" id="0:8405">
+                                        <SolidColor colorValue="FFF69D7D" id="0:8406"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                        </Node>
+                        <Node y="0.050000001" name="XMLID_363_" id="0:8407">
+                            <Node name="XMLID_364_" id="0:8408">
+                                <Shape id="0:8409">
+                                    <PointsPath isClosed="true" id="0:8410">
+                                        <StraightVertex x="-5.3000002" y="7" id="0:8411"/>
+                                        <StraightVertex x="-7.3000002" y="-12.1" id="0:8412"/>
+                                        <StraightVertex x="7.3000002" y="-4.6999998" id="0:8413"/>
+                                        <StraightVertex x="7.1999998" y="-4" id="0:8414"/>
+                                        <CubicDetachedVertex outRotation="1.6064954" outDistance="2.8017852" x="6.8000002" y="5.5999999" id="0:8415"/>
+                                        <CubicDetachedVertex inRotation="-0.17073521" inDistance="2.9427879" outRotation="2.9996955" outDistance="3.5355339" x="3.9000001" y="11.6" id="0:8416"/>
+                                        <CubicDetachedVertex inRotation="1.4743226" inDistance="3.1144824" x="-5.3000002" y="7" id="0:8417"/>
+                                    </PointsPath>
+                                    <Fill version="0" id="0:8418">
+                                        <SolidColor colorValue="FFFBC0A4" id="0:8419"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                        </Node>
+                    </Node>
+                </Node>
+                <IKConstraint targetId="0:8692" id="0:8693"/>
+            </RootBone>
+            <Node x="40.650608" y="-1.4389894" rotation="1.5707964" name="Body" id="0:8657">
+                <Node x="-0.16802979" y="-3.7606201" name="Body Up Part" id="0:8449">
+                    <Shape x="-0.069984436" id="0:8450">
+                        <PointsPath isClosed="true" id="0:8451">
+                            <StraightVertex x="-23.549999" y="-21.4" id="0:8452"/>
+                            <StraightVertex x="-18.35" y="4.0999999" id="0:8453"/>
+                            <CubicDetachedVertex x="-22.25" y="36.299999" id="0:8454"/>
+                            <CubicDetachedVertex inRotation="2.8387077" inDistance="26.820887" x="28.35" y="37.799999" id="0:8455"/>
+                            <CubicDetachedVertex inRotation="1.4887888" inDistance="29.298464" x="24.65" y="-28.6" id="0:8456"/>
+                            <CubicDetachedVertex outRotation="-2.3932147" outDistance="7.6419892" x="31.049999" y="-33.599998" id="0:8457"/>
+                            <CubicDetachedVertex inRotation="-0.16219883" inDistance="5.5731497" outRotation="2.9820409" outDistance="8.811924" x="0.050000001" y="-44.900002" id="0:8458"/>
+                            <CubicDetachedVertex inRotation="-1.3352513" inDistance="2.570992" x="-31.049999" y="-30.799999" id="0:8459"/>
+                        </PointsPath>
+                        <Fill version="0" id="0:8460">
+                            <SolidColor colorValue="FFF8E8D8" id="0:8461"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="-25.136787" y="-26.001537" rotation="-0.78539819" scaleX="0.99999034" scaleY="0.99999034" id="0:8462">
+                        <Ellipse width="15.8" height="15.8" id="0:8463"/>
+                        <Fill version="0" id="0:8464">
+                            <SolidColor colorValue="FFF8E8D8" id="0:8465"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="25.471764" y="-27.92535" rotation="-0.53997362" scaleX="0.99997407" scaleY="0.99997407" id="0:8466">
+                        <Ellipse width="15.8" height="15.8" id="0:8467"/>
+                        <Fill version="0" id="0:8468">
+                            <SolidColor colorValue="FFF8E8D8" id="0:8469"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+                <Shape x="2.9119873" y="37.289398" name="Body Down Part" id="0:8471">
+                    <PointsPath isClosed="true" id="0:8472">
+                        <StraightVertex x="23.4" y="-11.45" id="0:8473"/>
+                        <StraightVertex x="11.9" y="-11.45" id="0:8474"/>
+                        <StraightVertex x="11.8" y="-11.45" id="0:8475"/>
+                        <StraightVertex x="11.7" y="-11.45" id="0:8476"/>
+                        <CubicDetachedVertex x="-12" y="-11.45" id="0:8477"/>
+                        <CubicDetachedVertex x="-12" y="-11.45" id="0:8478"/>
+                        <StraightVertex x="-23.4" y="-11.45" id="0:8479"/>
+                        <CubicDetachedVertex outRotation="1.5707964" outDistance="6.3000002" x="-23.4" y="0.050000001" id="0:8480"/>
+                        <CubicDetachedVertex inRotation="3.1415927" inDistance="6.1999998" x="-12" y="11.45" id="0:8481"/>
+                        <CubicDetachedVertex outDistance="0.40000001" x="12" y="11.45" id="0:8482"/>
+                        <CubicDetachedVertex inRotation="2.8966141" inDistance="0.41231057" outRotation="-0.12010874" outDistance="5.8420887" x="13.3" y="11.35" id="0:8483"/>
+                        <CubicDetachedVertex inRotation="1.5707964" inDistance="5.6999998" x="23.4" y="0.050000001" id="0:8484"/>
+                    </PointsPath>
+                    <Fill version="0" id="0:8485">
+                        <SolidColor colorValue="FF623A33" id="0:8486"/>
+                    </Fill>
+                </Shape>
+            </Node>
+            <RootBone x="-0.14080094" y="13.436399" length="64.595184" rotation="3.0453308" name="Right Leg Bone" id="0:8668">
+                <Bone length="72.739838" rotation="0.048056208" complexDependency="true" id="0:8669">
+                    <Node x="28.430313" y="0.24739964" rotation="-1.4993135" name="Right Leg01" id="0:8541">
+                        <Shape x="-2.25" y="-27.1" id="0:8542">
+                            <Ellipse width="19.4" height="19.4" id="0:8543"/>
+                            <Fill version="0" id="0:8544">
+                                <SolidColor colorValue="FF623A33" id="0:8545"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="0.050000001" y="4.4499998" id="0:8546">
+                            <PointsPath isClosed="true" id="0:8547">
+                                <StraightVertex x="-11.9" y="-30.65" id="0:8548"/>
+                                <CubicDetachedVertex x="-3.5" y="30.75" id="0:8549"/>
+                                <CubicDetachedVertex inRotation="2.7734618" inDistance="7.502666" x="11.9" y="29.65" id="0:8550"/>
+                                <StraightVertex x="7.5" y="-32.349998" id="0:8551"/>
+                            </PointsPath>
+                            <Fill version="0" id="0:8552">
+                                <SolidColor colorValue="FF623A33" id="0:8553"/>
+                            </Fill>
+                        </Shape>
+                    </Node>
+                    <Bone length="18.398895" rotation="-1.4993131" complexDependency="true" id="0:8670">
+                        <Node x="9.7885551" y="-6.728713" rotation="-0.031247953" name="Right Shoes" id="0:8576">
+                            <Shape x="0.25" y="3.2" id="0:8577">
+                                <PointsPath isClosed="true" id="0:8578">
+                                    <CubicDetachedVertex outRotation="-2.695487" outDistance="2.5495098" x="11.9" y="1.55" id="0:8579"/>
+                                    <CubicDetachedVertex inRotation="0.62203199" inDistance="6.521503" outRotation="-2.5535901" outDistance="0.72111028" x="-2.8" y="-5.3499999" id="0:8580"/>
+                                    <CubicDetachedVertex inRotation="-0.16514868" inDistance="0.60827625" x="-4.6999998" y="-5.8499999" id="0:8581"/>
+                                    <CubicDetachedVertex x="-5.0999999" y="-5.75" id="0:8582"/>
+                                    <CubicDetachedVertex inRotation="-0.33929262" inDistance="3.6055512" outRotation="2.8068559" outDistance="2.4351592" x="-8.6999998" y="-1.35" id="0:8583"/>
+                                    <CubicDetachedVertex x="-14.8" y="-2.55" id="0:8584"/>
+                                    <StraightVertex x="-14.3" y="5.9499998" id="0:8585"/>
+                                    <CubicDetachedVertex outRotation="-0.54041952" outDistance="0.58309519" x="13.2" y="5.9499998" id="0:8586"/>
+                                    <CubicDetachedVertex x="13.8" y="5.0500002" id="0:8587"/>
+                                    <CubicDetachedVertex inRotation="0.4497596" inDistance="3.2202485" x="11.9" y="1.55" id="0:8588"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8589">
+                                    <SolidColor colorValue="FF403433" id="0:8590"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="-9.9499998" y="-2.3499999" id="0:8591">
+                                <PointsPath isClosed="true" id="0:8592">
+                                    <StraightVertex x="-5.0999999" y="-3.0999999" id="0:8593"/>
+                                    <StraightVertex x="-4.5999999" y="2.9000001" id="0:8594"/>
+                                    <StraightVertex x="-2.5" y="6.8000002" id="0:8595"/>
+                                    <StraightVertex x="4.1999998" y="4.5999999" id="0:8596"/>
+                                    <StraightVertex x="5.0999999" y="0.1" id="0:8597"/>
+                                    <StraightVertex x="4.6999998" y="-6.8000002" id="0:8598"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8599">
+                                    <SolidColor colorValue="FF403433" id="0:8600"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <IKConstraint targetId="0:8677" id="0:8683"/>
+                    </Bone>
+                    <IKConstraint invertDirection="true" parentBoneCount="1" targetId="0:8676" id="0:8682"/>
+                </Bone>
+                <Node x="31.312466" y="0.35521218" rotation="-1.4512572" name="Right Leg02" complexDependency="true" id="0:8503">
+                    <Shape x="-0.89442444" y="-0.17176819" id="0:8504">
+                        <PointsPath isClosed="true" id="0:8505">
+                            <StraightVertex x="13.85" y="28.549999" id="0:8506"/>
+                            <StraightVertex x="8.8500004" y="-30.85" id="0:8507"/>
+                            <StraightVertex x="-13.85" y="-28.15" id="0:8508"/>
+                            <StraightVertex x="-5.4499998" y="30.85" id="0:8509"/>
+                        </PointsPath>
+                        <Fill version="0" id="0:8510">
+                            <SolidColor colorValue="FF623A33" id="0:8511"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="-3.4444244" y="-29.721767" id="0:8512">
+                        <PointsPath isClosed="true" id="0:8513">
+                            <CubicDetachedVertex inRotation="-1.6814536" inDistance="6.3387694" outRotation="1.4601392" outDistance="6.3387694" x="11.4" y="-1.3" id="0:8514"/>
+                            <CubicDetachedVertex inRotation="-0.11065722" inDistance="6.3387694" outRotation="3.0309355" outDistance="6.3387694" x="1.3" y="11.4" id="0:8515"/>
+                            <CubicDetachedVertex inRotation="1.4601392" inDistance="6.3387694" outRotation="-1.6814536" outDistance="6.3387694" x="-11.4" y="1.3" id="0:8516"/>
+                            <CubicDetachedVertex inRotation="3.0309355" inDistance="6.3387694" outRotation="-0.11065722" outDistance="6.3387694" x="-1.3" y="-11.4" id="0:8517"/>
+                        </PointsPath>
+                        <Fill version="0" id="0:8518">
+                            <SolidColor colorValue="FF623A33" id="0:8519"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="3.3069062" y="29.58428" rotation="-1.2542319" scaleX="0.99998885" scaleY="0.99998885" id="0:8520">
+                        <Ellipse width="19.4" height="19.4" id="0:8521"/>
+                        <Fill version="0" id="0:8522">
+                            <SolidColor colorValue="FF623A33" id="0:8523"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+            </RootBone>
+            <RootBone x="-0.21504188" y="-12.563495" length="64.595184" rotation="3.1136119" scaleX="0.99999994" scaleY="0.99999994" name="Left Leg Bone" id="0:8671">
+                <Bone length="72.739838" rotation="0.013149623" complexDependency="true" id="0:8672">
+                    <Node x="26.029848" y="0.77956396" rotation="-1.5516732" name="Left Leg01" id="0:8141">
+                        <Shape x="2.2888184e-05" y="-25.290298" rotation="-0.78539819" scaleX="0.99999034" scaleY="0.99999034" id="0:8142">
+                            <Ellipse width="19.4" height="19.4" id="0:8143"/>
+                            <Fill version="0" id="0:8144">
+                                <SolidColor colorValue="FF623A33" id="0:8145"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="0.034434509" y="6.8580413" id="0:8146">
+                            <PointsPath isClosed="true" id="0:8147">
+                                <StraightVertex x="-9.6999998" y="-32.150002" id="0:8148"/>
+                                <CubicDetachedVertex x="-6.6999998" y="29.75" id="0:8149"/>
+                                <CubicDetachedVertex inRotation="2.8577986" inDistance="7.5" x="8.6999998" y="30.049999" id="0:8150"/>
+                                <StraightVertex x="9.6999998" y="-32.150002" id="0:8151"/>
+                            </PointsPath>
+                            <Fill version="0" id="0:8152">
+                                <SolidColor colorValue="FF623A33" id="0:8153"/>
+                            </Fill>
+                        </Shape>
+                    </Node>
+                    <Bone length="18.398895" rotation="1.5899196" complexDependency="true" id="0:8673">
+                        <Node x="-7.9924507" y="6.3051167" rotation="-3.0825608" scaleX="1.0000001" scaleY="1.0000001" name="Right Shoes" id="0:9545">
+                            <Shape x="0.25" y="3.2" id="0:9546">
+                                <PointsPath isClosed="true" id="0:9547">
+                                    <CubicDetachedVertex outRotation="-2.695487" outDistance="2.5495098" x="11.9" y="1.55" id="0:9548"/>
+                                    <CubicDetachedVertex inRotation="0.62203199" inDistance="6.521503" outRotation="-2.5535901" outDistance="0.72111028" x="-2.8" y="-5.3499999" id="0:9549"/>
+                                    <CubicDetachedVertex inRotation="-0.16514868" inDistance="0.60827625" x="-4.6999998" y="-5.8499999" id="0:9550"/>
+                                    <CubicDetachedVertex x="-5.0999999" y="-5.75" id="0:9551"/>
+                                    <CubicDetachedVertex inRotation="-0.33929262" inDistance="3.6055512" outRotation="2.8068559" outDistance="2.4351592" x="-8.6999998" y="-1.35" id="0:9552"/>
+                                    <CubicDetachedVertex x="-14.8" y="-2.55" id="0:9553"/>
+                                    <StraightVertex x="-14.3" y="5.9499998" id="0:9554"/>
+                                    <CubicDetachedVertex outRotation="-0.54041952" outDistance="0.58309519" x="13.2" y="5.9499998" id="0:9555"/>
+                                    <CubicDetachedVertex x="13.8" y="5.0500002" id="0:9556"/>
+                                    <CubicDetachedVertex inRotation="0.4497596" inDistance="3.2202485" x="11.9" y="1.55" id="0:9557"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:9558">
+                                    <SolidColor colorValue="FF403433" id="0:9559"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="-9.9499998" y="-2.3499999" id="0:9560">
+                                <PointsPath isClosed="true" id="0:9561">
+                                    <StraightVertex x="-5.0999999" y="-3.0999999" id="0:9562"/>
+                                    <StraightVertex x="-4.5999999" y="2.9000001" id="0:9563"/>
+                                    <StraightVertex x="-2.5" y="6.8000002" id="0:9564"/>
+                                    <StraightVertex x="4.1999998" y="4.5999999" id="0:9565"/>
+                                    <StraightVertex x="5.0999999" y="0.1" id="0:9566"/>
+                                    <StraightVertex x="4.6999998" y="-6.8000002" id="0:9567"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:9568">
+                                    <SolidColor colorValue="FF403433" id="0:9569"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Node x="4.2732697" y="5.811718" rotation="-3.0874133" scaleX="1.0000001" scaleY="1.0000001" name="Left Shoews" id="0:9520">
+                            <Node id="0:9521">
+                                <Shape y="2.75" id="0:9522">
+                                    <PointsPath isClosed="true" id="0:9523">
+                                        <CubicDetachedVertex outRotation="-2.3874342" outDistance="4.5276928" x="5.9000001" y="-4.9499998" id="0:9524"/>
+                                        <CubicDetachedVertex x="-0.40000001" y="-5.4499998" id="0:9525"/>
+                                        <CubicDetachedVertex outRotation="2.1587989" outDistance="3.2449961" x="-1.7" y="-6.1500001" id="0:9526"/>
+                                        <CubicDetachedVertex inRotation="-1.2679114" inDistance="1.6763054" outRotation="1.8313987" outDistance="3.104835" x="-7.5" y="1.45" id="0:9527"/>
+                                        <CubicDetachedVertex inRotation="3.1415927" inDistance="4.9000001" outDistance="4.8000002" x="-1.9" y="8.0500002" id="0:9528"/>
+                                        <CubicDetachedVertex inRotation="1.7761917" inDistance="2.4515302" outRotation="-1.3597029" outDistance="1.4317821" x="8" y="2.75" id="0:9529"/>
+                                        <CubicDetachedVertex inRotation="1.4994888" inDistance="2.8071337" x="7.5999999" y="-5.3499999" id="0:9530"/>
+                                    </PointsPath>
+                                    <Fill version="0" id="0:9531">
+                                        <SolidColor colorValue="FF403433" id="0:9532"/>
+                                    </Fill>
+                                </Shape>
+                                <Shape x="2.7" y="-5.0999999" id="0:9533">
+                                    <PointsPath isClosed="true" id="0:9534">
+                                        <StraightVertex x="-4.4000001" y="1.7" id="0:9535"/>
+                                        <StraightVertex x="-3" y="-5.6999998" id="0:9536"/>
+                                        <StraightVertex x="5.4000001" y="-4.5" id="0:9537"/>
+                                        <CubicDetachedVertex x="4.9000001" y="2.4000001" id="0:9538"/>
+                                        <CubicDetachedVertex inRotation="-0.02272336" inDistance="4.4011364" outRotation="3.118341" outDistance="4.3011627" x="-1.1" y="5.5999999" id="0:9539"/>
+                                    </PointsPath>
+                                    <Fill version="0" id="0:9540">
+                                        <SolidColor colorValue="FF403433" id="0:9541"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                        </Node>
+                        <IKConstraint targetId="0:8679" id="0:8681"/>
+                    </Bone>
+                    <IKConstraint parentBoneCount="1" targetId="0:8678" id="0:8680"/>
+                </Bone>
+                <Node x="31.001957" y="-1.0089722" rotation="-1.5385237" name="Left Leg02" complexDependency="true" id="0:8524">
+                    <Shape x="-0.021742249" y="1.2563721" id="0:8525">
+                        <PointsPath isClosed="true" id="0:8526">
+                            <StraightVertex x="9.5500002" y="29.799999" id="0:8527"/>
+                            <StraightVertex x="11.45" y="-29.799999" id="0:8528"/>
+                            <StraightVertex x="-11.45" y="-29.799999" id="0:8529"/>
+                            <StraightVertex x="-9.8500004" y="29.799999" id="0:8530"/>
+                        </PointsPath>
+                        <Fill version="0" id="0:8531">
+                            <SolidColor colorValue="FF623A33" id="0:8532"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="7.6293945e-06" y="-28.539139" rotation="-0.72653443" scaleX="1.0000254" scaleY="1.0000254" id="0:8533">
+                        <Ellipse width="23" height="23" id="0:8534"/>
+                        <Fill version="0" id="0:8535">
+                            <SolidColor colorValue="FF623A33" id="0:8536"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="-0.20330048" y="31.057098" rotation="-0.78539819" scaleX="0.99999034" scaleY="0.99999034" id="0:8537">
+                        <Ellipse width="19.4" height="19.4" id="0:8538"/>
+                        <Fill version="0" id="0:8539">
+                            <SolidColor colorValue="FF623A33" id="0:8540"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+            </RootBone>
+            <RootBone x="73.707306" y="24.940758" length="41.311974" rotation="2.9002917" scaleX="0.99999982" scaleY="0.99999982" name="Right Hand Bone" id="0:8660">
+                <Bone length="36.876095" rotation="0.18066022" complexDependency="true" id="0:8661">
+                    <Bone length="13.806261" rotation="0.49700493" complexDependency="true" id="0:8662">
+                        <Node x="9.839119" y="-2.8161936" rotation="1.0150039" scaleX="1.0000001" scaleY="1.0000001" name="Tata" id="0:9050">
+                            <Shape x="-4.4499998" y="11.45" id="0:9051">
+                                <PointsPath isClosed="true" id="0:9052">
+                                    <CubicDetachedVertex inRotation="2.1293957" inDistance="1.8867962" outRotation="-1.012197" outDistance="1.8867962" x="-2.95" y="-1.9" id="0:9053"/>
+                                    <CubicDetachedVertex inRotation="-2.5393052" inDistance="1.9416488" outRotation="0.55859929" outDistance="1.8867962" x="1.85" y="-2.9000001" id="0:9054"/>
+                                    <CubicDetachedVertex inRotation="-0.96850896" inDistance="1.9416488" outRotation="2.1293957" outDistance="1.8867962" x="2.8499999" y="1.9" id="0:9055"/>
+                                    <CubicDetachedVertex inRotation="0.60228735" inDistance="1.9416488" outRotation="-2.5829933" outDistance="1.8867962" x="-1.95" y="2.9000001" id="0:9056"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:9057">
+                                    <SolidColor colorValue="FFFBC0A4" id="0:9058"/>
+                                </Fill>
+                            </Shape>
+                            <Shape y="-0.80000001" id="0:9059">
+                                <PointsPath isClosed="true" id="0:9060">
+                                    <CubicDetachedVertex outRotation="-1.3045443" outDistance="1.1401755" x="-7.4000001" y="10.35" id="0:9061"/>
+                                    <CubicDetachedVertex inRotation="1.3258177" inDistance="2.886174" outRotation="-1.8490959" outDistance="2.912044" x="-9.6000004" y="2.05" id="0:9062"/>
+                                    <CubicDetachedVertex inRotation="3.0309355" inDistance="0.9055385" outRotation="-0.11065722" outDistance="0.9055385" x="-9.1000004" y="-3.8499999" id="0:9063"/>
+                                    <CubicDetachedVertex inRotation="2.7886024" inDistance="2.0248456" outRotation="-0.35299039" outDistance="2.0248456" x="-6.0999999" y="0.85000002" id="0:9064"/>
+                                    <CubicDetachedVertex inRotation="1.7178746" inDistance="2.7294688" outRotation="-1.418147" outDistance="2.6305892" x="-3.4000001" y="-5.25" id="0:9065"/>
+                                    <CubicDetachedVertex inRotation="-2.6476512" inDistance="1.4764823" outRotation="0.43662715" outDistance="1.6552945" x="-1.5" y="-13.95" id="0:9066"/>
+                                    <CubicDetachedVertex inRotation="-2.9617391" inDistance="1.118034" outRotation="0.14189705" outDistance="0.70710677" x="-0.5" y="-3.45" id="0:9067"/>
+                                    <CubicDetachedVertex inRotation="-3.0791738" inDistance="1.603122" outRotation="0.058755822" outDistance="1.7029387" x="3.8" y="-12.95" id="0:9068"/>
+                                    <CubicDetachedVertex inRotation="-2.3561945" inDistance="1.4142135" outRotation="0.83298129" outDistance="1.4866068" x="2.0999999" y="-2.05" id="0:9069"/>
+                                    <CubicDetachedVertex inRotation="-2.6224465" inDistance="1.6124516" outRotation="0.43662715" outDistance="1.6552945" x="7.5" y="-10.15" id="0:9070"/>
+                                    <CubicDetachedVertex inRotation="-2.1587989" inDistance="1.0816654" outRotation="1.0636978" outDistance="1.0295631" x="4.5" y="0.94999999" id="0:9071"/>
+                                    <CubicDetachedVertex inRotation="-2.3036115" inDistance="1.3453624" outRotation="0.88506681" outDistance="1.421267" x="9.5" y="-4.4499998" id="0:9072"/>
+                                    <CubicDetachedVertex inRotation="-0.99003994" inDistance="3.8275318" outRotation="2.1515527" outDistance="3.8275318" x="4.3000002" y="6.1500001" id="0:9073"/>
+                                    <CubicDetachedVertex inRotation="-0.85196632" inDistance="1.0630146" x="-1.9" y="14.65" id="0:9074"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:9075">
+                                    <SolidColor colorValue="FFFBC0A4" id="0:9076"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Node x="6.9068866" y="1.088589" rotation="-2.0416284" scaleX="0.99999994" scaleY="0.99999994" name="Right Thums" id="0:8177">
+                            <Shape x="-0.1" y="1.75" id="0:8178">
+                                <PointsPath isClosed="true" id="0:8179">
+                                    <CubicDetachedVertex outRotation="1.8438051" outDistance="2.5961511" x="0.75" y="-8" id="0:8180"/>
+                                    <CubicDetachedVertex inRotation="-0.81986725" inDistance="2.0518284" outRotation="2.3217254" outDistance="2.0518284" x="-6.1500001" y="-2.5999999" id="0:8181"/>
+                                    <CubicDetachedVertex x="-6.5500002" y="1.4" id="0:8182"/>
+                                    <CubicDetachedVertex inRotation="-1.6475682" inDistance="1.3038405" outRotation="1.4940244" outDistance="1.3038405" x="-6.9499998" y="4.9000001" id="0:8183"/>
+                                    <CubicDetachedVertex inRotation="2.6292031" inDistance="1.8357559" outRotation="-0.4636476" outDistance="1.7888544" x="-3.95" y="5.6999998" id="0:8184"/>
+                                    <CubicDetachedVertex inRotation="3.1415927" inDistance="1.8" outDistance="1.8" x="-0.44999999" y="6.9000001" id="0:8185"/>
+                                    <CubicDetachedVertex inRotation="-2.5161076" inDistance="2.2203603" outRotation="0.58800262" outDistance="2.1633308" x="3.95" y="6.8000002" id="0:8186"/>
+                                    <CubicDetachedVertex x="7.5500002" y="-7.3000002" id="0:8187"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8188">
+                                    <SolidColor colorValue="FFFBC0A4" id="0:8189"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="4.1500001" y="-6.25" id="0:8190">
+                                <PointsPath isClosed="true" id="0:8191">
+                                    <CubicDetachedVertex inRotation="-1.5707964" inDistance="1.9" outRotation="1.5707964" outDistance="1.9" x="-3.5" id="0:8192"/>
+                                    <CubicDetachedVertex inRotation="3.1415927" inDistance="2" outDistance="2" y="3.5" id="0:8193"/>
+                                    <CubicDetachedVertex inRotation="1.5707964" inDistance="2" outRotation="-1.5707964" outDistance="2" x="3.5" id="0:8194"/>
+                                    <CubicDetachedVertex inDistance="2" outRotation="3.1415927" outDistance="2" y="-3.5" id="0:8195"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8196">
+                                    <SolidColor colorValue="FFFBC0A4" id="0:8197"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <IKConstraint targetId="0:8684" id="0:8685"/>
+                    </Bone>
+                    <Node x="16.877371" y="0.12997548" rotation="-1.5446235" scaleX="1.0000001" scaleY="1.0000001" name="Right Arm01" id="0:8154">
+                        <Shape x="-0.050000001" y="2" id="0:8155">
+                            <PointsPath isClosed="true" id="0:8156">
+                                <CubicDetachedVertex outRotation="-1.4801364" outDistance="4.4181442" x="-2.75" y="16.4" id="0:8157"/>
+                                <CubicDetachedVertex inRotation="1.4116596" inDistance="8.2036581" outRotation="-1.7234457" outDistance="7.891768" x="-5.4499998" y="-4.8000002" id="0:8158"/>
+                                <CubicDetachedVertex x="-6.6500001" y="-17.200001" id="0:8159"/>
+                                <CubicDetachedVertex x="6.6500001" y="-17.200001" id="0:8160"/>
+                                <CubicDetachedVertex inRotation="-1.3644724" inDistance="4.3931766" x="4.0500002" y="17.200001" id="0:8161"/>
+                            </PointsPath>
+                            <Fill version="0" id="0:8162">
+                                <SolidColor colorValue="FFFBC0A4" id="0:8163"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="0.69999999" y="18.4" id="0:8164">
+                            <PointsPath isClosed="true" id="0:8165">
+                                <CubicDetachedVertex outRotation="1.5707964" outDistance="1.9" x="-3.5" y="-2.8421709e-14" id="0:8166"/>
+                                <CubicDetachedVertex inRotation="3.1415927" inDistance="2" outDistance="2" y="3.5" id="0:8167"/>
+                                <CubicDetachedVertex inRotation="1.5707964" inDistance="2" outRotation="-1.5707964" outDistance="1.9" x="3.5" id="0:8168"/>
+                                <CubicDetachedVertex inDistance="2" outRotation="3.1415927" outDistance="2" y="-3.5" id="0:8169"/>
+                                <CubicDetachedVertex inRotation="-1.5707964" inDistance="1.9" x="-3.5" id="0:8170"/>
+                            </PointsPath>
+                            <Fill version="0" id="0:8171">
+                                <SolidColor colorValue="FFFBC0A4" id="0:8172"/>
+                            </Fill>
+                        </Shape>
+                        <Shape y="-15.2" id="0:8173">
+                            <Ellipse width="13.4" height="13.4" id="0:8174"/>
+                            <Fill version="0" id="0:8175">
+                                <SolidColor colorValue="FFFBC0A4" id="0:8176"/>
+                            </Fill>
+                        </Shape>
+                    </Node>
+                    <IKConstraint invertDirection="true" parentBoneCount="1" targetId="0:8686" id="0:8687"/>
+                </Bone>
+                <Node x="20.848139" y="-0.22462928" rotation="-1.4628412" name="Right Arm02" complexDependency="true" id="0:8601">
+                    <Shape y="-6.6999998" id="0:8602">
+                        <PointsPath isClosed="true" id="0:8603">
+                            <CubicDetachedVertex inRotation="-0.14189705" inDistance="1.4142135" outRotation="-1.7083831" outDistance="6.5620117" x="-5.1999998" y="19.299999" id="0:8604"/>
+                            <CubicDetachedVertex inRotation="1.3597029" inDistance="8.5906925" outRotation="-1.8925469" outDistance="0.63245553" x="-9.8999996" y="-9.3999996" id="0:8605"/>
+                            <CubicDetachedVertex inRotation="1.5707964" inDistance="0.69999999" outRotation="-1.5707964" outDistance="4.3000002" x="-10.2" y="-11.4" id="0:8606"/>
+                            <CubicDetachedVertex inRotation="3.1415927" inDistance="4.4000001" outDistance="3.5999999" x="-2.3" y="-19.299999" id="0:8607"/>
+                            <CubicDetachedVertex inRotation="-1.8370484" inDistance="3.4205263" outRotation="1.2722974" outDistance="6.8007355" x="5.1999998" y="-13.6" id="0:8608"/>
+                            <CubicDetachedVertex inRotation="-1.7055676" inDistance="11.907981" outRotation="2.5764432" outDistance="4.8548946" x="10.2" y="14.8" id="0:8609"/>
+                        </PointsPath>
+                        <Fill version="0" id="0:8610">
+                            <SolidColor colorValue="FFF8E8D8" id="0:8611"/>
+                        </Fill>
+                    </Shape>
+                    <Node x="-0.75" id="0:8612">
+                        <Node id="0:8613">
+                            <Shape x="0.1" y="-0.5" id="0:8614">
+                                <PointsPath isClosed="true" id="0:8615">
+                                    <CubicDetachedVertex outRotation="1.3554386" outDistance="13.102672" x="-9.25" y="-15.7" id="0:8616"/>
+                                    <CubicDetachedVertex inRotation="-1.6396528" inDistance="2.9068885" x="-4.0500002" y="19.799999" id="0:8617"/>
+                                    <CubicDetachedVertex x="9.25" y="19.799999" id="0:8618"/>
+                                    <CubicDetachedVertex inRotation="1.2793396" inDistance="11.484337" x="5.8499999" y="-19.799999" id="0:8619"/>
+                                </PointsPath>
+                                <Fill version="0" id="0:8620">
+                                    <SolidColor colorValue="FFFBC0A4" id="0:8621"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="2.75" y="19.299999" id="0:8622">
+                                <Ellipse width="13.4" height="13.4" id="0:8623"/>
+                                <Fill version="0" id="0:8624">
+                                    <SolidColor colorValue="FFFBC0A4" id="0:8625"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="-1.55" y="-18.1" id="0:8626">
+                                <Ellipse width="15.8" height="15.8" id="0:8627"/>
+                                <Fill version="0" id="0:8628">
+                                    <SolidColor colorValue="FFFBC0A4" id="0:8629"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                    </Node>
+                </Node>
+            </RootBone>
+            <IKConstraint targetId="0:8674" id="0:8675"/>
+        </RootBone>
+        <Fill version="0" id="0:8130">
+            <SolidColor colorValue="FFBCBCBC" id="0:8131"/>
+        </Fill>
+        <StateMachine name="State Machine 1" id="0:10181">
+            <StateMachineTrigger name="Hello" id="0:10203"/>
+            <StateMachineTrigger name="Walk" id="0:10188"/>
+            <StateMachineLayer name="Layer 1" id="0:10193">
+                <AnyState x="973" y="238" id="0:10194"/>
+                <ExitState x="831" y="238" id="0:10195"/>
+                <EntryState x="98" y="-53" id="0:10196">
+                    <StateTransition stateToId="0:10197" id="0:10200"/>
+                </EntryState>
+                <AnimationState animationId="0:8132" x="98" y="109" id="0:10197">
+                    <StateTransition stateToId="0:10198" duration="200" interpolationType="cubic" id="0:10199">
+                        <TransitionTriggerCondition inputId="0:10203" id="0:10202"/>
+                        <CubicEaseInterpolator id="0:11524"/>
+                    </StateTransition>
+                    <StateTransition stateToId="0:10427" duration="100" interpolationType="cubic" id="0:10428">
+                        <TransitionTriggerCondition inputId="0:10188" id="0:10430"/>
+                        <CubicEaseInterpolator id="0:11526"/>
+                    </StateTransition>
+                    <StateTransition stateToId="0:11360" duration="100" interpolationType="cubic" id="0:11361">
+                        <TransitionTriggerCondition inputId="0:11359" id="0:11362"/>
+                        <CubicEaseInterpolator id="0:11525"/>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="0:8763" x="-307" y="81" id="0:10198">
+                    <StateTransition stateToId="0:10197" enableExitTime="true" exitTimeIsPercetange="true" duration="200" exitTime="100" interpolationType="cubic" id="0:10201">
+                        <CubicEaseInterpolator id="0:11527"/>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="0:9519" x="-272" y="173" id="0:10427">
+                    <StateTransition stateToId="0:10197" enableExitTime="true" exitTimeIsPercetange="true" duration="100" exitTime="100" interpolationType="cubic" id="0:10429">
+                        <CubicEaseInterpolator id="0:11528"/>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="0:10929" x="-187.43265" y="225.66" id="0:11360">
+                    <StateTransition stateToId="0:10197" enableExitTime="true" exitTimeIsPercetange="true" duration="100" exitTime="100" interpolationType="cubic" id="0:11363">
+                        <CubicEaseInterpolator id="0:11523"/>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+            <StateMachineTrigger name="Angry" id="0:11359"/>
+        </StateMachine>
+        <LinearAnimation duration="240" loopValue="loop" workStart="60" workEnd="180" enableWorkArea="true" name="Idle" id="0:8132">
+            <KeyedObject objectId="0:8674" id="0:8741">
+                <KeyedProperty property="y" id="0:8742">
+                    <KeyFrameDouble value="239.88347" interpolationType="cubic" frame="60" id="0:8743">
+                        <CubicEaseInterpolator id="0:8758"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="238.88347" interpolationType="cubic" frame="120" id="0:8744">
+                        <CubicEaseInterpolator id="0:8757"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="239.88347" interpolationType="cubic" frame="180" id="0:8745">
+                        <CubicEaseInterpolator id="0:8761"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8692" id="0:8752">
+                <KeyedProperty property="x" id="0:8753">
+                    <KeyFrameDouble value="0.28807068" interpolationType="cubic" frame="60" id="0:8754">
+                        <CubicEaseInterpolator id="0:8759"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.2" interpolationType="cubic" frame="120" id="0:8755">
+                        <CubicEaseInterpolator id="0:8760"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.28807068" interpolationType="cubic" frame="180" id="0:8756">
+                        <CubicEaseInterpolator id="0:8762"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:9050" id="0:9407">
+                <KeyedProperty property="opacity" id="0:9408">
+                    <KeyFrameDouble interpolationType="linear" frame="60" id="0:9409"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:9179" id="0:9410">
+                <KeyedProperty property="opacity" id="0:9411">
+                    <KeyFrameDouble interpolationType="linear" frame="60" id="0:9412"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:9545" id="0:9570">
+                <KeyedProperty property="opacity" id="0:9571">
+                    <KeyFrameDouble interpolationType="linear" frame="60" id="0:9572"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:10976" id="0:11366">
+                <KeyedProperty property="opacity" id="0:11367">
+                    <KeyFrameDouble interpolationType="linear" frame="60" id="0:11368"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:10975" id="0:11369">
+                <KeyedProperty property="opacity" id="0:11370">
+                    <KeyFrameDouble interpolationType="linear" frame="60" id="0:11371"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:10949" id="0:11372">
+                <KeyedProperty property="opacity" id="0:11373">
+                    <KeyFrameDouble interpolationType="linear" frame="60" id="0:11374"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="240" workStart="80" workEnd="219" enableWorkArea="true" name="Hello" id="0:8763">
+            <KeyedObject objectId="0:8684" id="0:8944">
+                <KeyedProperty property="x" id="0:8945">
+                    <KeyFrameDouble value="34.997562" interpolationType="cubic" frame="72" id="0:8966">
+                        <CubicEaseInterpolator id="0:9346"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="34.997562" interpolationType="cubic" frame="75" id="0:8946">
+                        <CubicEaseInterpolator id="0:9400"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="65.670288" interpolationType="cubic" frame="95" id="0:8963">
+                        <CubicEaseInterpolator id="0:9353"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="51.424564" interpolationType="cubic" frame="109" id="0:8990">
+                        <CubicEaseInterpolator id="0:9371"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="65.670288" interpolationType="cubic" frame="122" id="0:8993">
+                        <CubicEaseInterpolator id="0:9357"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="51.424564" interpolationType="cubic" frame="135" id="0:8997">
+                        <CubicEaseInterpolator id="0:9358"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="65.670288" interpolationType="cubic" frame="148" id="0:8996">
+                        <CubicEaseInterpolator id="0:9394"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="51.424564" interpolationType="cubic" frame="162" id="0:9009">
+                        <CubicEaseInterpolator id="0:9368"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="65.670288" interpolationType="cubic" frame="174" id="0:9047">
+                        <CubicEaseInterpolator id="0:9399"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="51.424564" interpolationType="cubic" frame="188" id="0:9127">
+                        <CubicEaseInterpolator id="0:9364"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="65.670288" interpolationType="cubic" frame="200" id="0:9134">
+                        <CubicEaseInterpolator id="0:9389"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="34.997562" interpolationType="cubic" frame="216" id="0:9455">
+                        <CubicEaseInterpolator id="0:9446"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="34.997562" interpolationType="cubic" frame="219" id="0:9474">
+                        <CubicEaseInterpolator id="0:9461"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:8947">
+                    <KeyFrameDouble value="28.984577" interpolationType="cubic" frame="72" id="0:8965">
+                        <CubicEaseInterpolator id="0:9381"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="28.984577" interpolationType="cubic" frame="75" id="0:8948">
+                        <CubicEaseInterpolator id="0:9354"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-77.375687" interpolationType="cubic" frame="95" id="0:8964">
+                        <CubicEaseInterpolator id="0:9349"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-77.375687" interpolationType="cubic" frame="109" id="0:8991">
+                        <CubicEaseInterpolator id="0:9388"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-77.375687" interpolationType="cubic" frame="122" id="0:8992">
+                        <CubicEaseInterpolator id="0:9380"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-77.375687" interpolationType="cubic" frame="135" id="0:8999">
+                        <CubicEaseInterpolator id="0:9351"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-77.375687" interpolationType="cubic" frame="148" id="0:8998">
+                        <CubicEaseInterpolator id="0:9370"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-77.375687" interpolationType="cubic" frame="162" id="0:9008">
+                        <CubicEaseInterpolator id="0:9373"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-77.375687" interpolationType="cubic" frame="174" id="0:9046">
+                        <CubicEaseInterpolator id="0:9398"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-77.375687" interpolationType="cubic" frame="188" id="0:9128">
+                        <CubicEaseInterpolator id="0:9361"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-77.375687" interpolationType="cubic" frame="200" id="0:9133">
+                        <CubicEaseInterpolator id="0:9377"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="28.984577" interpolationType="cubic" frame="216" id="0:9454">
+                        <CubicEaseInterpolator id="0:9443"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="28.984577" interpolationType="cubic" frame="219" id="0:9473">
+                        <CubicEaseInterpolator id="0:9460"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8686" id="0:8956">
+                <KeyedProperty property="x" id="0:8957">
+                    <KeyFrameDouble value="5.5000916" interpolationType="cubic" frame="72" id="0:8968">
+                        <CubicEaseInterpolator id="0:9376"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="5.5000916" interpolationType="cubic" frame="75" id="0:8958">
+                        <CubicEaseInterpolator id="0:9395"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-2.4994812" interpolationType="cubic" frame="95" id="0:8961">
+                        <CubicEaseInterpolator id="0:9392"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-2.4994812" interpolationType="cubic" frame="122" id="0:8995">
+                        <CubicEaseInterpolator id="0:9384"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-2.4994812" interpolationType="cubic" frame="148" id="0:9000">
+                        <CubicEaseInterpolator id="0:9369"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-2.4994812" interpolationType="cubic" frame="174" id="0:9049">
+                        <CubicEaseInterpolator id="0:9363"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-2.4994812" interpolationType="cubic" frame="200" id="0:9136">
+                        <CubicEaseInterpolator id="0:9382"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="5.5000916" interpolationType="cubic" frame="216" id="0:9453">
+                        <CubicEaseInterpolator id="0:9445"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="5.5000916" interpolationType="cubic" frame="219" id="0:9470">
+                        <CubicEaseInterpolator id="0:9458"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:8959">
+                    <KeyFrameDouble value="-12.551483" interpolationType="cubic" frame="72" id="0:8967">
+                        <CubicEaseInterpolator id="0:9365"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-12.551483" interpolationType="cubic" frame="75" id="0:8960">
+                        <CubicEaseInterpolator id="0:9387"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="13.123306" interpolationType="cubic" frame="95" id="0:8962">
+                        <CubicEaseInterpolator id="0:9396"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="13.123306" interpolationType="cubic" frame="122" id="0:8994">
+                        <CubicEaseInterpolator id="0:9385"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="13.123306" interpolationType="cubic" frame="148" id="0:9001">
+                        <CubicEaseInterpolator id="0:9356"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="13.123306" interpolationType="cubic" frame="174" id="0:9048">
+                        <CubicEaseInterpolator id="0:9348"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="13.123306" interpolationType="cubic" frame="200" id="0:9135">
+                        <CubicEaseInterpolator id="0:9367"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-12.551483" interpolationType="cubic" frame="216" id="0:9452">
+                        <CubicEaseInterpolator id="0:9442"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-12.551483" interpolationType="cubic" frame="219" id="0:9471">
+                        <CubicEaseInterpolator id="0:9462"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8177" id="0:9077">
+                <KeyedProperty property="opacity" id="0:9078">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="88" id="0:9080">
+                        <CubicEaseInterpolator id="0:9378"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="91" id="0:9079">
+                        <CubicEaseInterpolator id="0:9366"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="204" id="0:9429">
+                        <CubicEaseInterpolator id="0:9421"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="207" id="0:9435">
+                        <CubicEaseInterpolator id="0:9431"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:9050" id="0:9081">
+                <KeyedProperty property="opacity" id="0:9082">
+                    <KeyFrameDouble interpolationType="cubic" frame="88" id="0:9083">
+                        <CubicEaseInterpolator id="0:9360"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="91" id="0:9084">
+                        <CubicEaseInterpolator id="0:9401"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="204" id="0:9428">
+                        <CubicEaseInterpolator id="0:9420"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="207" id="0:9434">
+                        <CubicEaseInterpolator id="0:9430"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:9179" id="0:9209">
+                <KeyedProperty property="opacity" id="0:9210">
+                    <KeyFrameDouble interpolationType="cubic" frame="80" id="0:9211">
+                        <CubicEaseInterpolator id="0:9347"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="91" id="0:9212">
+                        <CubicEaseInterpolator id="0:9379"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="204" id="0:9427">
+                        <CubicEaseInterpolator id="0:9419"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="212" id="0:9441">
+                        <CubicEaseInterpolator id="0:9437"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8243" id="0:9213">
+                <KeyedProperty property="opacity" id="0:9214">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="80" id="0:9215">
+                        <CubicEaseInterpolator id="0:9352"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="91" id="0:9216">
+                        <CubicEaseInterpolator id="0:9386"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="204" id="0:9426">
+                        <CubicEaseInterpolator id="0:9418"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="212" id="0:9440">
+                        <CubicEaseInterpolator id="0:9436"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8692" id="0:9266">
+                <KeyedProperty property="x" id="0:9267">
+                    <KeyFrameDouble value="0.2" interpolationType="cubic" frame="72" id="0:9268">
+                        <CubicEaseInterpolator id="0:9372"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.34999999" interpolationType="cubic" frame="95" id="0:9269">
+                        <CubicEaseInterpolator id="0:9390"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.28999999" interpolationType="cubic" frame="109" id="0:9271">
+                        <CubicEaseInterpolator id="0:9359"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="122" id="0:9270">
+                        <CubicEaseInterpolator id="0:9374"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.28999999" interpolationType="cubic" frame="135" id="0:9336">
+                        <CubicEaseInterpolator id="0:9350"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="148" id="0:9337">
+                        <CubicEaseInterpolator id="0:9383"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.28999999" interpolationType="cubic" frame="162" id="0:9340">
+                        <CubicEaseInterpolator id="0:9375"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="175" id="0:9341">
+                        <CubicEaseInterpolator id="0:9391"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.28999999" interpolationType="cubic" frame="188" id="0:9344">
+                        <CubicEaseInterpolator id="0:9397"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="200" id="0:9345">
+                        <CubicEaseInterpolator id="0:9362"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.2" interpolationType="cubic" frame="219" id="0:9472">
+                        <CubicEaseInterpolator id="0:9459"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8687" id="0:9475">
+                <KeyedProperty property="invertDirection" id="0:9476">
+                    <KeyFrameBool interpolationType="cubic" frame="72" id="0:9477">
+                        <CubicEaseInterpolator id="0:9478"/>
+                    </KeyFrameBool>
+                    <KeyFrameBool value="true" interpolationType="cubic" frame="217" id="0:9479">
+                        <CubicEaseInterpolator id="0:9480"/>
+                    </KeyFrameBool>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:9545" id="0:9573">
+                <KeyedProperty property="opacity" id="0:9574">
+                    <KeyFrameDouble interpolationType="linear" frame="80" id="0:9575"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="300" workStart="75" workEnd="225" enableWorkArea="true" name="Walk" id="0:9519">
+            <KeyedObject objectId="0:9050" id="0:9576">
+                <KeyedProperty property="opacity" id="0:9577">
+                    <KeyFrameDouble interpolationType="cubic" frame="60" id="0:9578">
+                        <CubicEaseInterpolator id="0:10336"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:9520" id="0:9579">
+                <KeyedProperty property="opacity" id="0:9580">
+                    <KeyFrameDouble interpolationType="cubic" frame="60" id="0:9581">
+                        <CubicEaseInterpolator id="0:10421"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="223" id="0:10248">
+                        <CubicEaseInterpolator id="0:10348"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="224" id="0:10249">
+                        <CubicEaseInterpolator id="0:10298"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:10253">
+                    <KeyFrameDouble value="-3.0874133" interpolationType="cubic" frame="223" id="0:10254">
+                        <CubicEaseInterpolator id="0:10296"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.097621299" interpolationType="cubic" frame="224" id="0:10255">
+                        <CubicEaseInterpolator id="0:10341"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="x" id="0:10256">
+                    <KeyFrameDouble value="4.2732697" interpolationType="cubic" frame="223" id="0:10257">
+                        <CubicEaseInterpolator id="0:10414"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-2.7267303" interpolationType="cubic" frame="224" id="0:10261">
+                        <CubicEaseInterpolator id="0:10354"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:10258">
+                    <KeyFrameDouble value="5.811718" interpolationType="cubic" frame="223" id="0:10259">
+                        <CubicEaseInterpolator id="0:10308"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-5.188282" interpolationType="cubic" frame="224" id="0:10260">
+                        <CubicEaseInterpolator id="0:10401"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8680" id="0:9582">
+                <KeyedProperty property="invertDirection" id="0:9583">
+                    <KeyFrameBool value="true" interpolationType="cubic" frame="60" id="0:9584">
+                        <CubicEaseInterpolator id="0:10271"/>
+                    </KeyFrameBool>
+                    <KeyFrameBool interpolationType="cubic" frame="225" id="0:10245">
+                        <CubicEaseInterpolator id="0:10304"/>
+                    </KeyFrameBool>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8687" id="0:9600">
+                <KeyedProperty property="invertDirection" id="0:9601">
+                    <KeyFrameBool interpolationType="cubic" frame="60" id="0:9602">
+                        <CubicEaseInterpolator id="0:10278"/>
+                    </KeyFrameBool>
+                    <KeyFrameBool value="true" frame="224" id="0:10432"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:9179" id="0:9603">
+                <KeyedProperty property="opacity" id="0:9604">
+                    <KeyFrameDouble interpolationType="cubic" frame="60" id="0:9605">
+                        <CubicEaseInterpolator id="0:10371"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8681" id="0:9648">
+                <KeyedProperty property="invertDirection" id="0:9649">
+                    <KeyFrameBool value="true" interpolationType="cubic" frame="60" id="0:9650">
+                        <CubicEaseInterpolator id="0:10347"/>
+                    </KeyFrameBool>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:9545" id="0:9656">
+                <KeyedProperty property="rotation" id="0:9657">
+                    <KeyFrameDouble value="0.38709459" interpolationType="cubic" frame="60" id="0:9658">
+                        <CubicEaseInterpolator id="0:10303"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.42166552" interpolationType="cubic" frame="75" id="0:9742">
+                        <CubicEaseInterpolator id="0:10392"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.16318575" interpolationType="cubic" frame="90" id="0:9747">
+                        <CubicEaseInterpolator id="0:10281"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.63714987" interpolationType="cubic" frame="105" id="0:9778">
+                        <CubicEaseInterpolator id="0:10382"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.2703208" interpolationType="cubic" frame="120" id="0:9799">
+                        <CubicEaseInterpolator id="0:10370"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.42166552" interpolationType="cubic" frame="135" id="0:9814">
+                        <CubicEaseInterpolator id="0:10287"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.16318575" interpolationType="cubic" frame="150" id="0:9826">
+                        <CubicEaseInterpolator id="0:10376"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.63714987" interpolationType="cubic" frame="165" id="0:10026">
+                        <CubicEaseInterpolator id="0:10340"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.2703208" interpolationType="cubic" frame="180" id="0:10058">
+                        <CubicEaseInterpolator id="0:10389"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.42166552" interpolationType="cubic" frame="195" id="0:10171">
+                        <CubicEaseInterpolator id="0:10306"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.16318575" interpolationType="cubic" frame="210" id="0:10237">
+                        <CubicEaseInterpolator id="0:10399"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="x" id="0:9659">
+                    <KeyFrameDouble value="9.0075493" interpolationType="cubic" frame="60" id="0:9660">
+                        <CubicEaseInterpolator id="0:10409"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="10.007549" interpolationType="cubic" frame="75" id="0:9770">
+                        <CubicEaseInterpolator id="0:10361"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="10.007549" interpolationType="cubic" frame="90" id="0:9773">
+                        <CubicEaseInterpolator id="0:10272"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="11.007549" interpolationType="cubic" frame="105" id="0:9780">
+                        <CubicEaseInterpolator id="0:10385"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="8.0075493" interpolationType="cubic" frame="120" id="0:9801">
+                        <CubicEaseInterpolator id="0:10309"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="10.007549" interpolationType="cubic" frame="135" id="0:9816">
+                        <CubicEaseInterpolator id="0:10338"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="10.007549" interpolationType="cubic" frame="150" id="0:9825">
+                        <CubicEaseInterpolator id="0:10397"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="11.007549" interpolationType="cubic" frame="165" id="0:10025">
+                        <CubicEaseInterpolator id="0:10384"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="8.0075493" interpolationType="cubic" frame="180" id="0:10057">
+                        <CubicEaseInterpolator id="0:10334"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="10.007549" interpolationType="cubic" frame="195" id="0:10173">
+                        <CubicEaseInterpolator id="0:10283"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="10.007549" interpolationType="cubic" frame="210" id="0:10238">
+                        <CubicEaseInterpolator id="0:10423"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:9661">
+                    <KeyFrameDouble value="-3.6948833" interpolationType="cubic" frame="60" id="0:9662">
+                        <CubicEaseInterpolator id="0:10358"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-2.6948833" interpolationType="cubic" frame="75" id="0:9771">
+                        <CubicEaseInterpolator id="0:10420"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-3.6948833" interpolationType="cubic" frame="90" id="0:9772">
+                        <CubicEaseInterpolator id="0:10403"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-1.6948833" interpolationType="cubic" frame="105" id="0:9779">
+                        <CubicEaseInterpolator id="0:10398"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="5.3051167" interpolationType="cubic" frame="120" id="0:9800">
+                        <CubicEaseInterpolator id="0:10405"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-2.6948833" interpolationType="cubic" frame="135" id="0:9815">
+                        <CubicEaseInterpolator id="0:10314"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-3.6948833" interpolationType="cubic" frame="150" id="0:9824">
+                        <CubicEaseInterpolator id="0:10404"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-1.6948833" interpolationType="cubic" frame="165" id="0:10024">
+                        <CubicEaseInterpolator id="0:10273"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="5.3051167" interpolationType="cubic" frame="180" id="0:10056">
+                        <CubicEaseInterpolator id="0:10270"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-2.6948833" interpolationType="cubic" frame="195" id="0:10172">
+                        <CubicEaseInterpolator id="0:10323"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-3.6948833" interpolationType="cubic" frame="210" id="0:10239">
+                        <CubicEaseInterpolator id="0:10280"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:10250">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="223" id="0:10251">
+                        <CubicEaseInterpolator id="0:10416"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="224" id="0:10252">
+                        <CubicEaseInterpolator id="0:10369"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8679" id="0:9712">
+                <KeyedProperty property="x" id="0:9713">
+                    <KeyFrameDouble value="-11.770187" interpolationType="cubic" frame="60" id="0:9714">
+                        <CubicEaseInterpolator id="0:10349"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="36.186279" interpolationType="cubic" frame="75" id="0:9740">
+                        <CubicEaseInterpolator id="0:10363"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="42.218628" interpolationType="cubic" frame="90" id="0:9743">
+                        <CubicEaseInterpolator id="0:10292"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-18.043762" interpolationType="cubic" frame="105" id="0:9774">
+                        <CubicEaseInterpolator id="0:10355"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-31.992859" interpolationType="cubic" frame="120" id="0:9798">
+                        <CubicEaseInterpolator id="0:10312"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="36.186279" interpolationType="cubic" frame="135" id="0:9809">
+                        <CubicEaseInterpolator id="0:10337"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="42.218628" interpolationType="cubic" frame="150" id="0:9819">
+                        <CubicEaseInterpolator id="0:10381"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-18.043762" interpolationType="cubic" frame="165" id="0:10017">
+                        <CubicEaseInterpolator id="0:10339"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-31.992859" interpolationType="cubic" frame="180" id="0:10050">
+                        <CubicEaseInterpolator id="0:10374"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="36.186279" interpolationType="cubic" frame="195" id="0:10174">
+                        <CubicEaseInterpolator id="0:10351"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="42.218628" interpolationType="cubic" frame="210" id="0:10234">
+                        <CubicEaseInterpolator id="0:10310"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="6.3962951" interpolationType="cubic" frame="225" id="0:10242">
+                        <CubicEaseInterpolator id="0:10377"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:9715">
+                    <KeyFrameDouble value="146.50441" interpolationType="cubic" frame="60" id="0:9716">
+                        <CubicEaseInterpolator id="0:10321"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="118.48787" interpolationType="cubic" frame="75" id="0:9741">
+                        <CubicEaseInterpolator id="0:10282"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="139.33287" interpolationType="cubic" frame="90" id="0:9744">
+                        <CubicEaseInterpolator id="0:10324"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="138.85817" interpolationType="cubic" frame="105" id="0:9775">
+                        <CubicEaseInterpolator id="0:10356"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="113.57176" interpolationType="cubic" frame="120" id="0:9797">
+                        <CubicEaseInterpolator id="0:10327"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="118.48787" interpolationType="cubic" frame="135" id="0:9810">
+                        <CubicEaseInterpolator id="0:10279"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="139.33287" interpolationType="cubic" frame="150" id="0:9820">
+                        <CubicEaseInterpolator id="0:10326"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="138.85817" interpolationType="cubic" frame="165" id="0:10018">
+                        <CubicEaseInterpolator id="0:10274"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="113.57176" interpolationType="cubic" frame="180" id="0:10049">
+                        <CubicEaseInterpolator id="0:10366"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="118.48787" interpolationType="cubic" frame="195" id="0:10175">
+                        <CubicEaseInterpolator id="0:10383"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="139.33287" interpolationType="cubic" frame="210" id="0:10233">
+                        <CubicEaseInterpolator id="0:10328"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="148.41702" interpolationType="cubic" frame="225" id="0:10243">
+                        <CubicEaseInterpolator id="0:10415"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8678" id="0:9717">
+                <KeyedProperty property="x" id="0:9718">
+                    <KeyFrameDouble value="-24.716293" interpolationType="cubic" frame="60" id="0:9719">
+                        <CubicEaseInterpolator id="0:10410"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-23.57666" interpolationType="cubic" frame="90" id="0:9745">
+                        <CubicEaseInterpolator id="0:10402"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-25.171509" interpolationType="cubic" frame="105" id="0:9776">
+                        <CubicEaseInterpolator id="0:10343"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-23.57666" interpolationType="cubic" frame="150" id="0:9831">
+                        <CubicEaseInterpolator id="0:10319"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-25.171509" interpolationType="cubic" frame="165" id="0:10027">
+                        <CubicEaseInterpolator id="0:10307"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-23.57666" interpolationType="cubic" frame="210" id="0:10231">
+                        <CubicEaseInterpolator id="0:10276"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:9720">
+                    <KeyFrameDouble value="-2.0609534" interpolationType="cubic" frame="60" id="0:9721">
+                        <CubicEaseInterpolator id="0:10305"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="4.0586243" interpolationType="cubic" frame="90" id="0:9746">
+                        <CubicEaseInterpolator id="0:10391"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="5.5679564" interpolationType="cubic" frame="105" id="0:9777">
+                        <CubicEaseInterpolator id="0:10293"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="4.0586243" interpolationType="cubic" frame="150" id="0:9832">
+                        <CubicEaseInterpolator id="0:10322"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="5.5679564" interpolationType="cubic" frame="165" id="0:10028">
+                        <CubicEaseInterpolator id="0:10345"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="4.0586243" interpolationType="cubic" frame="210" id="0:10232">
+                        <CubicEaseInterpolator id="0:10329"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="2.0586245" interpolationType="cubic" frame="225" id="0:10244">
+                        <CubicEaseInterpolator id="0:10317"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8676" id="0:9722">
+                <KeyedProperty property="x" id="0:9723">
+                    <KeyFrameDouble value="-24.012115" interpolationType="cubic" frame="60" id="0:9724">
+                        <CubicEaseInterpolator id="0:10269"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-28.340088" interpolationType="cubic" frame="90" id="0:9754">
+                        <CubicEaseInterpolator id="0:10299"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-28.340088" interpolationType="cubic" frame="150" id="0:9827">
+                        <CubicEaseInterpolator id="0:10368"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-28.340088" interpolationType="cubic" frame="210" id="0:10236">
+                        <CubicEaseInterpolator id="0:10325"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-22.73428" interpolationType="linear" frame="225" id="0:11469"/>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:9725">
+                    <KeyFrameDouble value="-1.3499756" interpolationType="cubic" frame="60" id="0:9726">
+                        <CubicEaseInterpolator id="0:10268"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-7.5290003" interpolationType="cubic" frame="90" id="0:9755">
+                        <CubicEaseInterpolator id="0:10407"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-7.5290003" interpolationType="cubic" frame="150" id="0:9828">
+                        <CubicEaseInterpolator id="0:10333"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-7.5290003" interpolationType="cubic" frame="210" id="0:10235">
+                        <CubicEaseInterpolator id="0:10413"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-4.1747799" interpolationType="cubic" frame="225" id="0:10267">
+                        <CubicEaseInterpolator id="0:10422"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8677" id="0:9727">
+                <KeyedProperty property="x" id="0:9728">
+                    <KeyFrameDouble value="45.499542" interpolationType="cubic" frame="60" id="0:9729">
+                        <CubicEaseInterpolator id="0:10291"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-10.666412" interpolationType="cubic" frame="75" id="0:9732">
+                        <CubicEaseInterpolator id="0:10386"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-25.668976" interpolationType="cubic" frame="90" id="0:9752">
+                        <CubicEaseInterpolator id="0:10419"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="27.772377" interpolationType="cubic" frame="105" id="0:9781">
+                        <CubicEaseInterpolator id="0:10300"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="51.951931" interpolationType="cubic" frame="120" id="0:9790">
+                        <CubicEaseInterpolator id="0:10373"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-10.666412" interpolationType="cubic" frame="135" id="0:9817">
+                        <CubicEaseInterpolator id="0:10342"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-25.668976" interpolationType="cubic" frame="150" id="0:9829">
+                        <CubicEaseInterpolator id="0:10316"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="27.772377" interpolationType="cubic" frame="165" id="0:10023">
+                        <CubicEaseInterpolator id="0:10380"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="51.951931" interpolationType="cubic" frame="180" id="0:10052">
+                        <CubicEaseInterpolator id="0:10301"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-10.666412" interpolationType="cubic" frame="195" id="0:10180">
+                        <CubicEaseInterpolator id="0:10290"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-25.668976" interpolationType="cubic" frame="210" id="0:10227">
+                        <CubicEaseInterpolator id="0:10408"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="49.576691" interpolationType="cubic" frame="223" id="0:10262">
+                        <CubicEaseInterpolator id="0:10372"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="44.771545" interpolationType="linear" frame="225" id="0:11470"/>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:9730">
+                    <KeyFrameDouble value="149.69524" interpolationType="cubic" frame="60" id="0:9731">
+                        <CubicEaseInterpolator id="0:10277"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="151.67793" interpolationType="cubic" frame="75" id="0:9733">
+                        <CubicEaseInterpolator id="0:10295"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="127.13661" interpolationType="cubic" frame="90" id="0:9753">
+                        <CubicEaseInterpolator id="0:10335"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="123.04063" interpolationType="cubic" frame="105" id="0:9782">
+                        <CubicEaseInterpolator id="0:10364"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="154.16618" interpolationType="cubic" frame="120" id="0:9791">
+                        <CubicEaseInterpolator id="0:10378"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="151.67793" interpolationType="cubic" frame="135" id="0:9818">
+                        <CubicEaseInterpolator id="0:10394"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="127.13661" interpolationType="cubic" frame="150" id="0:9830">
+                        <CubicEaseInterpolator id="0:10275"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="123.04063" interpolationType="cubic" frame="165" id="0:10022">
+                        <CubicEaseInterpolator id="0:10390"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="154.16618" interpolationType="cubic" frame="180" id="0:10051">
+                        <CubicEaseInterpolator id="0:10346"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="151.67793" interpolationType="cubic" frame="195" id="0:10179">
+                        <CubicEaseInterpolator id="0:10302"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="127.13661" interpolationType="cubic" frame="210" id="0:10226">
+                        <CubicEaseInterpolator id="0:10284"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="154.92424" interpolationType="cubic" frame="223" id="0:10263">
+                        <CubicEaseInterpolator id="0:10350"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="153.94173" interpolationType="linear" frame="225" id="0:11471"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8576" id="0:9756">
+                <KeyedProperty property="rotation" id="0:9757">
+                    <KeyFrameDouble value="-0.0019889476" interpolationType="cubic" frame="60" id="0:9764">
+                        <CubicEaseInterpolator id="0:10353"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.0632203" interpolationType="cubic" frame="75" id="0:9767">
+                        <CubicEaseInterpolator id="0:10379"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.75799567" interpolationType="cubic" frame="90" id="0:9758">
+                        <CubicEaseInterpolator id="0:10332"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.53339183" interpolationType="cubic" frame="105" id="0:9787">
+                        <CubicEaseInterpolator id="0:10418"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.22673687" interpolationType="cubic" frame="120" id="0:9792">
+                        <CubicEaseInterpolator id="0:10406"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.0632203" interpolationType="cubic" frame="135" id="0:9812">
+                        <CubicEaseInterpolator id="0:10375"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.75799567" interpolationType="cubic" frame="150" id="0:9821">
+                        <CubicEaseInterpolator id="0:10393"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.53339183" interpolationType="cubic" frame="165" id="0:10021">
+                        <CubicEaseInterpolator id="0:10396"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.22673687" interpolationType="cubic" frame="180" id="0:10054">
+                        <CubicEaseInterpolator id="0:10365"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.0632203" interpolationType="cubic" frame="195" id="0:10177">
+                        <CubicEaseInterpolator id="0:10318"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.75799567" interpolationType="cubic" frame="210" id="0:10230">
+                        <CubicEaseInterpolator id="0:10411"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.18466485" interpolationType="cubic" frame="225" id="0:10264">
+                        <CubicEaseInterpolator id="0:10357"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:9759">
+                    <KeyFrameDouble value="-5.728713" interpolationType="cubic" frame="60" id="0:9766">
+                        <CubicEaseInterpolator id="0:10297"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-5.728713" interpolationType="cubic" frame="75" id="0:9768">
+                        <CubicEaseInterpolator id="0:10360"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="2.271287" interpolationType="cubic" frame="90" id="0:9760">
+                        <CubicEaseInterpolator id="0:10288"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.271287" interpolationType="cubic" frame="105" id="0:9789">
+                        <CubicEaseInterpolator id="0:10387"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-7.728713" interpolationType="cubic" frame="120" id="0:9794">
+                        <CubicEaseInterpolator id="0:10367"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-5.728713" interpolationType="cubic" frame="135" id="0:9813">
+                        <CubicEaseInterpolator id="0:10331"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="2.271287" interpolationType="cubic" frame="150" id="0:9822">
+                        <CubicEaseInterpolator id="0:10388"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.271287" interpolationType="cubic" frame="165" id="0:10019">
+                        <CubicEaseInterpolator id="0:10294"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-7.728713" interpolationType="cubic" frame="180" id="0:10055">
+                        <CubicEaseInterpolator id="0:10330"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-5.728713" interpolationType="cubic" frame="195" id="0:10178">
+                        <CubicEaseInterpolator id="0:10400"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="2.271287" interpolationType="cubic" frame="210" id="0:10229">
+                        <CubicEaseInterpolator id="0:10412"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-7.728713" interpolationType="cubic" frame="225" id="0:10265">
+                        <CubicEaseInterpolator id="0:10344"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="x" id="0:9761">
+                    <KeyFrameDouble value="10.788555" interpolationType="cubic" frame="60" id="0:9765">
+                        <CubicEaseInterpolator id="0:10362"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="9.2885551" interpolationType="cubic" frame="75" id="0:9769">
+                        <CubicEaseInterpolator id="0:10313"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="11.788555" interpolationType="cubic" frame="90" id="0:9762">
+                        <CubicEaseInterpolator id="0:10285"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="12.788555" interpolationType="cubic" frame="105" id="0:9788">
+                        <CubicEaseInterpolator id="0:10315"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="9.7885551" interpolationType="cubic" frame="120" id="0:9793">
+                        <CubicEaseInterpolator id="0:10359"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="9.2885551" interpolationType="cubic" frame="135" id="0:9811">
+                        <CubicEaseInterpolator id="0:10352"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="11.788555" interpolationType="cubic" frame="150" id="0:9823">
+                        <CubicEaseInterpolator id="0:10289"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="12.788555" interpolationType="cubic" frame="165" id="0:10020">
+                        <CubicEaseInterpolator id="0:10311"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="9.7885551" interpolationType="cubic" frame="180" id="0:10053">
+                        <CubicEaseInterpolator id="0:10320"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="9.2885551" interpolationType="cubic" frame="195" id="0:10176">
+                        <CubicEaseInterpolator id="0:10286"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="11.788555" interpolationType="cubic" frame="210" id="0:10228">
+                        <CubicEaseInterpolator id="0:10417"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="9.7885551" interpolationType="cubic" frame="225" id="0:10266">
+                        <CubicEaseInterpolator id="0:10395"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8686" id="0:10489">
+                <KeyedProperty property="x" id="0:10490">
+                    <KeyFrameDouble value="5.5000916" interpolationType="linear" frame="60" id="0:10491"/>
+                    <KeyFrameDouble value="-11.588959" interpolationType="linear" frame="75" id="0:10677"/>
+                    <KeyFrameDouble value="-7.1114302" interpolationType="linear" frame="90" id="0:10679"/>
+                    <KeyFrameDouble value="-12.487823" interpolationType="linear" frame="105" id="0:10683"/>
+                    <KeyFrameDouble value="-5.0781198" interpolationType="linear" frame="120" id="0:10687"/>
+                    <KeyFrameDouble value="-11.588959" interpolationType="linear" frame="135" id="0:10765"/>
+                    <KeyFrameDouble value="-7.1114302" interpolationType="linear" frame="150" id="0:10764"/>
+                    <KeyFrameDouble value="-12.487823" interpolationType="linear" frame="165" id="0:10766"/>
+                    <KeyFrameDouble value="-5.0781198" interpolationType="linear" frame="180" id="0:10763"/>
+                    <KeyFrameDouble value="-11.588959" interpolationType="linear" frame="195" id="0:10778"/>
+                    <KeyFrameDouble value="-7.1114302" interpolationType="linear" frame="210" id="0:10777"/>
+                    <KeyFrameDouble value="5.5000916" interpolationType="linear" frame="225" id="0:10753"/>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:10492">
+                    <KeyFrameDouble value="-12.551483" interpolationType="linear" frame="60" id="0:10493"/>
+                    <KeyFrameDouble value="-7.592679" interpolationType="linear" frame="75" id="0:10678"/>
+                    <KeyFrameDouble value="-15.587189" interpolationType="linear" frame="90" id="0:10680"/>
+                    <KeyFrameDouble value="-27.875595" interpolationType="linear" frame="105" id="0:10684"/>
+                    <KeyFrameDouble value="-11.116272" interpolationType="linear" frame="120" id="0:10688"/>
+                    <KeyFrameDouble value="-7.592679" interpolationType="linear" frame="135" id="0:10770"/>
+                    <KeyFrameDouble value="-15.587189" interpolationType="linear" frame="150" id="0:10769"/>
+                    <KeyFrameDouble value="-27.875595" interpolationType="linear" frame="165" id="0:10767"/>
+                    <KeyFrameDouble value="-11.116272" interpolationType="linear" frame="180" id="0:10768"/>
+                    <KeyFrameDouble value="-7.592679" interpolationType="linear" frame="195" id="0:10775"/>
+                    <KeyFrameDouble value="-15.587189" interpolationType="linear" frame="210" id="0:10776"/>
+                    <KeyFrameDouble value="-12.551483" interpolationType="linear" frame="225" id="0:10754"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8684" id="0:10494">
+                <KeyedProperty property="x" id="0:10495">
+                    <KeyFrameDouble value="33.411499" interpolationType="linear" frame="60" id="0:10496"/>
+                    <KeyFrameDouble value="74.799522" interpolationType="linear" frame="75" id="0:10675"/>
+                    <KeyFrameDouble value="62.136341" interpolationType="linear" frame="90" id="0:10681"/>
+                    <KeyFrameDouble value="41.832794" interpolationType="linear" frame="105" id="0:10685"/>
+                    <KeyFrameDouble value="14.722244" interpolationType="linear" frame="120" id="0:10689"/>
+                    <KeyFrameDouble value="74.799522" interpolationType="linear" frame="135" id="0:10755"/>
+                    <KeyFrameDouble value="62.136341" interpolationType="linear" frame="150" id="0:10756"/>
+                    <KeyFrameDouble value="41.832794" interpolationType="linear" frame="165" id="0:10758"/>
+                    <KeyFrameDouble value="14.722244" interpolationType="linear" frame="180" id="0:10757"/>
+                    <KeyFrameDouble value="74.799522" interpolationType="linear" frame="195" id="0:10771"/>
+                    <KeyFrameDouble value="62.136341" interpolationType="linear" frame="210" id="0:10772"/>
+                    <KeyFrameDouble value="33.411499" interpolationType="linear" frame="225" id="0:10752"/>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:10497">
+                    <KeyFrameDouble value="28.89061" interpolationType="linear" frame="60" id="0:10498"/>
+                    <KeyFrameDouble value="9.8548126" interpolationType="linear" frame="75" id="0:10676"/>
+                    <KeyFrameDouble value="21.337509" interpolationType="linear" frame="90" id="0:10682"/>
+                    <KeyFrameDouble value="34.682449" interpolationType="linear" frame="105" id="0:10686"/>
+                    <KeyFrameDouble value="20.693771" interpolationType="linear" frame="120" id="0:10690"/>
+                    <KeyFrameDouble value="9.8548126" interpolationType="linear" frame="135" id="0:10761"/>
+                    <KeyFrameDouble value="21.337509" interpolationType="linear" frame="150" id="0:10759"/>
+                    <KeyFrameDouble value="34.682449" interpolationType="linear" frame="165" id="0:10760"/>
+                    <KeyFrameDouble value="20.693771" interpolationType="linear" frame="180" id="0:10762"/>
+                    <KeyFrameDouble value="9.8548126" interpolationType="linear" frame="195" id="0:10774"/>
+                    <KeyFrameDouble value="21.337509" interpolationType="linear" frame="210" id="0:10773"/>
+                    <KeyFrameDouble value="28.89061" interpolationType="linear" frame="225" id="0:10751"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8685" id="0:10501">
+                <KeyedProperty property="invertDirection" id="0:10502">
+                    <KeyFrameBool value="true" frame="60" id="0:10503"/>
+                    <KeyFrameBool frame="223" id="0:10594"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8689" id="0:10600">
+                <KeyedProperty property="x" id="0:10601">
+                    <KeyFrameDouble value="-7.3413696" interpolationType="linear" frame="60" id="0:10602"/>
+                    <KeyFrameDouble value="-6.5007324" interpolationType="linear" frame="75" id="0:10783"/>
+                    <KeyFrameDouble value="-9.824173" interpolationType="linear" frame="90" id="0:10787"/>
+                    <KeyFrameDouble value="-15.509445" interpolationType="linear" frame="105" id="0:10798"/>
+                    <KeyFrameDouble value="-21.838867" interpolationType="linear" frame="120" id="0:10802"/>
+                    <KeyFrameDouble value="-6.5007324" interpolationType="linear" frame="135" id="0:10842"/>
+                    <KeyFrameDouble value="-9.824173" interpolationType="linear" frame="150" id="0:10841"/>
+                    <KeyFrameDouble value="-15.509445" interpolationType="linear" frame="165" id="0:10840"/>
+                    <KeyFrameDouble value="-21.838867" interpolationType="linear" frame="180" id="0:10851"/>
+                    <KeyFrameDouble value="-6.5007324" interpolationType="linear" frame="195" id="0:10856"/>
+                    <KeyFrameDouble value="-9.824173" interpolationType="linear" frame="210" id="0:10857"/>
+                    <KeyFrameDouble value="-7.3413696" interpolationType="linear" frame="225" id="0:10831"/>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:10603">
+                    <KeyFrameDouble value="-12.084412" interpolationType="linear" frame="60" id="0:10604"/>
+                    <KeyFrameDouble value="-21.84993" interpolationType="linear" frame="75" id="0:10784"/>
+                    <KeyFrameDouble value="-26.550522" interpolationType="linear" frame="90" id="0:10788"/>
+                    <KeyFrameDouble value="-18.112274" interpolationType="linear" frame="105" id="0:10799"/>
+                    <KeyFrameDouble value="-12.832367" interpolationType="linear" frame="120" id="0:10803"/>
+                    <KeyFrameDouble value="-21.84993" interpolationType="linear" frame="135" id="0:10847"/>
+                    <KeyFrameDouble value="-26.550522" interpolationType="linear" frame="150" id="0:10844"/>
+                    <KeyFrameDouble value="-18.112274" interpolationType="linear" frame="165" id="0:10845"/>
+                    <KeyFrameDouble value="-12.832367" interpolationType="linear" frame="180" id="0:10850"/>
+                    <KeyFrameDouble value="-21.84993" interpolationType="linear" frame="195" id="0:10859"/>
+                    <KeyFrameDouble value="-26.550522" interpolationType="linear" frame="210" id="0:10858"/>
+                    <KeyFrameDouble value="-12.084412" interpolationType="linear" frame="225" id="0:10830"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8688" id="0:10605">
+                <KeyedProperty property="y" id="0:10606">
+                    <KeyFrameDouble value="30.200943" interpolationType="linear" frame="60" id="0:10607"/>
+                    <KeyFrameDouble value="30.044846" interpolationType="linear" frame="75" id="0:10782"/>
+                    <KeyFrameDouble value="35.055767" interpolationType="linear" frame="90" id="0:10786"/>
+                    <KeyFrameDouble value="24.483627" interpolationType="linear" frame="105" id="0:10792"/>
+                    <KeyFrameDouble value="8.7049389" interpolationType="linear" frame="120" id="0:10801"/>
+                    <KeyFrameDouble value="30.044846" interpolationType="linear" frame="135" id="0:10835"/>
+                    <KeyFrameDouble value="35.055767" interpolationType="linear" frame="150" id="0:10833"/>
+                    <KeyFrameDouble value="24.483627" interpolationType="linear" frame="165" id="0:10834"/>
+                    <KeyFrameDouble value="8.7049389" interpolationType="linear" frame="180" id="0:10848"/>
+                    <KeyFrameDouble value="30.044846" interpolationType="linear" frame="195" id="0:10852"/>
+                    <KeyFrameDouble value="35.055767" interpolationType="linear" frame="210" id="0:10853"/>
+                    <KeyFrameDouble value="30.200943" interpolationType="linear" frame="225" id="0:10828"/>
+                </KeyedProperty>
+                <KeyedProperty property="x" id="0:10608">
+                    <KeyFrameDouble value="-28.472702" interpolationType="linear" frame="60" id="0:10609"/>
+                    <KeyFrameDouble value="-41.170593" interpolationType="linear" frame="75" id="0:10781"/>
+                    <KeyFrameDouble value="-28.137093" interpolationType="linear" frame="90" id="0:10785"/>
+                    <KeyFrameDouble value="16.209715" interpolationType="linear" frame="105" id="0:10791"/>
+                    <KeyFrameDouble value="34.863037" interpolationType="linear" frame="120" id="0:10800"/>
+                    <KeyFrameDouble value="-41.170593" interpolationType="linear" frame="135" id="0:10836"/>
+                    <KeyFrameDouble value="-28.137093" interpolationType="linear" frame="150" id="0:10838"/>
+                    <KeyFrameDouble value="16.209715" interpolationType="linear" frame="165" id="0:10839"/>
+                    <KeyFrameDouble value="34.863037" interpolationType="linear" frame="180" id="0:10849"/>
+                    <KeyFrameDouble value="-41.170593" interpolationType="linear" frame="195" id="0:10855"/>
+                    <KeyFrameDouble value="-28.137093" interpolationType="linear" frame="210" id="0:10854"/>
+                    <KeyFrameDouble value="-28.472702" interpolationType="linear" frame="225" id="0:10829"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8692" id="0:10860">
+                <KeyedProperty property="x" id="0:10861">
+                    <KeyFrameDouble value="0.28807068" interpolationType="cubic" frame="75" id="0:10862">
+                        <CubicEaseInterpolator id="0:10922"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="90" id="0:10863">
+                        <CubicEaseInterpolator id="0:10914"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.28807068" interpolationType="cubic" frame="105" id="0:10865">
+                        <CubicEaseInterpolator id="0:10920"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="120" id="0:10864">
+                        <CubicEaseInterpolator id="0:10918"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.28807068" interpolationType="cubic" frame="135" id="0:10867">
+                        <CubicEaseInterpolator id="0:10913"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="150" id="0:10866">
+                        <CubicEaseInterpolator id="0:10915"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.28807068" interpolationType="cubic" frame="165" id="0:10869">
+                        <CubicEaseInterpolator id="0:10917"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="180" id="0:10868">
+                        <CubicEaseInterpolator id="0:10921"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.28807068" interpolationType="cubic" frame="195" id="0:10871">
+                        <CubicEaseInterpolator id="0:10923"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="210" id="0:10870">
+                        <CubicEaseInterpolator id="0:10919"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.28807068" interpolationType="cubic" frame="225" id="0:10873">
+                        <CubicEaseInterpolator id="0:10912"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="240" id="0:10872">
+                        <CubicEaseInterpolator id="0:10916"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8667" id="0:10886">
+                <KeyedProperty property="y" id="0:10887">
+                    <KeyFrameDouble value="254.06122" interpolationType="cubic" frame="75" id="0:10888">
+                        <CubicEaseInterpolator id="0:10901"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="252.06122" interpolationType="cubic" frame="90" id="0:10889">
+                        <CubicEaseInterpolator id="0:10910"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="254.06122" interpolationType="cubic" frame="105" id="0:10890">
+                        <CubicEaseInterpolator id="0:10904"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="252.06122" interpolationType="cubic" frame="120" id="0:10891">
+                        <CubicEaseInterpolator id="0:10909"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="254.06122" interpolationType="cubic" frame="135" id="0:10892">
+                        <CubicEaseInterpolator id="0:10907"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="252.06122" interpolationType="cubic" frame="150" id="0:10893">
+                        <CubicEaseInterpolator id="0:10911"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="254.06122" interpolationType="cubic" frame="165" id="0:10894">
+                        <CubicEaseInterpolator id="0:10900"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="252.06122" interpolationType="cubic" frame="180" id="0:10895">
+                        <CubicEaseInterpolator id="0:10906"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="254.06122" interpolationType="cubic" frame="195" id="0:10896">
+                        <CubicEaseInterpolator id="0:10908"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="252.06122" interpolationType="cubic" frame="210" id="0:10897">
+                        <CubicEaseInterpolator id="0:10905"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="254.06122" interpolationType="cubic" frame="225" id="0:10898">
+                        <CubicEaseInterpolator id="0:10902"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="252.06122" interpolationType="cubic" frame="240" id="0:10899">
+                        <CubicEaseInterpolator id="0:10903"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:10976" id="0:11529">
+                <KeyedProperty property="opacity" id="0:11530">
+                    <KeyFrameDouble interpolationType="linear" frame="75" id="0:11531"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:10975" id="0:11532">
+                <KeyedProperty property="opacity" id="0:11533">
+                    <KeyFrameDouble interpolationType="linear" frame="75" id="0:11534"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:10949" id="0:11535">
+                <KeyedProperty property="opacity" id="0:11536">
+                    <KeyFrameDouble interpolationType="linear" frame="75" id="0:11537"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="300" speed="0.60000002" workStart="90" workEnd="170" enableWorkArea="true" name="Angry" id="0:10929">
+            <KeyedObject objectId="0:9545" id="0:11028">
+                <KeyedProperty property="opacity" id="0:11029">
+                    <KeyFrameDouble interpolationType="cubic" frame="60" id="0:11030">
+                        <CubicEaseInterpolator id="0:11177"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:9050" id="0:11031">
+                <KeyedProperty property="opacity" id="0:11032">
+                    <KeyFrameDouble interpolationType="cubic" frame="60" id="0:11033">
+                        <CubicEaseInterpolator id="0:11153"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:10976" id="0:11034">
+                <KeyedProperty property="opacity" id="0:11035">
+                    <KeyFrameDouble interpolationType="cubic" frame="60" id="0:11036">
+                        <CubicEaseInterpolator id="0:11179"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="89" id="0:11140">
+                        <CubicEaseInterpolator id="0:11175"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="90" id="0:11141">
+                        <CubicEaseInterpolator id="0:11165"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="168" id="0:11278"/>
+                    <KeyFrameDouble interpolationType="linear" frame="169" id="0:11279"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:10975" id="0:11037">
+                <KeyedProperty property="opacity" id="0:11038">
+                    <KeyFrameDouble interpolationType="cubic" frame="61" id="0:11039">
+                        <CubicEaseInterpolator id="0:11203"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="63" id="0:11189">
+                        <CubicEaseInterpolator id="0:11198"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="167" id="0:11280"/>
+                    <KeyFrameDouble interpolationType="linear" frame="168" id="0:11281"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:10949" id="0:11040">
+                <KeyedProperty property="opacity" id="0:11041">
+                    <KeyFrameDouble interpolationType="cubic" frame="60" id="0:11042">
+                        <CubicEaseInterpolator id="0:11144"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="61" id="0:11194">
+                        <CubicEaseInterpolator id="0:11202"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="63" id="0:11195">
+                        <CubicEaseInterpolator id="0:11201"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="167" id="0:11284"/>
+                    <KeyFrameDouble interpolationType="linear" frame="168" id="0:11285"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:9179" id="0:11043">
+                <KeyedProperty property="opacity" id="0:11044">
+                    <KeyFrameDouble interpolationType="cubic" frame="60" id="0:11045">
+                        <CubicEaseInterpolator id="0:11173"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8686" id="0:11046">
+                <KeyedProperty property="x" id="0:11047">
+                    <KeyFrameDouble value="5.5000916" interpolationType="cubic" frame="60" id="0:11048">
+                        <CubicEaseInterpolator id="0:11156"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="12.039398" interpolationType="linear" frame="90" id="0:11182"/>
+                    <KeyFrameDouble value="12.039398" interpolationType="linear" frame="163" id="0:11220"/>
+                    <KeyFrameDouble value="5.5000916" interpolationType="cubic" frame="170" id="0:11264">
+                        <CubicEaseInterpolator id="0:11245"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:11049">
+                    <KeyFrameDouble value="-12.551483" interpolationType="cubic" frame="60" id="0:11050">
+                        <CubicEaseInterpolator id="0:11163"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.92114115" interpolationType="linear" frame="90" id="0:11183"/>
+                    <KeyFrameDouble value="-0.92114115" interpolationType="linear" frame="163" id="0:11221"/>
+                    <KeyFrameDouble value="-12.551483" interpolationType="cubic" frame="170" id="0:11265">
+                        <CubicEaseInterpolator id="0:11247"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8684" id="0:11051">
+                <KeyedProperty property="x" id="0:11052">
+                    <KeyFrameDouble value="33.411499" interpolationType="cubic" frame="60" id="0:11053">
+                        <CubicEaseInterpolator id="0:11174"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="13.848145" interpolationType="cubic" frame="75" id="0:11072">
+                        <CubicEaseInterpolator id="0:11181"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-14.328313" interpolationType="cubic" frame="90" id="0:11075">
+                        <CubicEaseInterpolator id="0:11160"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-14.328313" interpolationType="cubic" frame="163" id="0:11222">
+                        <CubicEaseInterpolator id="0:11208"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="13.848145" interpolationType="cubic" frame="167" id="0:11241">
+                        <CubicEaseInterpolator id="0:11229"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="33.411499" interpolationType="cubic" frame="170" id="0:11263">
+                        <CubicEaseInterpolator id="0:11249"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:11054">
+                    <KeyFrameDouble value="28.89061" interpolationType="cubic" frame="60" id="0:11055">
+                        <CubicEaseInterpolator id="0:11155"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="20.82634" interpolationType="cubic" frame="75" id="0:11073">
+                        <CubicEaseInterpolator id="0:11176"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-20.082138" interpolationType="cubic" frame="90" id="0:11074">
+                        <CubicEaseInterpolator id="0:11170"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-20.082138" interpolationType="cubic" frame="163" id="0:11223">
+                        <CubicEaseInterpolator id="0:11209"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="20.82634" interpolationType="cubic" frame="167" id="0:11240">
+                        <CubicEaseInterpolator id="0:11227"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="28.89061" interpolationType="cubic" frame="170" id="0:11262">
+                        <CubicEaseInterpolator id="0:11244"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8689" id="0:11056">
+                <KeyedProperty property="x" id="0:11057">
+                    <KeyFrameDouble value="-7.3413696" interpolationType="cubic" frame="60" id="0:11058">
+                        <CubicEaseInterpolator id="0:11167"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-10.752213" interpolationType="cubic" frame="75" id="0:11083">
+                        <CubicEaseInterpolator id="0:11178"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-14.097072" interpolationType="cubic" frame="90" id="0:11094">
+                        <CubicEaseInterpolator id="0:11143"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-14.097072" interpolationType="cubic" frame="163" id="0:11216">
+                        <CubicEaseInterpolator id="0:11204"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-10.752213" interpolationType="cubic" frame="167" id="0:11239">
+                        <CubicEaseInterpolator id="0:11228"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-7.3413696" interpolationType="cubic" frame="170" id="0:11259">
+                        <CubicEaseInterpolator id="0:11248"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:11059">
+                    <KeyFrameDouble value="-12.084412" interpolationType="cubic" frame="60" id="0:11060">
+                        <CubicEaseInterpolator id="0:11148"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-8.9915161" interpolationType="cubic" frame="75" id="0:11084">
+                        <CubicEaseInterpolator id="0:11161"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="90" id="0:11095">
+                        <CubicEaseInterpolator id="0:11151"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="163" id="0:11217">
+                        <CubicEaseInterpolator id="0:11206"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-8.9915161" interpolationType="cubic" frame="167" id="0:11238">
+                        <CubicEaseInterpolator id="0:11226"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-12.084412" interpolationType="cubic" frame="170" id="0:11258">
+                        <CubicEaseInterpolator id="0:11242"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8688" id="0:11061">
+                <KeyedProperty property="x" id="0:11062">
+                    <KeyFrameDouble value="-28.472702" interpolationType="cubic" frame="60" id="0:11063">
+                        <CubicEaseInterpolator id="0:11150"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.2893281" interpolationType="cubic" frame="75" id="0:11076">
+                        <CubicEaseInterpolator id="0:11142"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="20.740463" interpolationType="cubic" frame="90" id="0:11092">
+                        <CubicEaseInterpolator id="0:11154"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="20.740463" interpolationType="cubic" frame="163" id="0:11219">
+                        <CubicEaseInterpolator id="0:11207"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.2893281" interpolationType="cubic" frame="167" id="0:11236">
+                        <CubicEaseInterpolator id="0:11224"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-28.472702" interpolationType="cubic" frame="170" id="0:11260">
+                        <CubicEaseInterpolator id="0:11243"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:11064">
+                    <KeyFrameDouble value="30.200943" interpolationType="cubic" frame="60" id="0:11065">
+                        <CubicEaseInterpolator id="0:11158"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="9.1165314" interpolationType="cubic" frame="75" id="0:11077">
+                        <CubicEaseInterpolator id="0:11152"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-26.426804" interpolationType="cubic" frame="90" id="0:11093">
+                        <CubicEaseInterpolator id="0:11146"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-26.426804" interpolationType="cubic" frame="163" id="0:11218">
+                        <CubicEaseInterpolator id="0:11205"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="9.1165314" interpolationType="cubic" frame="167" id="0:11237">
+                        <CubicEaseInterpolator id="0:11225"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="30.200943" interpolationType="cubic" frame="170" id="0:11261">
+                        <CubicEaseInterpolator id="0:11246"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8601" id="0:11116">
+                <KeyedProperty property="opacity" id="0:11117">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="89" id="0:11118">
+                        <CubicEaseInterpolator id="0:11171"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="90" id="0:11119">
+                        <CubicEaseInterpolator id="0:11162"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="linear" frame="167" id="0:11276"/>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="168" id="0:11277"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8154" id="0:11120">
+                <KeyedProperty property="opacity" id="0:11121">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="89" id="0:11122">
+                        <CubicEaseInterpolator id="0:11157"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="90" id="0:11123">
+                        <CubicEaseInterpolator id="0:11169"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="linear" frame="167" id="0:11275"/>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="168" id="0:11274"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8177" id="0:11124">
+                <KeyedProperty property="opacity" id="0:11125">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="89" id="0:11126">
+                        <CubicEaseInterpolator id="0:11145"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="90" id="0:11127">
+                        <CubicEaseInterpolator id="0:11147"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="linear" frame="167" id="0:11272"/>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="168" id="0:11273"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8420" id="0:11128">
+                <KeyedProperty property="opacity" id="0:11129">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="89" id="0:11130">
+                        <CubicEaseInterpolator id="0:11166"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="90" id="0:11131">
+                        <CubicEaseInterpolator id="0:11149"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="linear" frame="168" id="0:11270"/>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="169" id="0:11271"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8198" id="0:11132">
+                <KeyedProperty property="opacity" id="0:11133">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="89" id="0:11134">
+                        <CubicEaseInterpolator id="0:11164"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="90" id="0:11135">
+                        <CubicEaseInterpolator id="0:11168"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="linear" frame="168" id="0:11268"/>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="169" id="0:11269"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8220" id="0:11136">
+                <KeyedProperty property="opacity" id="0:11137">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="89" id="0:11138">
+                        <CubicEaseInterpolator id="0:11159"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="90" id="0:11139">
+                        <CubicEaseInterpolator id="0:11172"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="linear" frame="168" id="0:11266"/>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="169" id="0:11267"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:11184" id="0:11185">
+                <KeyedProperty property="opacity" id="0:11186">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="60" id="0:11187">
+                        <CubicEaseInterpolator id="0:11200"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="62" id="0:11188">
+                        <CubicEaseInterpolator id="0:11197"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="167" id="0:11283">
+                        <CubicEaseInterpolator id="0:11522"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="168" id="0:11282">
+                        <CubicEaseInterpolator id="0:11519"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8243" id="0:11190">
+                <KeyedProperty property="opacity" id="0:11191">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="60" id="0:11192">
+                        <CubicEaseInterpolator id="0:11196"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="62" id="0:11193">
+                        <CubicEaseInterpolator id="0:11199"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble interpolationType="cubic" frame="167" id="0:11286">
+                        <CubicEaseInterpolator id="0:11521"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="168" id="0:11287">
+                        <CubicEaseInterpolator id="0:11520"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:8576" id="0:11472">
+                <KeyedProperty property="rotation" id="0:11473">
+                    <KeyFrameDouble value="-0.031247953" interpolationType="cubic" frame="90" id="0:11474">
+                        <CubicEaseInterpolator id="0:11505"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.31050062" interpolationType="cubic" frame="100" id="0:11475">
+                        <CubicEaseInterpolator id="0:11516"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.031247953" interpolationType="cubic" frame="115" id="0:11484">
+                        <CubicEaseInterpolator id="0:11514"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.31050062" interpolationType="cubic" frame="131" id="0:11491">
+                        <CubicEaseInterpolator id="0:11510"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.031247953" interpolationType="cubic" frame="145" id="0:11490">
+                        <CubicEaseInterpolator id="0:11503"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.31050062" interpolationType="cubic" frame="158" id="0:11497">
+                        <CubicEaseInterpolator id="0:11509"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.031247953" interpolationType="cubic" frame="168" id="0:11496">
+                        <CubicEaseInterpolator id="0:11518"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="x" id="0:11477">
+                    <KeyFrameDouble value="9.7885551" interpolationType="cubic" frame="90" id="0:11478">
+                        <CubicEaseInterpolator id="0:11500"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="8.7885551" interpolationType="cubic" frame="100" id="0:11482">
+                        <CubicEaseInterpolator id="0:11507"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="9.7885551" interpolationType="cubic" frame="115" id="0:11483">
+                        <CubicEaseInterpolator id="0:11511"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="8.7885551" interpolationType="cubic" frame="131" id="0:11486">
+                        <CubicEaseInterpolator id="0:11501"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="9.7885551" interpolationType="cubic" frame="145" id="0:11487">
+                        <CubicEaseInterpolator id="0:11508"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="8.7885551" interpolationType="cubic" frame="158" id="0:11492">
+                        <CubicEaseInterpolator id="0:11498"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="9.7885551" interpolationType="cubic" frame="168" id="0:11493">
+                        <CubicEaseInterpolator id="0:11513"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y" id="0:11479">
+                    <KeyFrameDouble value="-6.728713" interpolationType="cubic" frame="90" id="0:11480">
+                        <CubicEaseInterpolator id="0:11517"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-9.728713" interpolationType="cubic" frame="100" id="0:11481">
+                        <CubicEaseInterpolator id="0:11512"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-6.728713" interpolationType="cubic" frame="115" id="0:11485">
+                        <CubicEaseInterpolator id="0:11515"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-9.728713" interpolationType="cubic" frame="131" id="0:11488">
+                        <CubicEaseInterpolator id="0:11504"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-6.728713" interpolationType="cubic" frame="145" id="0:11489">
+                        <CubicEaseInterpolator id="0:11506"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-9.728713" interpolationType="cubic" frame="158" id="0:11494">
+                        <CubicEaseInterpolator id="0:11502"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-6.728713" interpolationType="cubic" frame="168" id="0:11495">
+                        <CubicEaseInterpolator id="0:11499"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <CubicEaseInterpolator id="0:6960"/>
+    <CubicEaseInterpolator id="0:6962"/>
+    <CubicEaseInterpolator id="0:6963"/>
+    <CubicEaseInterpolator id="0:6964"/>
+    <CubicEaseInterpolator id="0:6966"/>
+    <CubicEaseInterpolator id="0:6967"/>
+    <CubicEaseInterpolator id="0:6970"/>
+    <CubicEaseInterpolator id="0:6972"/>
+    <CubicEaseInterpolator id="0:6976"/>
+    <CubicEaseInterpolator id="0:6977"/>
+    <CubicEaseInterpolator id="0:6979"/>
+    <CubicEaseInterpolator id="0:6981"/>
+    <CubicEaseInterpolator id="0:7539"/>
+    <CubicEaseInterpolator id="0:7540"/>
+    <CubicEaseInterpolator id="0:9416"/>
+    <CubicEaseInterpolator id="0:9417"/>
+    <CubicEaseInterpolator id="0:9422"/>
+    <CubicEaseInterpolator id="0:9423"/>
+    <CubicEaseInterpolator id="0:9424"/>
+    <CubicEaseInterpolator id="0:9425"/>
+    <CubicEaseInterpolator id="0:9432"/>
+    <CubicEaseInterpolator id="0:9433"/>
+    <CubicEaseInterpolator id="0:9438"/>
+    <CubicEaseInterpolator id="0:9439"/>
+    <CubicEaseInterpolator id="0:9447"/>
+    <CubicEaseInterpolator id="0:9448"/>
+    <CubicEaseInterpolator id="0:9449"/>
+    <CubicEaseInterpolator id="0:9450"/>
+    <CubicEaseInterpolator id="0:9451"/>
+    <CubicEaseInterpolator id="0:9463"/>
+    <CubicEaseInterpolator id="0:9464"/>
+    <CubicEaseInterpolator id="0:9465"/>
+    <CubicEaseInterpolator id="0:9466"/>
+    <CubicEaseInterpolator id="0:9467"/>
+    <CubicEaseInterpolator id="0:9468"/>
+    <CubicEaseInterpolator id="0:9498"/>
+    <CubicEaseInterpolator id="0:9499"/>
+    <CubicEaseInterpolator id="0:9514"/>
+    <CubicEaseInterpolator id="0:9515"/>
+    <CubicEaseInterpolator id="0:9973"/>
+    <CubicEaseInterpolator id="0:9974"/>
+    <CubicEaseInterpolator id="0:9975"/>
+    <CubicEaseInterpolator id="0:9976"/>
+    <CubicEaseInterpolator id="0:9977"/>
+    <CubicEaseInterpolator id="0:9978"/>
+    <CubicEaseInterpolator id="0:9979"/>
+    <CubicEaseInterpolator id="0:9980"/>
+    <CubicEaseInterpolator id="0:9981"/>
+    <CubicEaseInterpolator id="0:9982"/>
+    <CubicEaseInterpolator id="0:10005"/>
+    <CubicEaseInterpolator id="0:10006"/>
+    <CubicEaseInterpolator id="0:10007"/>
+    <CubicEaseInterpolator id="0:10008"/>
+    <CubicEaseInterpolator id="0:10009"/>
+    <CubicEaseInterpolator id="0:10010"/>
+    <CubicEaseInterpolator id="0:10011"/>
+    <CubicEaseInterpolator id="0:10012"/>
+    <CubicEaseInterpolator id="0:10013"/>
+    <CubicEaseInterpolator id="0:10014"/>
+    <CubicEaseInterpolator id="0:10015"/>
+    <CubicEaseInterpolator id="0:10016"/>
+    <CubicEaseInterpolator id="0:10039"/>
+    <CubicEaseInterpolator id="0:10040"/>
+    <CubicEaseInterpolator id="0:10041"/>
+    <CubicEaseInterpolator id="0:10042"/>
+    <CubicEaseInterpolator id="0:10043"/>
+    <CubicEaseInterpolator id="0:10044"/>
+    <CubicEaseInterpolator id="0:10045"/>
+    <CubicEaseInterpolator id="0:10046"/>
+    <CubicEaseInterpolator id="0:10047"/>
+    <CubicEaseInterpolator id="0:10048"/>
+    <CubicEaseInterpolator id="0:10208"/>
+    <CubicEaseInterpolator id="0:10211"/>
+    <CubicEaseInterpolator id="0:11210"/>
+    <CubicEaseInterpolator id="0:11211"/>
+    <CubicEaseInterpolator id="0:11212"/>
+    <CubicEaseInterpolator id="0:11213"/>
+    <CubicEaseInterpolator id="0:11214"/>
+    <CubicEaseInterpolator id="0:11215"/>
+    <CubicEaseInterpolator id="0:11230"/>
+    <CubicEaseInterpolator id="0:11231"/>
+    <CubicEaseInterpolator id="0:11232"/>
+    <CubicEaseInterpolator id="0:11233"/>
+    <CubicEaseInterpolator id="0:11234"/>
+    <CubicEaseInterpolator id="0:11235"/>
+    <CubicEaseInterpolator id="0:11250"/>
+    <CubicEaseInterpolator id="0:11251"/>
+    <CubicEaseInterpolator id="0:11252"/>
+    <CubicEaseInterpolator id="0:11253"/>
+    <CubicEaseInterpolator id="0:11254"/>
+    <CubicEaseInterpolator id="0:11255"/>
+    <CubicEaseInterpolator id="0:11256"/>
+    <CubicEaseInterpolator id="0:11257"/>
+    <SVGAsset file="2234581.svg" height="500" width="750" assetId="1077963" name="2234581" id="0:13"/>
+    <StateMachineFireEvent occursValue="atEnd" id="0:9413"/>
+</Rive>

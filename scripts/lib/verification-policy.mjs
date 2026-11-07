@@ -8,6 +8,30 @@ const unitFiles = (text) => names(text).map((name) => `tests/${name}`);
 /** Explicit non-import inputs. Exact test identities make new opaque consumers fail closed. */
 export const INDIRECT_INPUT_GROUPS = [
   {
+    tests: unitFiles("hitu-production-tooling.test.ts hitu-preview-lifecycle.test.ts"),
+    inputs: ["scripts/hitu/character-tools.mjs", "scripts/hitu/render-character-previews.mjs", "scripts/hitu/render-character-poster.mjs", "scripts/hitu/author-haider-transitions.mjs", "scripts/test-hitu-characters.mjs", "playwright.hitu.config.ts", "scripts/lib/docs-preview.mjs", "scripts/lib/docs-package-consumer.mjs", "scripts/lib/locked-package-scripts.mjs", "package.json"],
+  },
+  {
+    tests: unitFiles("root-bundle-audit.test.ts"),
+    inputs: ["scripts/audit-root-bundles.mjs", "scripts/lib/root-bundle-fixtures.mjs", "vite.lib.config.ts", "package.json"],
+  },
+  {
+    tests: unitFiles("hitu-character-runtime.test.ts hitu-cc-assets.test.ts"),
+    inputs: ["src/vendor/hitu/characters/expressive-character.riv", "src/vendor/hitu/characters/lottie-study/**", "src/vendor/hitu/characters/haider-walk/**", "src/vendor/hitu/characters/poster.png", "CREDITS.md", "CREDITS.en.md", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.en.md"],
+  },
+  {
+    tests: unitFiles("hitu-character-authoring.test.ts"),
+    inputs: ["scripts/build-hitu-characters.mjs", "scripts/hitu/**", "src/vendor/hitu/characters/**"],
+  },
+  {
+    tests: unitFiles("hitu-character-study.test.ts"),
+    inputs: ["scripts/hitu/author-cc-character-study.mjs", "src/vendor/hitu/characters/expressive-study/**", "images/hitu-characters/study-*"],
+  },
+  {
+    tests: unitFiles("hitu-character-lottie.test.ts"),
+    inputs: ["scripts/hitu/bake-cc-character-lottie.mjs", "src/vendor/hitu/characters/lottie-study/**", "src/vendor/hitu/characters/expressive-study/exports/preview-watermarked.riv", "src/vendor/hitu/characters/expressive-study/exports/hello-shoulder-study.riv"],
+  },
+  {
     tests: unitFiles("motion-browser-tooling.test.ts playwright-discovery.test.ts"),
     inputs: ["playwright.motion.config.ts", "playwright.config.ts", "tsconfig.motion-tests.json", "scripts/test-motion-browsers.mjs", "scripts/lib/motion-browsers.mjs", "scripts/lib/locked-package-scripts.mjs", "scripts/lib/package-command.mjs", ".github/workflows/motion-browsers.yml", "tests/e2e/fade-motion.spec.ts", "tests/e2e/carousel-variants.spec.ts", "tests/e2e/motion-chromium.spec.ts", "tests/e2e/helpers/motion.ts", "docs/site/build/motion-regression*", "docs/vite.config.ts", "package.json"],
   },
@@ -375,6 +399,11 @@ export const BROWSER_INPUT_GROUPS = [
   },
   { specs: names("log-view-follow"), owners: names("log-view") },
   { specs: names("sheet-motion"), owners: names("sheet") },
+  {
+    specs: names("hitu-character hitu-character-review"),
+    owners: names("hitu-player"),
+    inputs: ["src/components/ui/hitu-character*", "src/vendor/hitu/characters/**", "scripts/hitu/**", "scripts/build-hitu-characters.mjs", "scripts/test-hitu-characters.mjs", "playwright.hitu.config.ts", "docs/site/src/examples/hitu-player/characters.example.tsx"],
+  },
   {
     specs: names("motion-hitu"),
     owners: names("motion hitu-player empty-state"),

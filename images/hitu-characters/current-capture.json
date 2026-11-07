@@ -1,0 +1,77 @@
+{
+  "renderer": "lottie-web 5.13.0 light canvas, external 512px context",
+  "tools": {
+    "lottie": "5.13.0",
+    "chromium": "151.0.7922.34",
+    "ffmpeg": "ffmpeg version 2026-04-19-git-de18feb0f0-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "timing": "Output endpoints round up to the next 60fps frame",
+  "actions": [
+    {
+      "action": "wave",
+      "source": "lottie-study/wave-vector.json",
+      "sourceSha256": "5e2802efe12c0974911cb68072a3566e0707d6a4a35dde330a025f9623b0e5d6",
+      "fps": 60,
+      "completeAt": 91,
+      "videos": [
+        {
+          "file": "current-wave-normal.mp4",
+          "frames": 92,
+          "outputFps": 60,
+          "sourceFrameStep": 1
+        },
+        {
+          "file": "current-wave-quarter.mp4",
+          "frames": 365,
+          "outputFps": 60,
+          "sourceFrameStep": 0.25
+        }
+      ],
+      "keyFrames": [
+        0,
+        8,
+        14,
+        20,
+        26,
+        44,
+        62,
+        74,
+        82,
+        91
+      ]
+    },
+    {
+      "action": "walk",
+      "source": "haider-walk/walk-sequence.json",
+      "sourceSha256": "14cb3a193364a191fba028c345f83cc457c8a50a3fb5766e8403a4447accae3d",
+      "fps": 25,
+      "completeAt": 38,
+      "videos": [
+        {
+          "file": "current-walk-normal.mp4",
+          "frames": 93,
+          "outputFps": 60,
+          "sourceFrameStep": 0.4166666666666667
+        },
+        {
+          "file": "current-walk-quarter.mp4",
+          "frames": 366,
+          "outputFps": 60,
+          "sourceFrameStep": 0.10416666666666667
+        }
+      ],
+      "keyFrames": [
+        0,
+        2,
+        4,
+        10,
+        18,
+        26,
+        30,
+        34,
+        36,
+        38
+      ]
+    }
+  ]
+}

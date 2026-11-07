@@ -70,7 +70,7 @@ describe("component i18n source guard", () => {
           const literal = translatableAttributes.has(attributeName)
             ? jsxStringLiteral(node.initializer)
             : undefined;
-          if (literal) {
+          if (literal && !(attributeName === "alt" && literal.text === "")) {
             violations.push(
               `${path.relative(root, file)}: raw ${attributeName} ${JSON.stringify(literal.text)}`,
             );

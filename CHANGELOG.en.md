@@ -22,18 +22,26 @@ All notable changes to this project are documented in this file. The format foll
 - **Real Next App Router acceptance**: a tarball fixture installs the published package, runs `next build`, and asserts server HTML, no hydration warnings, client interaction, and a route-level error boundary.
 
 - **Explicit font-metric installation via `installFontMetrics()`**: font probing no longer self-registers as a module-load side effect; the package entry installs it explicitly (root consumers still initialize automatically). The new export covers source-alias and subpath scenarios.
+- **Original CC motion review**: Hitu Player docs add eight candidate screening results and animatedom’s original wave, walk, slow review and ten-cycle captures; candidates are not production replacements.
 
 - **CSS Glass material**: rebuilds Glass with translucent fill, backdrop blur and saturation, static directional sheen, fine inset edges and soft shadows, retaining Unitary palettes, dimensions and radii. Existing interactive controls gain restrained pointer glints and hover transitions on entry and exit, without moving buttons or navigation. Ordinary cards opt in through material classes and use static sheen only.
 
 ### Changed
 
 - **Responsive visibility contract**: `SiteNavigation`, `Browser`, and `Footer` now switch between desktop and mobile layouts through non-layered `data-uni-responsive` rules instead of `hidden` + `md:*` class pairs, so consumer Tailwind runs cannot override library responsive variants by regenerating base utilities.
+- `HituCharacter` walking uses **Haider Irshad’s original side-view two-step cycle** under Lottie Simple License, preserving the complete gait with 0.16-second opacity fades. Single playback takes 1.52 seconds and the core cycle takes 1.2 seconds. Completion fades out without authored standing or physical startup/stopping poses. The beige-shirt wave uses continuous shoulder/elbow/wrist curves to correct sudden backward folding and wrist twisting.
 
 - **Glass presets and breaking token migration**: Clear uses 28%/36% light/dark fill with 8px blur; Regular uses 56%/76% with 10px; Dense uses 80%/86% with 20px; navigation blur is 24px. Regular fill is tuned for contrast with neutral palettes and uncontrolled backgrounds. Removes the SVG refraction engine and ten tokens under `--material-texture-glass-`: `ior`, `roughness`, `thickness`, `absorption`, `light-azimuth`, `light-intensity`, `ambient-intensity`, `ambient-color`, `refraction` and `edge-width`. Remove their overrides and continue using `blur`, `overlay-blur` and `opacity`. Retains the four materials, v2 preferences, component props, local overrides/reset, Portal and accessibility contracts.
 
 - **Four materials and migration**: Solid remains the default. Former Hybrid becomes Acrylic and former Glass becomes Aero, preserving both appearances. `texture="glass"` now selects the new Glass; use `texture="aero"` to retain the previous Glass appearance. Preferences use `unitary-texture-preference-v2`, prioritizing valid new values and migrating legacy `hybrid` / `glass` to `acrylic` / `aero`. Tokens, bilingual docs, the website and templates are updated together.
 
 ### Fixed
+
+- **HituCharacter static and proportional fallback** uses a poster from each action’s Lottie reference frame, the wave’s `rest` frame or Haider’s original walking opening frame. Static and animated artwork both use centered proportional fit in rectangular frames. Playback ranges read asset frame rate, action markers or the complete original cycle.
+
+- **HiTu character artwork semantics**: replaces whole-character translation, vertical bouncing and replay controls with a static artwork gallery for the four complete poses, retaining the public static assets, ground alignment and seated support.
+
+- **Early custom HiTu greeting and walking records** cover upward-arched closed-eye smiles, resting-hand placement and palm perspective, plus hand scale, sole references and shoulder/elbow curves. Those studies used a 1.4-second greeting and a 0.2-second start, one-second double step and 0.2-second stop, with actual browser previews recorded at 60fps. This custom work was rejected. The current character example uses Raihan’s greeting and Haider’s original walk. The [historical refinement record](./docs/audits/hitu-motion-refinement-2026-10-25.md) preserves local changes, references and actual validation limits.
 
 - **Glass structural-line cascade**: fixes ordinary utilities overriding inner borders and separators, restoring scoped material line opacity and nested palettes. Authored colors, ordinary document lines and Solid fallbacks for reduced transparency/forced colors remain intact; glass fill, blur and highlight parameters are unchanged.
 

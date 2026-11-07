@@ -407,8 +407,9 @@ SOFTWARE.
 ## HiTu runtime and selected assets
 
 - Source and pinned commit: <https://github.com/ant-design/HiTu/tree/92119663fb5e551ccab5d0b46532c0a3317e0cc8>
-- Dependency form: vendored and adapted Hitu layer interpolation and frame engine, plus the Box and File SVG assets.
-- Local changes: React 19 types, SSR, playback lifecycle, visibility and reduced-motion policy, and token colors; excludes SVG-string parsing and unfinished chip features. This project maintains the adaptation; upstream remains a prototype.
+- Dependency form: vendored and adapted Hitu layer interpolation and frame engine, plus the Box/File assets and four character SVG assets: `HituGreeting`, `HituWorking`, `HituWalking` and `HituCelebrating`. Each character has intrinsic dimensions of 512 × 1024; original paths and pinned provenance are recorded in [`src/vendor/hitu/SOURCE.md`](src/vendor/hitu/SOURCE.md).
+- Local changes include React 19 types, SSR, playback lifecycle, visibility and reduced-motion policy, token colors, and React `useId` isolation for character mask references. The four assets above retain their original geometry and internal paint order, displayed as complete static poses in the character artwork gallery. The separate `HituCharacter` uses Raihan_DesignPX's CC BY 4.0 wave and Haider Irshad's Simple License walk below. This project maintains the HiTu adaptation and upstream remains a prototype.
+- The preference for expressive people and actions in OPPO Borderless Illustration informed the asset selection. These characters come from MIT-licensed HiTu at the pinned commit; no OPPO assets are used or claimed as OPPO artwork.
 - Full license and provenance: `src/vendor/hitu/LICENSE` and `src/vendor/hitu/SOURCE.md`. The complete license below ships in the published package.
 
 ```
@@ -428,3 +429,101 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 The current CSS Glass visual reference is [whu.sb](https://www.whu.sb/) / [ClosedWHU/Luotopia](https://github.com/ClosedWHU/Luotopia/tree/b734870ae8ebdfd0e4649eaad7484858b6b3485b), inspected at `b734870ae8ebdfd0e4649eaad7484858b6b3485b`. This project studies only its rendering mechanisms for backdrop blur, translucent fill, directional sheen, fine edges and restrained interaction, independently implemented with this project's palettes, dimensions and radii. No source code or assets are copied or distributed, and no third-party runtime dependency is added.
 
 Historical references: [shuding/liquid-glass](https://github.com/shuding/liquid-glass) (MIT), [rdev/liquid-glass-react](https://github.com/rdev/liquid-glass-react) (MIT), [Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Apache-2.0), and [heyarny/oc_liquid_glass](https://github.com/heyarny/oc_liquid_glass) (MIT). These projects informed design research for the retired Glass lens approach. The former SVG refraction and displacement implementation has been removed; current CSS Glass no longer uses that approach. No source snippets, runtime packages or demonstration assets from these projects are bundled.
+
+## Character animation runtimes and references
+
+`@rive-app/canvas-lite` 2.45.0 remains an offline authoring development dependency, with its MIT notice retained below. Production uses local Lottie resources. The wave uses Raihan_DesignPX's CC BY 4.0 and the walk uses Haider Irshad's Lottie Simple License. [Rive source](https://github.com/rive-app/rive-wasm)
+
+### Distributed character artwork: Raihan_DesignPX
+
+- Work: [*Expressive Character Animation Showcase: Hello, Walk Cycle, Angry & More!*](https://rive.app/marketplace/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/)
+- Author: **Raihan_DesignPX**.
+- License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/); [full legal terms](https://creativecommons.org/licenses/by/4.0/legalcode). This artwork and its extracted static frames are not relicensed under the repository's MIT license.
+- Original download: <https://public.rive.app/community/runtime-files/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more.riv>.
+- The current wave file is `lottie-study/wave-vector.json`, served locally for `HituCharacter action="wave"`. The earlier `walk-vector.json` in that directory remains historical walking research. The original `expressive-character.riv` remains in the source archive at 20,532 bytes with SHA-256 `e906c409a828030b2b3ff0e64e3c4ef5291ea61fff42ffc21d6510a200527f29`.
+- Local work by Unitary UI contributors, 2026, preserves Raihan_DesignPX's proportions, curved artwork and palette for the current wave, adapting waving and body response and sampling native contours, clipping, opacity and paint order into Lottie. Leg overlap, foot contact and continuous-gait startup/stopping belong to the retained historical walking adaptation, with its archived RML / REV bone sources. React adds playback, pause, replay, loop, slow review, visibility, reduced motion and static fallback. Official watermarked Rive exports remain unchanged.
+- See [`src/vendor/hitu/characters/SOURCE.md`](src/vendor/hitu/characters/SOURCE.md) and [`CREDITS.en.md`](CREDITS.en.md) for provenance.
+
+### Current walking artwork — Haider Irshad
+
+**Character Walk Using Rubber hose**, by **Haider Irshad**, supplies `HituCharacter action="walk"`. Original `haider-walk/walk-native.json` is 114,965 bytes with SHA-256 `b09c8799dbba60e96555606ea2ccc5745060bad0ef5de0222f8aac4ddd240116`, at 613×1080, 25fps and 30 frames, lasting 1.2 seconds per cycle. [Original work](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [Original download](https://assets-v2.lottiefiles.com/a/edb52f00-117c-11ee-b016-5b3af7f51067/azgOPnBgTQ.json)
+
+The original, opacity-only `walk-sequence.json` and frame-4 `haider-walk/poster.png` remain under **Lottie Simple License (FL 9.13.21)**. The license permits commercial use, modification and distribution, requires the same terms for the files and their derivatives, and restricts collecting or compiling files to replicate or develop a similar or competing service. This animation's license applies separately from the wave's CC BY 4.0 and the repository's MIT license. Full terms follow and also remain in the source `haider-walk/LICENSE.txt`. [Official license](https://lottiefiles.com/page/license)
+
+Local work by Unitary UI contributors, 2026, includes centered proportional fitting, playback controls, static fallback and 0.16-second opacity fades. Original JSON and the embedded complete original layers remain unchanged. Looping keeps the gait continuous; completion fades out without authored standing or physical startup/stopping. Editable delivery is original and derived vector JSON; the original AE project remains unavailable. [Source record](src/vendor/hitu/characters/haider-walk/SOURCE.md)
+
+```text
+Lottie Simple License (FL 9.13.21)
+
+Copyright © 2021 Design Barn Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the public animation files available for download at the LottieFiles site (“Files”) to download, reproduce, modify, publish, distribute, publicly display, and publicly digitally perform such Files, including for commercial purposes, provided that any display, publication, performance, or distribution of Files must contain (and be subject to) the same terms and conditions of this license. Modifications to Files are deemed derivative works and must also be expressly distributed under the same terms and conditions of this license. You may not purport to impose any additional or different terms or conditions on, or apply any technical measures that restrict exercise of, the rights granted under this license. This license does not include the right to collect or compile Files from LottieFiles to replicate or develop a similar or competing service.
+
+Use of Files without attributing the creator(s) of the Files is permitted under this license, though attribution is strongly encouraged. If attributions are included, such attributions should be visible to the end user.
+
+FILES ARE PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. EXCEPT TO THE EXTENT REQUIRED BY APPLICABLE LAW, IN NO EVENT WILL THE CREATOR(S) OF FILES OR DESIGN BARN, INC. BE LIABLE ON ANY LEGAL THEORY FOR ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY DAMAGES ARISING OUT OF THIS LICENSE OR THE USE OF SUCH FILES.
+```
+
+### Earlier authoring research
+
+The earlier custom HiTu animation study referenced [Walk Demo — JcToon](https://rive.app/community/files/1708-3378-walk-demo/), [Mixing Animations — JcToon](https://rive.app/community/files/3470-7902-mixing-animations/), and [Character Rig — Bobbeh](https://rive.app/community/files/3061-6472-character-rig/), all under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribution remains for this historical research. Current production actions are Raihan_DesignPX's wave and Haider Irshad's walk above. Earlier Remix analysis and custom previews remain recorded in `docs/audits/hitu-rive-handoff-2026-10-24.md`, `docs/audits/hitu-human-motion-2026-10-24.md` and `docs/audits/hitu-motion-refinement-2026-10-25.md`. Historical studies and current-resource validation are recorded separately.
+
+```text
+MIT License
+
+Copyright (c) 2020-2021 Rive
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+
+## lottie-web 5.13.0
+
+Lazy production playback dependency of `HituCharacter`, under MIT. The character wave uses CC BY 4.0 and the walk uses Lottie Simple License. [lottie-web source](https://github.com/airbnb/lottie-web)
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2015 Bodymovin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+
+## Walk Cycle — animatedom (archived docs candidate previews only)
+
+Original source: https://rive.app/marketplace/9779-18650-walk-cycle/ . Creator: animatedom. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [legal terms](https://creativecommons.org/licenses/by/4.0/legalcode).
+
+The archived candidate audit links offline captures, slow review and key poses of the original motion, without changing motion, proportions or palette or implying endorsement. The candidate includes original image parts and has not passed production conversion or visual acceptance. The npm package contains neither these previews nor the candidate source.

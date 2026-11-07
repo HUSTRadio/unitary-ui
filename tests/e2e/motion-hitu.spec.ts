@@ -107,13 +107,13 @@ test("the introduction stays usable while its viewport illustration loads, then 
   await player.scrollIntoViewIfNeeded();
   await expect(player).toHaveAttribute("data-playing", "true");
   await expectAdvancing(player);
-  await expect(player).toHaveAttribute("data-frame", "119");
+  await expect(player).toHaveAttribute("data-frame", "71");
   await expectStopped(player);
   await player.evaluate(element => { element.style.transform = "translateX(-200vw)"; });
   await expectStopped(player);
   await player.evaluate(element => { element.style.removeProperty("transform"); });
   await expectStopped(player);
-  await expect(player).toHaveAttribute("data-frame", "119");
+  await expect(player).toHaveAttribute("data-frame", "71");
   await page.screenshot({ path: ".scratch/motion-hitu/introduction.png" });
 });
 
@@ -191,13 +191,87 @@ async function expectStopped(player: Locator) {
 
 for (const theme of ["light", "dark"] as const) {
   for (const width of [390, 1440]) {
+    test(`Hitu character artwork stays static with independent masks (${theme}, ${width}px)`, async ({ page }) => {
+      const { errors } = await openDemo(page, theme, width);
+      const gallery = page.locator("[data-hitu-people-demo]");
+      const cards = gallery.locator("[data-hitu-person]");
+      await expect(cards).toHaveCount(4);
+      await expect(gallery.getByRole("button")).toHaveCount(0);
+      await expect(gallery.getByRole("status")).toHaveCount(0);
+      const ids = await gallery.locator("[id]").evaluateAll(nodes => nodes.map(node => node.id));
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const card of await cards.all()) {
+        const player = card.locator('[data-slot="hitu-player"]');
+        await player.scrollIntoViewIfNeeded();
+        await expect(player).toHaveAttribute("role", "img");
+        await expect(player).toHaveAttribute("data-frame", "0");
+        await expectStopped(player);
+        expect(await player.locator('[data-hitu-layer]').last().locator('svg').evaluate(node => {
+          const box = (node as SVGGraphicsElement).getBBox();
+          return box.width > 0 && box.height > 0;
+        })).toBe(true);
+        const groundGap = await player.evaluate(node => {
+          const layers = node.querySelectorAll('[data-hitu-layer]');
+          const person = layers[layers.length - 1].querySelector('svg')!;
+          const bounds = person.getBBox();
+          const feet = new DOMPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height).matrixTransform(person.getScreenCTM()!);
+          const ground = node.querySelector('ellipse')!;
+          const floor = new DOMPoint(ground.cx.baseVal.value, ground.cy.baseVal.value).matrixTransform(ground.getScreenCTM()!);
+          return Math.abs(feet.y - floor.y);
+        });
+        expect(groundGap).toBeLessThan(1);
+      }
+      const transforms = await gallery.locator("[data-hitu-layer]").evaluateAll(nodes => nodes.map(node => node.getAttribute("transform")));
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      for (const card of await cards.all()) {
+        const player = card.locator('[data-slot="hitu-player"]');
+        await expect(player).toHaveAttribute("data-frame", "0");
+        await expectStopped(player);
+      }
+      expect(await gallery.locator("[data-hitu-layer]").evaluateAll(nodes => nodes.map(node => node.getAttribute("transform")))).toEqual(transforms);
+      await gallery.screenshot({ path: `.scratch/motion-hitu/people-${theme}-${width}.png` });
+      expect(errors).toEqual([]);
+    });
+
+    test(`Hitu inserts the file between the rear and front of the box (${theme}, ${width}px)`, async ({ page }) => {
+      const { demo, player, errors } = await openDemo(page, theme, width);
+      await page.clock.install({ time: new Date("2020-01-01T00:00:00Z") });
+      await page.clock.pauseAt(new Date("2020-01-01T00:00:01Z"));
+      await demo.locator("[data-motion-play]").click();
+      await page.clock.runFor(600);
+      await demo.locator("[data-motion-pause]").click();
+      await expect(player).toHaveAttribute("data-playing", "false");
+      expect(await frame(player)).toBeGreaterThanOrEqual(31);
+      expect(await frame(player)).toBeLessThanOrEqual(41);
+
+      // Hit-test the painted SVG, including its real transforms and clipping.
+      // At x=250 the file overlaps both surfaces: it covers the rear at y=240,
+      // but the front lip must cover it at y=280. A two-layer scene fails one.
+      const hits = await player.evaluate(element => {
+        const svg = element as SVGSVGElement;
+        const layerAt = (x: number, y: number) => {
+          const point = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM()!);
+          return document.elementFromPoint(point.x, point.y)?.closest("[data-hitu-layer]")?.getAttribute("data-hitu-layer");
+        };
+        return {
+          rear: layerAt(350, 240),
+          exposedFile: layerAt(250, 200),
+          fileOverRear: layerAt(250, 240),
+          frontOverFile: layerAt(250, 280),
+        };
+      });
+      expect(hits).toEqual({ rear: "0", exposedFile: "1", fileOverRear: "1", frontOverFile: "2" });
+      await player.screenshot({ path: `.scratch/motion-hitu/insertion-${theme}-${width}.png` });
+      expect(errors).toEqual([]);
+    });
+
     test(`Hitu controls advance, pause and replay real SVG layers (${theme}, ${width}px)`, async ({ page }) => {
       const { demo, player, errors } = await openDemo(page, theme, width);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await demo.locator("[data-motion-loop]").check();
       await demo.locator("[data-motion-replay]").click();
       await expect(player).toHaveAttribute("data-playing", "true");
-      const layer = player.locator("[data-hitu-layer]").first();
+      const layer = player.locator('[data-hitu-layer="1"]');
       const initialTransform = await layer.getAttribute("transform");
       await expectAdvancing(player);
       await expect.poll(() => layer.getAttribute("transform")).not.toBe(initialTransform);
@@ -207,9 +281,9 @@ for (const theme of ["light", "dark"] as const) {
       const pausedFrame = await frame(player);
       expect(pausedFrame).toBeGreaterThan(0);
       const y = await layer.evaluate(element => (element as SVGGraphicsElement).transform.baseVal.consolidate()!.matrix.f);
-      const progress = pausedFrame <= 60 ? pausedFrame / 60 : (pausedFrame - 60) / 59;
+      const progress = pausedFrame <= 36 ? pausedFrame / 36 : (pausedFrame - 36) / 35;
       const displacement = cubicProgress(progress, MOTION_EASINGS["--ease-in-out"]);
-      expect(y).toBeCloseTo(pausedFrame <= 60 ? 32 + 64 * displacement : 96 - 64 * displacement, 3);
+      expect(y).toBeCloseTo(pausedFrame <= 36 ? 32 + 128 * displacement : 160 - 128 * displacement, 3);
       await demo.locator("[data-motion-play]").click();
       await expectAdvancing(player);
       await demo.locator("[data-motion-pause]").click();

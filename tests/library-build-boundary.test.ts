@@ -7,9 +7,23 @@ import { build, loadConfigFromFile, mergeConfig, type UserConfig } from "vite";
 import ts from "typescript";
 import postcss from "postcss";
 import { copyTailwindReference } from "../scripts/copy-tailwind-reference.mjs";
+import { normalizeCssFontUrls } from "../scripts/lib/css-font-urls.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const fixtures: string[] = [];
+
+it.each([
+  ["url(/fonts/test.woff2)", "url(./fonts/test.woff2)"],
+  ['url("../fonts/test.woff2")', 'url("./fonts/test.woff2")'],
+  ["url('../../fonts/test.woff2')", "url('./fonts/test.woff2')"],
+  ["url(fonts/test.woff2)", "url(./fonts/test.woff2)"],
+  ["url(./fonts/test.woff2)", "url(./fonts/test.woff2)"],
+  ["url(https://example.com/fonts/test.woff2)", "url(https://example.com/fonts/test.woff2)"],
+  ["url(../images/test.svg)", "url(../images/test.svg)"],
+])("publishes a stable stylesheet-relative font URL for %s", (source, expected) => {
+  expect(normalizeCssFontUrls(source)).toBe(expected);
+  expect(normalizeCssFontUrls(expected)).toBe(expected);
+});
 
 function fixture() {
   const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), "unitary-css-boundary-")));

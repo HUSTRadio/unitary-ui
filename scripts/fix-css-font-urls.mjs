@@ -4,16 +4,16 @@
 import { readFileSync, writeFileSync, rmSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { copyTailwindReference } from "./copy-tailwind-reference.mjs";
+import { normalizeCssFontUrls } from "./lib/css-font-urls.mjs";
 
 const distDir = join(import.meta.dirname, "../dist");
 
 // 1. CSS 字体 URL 相对化
 const cssPath = join(distDir, "unitary-ui.css");
 let css = readFileSync(cssPath, "utf8");
-const before = (css.match(/url\(\/fonts\//g) || []).length;
-css = css.replaceAll("url(/fonts/", "url(./fonts/");
+css = normalizeCssFontUrls(css);
 writeFileSync(cssPath, css);
-console.log(`css font urls rewritten: ${before} absolute → relative ./fonts/`);
+console.log("CSS font URLs normalized to ./fonts/");
 
 // 2. 删除 demo / app build / sourcemap 资源
 for (const f of ["demo.mp4", "demo-poster.png", "gallery-coast.svg", "gallery-desert.svg", "gallery-forest.svg", "prefetch-preview.json", "index.html", "assets"]) {
@@ -73,12 +73,11 @@ try {
 copyTailwindReference(join(import.meta.dirname, ".."));
 console.log("canonical Tailwind reference and palette copied to dist/");
 
-// 6. RSC 边界（M0-02）：单文件 bundle 会把叶子模块的 "use client" 指令合并丢弃
-//    （rolldown 1.2.3 尚未实现 preserveModules，见 tests/fixtures/rsc-boundaries.json）。
-//    在产物层把根入口整体声明为 client 边界；子路径入口继承同一实现（M1-03）。
-// 5b. 子路径门面（M1-03）：从 src/lib/entries/*.ts 提取运行时导出名，生成
-//     re-export 门面而不是独立 bundle——保证根与子路径共享同一模块实例，
-//     且不给消费端新增 chunk 请求（多入口共享 chunk 曾使文档站延迟路由悬停）。
+// 6. Keep public entrypoints as explicit RSC client boundaries. Internal modules
+//    retain separate files for consumer dead-code elimination.
+// 5b. Generate feature facades from their canonical runtime export declarations.
+//     Every facade re-exports the same root graph, preserving component/context
+//     identity while ESM consumers remove unused internal modules.
 const SUBPATHS = ["charts", "motion", "device", "code"];
 
 function runtimeExportNames(name) {

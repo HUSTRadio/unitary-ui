@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useId, useRef, useState, type SVGProps } from "react";
 import { Button } from "@hustradio/unitary-ui";
 import { Checkbox } from "@hustradio/unitary-ui";
 import { EmptyState } from "@hustradio/unitary-ui";
@@ -7,12 +7,37 @@ import { HituBox, HituFile } from "@hustradio/unitary-ui";
 import { MotionProvider, motion, useMotionTransition } from "@hustradio/unitary-ui";
 import { useI18n } from "@hustradio/unitary-ui";
 
+// Split the existing asset at its mouth (186 + 114.348 in source coordinates).
+// The file must cover the rear wall while the front wall covers the file.
+function BoxSurface({ front = false, ...props }: SVGProps<SVGSVGElement> & { front?: boolean }) {
+  const id = useId();
+  const edge = 300.348;
+  return (
+    <svg viewBox="0 0 1024 1024" width={1024} height={1024} {...props}>
+      <defs>
+        <clipPath id={id}>
+          <rect x={0} y={front ? edge : 0} width={1024} height={front ? 1024 - edge : edge} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${id})`}><HituBox /></g>
+    </svg>
+  );
+}
+
+const BoxBack = Object.assign(BoxSurface, { width: 1024, height: 1024 });
+const BoxFront = Object.assign(
+  (props: SVGProps<SVGSVGElement>) => <BoxSurface {...props} front />,
+  { width: 1024, height: 1024 },
+);
+const boxTransform = { x: 96, y: 160, scaleX: 0.32, scaleY: 0.32, originX: 0, originY: 0 };
+
 const shapes = [
+  { source: BoxBack, ...boxTransform },
   {
     source: HituFile, x: 160, y: 32, scaleX: 0.2, scaleY: 0.2, originX: 0, originY: 0,
-    frames: [{ frame: 0, y: 32 }, { frame: 60, y: 96 }, { frame: 119, y: 32 }],
+    frames: [{ frame: 0, y: 32 }, { frame: 36, y: 160 }, { frame: 71, y: 32 }],
   },
-  { source: HituBox, x: 96, y: 160, scaleX: 0.32, scaleY: 0.32, originX: 0, originY: 0 },
+  { source: BoxFront, ...boxTransform },
 ];
 
 function Illustration({ autoPlay }: { autoPlay: boolean }) {
@@ -38,7 +63,7 @@ function Illustration({ autoPlay }: { autoPlay: boolean }) {
               ref={player}
               width={512}
               height={512}
-              frames={120}
+              frames={72}
               shapes={shapes}
               defaultPlay={autoPlay}
               loop={loop}

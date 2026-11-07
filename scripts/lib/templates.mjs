@@ -16,6 +16,18 @@ export function templateApplications(root) {
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 
+/** Accept only the ephemeral loopback servers owned by package acceptance. */
+export function parseTemplatePreviewUrls(raw, apps) {
+  if (!raw) return undefined;
+  const urls = JSON.parse(raw);
+  for (const app of apps) {
+    const url = new URL(urls[app.id]);
+    if (url.protocol !== "http:" || url.hostname !== "127.0.0.1" || !url.port || url.username || url.password || url.pathname !== "/" || url.search || url.hash)
+      throw new Error(`Invalid owned template preview: ${app.id}`);
+  }
+  return urls;
+}
+
 export async function runTemplateChecks(root, mode, run = runPackageStep) {
   if (!["typecheck", "build"].includes(mode)) throw new Error(`Unknown template check: ${mode}`);
   const apps = templateApplications(root);

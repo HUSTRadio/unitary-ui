@@ -193,8 +193,8 @@
         "en-US": "pages/en-US/api/integrations.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:a5966242b265d26bed4fcf36a33ef549a72d869fe37bd11447ae16703619b5b8",
-        "en-US": "sha256:64bbd0dfc3547ba4469364fbdc6c73d386c8e02a72c2a4b23359e9ae22425342"
+        "zh-CN": "sha256:402e97c8ffa4447df15f17c17eb97629877688fc24ed6351ae87e9ec0f87f534",
+        "en-US": "sha256:ecfc0f60127b0ec3841205c3af01f18e7043e681a75528df23899275027ecd6c"
       }
     },
     {
@@ -289,8 +289,8 @@
         "en-US": "pages/en-US/components.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:192b83aeff2457298c6161fdb9478ce11b8b5d8afc490d2ccc32c66a1c82925a",
-        "en-US": "sha256:196bbfc0609080168018848105b2a28036c0dac78c9c5dde8bd73a5b0ad54e5e"
+        "zh-CN": "sha256:933076f415dc806e0865617848d7e6e5bce2d01f1cabae75e7b0636aaff83c86",
+        "en-US": "sha256:1b06c79256ae9554bf4abe79d366ffc76bf305a175a52902b3c92b065d92f48d"
       }
     },
     {
@@ -1729,8 +1729,8 @@
         "en-US": "pages/en-US/components/hitu-player.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:acb3c3401bdbdc81b592da03ba5725f666a33bfc5e6aca5da7add86ffe54d1f0",
-        "en-US": "sha256:a369bc330f9e889d97e42161ff6e24856cc33272768668f1ed7e94835b3e56ef"
+        "zh-CN": "sha256:09f2d93e56a365489d1aa841b1333ad52943c78d62bfe6679aa25850ba86723b",
+        "en-US": "sha256:e32950557b9662bbf6cb566112099ad42103bbd9932a1097b246082fad7a89d4"
       }
     },
     {
