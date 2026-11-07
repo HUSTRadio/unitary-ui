@@ -22,18 +22,26 @@
 - **真实 Next App Router 验收**：新增 tarball fixture，安装发布包后执行 `next build`，并断言服务端 HTML、无水合告警、client 交互与路由级错误边界。
 
 - **字体度量显式安装 `installFontMetrics()`**：字体探测自注册从模块加载副作用改为入口显式安装（包根消费端仍自动初始化）；新增该导出供源码/子路径场景手动调用。
+- **CC 原作动作审阅**：Hitu Player 文档加入八项候选筛选，以及 animatedom 原作挥手、行走、慢放和十轮循环预览；候选尚未作为生产替代品。
 
 - **CSS Glass 材质**：以半透明填充、背景模糊与饱和度、静态方向高光、细内描边及柔和投影重做 Glass，保留 Unitary 配色、尺寸与圆角。既有交互控件增加克制的指针追光和双向 hover 过渡，按钮与导航不位移；普通卡片通过材质 class 显式选择，仅提供静态高光。
 
 ### Changed
 
 - **响应式可见性契约**：`SiteNavigation`、`Browser`、`Footer` 的桌面/移动切换改由非分层 `data-uni-responsive` 属性规则承载，不再使用 `hidden` + `md:*` 类名组合，避免消费端 Tailwind 重新生成基础 utility 时反压库内响应式变体。
+- `HituCharacter` 行走采用 **Haider Irshad 的原作侧身双步循环**及 Lottie Simple License，完整保留原作步态，淡入淡出各 0.16 秒，单次 1.52 秒、循环核心 1.2 秒。结束淡出，不添加站姿或身体起停动作。米色挥手使用连续肩、肘、腕曲线，修正瞬时后折和抬手扭腕。
 
 - **Glass 预设与破坏性 token 迁移**：Clear 浅/深填充为 28%/36%、模糊 8px；Regular 为 56%/76%、10px；Dense 为 80%/86%、20px，导航模糊为 24px。Regular 填充针对中性色板及不受控背景的对比度需求调整。移除 SVG 折射引擎及 `--material-texture-glass-` 下的 `ior`、`roughness`、`thickness`、`absorption`、`light-azimuth`、`light-intensity`、`ambient-intensity`、`ambient-color`、`refraction`、`edge-width` 十个 token，请删除对应覆盖；继续使用 `blur`、`overlay-blur`、`opacity`。四档材质、v2 偏好、组件 props、局部覆盖/reset、Portal 与辅助设置契约保留。
 
 - **四档材质与迁移**：默认仍为 Solid；原 Hybrid 改名为 Acrylic，原 Glass 改名为 Aero，两者保留旧外观。`texture="glass"` 现在选择新 Glass；要保留旧 Glass 外观，请改用 `texture="aero"`。偏好键改为 `unitary-texture-preference-v2`，有效新值优先，旧存储值 `hybrid` / `glass` 分别迁移为 `acrylic` / `aero`；token、双语文档、官网和模板同步更新。
 
 ### Fixed
+
+- **HituCharacter 静态与比例回退**使用动作对应的 Lottie 参考帧海报，挥手取 `rest` 帧，Haider 行走取原作第 4 帧并保留原始纵横比。矩形容器中静态与动画均居中等比显示，播放区间读取素材帧率、动作标记或完整原作周期。
+
+- **HiTu 人物原画语义**：四幅完整人物姿态改为静态“人物原画”图库，移除整个人物横移、上下弹跳和重播控制，保留公共静态资源接口、地面与坐姿支撑。
+
+- **早期 HiTu 挥手与步态制作记录**包含上拱眼线的闭眼微笑、垂手位置与手掌视角，以及手部尺度、鞋底参考和肩肘曲线调整。当时的制作规格为 1.4 秒挥手，以及 0.2 秒起步、1 秒双步循环、0.2 秒停步，预览采用真实浏览器 60fps 录制。这批自制研究已被拒绝，当前人物示例采用 Raihan 挥手与 Haider 原作行走。局部重绘、运动参考与实际验证边界见[历史细化记录](./docs/audits/hitu-motion-refinement-2026-10-25.md)。
 
 - **Glass 内部结构线级联**：修正内部边框和分隔线被普通工具类覆盖的问题，恢复材质的局部边线透明度与嵌套配色；保留作者颜色、普通文档边线及减少透明度／强制颜色的 Solid 回退，不改变玻璃填充、模糊或高光参数。
 

@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import test from "node:test";
+import { startDocsPreview } from "./lib/docs-preview.mjs";
 
 // Run from the repository after build:lib, or from an unpacked-package consumer.
 // No bundler, DOM shim, custom loader, or require.extensions hook in the child.
@@ -16,6 +17,75 @@ const subpathPairs = [["charts", "AreaChart"], ["motion", "motion"], ["device", 
 const subpathLoader = mode => mode === "module"
   ? `await import(${JSON.stringify(`${packageName}/`)} + sub)`
   : `require(${JSON.stringify(`${packageName}/`)} + sub)`;
+test("published character vectors and runtime licenses are present", () => {
+  const directory = path.dirname(requireFromConsumer.resolve(packageName));
+  for (const [file, dimensions] of [["wave-vector.json", [512, 512, 60]], ["walk-sequence.json", [613, 1080, 25]]]) {
+    const animation = JSON.parse(readFileSync(path.join(directory, file), "utf8"));
+    assert.deepEqual([animation.w, animation.h, animation.fr], dimensions);
+    const layers = animation.layers.concat(animation.assets.flatMap(asset => asset.layers ?? []));
+    assert.ok(layers.some(layer => layer.ty === 4 && layer.shapes?.length), "character vectors must be populated");
+    assert.ok(animation.assets.every(asset => !asset.p && !asset.u), "vectors must have no external assets");
+  }
+  assert.equal(existsSync(path.join(directory, "expressive-character.riv")), false);
+  assert.equal(existsSync(path.join(directory, "rive.wasm")), false);
+  for (const file of ["THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.en.md"]) {
+    const notice = readFileSync(path.join(directory, "..", file), "utf8");
+    assert.ok(notice.includes("Copyright (c) 2020-2021 Rive"));
+    assert.ok(notice.includes("Copyright (c) 2015 Bodymovin"));
+    assert.ok(notice.includes("Raihan_DesignPX") && notice.includes("CC BY 4.0"));
+    assert.ok(notice.includes("Haider Irshad") && notice.includes("Lottie Simple License"));
+  }
+});
+for (const format of ["CJS", "ESM"]) test(`a browser bundling the ${format} entry registers grammars and loads local character vectors lazily`, async () => {
+  const { build } = await import("vite");
+  const { chromium } = await import("@playwright/test");
+  const directory = mkdtempSync(path.join(consumerRoot, ".hitu-cjs-"));
+  let server, browser;
+  try {
+    const entry = format === "CJS" ? requireFromConsumer.resolve(packageName).replaceAll("\\", "/") : packageName;
+    writeFileSync(path.join(directory, "index.html"), '<div id="root"></div><script type="module" src="./main.js"></script>');
+    writeFileSync(path.join(directory, "main.js"), `import React from 'react'; import {createRoot} from 'react-dom/client';
+      import {HituCharacter,CodeBlock} from ${JSON.stringify(entry)};
+      const ref=React.createRef(); createRoot(document.getElementById('root')).render(React.createElement('div',null,
+        React.createElement(HituCharacter,{ref,action:'walk',loop:true,width:512,'aria-label':'CJS character'}),
+        React.createElement('button',{onClick:()=>ref.current.play()},'Play'),
+        React.createElement(CodeBlock,{language:'tsx'},'const View = () => <main>Hello</main>;')));`);
+    await build({ configFile: false, root: directory, base: "./", logLevel: "silent",
+      build: { outDir: "dist", commonjsOptions: { include: [/node_modules/, /\.cjs$/] } } });
+    // Preview the built files; an ephemeral local port avoids other test servers.
+    server = await startDocsPreview(path.join(directory, "dist"));
+    browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    const resources = [];
+    const forbidden = [];
+    page.on("request", request => {
+      if (/(wave-vector|walk-sequence)[^/]*\.json(?:\?|$)/.test(request.url())) resources.push(request.url());
+      if (/\.wasm|\.riv(?:\?|$)|rive\.app|lottiefiles\.com|unpkg|jsdelivr/.test(request.url())) forbidden.push(request.url());
+    });
+    await page.goto(server.url);
+    const character = page.locator('[data-slot="hitu-character"]');
+    await character.waitFor().catch(error => assert.fail(`${error.message}\nBrowser errors: ${JSON.stringify(errors)}`));
+    assert.deepEqual(errors, []);
+    assert.equal(await character.getAttribute("data-state"), "static");
+    assert.ok(await page.locator('[data-slot="code-block"] .token.keyword').count(), "Published code blocks must initialize their grammar before rendering");
+    assert.deepEqual(resources, [], "paused CJS import must not fetch animation resources");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('[data-slot="hitu-character"]')?.getAttribute("data-state") === "ready");
+    assert.equal(await character.getAttribute("data-playing"), "true");
+    const pixels = () => character.locator("canvas").evaluate(canvas => canvas.toDataURL());
+    const first = await pixels(); await page.waitForTimeout(200); assert.notEqual(await pixels(), first);
+    assert.equal(resources.length, 1);
+    assert.ok(resources.every(url => new URL(url).hostname === "127.0.0.1"));
+    assert.deepEqual(forbidden, []);
+  } finally {
+    await browser?.close();
+    await server?.close();
+    assert.equal(path.dirname(directory), path.resolve(consumerRoot));
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
 function consume(mode) {
   const load = mode === "module"
     ? `const api = await import('${packageName}');`
@@ -44,15 +114,28 @@ function consume(mode) {
       const mod = ${subpathLoader(mode)};
       assert.equal(mod[name], api[name], "subpath " + sub + " must share the root module instance");
     }
-    for (const name of ['MotionProvider', 'AnimatePresence', 'useMotionTransition', 'HituBox', 'HituFile']) {
+    for (const name of ['MotionProvider', 'AnimatePresence', 'useMotionTransition', 'HituBox', 'HituFile', 'HituGreeting', 'HituWorking', 'HituWalking', 'HituCelebrating']) {
       assert.equal(typeof api[name], 'function', name);
     }
     assert.ok(api.motion.div, 'slim motion components are available from the package root');
     assert.ok(api.HituPlayer, 'HituPlayer is available from the package root');
+    assert.ok(api.HituCharacter, 'HituCharacter is available from the package root');
+    for (const action of ['wave', 'walk']) {
+      const character = render(h(api.HituCharacter, {action, defaultPlay: true, 'aria-label': action}));
+      assert.match(character, /data-slot="hitu-character"/);
+      assert.match(character, /data-playing="false"/);
+      assert.match(character, /<img/);
+      assert.equal(render(h(api.HituCharacter, {action, defaultPlay: true, 'aria-label': action})), character);
+    }
     assert.equal(api.HituBox.width, 1024);
     assert.equal(api.HituBox.height, 1024);
     assert.equal(api.HituFile.width, 1024);
     assert.equal(api.HituFile.height, 1024);
+    for (const name of ['HituGreeting', 'HituWorking', 'HituWalking', 'HituCelebrating']) {
+      assert.equal(api[name].width, 512);
+      assert.equal(api[name].height, 1024);
+      assert.match(render(h(api[name])), /<path/);
+    }
     const ServerTransition = () => {
       const transition = api.useMotionTransition('state');
       assert.equal(transition.duration, 0, 'SSR does not invent token values');
@@ -154,7 +237,7 @@ function consume(mode) {
         h(api.Grid, {columns: {xs:1,sm:2,smd:3,md:4,lg:5}, rows:1},
           h(api.GridCell, null, 'Grid probe')))))).join('');
     assert.match(html, /mockframe/);
-    process.stdout.write(JSON.stringify({exports: Object.keys(api).sort(), html, gridHtml, hydrationHtml}));
+    process.stdout.write(JSON.stringify({exports: Object.keys(api).sort(), exportTypes: Object.fromEntries(Object.keys(api).map(name => [name, typeof api[name]])), html, gridHtml, hydrationHtml}));
   `], { cwd: consumerRoot, encoding: "utf8", timeout: 30_000 });
   const error = (result.stderr ?? "").split("\n").filter(line => line.length < 1000).join("\n");
   assert.equal(result.status, 0, `${mode}: ${result.error ?? error}`);
@@ -300,6 +383,7 @@ test("published Grid CSS preserves viewport and container tier boundaries in bot
 test("native CJS package require supports SSR with the same exports", () => {
   const cjs = consume("commonjs");
   assert.deepEqual(cjs.exports, (esm ?? consume("module")).exports);
+  assert.deepEqual(cjs.exportTypes, (esm ?? consume("module")).exportTypes);
 });
 
 test("published stylesheet contains all four device CSS bundles", () => {

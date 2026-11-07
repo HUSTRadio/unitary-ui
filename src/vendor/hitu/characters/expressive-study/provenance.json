@@ -1,0 +1,57 @@
+{
+  "status": "local-review-only",
+  "formalExport": "watermarked",
+  "author": "Raihan_DesignPX",
+  "source": "https://rive.app/community/files/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "adaptedBy": "Unitary UI contributors",
+  "date": "2026-10-27",
+  "tool": {
+    "name": "Rive CLI",
+    "version": "1.7.0"
+  },
+  "originalSourceSha256": "d380075234c669e7aa6cc19277c28e73f244fd5bec003343d15dbc2aed30feb0",
+  "originalVectorSha256": "b4471535c4a476777b52c8e4e50acdb67c646ba1103174207d66c8f0c518c571",
+  "originalRuntimeSha256": "e906c409a828030b2b3ff0e64e3c4ef5291ea61fff42ffc21d6510a200527f29",
+  "timingSeconds": {
+    "wave": 1.5,
+    "start": 0.3,
+    "doubleStep": 1,
+    "stop": 0.5
+  },
+  "runtimeScripts": 0,
+  "componentRuntimeReplaced": false,
+  "sourceSha256": "c36dbfc4f102ae35cfd3920e7a5b6e36a875f4ee1cb43237520351969097e38f",
+  "preview": {
+    "file": "exports/preview-watermarked.riv",
+    "bytes": 101583,
+    "sha256": "2f76a388ed78a72cd7225d2f1d5cec52003ac69b09248e0bb2d5d8769072de4f"
+  },
+  "editable": {
+    "file": "exports/character-motion.rev",
+    "bytes": 254351,
+    "sha256": "28a123f26984e521cfa17ce6b93d14e44b5fcbad5771211479a804ec7b374a2b"
+  },
+  "standing": {
+    "file": "exports/standing.png",
+    "sha256": "b97f42290fe3ac434d6ecce8a4afcfadfd7195604bf20ca7270957632b3879ff",
+    "width": 512,
+    "height": 512
+  },
+  "greetingCorrection": {
+    "source": "exports/hello-shoulder-study.riv",
+    "sha256": "ace7715ced6d3d37e4a4930b6f70e751921bf4c611007d5b82216cd557328157",
+    "status": "unsigned-authoring-native",
+    "motion": "Continuous shoulder/elbow/wrist tracks; IK blends only at resting endpoints",
+    "editable": "scene.rml",
+    "editorRev": {
+      "file": "exports/hello-corrected.rev",
+      "bytes": 252834,
+      "sha256": "f8a7552baeae764ec8e390cb050ecb379d894ecd30afb4d7914b2d8948ff9a0c",
+      "sourceSha256": "c36dbfc4f102ae35cfd3920e7a5b6e36a875f4ee1cb43237520351969097e38f",
+      "roundtripWaveSha256": "5e2802efe12c0974911cb68072a3566e0707d6a4a35dde330a025f9623b0e5d6",
+      "validation": "Reimported REV, compiled native scene, and baked wave vectors byte-identical to the current production wave"
+    }
+  }
+}

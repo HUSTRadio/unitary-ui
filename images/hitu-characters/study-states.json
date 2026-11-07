@@ -1,0 +1,69 @@
+[
+  {
+    "name": "Idle",
+    "frames": 1,
+    "changes": [],
+    "loopControl": true
+  },
+  {
+    "name": "Hello",
+    "frames": 106,
+    "changes": [
+      {
+        "frame": 0,
+        "state": "Hello"
+      },
+      {
+        "frame": 91,
+        "state": "Idle"
+      }
+    ],
+    "loopControl": true
+  },
+  {
+    "name": "OnceWalk",
+    "frames": 125,
+    "changes": [
+      {
+        "frame": 0,
+        "state": "Walk Start"
+      },
+      {
+        "frame": 18,
+        "state": "Walk"
+      },
+      {
+        "frame": 79,
+        "state": "Walk Stop"
+      },
+      {
+        "frame": 109,
+        "state": "Idle"
+      }
+    ],
+    "loopControl": true
+  },
+  {
+    "name": "LoopWalk",
+    "frames": 660,
+    "changes": [
+      {
+        "frame": 0,
+        "state": "Walk Start"
+      },
+      {
+        "frame": 18,
+        "state": "Walk"
+      },
+      {
+        "frame": 618,
+        "state": "Walk Stop"
+      },
+      {
+        "frame": 648,
+        "state": "Idle"
+      }
+    ],
+    "loopControl": true
+  }
+]

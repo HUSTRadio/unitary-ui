@@ -217,9 +217,9 @@
 
 ## Future / Not in current scope
 
-- [ ] **子路径按需体积（M1-03 遗留）**：当前子路径为门面重导出，不减少下载体积。多入口共享 chunk 实测在 package-mode 文档站引发延迟路由加载变慢（chunk 图无环、无错误），暂不采用；需 rolldown `preserveModules` 或自定义分块方案 + 消费端冷启动回归后再启用。
+- [x] **子路径按需体积（M1-03 遗留）**：2026-11-07 保留内部模块边界，四个门面共享根图和实例，JS gzip 实测 73,226–183,041 B。原生 ESM/CJS、Next、三个独立模板与安装包冷启动导航通过。详见人物生产收尾审计与 package-budgets 基线。
 
-- [ ] **根入口 tree-shaking 专项（M1-04 移交）**：Button-only 消费端实测 301,075 B gzip，与四个子路径（301,064–327,720 B）同量级，产物仍含 `recharts`/`AreaChart`/`Prism` 实现——根因是 103 处顶层 `Component.displayName = "..."` 等模块级副作用阻断消费端 DCE（`tests/fixtures/package-budgets.json` 的 `knownGaps: root.button.excludes-charts` 记录该状态）。候选方向：改为可 `/*#__PURE__*/` 消除的 `setDisplayName()` 辅助，或把 `displayName` 下沉到组件定义内部；需全量单测 + `test:budgets` 复测 + 视觉回归后收紧阈值。
+- [x] **根入口 tree-shaking 专项（M1-04 移交）**：2026-11-07 Button-only 实测从 301,075 B 降至 73,189 B gzip，recharts / AreaChart / HituPlayer / Prism 诊断标记均为 0。六种根消费者无未使用依赖回流，预算阈值已收紧，Next、模板和 71 项聚焦浏览器回归通过。
 
 - [ ] **预编译 utility CSS 与消费端 Tailwind 的层叠权威**（阻塞 M1-02 收窄）：同一层内消费端再生成的基础 utility 会反压库内响应式变体（display 与 max-width 均已实证）。候选方向：组件样式改 `@layer components` + 显式媒体查询；或 `tailwind-reference.css` 不携带 `@source` 并提供「预编译 CSS / 纯 theme」二选一入口。需独立设计 + package-mode 像素回归。
 

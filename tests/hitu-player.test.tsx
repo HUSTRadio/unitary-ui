@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HituPlayer, type HituPlayerProps, type HituPlayerRef, type HituShape } from "../src/components/ui/hitu-player";
 import { MotionPolicyProvider } from "../src/lib/motion-policy";
-import { HituBox, HituFile } from "../src/vendor/hitu/assets";
+import { HituBox, HituFile, HituGreeting, HituWorking, HituWalking, HituCelebrating } from "../src/vendor/hitu/assets";
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -191,6 +191,23 @@ describe("Hitu SVG layers", () => {
     expect(svg().querySelectorAll("[data-hitu-layer]")).toHaveLength(3);
     expect(svg().querySelectorAll("[id]")).toHaveLength(0);
     expect(svg().querySelector("[fill='var(--gray-700)']")).not.toBeNull();
+  });
+
+  it("isolates character masks across repeated SVG sources and preserves their intrinsic dimensions", () => {
+    const people = [HituGreeting, HituWorking, HituWalking, HituCelebrating];
+    for (const source of people) {
+      expect([source.width, source.height]).toEqual([512, 1024]);
+    }
+    mount({ shapes: [...people, ...people].map(source => ({ source })) });
+    const ids = [...svg().querySelectorAll("[id]")].map(node => node.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const reference of svg().querySelectorAll("[mask], use")) {
+      const value = reference.getAttribute("mask") ?? reference.getAttribute("href") ?? reference.getAttribute("xlink:href")!;
+      const id = value.startsWith("url(#") ? value.slice(5, -1) : value.slice(1);
+      const layer = reference.closest("[data-hitu-layer]")!;
+      expect([...layer.querySelectorAll("[id]")].some(node => node.id === id)).toBe(true);
+    }
   });
 });
 

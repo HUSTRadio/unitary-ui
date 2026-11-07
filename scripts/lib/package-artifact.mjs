@@ -89,7 +89,8 @@ export function validateInstalledPackage(directory, expectedFonts) {
     for (const match of reference.matchAll(/@import\s*["']([^"']+)["']/g)) checkRelative(owner, match[1]);
   }
   assert.ok(!/url\(["']?\/fonts\//.test(css), "CSS contains absolute font URLs");
-  for (const match of css.matchAll(/url\(["']?(\.\/fonts\/[^)'"\s]+)["']?\)/g)) {
+  for (const match of css.matchAll(/url\(["']?((?:\.{1,2}\/)*fonts\/[^)'"\s]+)["']?\)/g)) {
+    assert.ok(match[1].startsWith("./fonts/"), `CSS font URL must use ./fonts/: ${match[1]}`);
     assert.ok(existsSync(path.join(directory, "dist", match[1])), `Missing CSS font: ${match[1]}`);
   }
   assert.deepEqual(readdirSync(path.join(directory, "dist/fonts")).sort(), [...expectedFonts].sort(), "Font contents differ from canonical assets");

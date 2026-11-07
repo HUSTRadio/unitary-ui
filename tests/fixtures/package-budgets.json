@@ -1,7 +1,7 @@
 {
   "$schema": "package-budgets/v1",
   "schemaVersion": 1,
-  "recordedAt": "2026-10-30",
+  "recordedAt": "2026-11-07",
   "measuredWith": "pnpm run build:lib && node scripts/check-package-budgets.mjs --record",
   "policy": {
     "measurement": "每个消费端只从 package exports 导入单个入口，CSS 不在消费端导入；CSS/字体/ tarball 由发布产物单独测量，因此子路径实测只可能是 JS，不会把样式或字体的减量算作子路径收益。",
@@ -12,65 +12,65 @@
   "budgets": {
     "root.button.jsGzip": {
       "unit": "gzip bytes",
-      "baseline": 301075,
-      "limit": 315000,
-      "rationale": "Button-only 根消费端基线实测值，阈值留 ~4.6% 余量吸收依赖补丁与小改动。"
+      "baseline": 73189,
+      "limit": 77000,
+      "rationale": "保留模块边界后 Button-only 实测 73,189 B，阈值留约 5.2% 余量并约束未使用依赖回流。"
     },
     "subpath.charts.jsGzip": {
       "unit": "gzip bytes",
-      "baseline": 301067,
-      "limit": 315000,
-      "rationale": "charts 子路径与根入口同量级（门面重导出，见 knownGaps），阈值与根入口对齐。"
+      "baseline": 183041,
+      "limit": 192000,
+      "rationale": "charts 子路径共享根模块实例，实测 183,041 B，阈值留约 4.9% 余量。"
     },
     "subpath.motion.jsGzip": {
       "unit": "gzip bytes",
-      "baseline": 327720,
-      "limit": 340000,
-      "rationale": "motion 子路径额外带入动效运行时，基线 327,720 B，阈值留 ~3.7% 余量。"
+      "baseline": 94848,
+      "limit": 99000,
+      "rationale": "motion 子路径包含实际惰性 chunk，实测 94,848 B，阈值留约 4.4% 余量。"
     },
     "subpath.device.jsGzip": {
       "unit": "gzip bytes",
-      "baseline": 301065,
-      "limit": 315000,
-      "rationale": "device 子路径与根入口同量级，阈值与根入口对齐以暴露任何入口级膨胀。"
+      "baseline": 73226,
+      "limit": 77000,
+      "rationale": "device 子路径实测 73,226 B，阈值留约 5.2% 余量以约束无关实现回流。"
     },
     "subpath.code.jsGzip": {
       "unit": "gzip bytes",
-      "baseline": 301064,
-      "limit": 315000,
-      "rationale": "code 子路径与根入口同量级，阈值与根入口对齐以暴露任何入口级膨胀。"
+      "baseline": 120588,
+      "limit": 127000,
+      "rationale": "code 子路径保留有序语法初始化，实测 120,588 B，阈值留约 5.3% 余量。"
     },
     "css.published.gzip": {
       "unit": "gzip bytes",
-      "baseline": 273794,
+      "baseline": 273897,
       "limit": 288000,
-      "rationale": "发布样式基线 273,794 B gzip（原始 643,643 B），阈值留 ~5.2% 余量给新增组件样式。"
+      "rationale": "发布样式实测 273,897 B gzip，保留现有阈值以约束新增组件样式的总量。"
     },
     "fonts.published.total": {
       "unit": "bytes",
       "baseline": 25227500,
       "limit": 25600000,
-      "rationale": "字体是不可压缩的静态资产，基线 25,227,500 B，阈值仅留 ~1.5% 防止新增字重被忽略。"
+      "rationale": "字体静态资产实测 25,227,500 B，保留约 1.5% 余量防止新增字重被忽略。"
     },
     "tarball.published.total": {
       "unit": "bytes",
-      "baseline": 26041381,
+      "baseline": 26633684,
       "limit": 27000000,
-      "rationale": "tarball 由字体与声明文件主导，基线 26,041,381 B，阈值留 ~3.7% 余量。"
+      "rationale": "含人物资产与模块化产物的实测包为 26,633,684 B，保留现有 27 MB 阈值。"
     }
   },
   "knownGaps": [
     {
       "id": "root.button.excludes-charts",
-      "status": "deferred",
+      "status": "resolved",
       "task": "根入口 tree-shaking 专项（TODO.md Future）",
-      "detail": "Button-only 产物仍含 recharts(116)/AreaChart(4)/Prism(60) 标记，根因是 103 处顶层 Component.displayName 赋值等模块级副作用阻断消费端 DCE；脚本只把标记作为诊断输出，不据此失败。"
+      "detail": "2026-11-07 保留内部模块边界后，Button-only 的 recharts / AreaChart / HituPlayer / Prism 诊断标记均为 0；实际安装包六种消费者检查未使用依赖与人物资源，并收紧体积阈值。"
     },
     {
       "id": "subpath.download-reduction",
-      "status": "deferred",
+      "status": "resolved",
       "task": "M1-03 遗留：子路径按需体积（TODO.md Future）",
-      "detail": "四个子路径为门面重导出，实测 301,064–327,720 B gzip 与根入口 301,075 B 同量级，不减少下载体积；预算记录现状而不承诺收益，优化需 rolldown preserveModules 后重启。"
+      "detail": "2026-11-07 四个门面共享根模块图并支持消费端消除未使用模块，子路径实测 73,226–183,041 B gzip；原生 ESM/CJS 与子路径身份、三个模板及 Next App Router 消费验证通过。"
     }
   ]
 }

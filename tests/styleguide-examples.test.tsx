@@ -80,7 +80,8 @@ describe("living styleguide examples track the current component contracts", () 
     expect(player.closest('[data-slot="empty-state"]')).not.toBeNull();
     expect(player.getAttribute("data-playing")).toBe("false");
     expect(container.querySelector("[data-motion-play]")?.textContent).toBe("播放");
-    expect(container.querySelectorAll("[data-hitu-layer]")).toHaveLength(2);
+    expect(player.querySelectorAll("[data-hitu-layer]")).toHaveLength(3);
+    expect(container.querySelectorAll("[data-hitu-person]")).toHaveLength(4);
   });
 
   test("overview uses semantic action labels and current form components", () => {

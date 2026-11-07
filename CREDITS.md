@@ -101,3 +101,43 @@
 当前 CSS Glass 的视觉参考为 [whu.sb](https://www.whu.sb/) / [ClosedWHU/Luotopia](https://github.com/ClosedWHU/Luotopia/tree/b734870ae8ebdfd0e4649eaad7484858b6b3485b)，研究版本为 `b734870ae8ebdfd0e4649eaad7484858b6b3485b`。本项目仅研究其背景模糊、半透明填充、方向高光、细边及克制交互的渲染机制，并以自身配色、尺寸和圆角独立实现；未复制或分发其源码、素材，也未新增第三方运行时依赖。
 
 历史参考：[shuding/liquid-glass](https://github.com/shuding/liquid-glass)（MIT）、[rdev/liquid-glass-react](https://github.com/rdev/liquid-glass-react)（MIT）、[Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)（Apache-2.0）、[heyarny/oc_liquid_glass](https://github.com/heyarny/oc_liquid_glass)（MIT）。这些项目曾用于已弃用的 Glass 透镜方案设计研究；旧 SVG 折射与位移实现已移除，当前 CSS Glass 不再采用该方案。本项目未打包上述项目的源码片段、运行时库或演示资产。
+
+## 人物动画
+
+### 当前挥手与早期 CC 动作研究
+
+- 作品：[*Expressive Character Animation Showcase: Hello, Walk Cycle, Angry & More!*](https://rive.app/marketplace/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/)
+- 作者：**Raihan_DesignPX**。
+- 许可：[Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)，独立于本仓库的 MIT 许可；[完整许可条款](https://creativecommons.org/licenses/by/4.0/legalcode)。
+- 使用范围：`HituCharacter action="wave"` 以本地 `lottie-study/wave-vector.json` 播放已认可的米色人物挥手。上游原始 `expressive-character.riv` 仍以原始 20,532 字节保留在源目录。旧改编行走保留为历史研究，当前行走来源见下节。
+- 本地改编：Unitary UI contributors，2026。保留人物比例、曲线原画与配色，改编挥手和身体响应，通过真实矢量绘制操作烘焙为轮廓关键帧，保留裁剪、透明度和绘制顺序，并增加播放控制及静态回退。肩胯、前后腿遮挡、足部接触和连续步态起停改编属于保留的旧行走研究。
+- 配色作用域：`HituCharacter` 保留各动作作者的原配色。此选择仅作用于该动画内容，UI 基础色盘继续使用现有 token。
+- HiTu 静态原画仍独立来自 [ant-design/HiTu](https://github.com/ant-design/HiTu/tree/92119663fb5e551ccab5d0b46532c0a3317e0cc8)，采用 MIT 许可。人物动画的来源记录见 [SOURCE.md](src/vendor/hitu/characters/SOURCE.md)；第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+### 当前行走 — Haider Irshad
+
+- 作品为 **Character Walk Using Rubber hose**，作者为 **Haider Irshad**。[原作页面](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS)
+- 使用 **Lottie Simple License（FL 9.13.21）**。资源及衍生资源保持该条款，许可允许商用、修改和分发，并限制收集或汇编素材以复制或开发同类竞争服务。完整条款见随包 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与制作源 [LICENSE.txt](src/vendor/hitu/characters/haider-walk/LICENSE.txt)。[官方许可](https://lottiefiles.com/page/license)
+- `HituCharacter action="walk"` 加载 `haider-walk/walk-sequence.json`，以完整原作预合成保持人物、路径、动作、配色和绘制顺序。原始 `walk-native.json` 为 114,965 字节、25fps、30 帧，每轮 1.2 秒；衍生时间线只添加透明度过渡。`poster.png` 取原作第 4 帧，保持 613×1080 比例。资源及衍生物继续适用 Simple License。
+- 本地工作为 Unitary UI contributors，2026，包含居中等比适配、播放控制、静态回退和各 0.16 秒的淡入淡出。循环保持连续步态；结束淡出，不添加站姿或身体起停动作。可编辑源为原始及衍生矢量 JSON，原始 AE 工程尚未取得。[源记录](src/vendor/hitu/characters/haider-walk/SOURCE.md)
+
+### 真人动作研究参考
+
+- [West Virginia University — Normal Gait](https://anatomyresources.hsc.wvu.edu/nm_deficits/lower_limb.html)：Neurobiology & Anatomy Department，视频片尾©2007；用于观察真人承重、经过和脚部接触关系，不作为CC动画素材，不分发原片或抽帧。
+- [Ketut Subiyanto — A Man Greeting and Waving His Hand](https://www.pexels.com/video/a-man-greeting-and-waving-his-hand-4586958/)：Pexels License，用于观察真人抬手、掌面、注视和表情配合；未将视频或抽帧纳入本库。
+- [NMu11er — HandWaveExample](https://commons.wikimedia.org/wiki/File:HandWaveExample.webm)：CC BY-SA 4.0，2022-09-29，自制真人视频；本次仅本地观察，未随包分发。
+- 这些参考用于[真人动作复审](docs/audits/human-motion-reference-review-2026-10-26.md)，历史研究的观察范围与当前原作的验收分别记录。
+
+
+### 动作源文件与 Lottie 生产资源
+
+- 可编辑 RML / REV、骨骼与约束位于 [expressive-study](src/vendor/hitu/characters/expressive-study/SOURCE.md)，对应 Raihan_DesignPX 的早期改编研究。官方 Rive 导出仍保留原字节及 `watermarked` 状态。
+- [lottie-study](src/vendor/hitu/characters/lottie-study/SOURCE.md) 为 Raihan_DesignPX 作品的格式改编，包含当前挥手、历史行走 JSON 与 dotLottie v2 归档。署名为 **Raihan_DesignPX / Unitary UI contributors，CC BY 4.0**。当前行走使用上节 Haider 原作及其 Simple License，归档继续保留在制作源目录。
+- Raihan 的本地矢量烘焙保留真实轮廓与遮挡。原 Rive 文件继续按原始字节和导出状态存档，当前生产资源通过 Lottie 直接播放矢量动作。
+- 播放运行时 [lottie-web 5.13.0](https://github.com/airbnb/lottie-web) 使用 MIT 许可，完整版权声明随包提供；Rive 2.45.0 仅保留为离线制作开发依赖。[转换审计](docs/audits/lottie-character-conversion-2026-10-28.md) 区分转换一致性和动作自然度，后者仍需要实际观看审阅。
+
+### CC 原作候选审阅（2026-10-29）
+
+- [Walk Cycle — animatedom](https://rive.app/marketplace/9779-18650-walk-cycle/)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。历史文档研究包含原作挥手、行走、十轮循环的离线录制、慢放和关键姿态图，动作、人物比例与配色均取自原作。该素材保留为历史研究资源，不暗示原作者认可本项目。预览与来源记录见[候选审计](docs/audits/cc-character-candidate-review-2026-10-29.md)。
+- 首批其余七项及追加五项仅作筛选，来源、作者与排除原因列于历史候选审计；没有随包分发其动画或原画。LottieFiles 的免费许可不被当作 CC。
+- 米色人物挥手已获认可，当前行走采用上节 Haider 原作。两组静态回退分别来自对应动作的参考姿态，保持加载、失败和减弱动效画面的匹配。

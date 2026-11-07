@@ -182,7 +182,7 @@ export function pnpmCommand() {
 }
 
 /** Captured subprocesses inherit verified lock identities and keep their owner's lease alive. */
-export async function runConsumerCommand(command, args, cwd, environment = {}) {
+export async function runConsumerCommand(command, args, cwd, environment = {}, { timeoutMs = 600_000 } = {}) {
   const child = spawn(command, args, {
     cwd, env: { ...packageLockEnvironment(), ...environment }, stdio: ["ignore", "pipe", "pipe"],
     detached: process.platform !== "win32",
@@ -203,7 +203,7 @@ export async function runConsumerCommand(command, args, cwd, environment = {}) {
   const terminate = () => forward("SIGTERM");
   process.on("SIGINT", interrupt);
   process.on("SIGTERM", terminate);
-  const timer = setTimeout(terminate, 600_000);
+  const timer = setTimeout(terminate, timeoutMs);
   try {
     await new Promise((resolve, reject) => {
       child.once("error", reject);

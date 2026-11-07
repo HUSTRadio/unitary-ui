@@ -1,0 +1,8 @@
+name: hitu-characters
+main: Wave
+exclude:
+  - build
+  - expressive-study
+logs:
+  file: build/rive.log
+  problems: build/problems.log

@@ -1,7 +1,7 @@
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { defineConfig } from "@playwright/test";
-import { templateApplications } from "./scripts/lib/templates.mjs";
+import { parseTemplatePreviewUrls, templateApplications } from "./scripts/lib/templates.mjs";
 
 const root = import.meta.dirname;
 const apps = templateApplications(root);
@@ -10,6 +10,7 @@ for (const app of apps) {
     throw new Error(`Missing template browser contract: ${app.id}`);
 }
 const artifactRoot = process.env.UNITARY_TEMPLATE_ARTIFACTS;
+const previewUrls = parseTemplatePreviewUrls(process.env.UNITARY_TEMPLATE_PREVIEW_URLS, apps);
 export default defineConfig({
   testDir: "./tests/e2e/templates",
   outputDir: ".scratch/template-playwright-results",
@@ -29,9 +30,9 @@ export default defineConfig({
   projects: apps.map((app, index) => ({
     name: app.id,
     testMatch: `${app.id}.spec.ts`,
-    use: { baseURL: `http://127.0.0.1:${5221 + index}` },
+    use: { baseURL: previewUrls?.[app.id] ?? `http://127.0.0.1:${5221 + index}` },
   })),
-  webServer: apps.map((app, index) => ({
+  webServer: previewUrls ? undefined : apps.map((app, index) => ({
     command: artifactRoot
       ? `node node_modules/vite/bin/vite.js preview --config "${path.join(artifactRoot, app.id, "vite.config.ts")}" --host 127.0.0.1 --port ${5221 + index} --strictPort`
       : `node node_modules/vite/bin/vite.js --config templates/${app.id}/vite.source.config.ts --host 127.0.0.1 --port ${5221 + index} --strictPort`,

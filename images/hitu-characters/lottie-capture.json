@@ -1,0 +1,330 @@
+{
+  "date": "2026-10-29",
+  "author": "Raihan_DesignPX",
+  "adaptation": "Unitary UI contributors, 2026",
+  "license": "CC BY 4.0",
+  "source": "https://rive.app/marketplace/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/",
+  "runtime": "lottie-web 5.13.0 light canvas",
+  "assets": [
+    {
+      "file": "wave-vector.json",
+      "bytes": 857096,
+      "gzipBytes": 174341,
+      "sha256": "d14b911db39b0ecca3195e3b63043cf930306df2cba126085cd3fdeb52c6ca9d"
+    },
+    {
+      "file": "walk-vector.json",
+      "bytes": 1900342,
+      "gzipBytes": 392821,
+      "sha256": "a7e6b0610d4528a5ee4d26a3b7ac53b099b3a8bca4f576d56273e94f981ce437"
+    },
+    {
+      "file": "characters.lottie",
+      "bytes": 557367,
+      "gzipBytes": 550782,
+      "sha256": "ea58c4b482d1c2260ddbb7538a6a753422b13614271c6876f10811775a975ed7"
+    }
+  ],
+  "videos": [
+    {
+      "file": "lottie-wave-normal.mp4",
+      "bytes": 23179,
+      "sha256": "51dd0261afba7750b79e4a58cac7641bd37a2f85105700596894f7d4131b9385",
+      "fps": 60,
+      "frames": 106,
+      "seconds": 1.7666666666666666
+    },
+    {
+      "file": "lottie-wave-quarter.mp4",
+      "bytes": 52868,
+      "sha256": "10c2a6b8446845a5d849f538d0f4e942b362d89644613e5bf079ec22179461be",
+      "fps": 60,
+      "frames": 424,
+      "seconds": 7.066666666666666
+    },
+    {
+      "file": "lottie-walk-normal.mp4",
+      "bytes": 43198,
+      "sha256": "b36ccd7171a7ef752308a1daa905d30b1c8680c990c89443467f738b3e28efaa",
+      "fps": 60,
+      "frames": 128,
+      "seconds": 2.1333333333333333
+    },
+    {
+      "file": "lottie-walk-quarter.mp4",
+      "bytes": 114774,
+      "sha256": "545e7203cf7c54fb687a671d57709f3065e17389017fa9aff89a68bb63e46cf9",
+      "fps": 60,
+      "frames": 512,
+      "seconds": 8.533333333333333
+    },
+    {
+      "file": "lottie-walk-ten-loops.mp4",
+      "bytes": 243393,
+      "sha256": "68231e6ff339454970684b3438ae08190d58b9dd0d8f3ad45730bcf375915c9e",
+      "fps": 60,
+      "frames": 668,
+      "seconds": 11.133333333333333
+    }
+  ],
+  "conversionFidelity": {
+    "svgFrames": 234,
+    "frames": 234,
+    "maxMeanDifference": 0.012786865234375,
+    "maxPixelsOver20": 46,
+    "thresholds": {
+      "mean": 0.3,
+      "pixelsOver20": 100
+    },
+    "controls": [
+      "play",
+      "pause freezes",
+      "replay",
+      "quarter speed",
+      "frame step",
+      "10 continuous walk cycles",
+      "finish after loop disabled"
+    ],
+    "views": [
+      {
+        "theme": "light",
+        "width": 390,
+        "file": "review-light-390.png"
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "file": "review-light-1440.png"
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "file": "review-dark-390.png"
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "file": "review-dark-1440.png"
+      }
+    ],
+    "errors": [],
+    "external": [],
+    "productionCanvas": {
+      "summary": [
+        {
+          "action": "wave",
+          "samples": [
+            {
+              "frame": 0,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001834869384765625,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 10,
+              "paintedPixels": 262144,
+              "meanDifference": 0.00165557861328125,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 20,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001556396484375,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 30,
+              "paintedPixels": 262144,
+              "meanDifference": 0.0011444091796875,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 40,
+              "paintedPixels": 262144,
+              "meanDifference": 0.0016326904296875,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 50,
+              "paintedPixels": 262144,
+              "meanDifference": 0.002117156982421875,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 60,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001873016357421875,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 70,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001987457275390625,
+              "pixelsOver20": 2
+            },
+            {
+              "frame": 80,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001956939697265625,
+              "pixelsOver20": 1
+            },
+            {
+              "frame": 90,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001583099365234375,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 91,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001354217529296875,
+              "pixelsOver20": 0
+            }
+          ],
+          "medianMs": 0.5,
+          "p95Ms": 0.900000000372529,
+          "maxMs": 2.6000000000931323
+        },
+        {
+          "action": "walk",
+          "samples": [
+            {
+              "frame": 0,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001789093017578125,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 10,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001384735107421875,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 20,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001415252685546875,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 30,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001689910888671875,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 40,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001708984375,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 50,
+              "paintedPixels": 262144,
+              "meanDifference": 0.00167083740234375,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 60,
+              "paintedPixels": 262144,
+              "meanDifference": 0.001537322998046875,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 70,
+              "paintedPixels": 262144,
+              "meanDifference": 0.00153350830078125,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 80,
+              "paintedPixels": 262144,
+              "meanDifference": 0.00164794921875,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 90,
+              "paintedPixels": 262144,
+              "meanDifference": 0.0016632080078125,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 100,
+              "paintedPixels": 262144,
+              "meanDifference": 0.0023651123046875,
+              "pixelsOver20": 0
+            },
+            {
+              "frame": 109,
+              "paintedPixels": 262144,
+              "meanDifference": 0.00124359130859375,
+              "pixelsOver20": 0
+            }
+          ],
+          "medianMs": 0.39999999990686774,
+          "p95Ms": 0.7000000001862645,
+          "maxMs": 3.3999999999068677
+        }
+      ],
+      "errors": [],
+      "renderer": "actual HituCharacter Lottie canvas adapter",
+      "devicePixelRatio": 1
+    }
+  },
+  "componentBrowser": {
+    "expected": 6,
+    "flaky": 0,
+    "unexpected": 0
+  },
+  "limits": [
+    "Timing samples measure local synchronous paint work, not end-to-end FPS or mobile performance.",
+    "Vector fidelity and technical playback do not establish natural human motion or visual acceptance.",
+    "No original human video footage or reference frames are redistributed."
+  ],
+  "package": {
+    "sha256": "5011e39fa8fa7ef1592c68a671c3471e96300ec7b1b82a08f0e2a0b632f628da",
+    "integrity": "sha512-oX6klMfUTrelNj96yJv4wYcBI/MlX0rznXWEfXSuoC42qQQTRbFlxFaRWVRWjDsS4cTAXPjEEQKPNRjAVOAV5Q==",
+    "characterBrowser": {
+      "startTime": "2026-10-29T06:24:49.737Z",
+      "duration": 564170.7139999999,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "templates": {
+      "templates": [
+        {
+          "template": "dashboard",
+          "types": "passed",
+          "build": "passed",
+          "libraryIntegrity": "sha512-oX6klMfUTrelNj96yJv4wYcBI/MlX0rznXWEfXSuoC42qQQTRbFlxFaRWVRWjDsS4cTAXPjEEQKPNRjAVOAV5Q=="
+        },
+        {
+          "template": "docs",
+          "types": "passed",
+          "build": "passed",
+          "libraryIntegrity": "sha512-oX6klMfUTrelNj96yJv4wYcBI/MlX0rznXWEfXSuoC42qQQTRbFlxFaRWVRWjDsS4cTAXPjEEQKPNRjAVOAV5Q=="
+        },
+        {
+          "template": "homepage",
+          "types": "passed",
+          "build": "passed",
+          "libraryIntegrity": "sha512-oX6klMfUTrelNj96yJv4wYcBI/MlX0rznXWEfXSuoC42qQQTRbFlxFaRWVRWjDsS4cTAXPjEEQKPNRjAVOAV5Q=="
+        }
+      ],
+      "browser": "passed"
+    },
+    "corpus": {
+      "routes": 124,
+      "locales": 2,
+      "deterministicCheck": "passed"
+    },
+    "readmeScreenshots": {
+      "pages": 8,
+      "themes": 2,
+      "check": "passed"
+    },
+    "fullPackageCommand": "not passed: expanded full-site navigation ERR_NETWORK_IO_SUSPENDED; focused equivalents passed"
+  }
+}

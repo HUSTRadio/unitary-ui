@@ -174,13 +174,13 @@ import { CodeBlock } from "@hustradio/unitary-ui/code";
 import { Button } from "@hustradio/unitary-ui";
 ```
 
-需要明确的现状：子路径目前不减少下载体积。四个入口实测 301–328 KB（gzip），根入口 301 KB——门面重导出共享同一份 bundle。请把子路径当作显式导入意图使用，不要当作体积手段；体积优化要等打包器支持保留模块边界后再评估。
+根入口与四个子路径复用同一模块图，组件、上下文与 store 保持同一实例。发布产物保留内部模块边界，ESM 消费端可以按实际使用的导出剔除其他实现。具体体积由构建器、依赖和用法共同决定。
 
 ## Tree-shaking 的前提
 
-包在 package.json 声明 sideEffects: \["\*\*/\*.css"\]，模块自身没有顶层副作用（字体度量已改为入口显式 installFontMetrics()）。但当前发布产物里仍有组件顶层的 displayName 赋值，消费端无法安全丢弃未使用导出：只导入 Button 的消费端实测 301 KB gzip，与整包同量级。
+保留模块边界后，同一体积预算夹具中的 Button-only 用例从 301,075 B 降至 73,189 B gzip。根入口显式调用 installFontMetrics()，高亮组件通过有序初始化注册 Prism 语言。这些初始化与 CSS 在 sideEffects 中精确声明。
 
-在 tree-shaking 收敛之前，请按整包体积做预算，不要假设「只导入几个组件就会更小」。仓库内的 pnpm run test:budgets 持续跟踪这组数字，阈值与已知缺口记录在 tests/fixtures/package-budgets.json；缺口修复后阈值会同步收紧。
+charts、motion、device、code 四类预算用例分别为 183,041、94,848、73,226、120,588 B gzip，包含各用例的惰性 JS。CSS、字体与 tarball 分别计量。pnpm run test:budgets 跟踪完整结果，阈值与历史缺口保存在 tests/fixtures/package-budgets.json。
 
 ## 接入后的自检
 

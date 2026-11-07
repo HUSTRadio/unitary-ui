@@ -1,0 +1,125 @@
+{
+  "cli": "1.7.0",
+  "runtime": "2.45.0",
+  "scripts": false,
+  "actions": {
+    "wave": {
+      "artboard": "Wave",
+      "duration": 1.4,
+      "cycle": 1.4
+    },
+    "walk": {
+      "artboard": "Walk",
+      "duration": 1.4,
+      "cycle": 1
+    }
+  },
+  "colors": [
+    {
+      "name": "color0",
+      "value": "#FFC999",
+      "token": null
+    },
+    {
+      "name": "color1",
+      "value": "#597EF7",
+      "token": "--blue-700"
+    },
+    {
+      "name": "color2",
+      "value": "#DFE5F1",
+      "token": null
+    },
+    {
+      "name": "color3",
+      "value": "#4E5C93",
+      "token": "--gray-700"
+    },
+    {
+      "name": "color4",
+      "value": "#E4EBF7",
+      "token": null
+    },
+    {
+      "name": "color5",
+      "value": "#96A7CA",
+      "token": null
+    },
+    {
+      "name": "color6",
+      "value": "#253368",
+      "token": null
+    },
+    {
+      "name": "color7",
+      "value": "#F5222D",
+      "token": null
+    },
+    {
+      "name": "color8",
+      "value": "#DD936F",
+      "token": null
+    },
+    {
+      "name": "color9",
+      "value": "#373A65",
+      "token": null
+    },
+    {
+      "name": "color10",
+      "value": "#1D39C4",
+      "token": "--blue-900"
+    },
+    {
+      "name": "color11",
+      "value": "#C9D4EA",
+      "token": null
+    },
+    {
+      "name": "color12",
+      "value": "#F0F0F5",
+      "token": null
+    },
+    {
+      "name": "color13",
+      "value": "#FAAD14",
+      "token": null
+    },
+    {
+      "name": "color14",
+      "value": "#E1E1E1",
+      "token": "--gray-200"
+    },
+    {
+      "name": "color15",
+      "value": "#CE998A",
+      "token": null
+    },
+    {
+      "name": "color16",
+      "value": "#7D4556",
+      "token": null
+    },
+    {
+      "name": "color17",
+      "value": "#ADC6FF",
+      "token": "--blue-300"
+    },
+    {
+      "name": "color18",
+      "value": "#965C56",
+      "token": null
+    },
+    {
+      "name": "color19",
+      "value": "#FFFFFF",
+      "token": null
+    },
+    {
+      "name": "color20",
+      "value": "#B8B8B8",
+      "token": "--gray-400"
+    }
+  ],
+  "sourceSha256": "6c71cb53538094424210b4264fbdf470ee4c4f7257689a6ddb6b1ecd22445f88"
+}

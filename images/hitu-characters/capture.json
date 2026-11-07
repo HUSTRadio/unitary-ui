@@ -1,0 +1,33 @@
+{
+  "encoder": "ffmpeg version 2026-04-19-git-de18feb0f0-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\r",
+  "captures": [
+    {
+      "name": "wave-normal",
+      "frames": 200,
+      "elapsedMs": 3349.7,
+      "frameIntervalMedianMs": 16.699999999999818,
+      "frameIntervalP95Ms": 16.800000000000182
+    },
+    {
+      "name": "wave-quarter",
+      "frames": 655,
+      "elapsedMs": 10899.2,
+      "frameIntervalMedianMs": 16.69999999999891,
+      "frameIntervalP95Ms": 16.799999999999272
+    },
+    {
+      "name": "walk-normal",
+      "frames": 199,
+      "elapsedMs": 3299.699999999997,
+      "frameIntervalMedianMs": 16.69999999999709,
+      "frameIntervalP95Ms": 16.799999999999272
+    },
+    {
+      "name": "walk-quarter",
+      "frames": 690,
+      "elapsedMs": 11549.199999999997,
+      "frameIntervalMedianMs": 16.69999999999709,
+      "frameIntervalP95Ms": 16.80000000000291
+    }
+  ]
+}

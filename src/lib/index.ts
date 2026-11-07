@@ -11,7 +11,9 @@ export { MotionProvider, motion, AnimatePresence, useMotionTransition } from "./
 export type { MotionProviderProps, MotionTier } from "./motion";
 export { HituPlayer } from "@/components/ui/hitu-player";
 export type { HituPlayerProps, HituPlayerRef, HituShape, HituFrame, HituShapeSource } from "@/components/ui/hitu-player";
-export { HituBox, HituFile } from "@/vendor/hitu/assets";
+export { HituCharacter } from "@/components/ui/hitu-character";
+export type { HituCharacterProps, HituCharacterRef } from "@/components/ui/hitu-character";
+export { HituBox, HituFile, HituGreeting, HituWorking, HituWalking, HituCelebrating } from "@/vendor/hitu/assets";
 
 // Global design tokens / 全局设计 token
 export { GLOBAL_TOKENS, TOKEN_NAMES, RUNTIME_TOKEN_NAMES } from "./token-catalog";

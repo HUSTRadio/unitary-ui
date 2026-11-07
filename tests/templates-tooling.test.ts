@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { runTemplateChecks, templateApplications } from "../scripts/lib/templates.mjs";
+import { parseTemplatePreviewUrls, runTemplateChecks, templateApplications } from "../scripts/lib/templates.mjs";
 import { createDocsConsumerLock } from "../scripts/lib/docs-package-consumer.mjs";
 import { classifyVerification } from "../scripts/lib/verification-policy.mjs";
 
@@ -12,6 +12,15 @@ afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 describe("template verification", () => {
+  it("uses complete owned loopback previews and rejects external or incomplete mappings", () => {
+    const apps = [{ id: "dashboard" }, { id: "docs" }, { id: "homepage" }];
+    const urls = Object.fromEntries(apps.map((app, index) => [app.id, `http://127.0.0.1:${31001 + index}`]));
+    expect(parseTemplatePreviewUrls(undefined, apps)).toBeUndefined();
+    expect(parseTemplatePreviewUrls(JSON.stringify(urls), apps)).toEqual(urls);
+    expect(() => parseTemplatePreviewUrls(JSON.stringify({ ...urls, docs: "https://example.com" }), apps)).toThrow("Invalid owned template preview");
+    expect(() => parseTemplatePreviewUrls(JSON.stringify({ dashboard: urls.dashboard }), apps)).toThrow();
+    expect(() => parseTemplatePreviewUrls(JSON.stringify({ ...urls, docs: "http://127.0.0.1:31002/private" }), apps)).toThrow("Invalid owned template preview");
+  });
   it("discovers actual dynamic consumers and stops after the first failed check", async () => {
     const root = mkdtempSync(path.join(os.tmpdir(), "unitary-template-tooling-"));
     roots.push(root);

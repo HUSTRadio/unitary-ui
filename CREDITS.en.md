@@ -99,3 +99,43 @@ This repository's implementation references and benefits from the following proj
 The current CSS Glass visual reference is [whu.sb](https://www.whu.sb/) / [ClosedWHU/Luotopia](https://github.com/ClosedWHU/Luotopia/tree/b734870ae8ebdfd0e4649eaad7484858b6b3485b), inspected at `b734870ae8ebdfd0e4649eaad7484858b6b3485b`. This project studies only its rendering mechanisms for backdrop blur, translucent fill, directional sheen, fine edges and restrained interaction, independently implemented with this project's palettes, dimensions and radii. No source code or assets are copied or distributed, and no third-party runtime dependency is added.
 
 Historical references: [shuding/liquid-glass](https://github.com/shuding/liquid-glass) (MIT), [rdev/liquid-glass-react](https://github.com/rdev/liquid-glass-react) (MIT), [Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Apache-2.0), and [heyarny/oc_liquid_glass](https://github.com/heyarny/oc_liquid_glass) (MIT). These projects informed design research for the retired Glass lens approach. The former SVG refraction and displacement implementation has been removed; current CSS Glass no longer uses that approach. No source snippets, runtime packages or demonstration assets from these projects are bundled.
+
+## Character animation
+
+### Actual-human movement references
+
+- [West Virginia University — Normal Gait](https://anatomyresources.hsc.wvu.edu/nm_deficits/lower_limb.html): Neurobiology & Anatomy Department, ©2007 in the video credits. Used to study weight-bearing, passing and foot contact; neither the footage nor extracted frames are distributed as CC animation assets.
+- [Ketut Subiyanto — A Man Greeting and Waving His Hand](https://www.pexels.com/video/a-man-greeting-and-waving-his-hand-4586958/): Pexels License. Used to study arm lifting, palm perspective, gaze and expression; no source video or frames are bundled.
+- [NMu11er — HandWaveExample](https://commons.wikimedia.org/wiki/File:HandWaveExample.webm): CC BY-SA 4.0, own work dated 2022-09-29. Observed locally only; not distributed with the package.
+- These sources inform the [actual-human motion review](docs/audits/human-motion-reference-review-2026-10-26.md). Historical study observations and current original-motion acceptance are recorded separately.
+
+### Current wave and earlier CC motion research
+
+- Work: [*Expressive Character Animation Showcase: Hello, Walk Cycle, Angry & More!*](https://rive.app/marketplace/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/)
+- Author: **Raihan_DesignPX**.
+- License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), independently of this repository's MIT license; [full legal terms](https://creativecommons.org/licenses/by/4.0/legalcode).
+- Usage includes the accepted beige-shirt wave in `HituCharacter action="wave"`, loaded from local `lottie-study/wave-vector.json`. The original upstream `expressive-character.riv` remains byte-identical at 20,532 bytes in the source archive. The earlier adapted walk remains historical research. The current walk is credited below.
+- Local adaptation by Unitary UI contributors, 2026, preserves character proportions, curved artwork and palette, adapting waving and body response. Actual vector drawing operations are baked into contour keyframes with clipping, opacity and paint order, alongside playback controls and static fallback. Shoulder/hip response, leg overlap, foot contact and continuous-gait startup/stopping belong to the retained earlier walking study.
+- Palette scope is the original palette of each action's author within `HituCharacter` content. UI foundation colors continue to use existing tokens.
+- HiTu static illustrations remain independently sourced from [ant-design/HiTu](https://github.com/ant-design/HiTu/tree/92119663fb5e551ccab5d0b46532c0a3317e0cc8) under MIT. See the animation [SOURCE.md](src/vendor/hitu/characters/SOURCE.md) and [THIRD_PARTY_NOTICES.en.md](THIRD_PARTY_NOTICES.en.md) for provenance and license notices.
+
+### Current walk — Haider Irshad
+
+- **Character Walk Using Rubber hose** is by **Haider Irshad**. [Original work](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS)
+- **Lottie Simple License (FL 9.13.21)** applies to the asset and its derivatives. It permits commercial use, modification and distribution under the same terms, and restricts collecting or compiling assets to replicate or develop a similar or competing service. Full terms ship in [THIRD_PARTY_NOTICES.en.md](THIRD_PARTY_NOTICES.en.md) and the source [LICENSE.txt](src/vendor/hitu/characters/haider-walk/LICENSE.txt). [Official license](https://lottiefiles.com/page/license)
+- `HituCharacter action="walk"` loads `haider-walk/walk-sequence.json`, preserving the complete original precomposition, character, paths, motion, palette and paint order. Original `walk-native.json` is 114,965 bytes at 25fps with a 30-frame, 1.2-second cycle. The derivative adds opacity fades only. `poster.png` uses original frame 4 at 613×1080. The asset and derivatives retain Simple License.
+- Local work by Unitary UI contributors, 2026, includes centered proportional fitting, playback controls, static fallback and 0.16-second opacity fades. Looping keeps the gait continuous and completion fades out, without authored standing or physical startup/stopping poses. Editable sources are the original and derived vector JSON; the original AE project remains unavailable. [Source record](src/vendor/hitu/characters/haider-walk/SOURCE.md)
+
+
+### Motion sources and production Lottie assets
+
+- Editable RML / REV sources, bones and constraints remain in [expressive-study](src/vendor/hitu/characters/expressive-study/SOURCE.md) for the earlier Raihan_DesignPX adaptation study. Official Rive exports retain their original bytes and `watermarked` status.
+- [lottie-study](src/vendor/hitu/characters/lottie-study/SOURCE.md) adapts Raihan_DesignPX's work into the current wave, historical walk JSON and dotLottie v2 archive, credited **Raihan_DesignPX / Unitary UI contributors, CC BY 4.0**. The current walk uses Haider's original and Simple License above. The archive remains with authoring sources.
+- Raihan's local vector baking retains actual contours and occlusion. Original Rive files retain their bytes and export status in the archive. Current production resources play vector motion directly through Lottie.
+- Production playback uses [lottie-web 5.13.0](https://github.com/airbnb/lottie-web) under MIT, with its full notice shipped in the package. Rive 2.45.0 remains an offline authoring development dependency. The [conversion audit](docs/audits/lottie-character-conversion-2026-10-28.md) distinguishes conversion fidelity from naturalness, which still requires visual review.
+
+### CC original candidate review (2026-10-29)
+
+- [Walk Cycle — animatedom](https://rive.app/marketplace/9779-18650-walk-cycle/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The archived docs research presents offline captures, slow playback and key poses of the author's original wave, walk and ten cycles. The candidate remains a historical research resource. Inclusion does not imply endorsement. Previews and sources are linked from the [candidate audit](docs/audits/cc-character-candidate-review-2026-10-29.md).
+- Seven other initial works and five additional works were screened only. The review and audit list their authors, sources and exclusions; their animations and artwork are not redistributed with the package. LottieFiles’ free license is not treated as CC.
+- The beige-shirt greeting has been accepted and the current walk uses Haider's original above. Each action's static fallback is rendered from its corresponding reference pose for matching loading, failure and reduced-motion states.

@@ -238,6 +238,9 @@ describe("release artifacts", () => {
     rmSync(path.join(root, "dist/motion.js"));
     expect(() => validateInstalledPackage(root, ["test.woff2"])).toThrow("Missing reference");
     write("dist/motion.js", "export {};");
+    write("dist/unitary-ui.css", '@font-face{src:url("../fonts/test.woff2")}');
+    expect(() => validateInstalledPackage(root, ["test.woff2"])).toThrow("CSS font URL must use ./fonts/");
+    write("dist/unitary-ui.css", "@font-face{src:url(./fonts/test.woff2)}");
     rmSync(path.join(root, "dist/fonts/test.woff2"));
     expect(() => validateInstalledPackage(root, ["test.woff2"])).toThrow("Missing CSS font");
   });

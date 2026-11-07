@@ -1,23 +1,54 @@
 import path from "node:path";
 import { readFileSync } from "node:fs";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const dependencies = Object.keys(pkg.dependencies ?? {});
 
+// Both package entries share the ESM-only lazy renderer. Its import.meta.url
+// keeps assets relative to the module when a browser bundles the CJS entry.
+function characterRuntime(): Plugin {
+  let esm: string | undefined;
+  return {
+    name: "unitary-character-runtime",
+    generateBundle(options, bundle) {
+      const runtime = Object.values(bundle).find(item => item.type === "chunk" && item.facadeModuleId?.replaceAll("\\", "/").endsWith("/hitu-character-runtime.ts"));
+      if (!runtime || runtime.type !== "chunk") return;
+      if (options.format === "es") { esm = runtime.fileName; return; }
+      if (options.format !== "cjs") return;
+      if (!esm) throw new Error("Build the ESM character renderer before CJS");
+      const loader = "hitu-character-loader.js";
+      this.emitFile({ type: "asset", fileName: loader,
+        source: `export const createCharacter = (...args) => import(${JSON.stringify(`./${esm}`)}).then(module => module.createCharacter(...args));\n` });
+      for (const item of Object.values(bundle)) if (item.type === "chunk") {
+        const relative = (file: string) => {
+          const value = path.posix.relative(path.posix.dirname(item.fileName), file);
+          return value.startsWith(".") ? value : `./${value}`;
+        };
+        for (const quote of ['"', "'", "`"]) {
+          item.code = item.code.replaceAll(`${quote}${relative(runtime.fileName)}${quote}`, `${quote}${relative(loader)}${quote}`);
+        }
+        item.dynamicImports = item.dynamicImports.map(file => file === runtime.fileName ? loader : file);
+      }
+      delete bundle[runtime.fileName];
+    },
+  };
+}
+
 // Library builds do not load documentation or living-styleguide plugins.
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  base: "./",
+  plugins: [react(), tailwindcss(), characterRuntime()],
   resolve: {
     alias: { "@": path.resolve(import.meta.dirname, "src") },
   },
   build: {
     emptyOutDir: false,
     lib: {
-      // 根产物保持单文件；子路径入口由 fix-css-font-urls 生成重导出门面
-      // （M1-03 决策：多入口共享 chunk 会让消费端延迟路由加载悬停，见 TODO M1-03）。
+      // The public root and feature facades share one module graph. Internal
+      // boundaries let consumers discard unused component implementations.
       entry: path.resolve(import.meta.dirname, "src/lib/bundle.ts"),
       name: "UnitaryStyleFramework",
       fileName: (format) => (format === "cjs" ? "unitary-ui.cjs" : "unitary-ui.es.js"),
@@ -27,17 +58,23 @@ export default defineConfig({
     rollupOptions: {
       // Dependency CSS is extracted into styles.css for Node and browser consumers.
       external: (id) =>
-        !id.endsWith(".css") &&
+        !id.endsWith(".css") && !id.includes("?url") &&
         (["react", "react-dom"].some((name) => id === name || id.startsWith(`${name}/`)) ||
           dependencies.some((name) => id === name || id.startsWith(`${name}/`))),
-      output: {
+      output: (["es", "cjs"] as const).map(format => ({
+        format,
+        preserveModules: true,
+        preserveModulesRoot: path.resolve(import.meta.dirname, "src"),
+        entryFileNames: chunk => chunk.facadeModuleId?.replaceAll("\\", "/") === path.resolve(import.meta.dirname, "src/lib/bundle.ts").replaceAll("\\", "/")
+          ? (format === "es" ? "unitary-ui.es.js" : "unitary-ui.cjs")
+          : `modules/[name]-[hash].${format === "es" ? "js" : "cjs"}`,
         globals: {
           react: "React",
           "react-dom": "ReactDOM",
           "react-dom/client": "ReactDOM",
           "react/jsx-runtime": "ReactJSXRuntime",
         },
-      },
+      })),
     },
     cssCodeSplit: false,
     sourcemap: false,

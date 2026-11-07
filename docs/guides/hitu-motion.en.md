@@ -76,20 +76,45 @@ These values are this project's design choices, not official Apple parameters or
 `HituBox` and `HituFile` use existing theme color tokens and both have intrinsic dimensions of 1024 × 1024. Player `width` / `height` define canvas coordinates; CSS can scale its display proportionally. Keep `shapes` outside the component or preserve its reference with `useMemo`, so ordinary rerenders are not treated as scene changes.
 
 ```tsx
-import { useRef, useState } from "react";
+import { useId, useRef, useState, type SVGProps } from "react";
 import {
   Button, EmptyState, HituBox, HituFile, HituPlayer, MotionProvider,
   motion, useMotionTransition, type HituPlayerRef, type HituShape,
 } from "@hustradio/unitary-ui";
 
+function BoxSurface({ front = false, ...props }: SVGProps<SVGSVGElement> & { front?: boolean }) {
+  const id = useId();
+  const edge = 300.348; // 186 + 114.348 in the original box geometry.
+  return (
+    <svg viewBox="0 0 1024 1024" width={1024} height={1024} {...props}>
+      <defs>
+        <clipPath id={id}>
+          <rect x={0} y={front ? edge : 0} width={1024} height={front ? 1024 - edge : edge} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${id})`}><HituBox /></g>
+    </svg>
+  );
+}
+
+const BoxBack = Object.assign(BoxSurface, { width: 1024, height: 1024 });
+const BoxFront = Object.assign(
+  (props: SVGProps<SVGSVGElement>) => <BoxSurface {...props} front />,
+  { width: 1024, height: 1024 },
+);
+
 const shapes: readonly HituShape[] = [
+  {
+    source: BoxBack, x: 96, y: 160,
+    scaleX: 0.32, scaleY: 0.32, originX: 0, originY: 0,
+  },
   {
     source: HituFile, x: 160, y: 32,
     scaleX: 0.2, scaleY: 0.2, originX: 0, originY: 0,
-    frames: [{ frame: 0, y: 32 }, { frame: 60, y: 96 }, { frame: 119, y: 32 }],
+    frames: [{ frame: 0, y: 32 }, { frame: 36, y: 160 }, { frame: 71, y: 32 }],
   },
   {
-    source: HituBox, x: 96, y: 160,
+    source: BoxFront, x: 96, y: 160,
     scaleX: 0.32, scaleY: 0.32, originX: 0, originY: 0,
   },
 ];
@@ -106,7 +131,7 @@ function Illustration() {
       icon={
         <motion.div animate={{ y: playing ? -4 : 0 }} transition={transition}>
           <HituPlayer
-            ref={player} width={512} height={512} frames={120} shapes={shapes}
+            ref={player} width={512} height={512} frames={72} shapes={shapes}
             onPlay={setPlaying} style={{ width: 240, maxWidth: "100%", height: "auto" }}
           />
         </motion.div>
@@ -129,6 +154,33 @@ export function IllustrationDemo() {
 ```
 
 This composition uses the existing `EmptyState.icon` slot. Motion writes transforms on the outer `div`, and Hitu writes transforms on internal SVG layers. Keep each engine's transform ownership on separate nodes.
+
+`shapes` paints from back to front in array order; later entries cover earlier entries. This example clips the same `HituBox` at its mouth and composes the rear surface, file and front surface in that order. The file covers the rear surface while the front surface hides its lower portion, placing it inside the box. Both box surfaces keep identical intrinsic dimensions and transforms; `useId` gives each clipping region its own ID so repeated instances remain independent.
+
+The file-in-box example uses 72 frames: approximately 1.2 seconds at 60 fps, 40% shorter than the original 120-frame, approximately 2-second example. This adjusts the example timeline; the player still advances at 60 fps and its public frame count remains configurable.
+
+### Character artwork
+
+Four additional character assets are available from the package root. Each has intrinsic dimensions of 512 × 1024 and uses existing theme color tokens:
+
+| Asset | Pose |
+| --- | --- |
+| `HituGreeting` | A standing designer greeting someone |
+| `HituWorking` | A seated programmer working |
+| `HituWalking` | A product manager walking while looking at a computer |
+| `HituCelebrating` | A user researcher raising their arms in celebration |
+
+Use a character asset directly as a `source` in `HituPlayer.shapes`, for example:
+
+```tsx
+import { HituGreeting, type HituShape } from "@hustradio/unitary-ui";
+
+export const greetingShapes: readonly HituShape[] = [{
+  source: HituGreeting, x: 256, y: 256, scaleX: 0.42, scaleY: 0.42,
+}];
+```
+
+The [character artwork gallery](../site/src/examples/hitu-player/people.example.tsx) displays four static illustrations with a ground shadow aligned to their feet and a chair supporting the seated pose. Each illustration retains its complete pose and internal paint order, displayed with `frames={0}` and `defaultPlay={false}`. Character animation uses `HituCharacter`, described below. The preference for expressive people and actions in OPPO Borderless Illustration informed the selection. These four static assets come from MIT-licensed HiTu; no OPPO assets are used. See [SOURCE.md](../../src/vendor/hitu/SOURCE.md) for the pinned commit and original file paths.
 
 | Configuration or method | Behavior |
 | --- | --- |
@@ -182,6 +234,73 @@ Supported transforms are `x` / `y`, `rotate`, `scaleX` / `scaleY`, `originX` / `
 
 The embedded runtime adapts [ant-design/HiTu at the pinned commit](https://github.com/ant-design/HiTu/tree/92119663fb5e551ccab5d0b46532c0a3317e0cc8) `92119663fb5e551ccab5d0b46532c0a3317e0cc8`. The upstream prototype explicitly warns against direct production use; this project maintains its local React 19, lifecycle, SSR and preference adaptation. See [SOURCE.md](../../src/vendor/hitu/SOURCE.md), [LICENSE](../../src/vendor/hitu/LICENSE) and the [third-party notices](../../THIRD_PARTY_NOTICES.en.md).
 
-This release supports complete React SVG layers and the Box/File assets. It does not support `svgText`, chip subpath animation, an illustration editor or the complete asset library. Modal, Drawer, Toast, Collapse and Tabs retain their animation implementations and lifecycles while consuming the shared nonlinear easing tokens. The [integration verification report](../audits/hitu-motion-2026-10-08.md) records production compatibility, measured consumer-build increments and validation commands from the initial integration; it is a historical record. See the [nonlinear motion specification](../design/apple-motion-curves.en.md) for the later curve migration. Unified root exports add a regular dependency and do not imply zero cost for every consumer.
+This release supports complete React SVG layers, the Box/File assets and the four character poses above. HituPlayer does not support `svgText`, chip subpath animation, articulated limbs, an illustration editor or the complete asset library. The separate HituCharacter actions are documented below. Modal, Drawer, Toast, Collapse and Tabs retain their animation implementations and lifecycles while consuming the shared nonlinear easing tokens. The [integration verification report](../audits/hitu-motion-2026-10-08.md) records production compatibility, measured consumer-build increments and validation commands from the initial integration; it is a historical record. See the [nonlinear motion specification](../design/apple-motion-curves.en.md) for the later curve migration. Unified root exports add a regular dependency and do not imply zero cost for every consumer.
 
-[Live Motion example source](../site/src/examples/motion/default.example.tsx) · [Live Hitu example source](../site/src/examples/hitu-player/default.example.tsx)
+[Live Motion example source](../site/src/examples/motion/default.example.tsx) · [Live Hitu example source](../site/src/examples/hitu-player/default.example.tsx) · [Live people example source](../site/src/examples/hitu-player/people.example.tsx)
+
+## Character animation with HituCharacter
+
+`HituCharacter` plays greeting and walking actions through local Lottie assets shipped with the package. `action="wave"` uses **Raihan_DesignPX**’s beige-shirt character and palette, with adapted motion converted to Lottie under CC BY 4.0. [Greeting original](https://rive.app/marketplace/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+`action="walk"` uses **Haider Irshad**’s original Lottie *Character Walk Using Rubber hose*, retaining the authored character, palette and two-step motion. The empty-handed figure faces right in side view and stays centered, under Lottie Simple License. The user has accepted both the beige-shirt greeting and this walking motion. The four static HiTu characters are available through their own components. [Walking original](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [Lottie Simple License](https://lottiefiles.com/page/license)
+
+```tsx
+import { useRef } from "react";
+import { Button, HituCharacter, MotionProvider, type HituCharacterRef } from "@hustradio/unitary-ui";
+
+export function Greeting() {
+  const character = useRef<HituCharacterRef>(null);
+  return <MotionProvider>
+    <HituCharacter ref={character} action="wave" width={320} aria-label="A character greeting" />
+    <Button onClick={() => character.current?.play()}>Play</Button>
+    <Button onClick={() => character.current?.pause()}>Pause</Button>
+    <Button onClick={() => character.current?.replay()}>Replay</Button>
+  </MotionProvider>;
+}
+```
+
+| Setting | Behavior |
+| --- | --- |
+| `action` | Defaults to `"wave"` and supports Haider’s original `"walk"` |
+| `defaultPlay` / `loop` | Both default to `false`. Loads on the first visible playback request. Walking loops continuously; disabling looping finishes the current cycle and fades out |
+| `playbackRate` | Default `1`, with `0.25` for slow review. Changing action or rate resets the scene and preserves playback intent |
+| `width` / `height`, `className` / `style` | Optional CSS dimensions and styling for a proportionally scaled 512 × 512 display canvas |
+| `ref.play()` / `pause()` / `replay()` | Resume, freeze, or restart from the selected action’s opening frame. Completed actions can play again |
+| `onPlay(playing)` | Reports effective playback after loading, visibility and reduced-motion policy |
+| `onComplete()` | Fires once after single playback completes: wave reaches `rest`, walk finishes fading out. Pause and looping do not trigger completion |
+
+| Action | Normal speed | Quarter speed | Single-play completion pose |
+| --- | --- | --- | --- |
+| `wave` | About **1.52 seconds** | About **6.07 seconds** | The wave resource’s `rest` frame |
+| `walk` | **1.52 seconds** | **6.08 seconds** | Transparent after fading out |
+
+The greeting plays at 60fps to frame 91, about 1.52 seconds. Continuous walking preserves the complete original two-step cycle, with 0.16-second fade-in and fade-out while the gait keeps advancing. Single playback takes 1.52 seconds, or 6.08 seconds at quarter speed; the core cycle takes 1.2 seconds. Disabling looping finishes the current cycle and fades out. Completion is transparent, with no added standing or physical startup/stopping poses. Pause freezes the current image. These timings exclude pauses.
+
+Reduced motion, SSR, loading and failure display the selected action’s static PNG. The wave poster comes from `rest`; walking uses original frame 4 at its native 613 × 1080 aspect ratio. Static and animated content share centered proportional fitting. Offscreen and hidden-page playback pauses and resumes only while still requested. Authored palettes remain fixed while surrounding UI uses theme tokens. Name meaningful illustrations with aria-label or aria-labelledby.
+
+Lazy **lottie-web 5.13.0** plays packaged JSON. The corrected greeting uses continuous shoulder, elbow and wrist curves; Current editable sources include RML and `expressive-study/exports/hello-corrected.rev`. Reimporting the REV reproduces the production wave vectors byte for byte. Haider’s original paths and keyframes remain complete in `walk-native.json`. `walk-sequence.json` wraps the complete original timeline with opacity fades only. Current playback loads `lottie-study/wave-vector.json` or `haider-walk/walk-sequence.json`; Raihan’s older dual-animation archive remains historical authoring material.
+
+[Provenance](../../src/vendor/hitu/characters/SOURCE.md), the [Haider source record](../../src/vendor/hitu/characters/haider-walk/SOURCE.md), [CREDITS.en.md](../../CREDITS.en.md) and [third-party notices](../../THIRD_PARTY_NOTICES.en.md) record the two authors, their respective licenses and adaptation scope. Historical Rive exports and their watermarked status are retained in the authoring records. The [conversion audit](../audits/lottie-character-conversion-2026-10-28.md) records Raihan’s format conversion.
+
+[Live character animation demo](../site/src/examples/hitu-player/characters.example.tsx)
+
+
+## Original reviews and static fallback
+
+The live character example directly shows the beige-shirt greeting and Haider’s side-view walk, with one-shot, loop and quarter-speed controls. Early CC screening and animatedom comparisons are archived in the candidate audit, linked from the formal example. Raihan’s old walk is retained in historical authoring assets. Playback reads the selected asset’s frame rate, action markers or complete original loop interval. Each action’s poster is rendered from its static reference frame, with the same centered proportional fit as animation in rectangular containers. Motion quality and interaction regression are assessed against the current assets.
+
+## Rebuilding and reviewing current assets
+
+Install Rive CLI **1.7.0** on `PATH`, or set `RIVE_CLI` to its executable. Preview generation also requires FFmpeg on `PATH`, or `FFMPEG_BIN`. Authoring uses the repository’s pinned canvas-lite 2.45.0 and lottie-web 5.13.0 development dependencies.
+
+```sh
+pnpm run hitu:characters:build
+pnpm run hitu:characters:build --previews
+pnpm run hitu:characters:check
+pnpm run hitu:characters:export-rev
+pnpm run test:hitu-characters
+```
+
+Build stages RML, native Rive, current Lottie vectors and matching posters in a temporary workspace before replacing validated outputs. `--previews` also regenerates normal-speed and quarter-speed videos, key poses and capture hashes under `images/hitu-characters`. Check regenerates seven canonical outputs in temporary storage and compares their bytes. Native builds and checks run offline. Export requires an authenticated Rive CLI, works on a copy because the editor export can rewrite IDs, then reimports the REV and verifies a byte-identical production wave before replacing the handoff and provenance. Source changes invalidate the previous REV provenance until export succeeds again.
+
+The focused browser command builds real documentation, serves it on an owned random port, exercises character and Hitu playback contracts, and closes the preview in its cleanup path. Browser evidence is saved under `.scratch/hitu-characters`.

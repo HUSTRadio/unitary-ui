@@ -407,8 +407,9 @@ SOFTWARE.
 ## HiTu runtime and selected assets
 
 - 来源与固定提交：<https://github.com/ant-design/HiTu/tree/92119663fb5e551ccab5d0b46532c0a3317e0cc8>
-- 依赖形式：内置并适配的 Hitu 图层插值与逐帧引擎，以及箱子、文件两项 SVG 资产。
-- 本地修改：React 19 类型、SSR、播放生命周期、可见性和减少动画偏好、token 配色；排除 SVG 字符串解析与未完成的 chips 功能。本项目负责适配版本的维护；上游仍为原型。
+- 依赖形式：内置并适配的 Hitu 图层插值与逐帧引擎，以及箱子、文件和 `HituGreeting`、`HituWorking`、`HituWalking`、`HituCelebrating` 四个人物 SVG 资产。人物固有尺寸均为 512 × 1024；原始路径和固定版本记录见 [`src/vendor/hitu/SOURCE.md`](src/vendor/hitu/SOURCE.md)。
+- 本地修改：React 19 类型、SSR、播放生命周期、可见性和减少动画偏好、token 配色，以及用 React `useId` 隔离人物遮罩引用；上述四个人物资产保留原始几何与内部绘制顺序，人物原画图库固定展示这些完整静态姿态。独立的 `HituCharacter` 使用下述 Raihan_DesignPX 的 CC BY 4.0 挥手与 Haider Irshad 的 Simple License 行走。本项目负责 HiTu 适配版本的维护，上游仍为原型。
+- OPPO 无国界插画中的人物动作偏好启发了素材选取；上述人物来自该固定提交下 MIT 许可的 HiTu，未采用 OPPO 资产，也不声明为 OPPO 作品。
 - 完整许可和来源记录位于 `src/vendor/hitu/LICENSE` 与 `src/vendor/hitu/SOURCE.md`。以下完整许可随发布包分发。
 
 ```
@@ -428,3 +429,101 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 当前 CSS Glass 的视觉参考为 [whu.sb](https://www.whu.sb/) / [ClosedWHU/Luotopia](https://github.com/ClosedWHU/Luotopia/tree/b734870ae8ebdfd0e4649eaad7484858b6b3485b)，研究版本为 `b734870ae8ebdfd0e4649eaad7484858b6b3485b`。本项目仅研究其背景模糊、半透明填充、方向高光、细边及克制交互的渲染机制，并以自身配色、尺寸和圆角独立实现；未复制或分发其源码、素材，也未新增第三方运行时依赖。
 
 历史参考：[shuding/liquid-glass](https://github.com/shuding/liquid-glass)（MIT）、[rdev/liquid-glass-react](https://github.com/rdev/liquid-glass-react)（MIT）、[Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)（Apache-2.0）、[heyarny/oc_liquid_glass](https://github.com/heyarny/oc_liquid_glass)（MIT）。这些项目曾用于已弃用的 Glass 透镜方案设计研究；旧 SVG 折射与位移实现已移除，当前 CSS Glass 不再采用该方案。本项目未打包上述项目的源码片段、运行时库或演示资产。
+
+## Character animation runtimes and references
+
+`@rive-app/canvas-lite` 2.45.0 作为离线制作开发依赖保留，MIT 声明见下文。生产使用本地 Lottie 资源，挥手适用 Raihan_DesignPX 的 CC BY 4.0，行走适用 Haider Irshad 的 Lottie Simple License。 [Rive 源码](https://github.com/rive-app/rive-wasm)
+
+### 随包人物作品：Raihan_DesignPX
+
+- 作品：[*Expressive Character Animation Showcase: Hello, Walk Cycle, Angry & More!*](https://rive.app/marketplace/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/)
+- 作者：**Raihan_DesignPX**。
+- 许可：[Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)；[完整许可条款](https://creativecommons.org/licenses/by/4.0/legalcode)。该作品及其静态帧不改以本仓库 MIT 许可分发。
+- 原始下载：<https://public.rive.app/community/runtime-files/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more.riv>。
+- 当前挥手文件为 `lottie-study/wave-vector.json`，以 `HituCharacter action="wave"` 随包本地加载。同目录旧 `walk-vector.json` 保留为历史行走研究。上游原始 `expressive-character.riv` 为 20,532 字节，SHA-256 `e906c409a828030b2b3ff0e64e3c4ef5291ea61fff42ffc21d6510a200527f29`，继续保留在源目录。
+- 使用与改动由 Unitary UI contributors 于 2026 年完成。当前挥手保留 Raihan_DesignPX 的人物比例、曲线原画与配色，改编挥手及身体响应，采样原生矢量轮廓、裁剪、透明度和绘制顺序为 Lottie。腿部遮挡、足部接触及连续步态起停属于保留的历史行走改编，RML / REV 骨骼源继续存档。React 适配播放、暂停、重播、循环、慢放、可见性、减弱动效及静态回退。官方 watermarked Rive 导出保留原样。
+- 来源细节见 [`src/vendor/hitu/characters/SOURCE.md`](src/vendor/hitu/characters/SOURCE.md) 与 [`CREDITS.md`](CREDITS.md)。
+
+### 当前行走作品 — Haider Irshad
+
+**Character Walk Using Rubber hose**，作者 **Haider Irshad**，用于 `HituCharacter action="walk"`。原始 `haider-walk/walk-native.json` 为 114,965 字节，SHA-256 `b09c8799dbba60e96555606ea2ccc5745060bad0ef5de0222f8aac4ddd240116`，613×1080、25fps、30 帧，每轮 1.2 秒。[原作页面](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [原始下载](https://assets-v2.lottiefiles.com/a/edb52f00-117c-11ee-b016-5b3af7f51067/azgOPnBgTQ.json)
+
+原始资源、仅添加透明度过渡的 `walk-sequence.json` 及第 4 帧海报 `haider-walk/poster.png` 继续按 **Lottie Simple License（FL 9.13.21）** 分发。该许可允许商用、修改和分发，要求资源及衍生资源保持同条款，并限制收集或汇编素材以复制或开发同类竞争服务。此动画的许可与上文挥手的 CC BY 4.0 及仓库 MIT 分别适用。完整原文如下，也保留于制作源的 `haider-walk/LICENSE.txt`。[官方许可](https://lottiefiles.com/page/license)
+
+本地工作由 Unitary UI contributors 于 2026 年完成，包含居中等比适配、播放控制、静态回退与各 0.16 秒的淡入淡出。原始 JSON 及嵌入的完整原作图层保持不变；循环持续步态，结束淡出，不添加站姿或身体起停。可编辑交付为原始及衍生矢量 JSON，原始 AE 工程尚未取得。[源记录](src/vendor/hitu/characters/haider-walk/SOURCE.md)
+
+```text
+Lottie Simple License (FL 9.13.21)
+
+Copyright © 2021 Design Barn Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the public animation files available for download at the LottieFiles site (“Files”) to download, reproduce, modify, publish, distribute, publicly display, and publicly digitally perform such Files, including for commercial purposes, provided that any display, publication, performance, or distribution of Files must contain (and be subject to) the same terms and conditions of this license. Modifications to Files are deemed derivative works and must also be expressly distributed under the same terms and conditions of this license. You may not purport to impose any additional or different terms or conditions on, or apply any technical measures that restrict exercise of, the rights granted under this license. This license does not include the right to collect or compile Files from LottieFiles to replicate or develop a similar or competing service.
+
+Use of Files without attributing the creator(s) of the Files is permitted under this license, though attribution is strongly encouraged. If attributions are included, such attributions should be visible to the end user.
+
+FILES ARE PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. EXCEPT TO THE EXTENT REQUIRED BY APPLICABLE LAW, IN NO EVENT WILL THE CREATOR(S) OF FILES OR DESIGN BARN, INC. BE LIABLE ON ANY LEGAL THEORY FOR ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY DAMAGES ARISING OUT OF THIS LICENSE OR THE USE OF SUCH FILES.
+```
+
+### 早期制作研究
+
+此前自制 HiTu 动作研究参考了 [Walk Demo — JcToon](https://rive.app/community/files/1708-3378-walk-demo/)、[Mixing Animations — JcToon](https://rive.app/community/files/3470-7902-mixing-animations/) 与 [Character Rig — Bobbeh](https://rive.app/community/files/3061-6472-character-rig/)，均为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。它们作为早期研究参考保留署名。当前生产动作是上文 Raihan_DesignPX 的挥手与 Haider Irshad 的行走。早期 Remix 工程分析与自制预览记录保留在 `docs/audits/hitu-rive-handoff-2026-10-24.md`、`docs/audits/hitu-human-motion-2026-10-24.md` 和 `docs/audits/hitu-motion-refinement-2026-10-25.md`，其历史研究与当前资源的验证分别记录。
+
+```text
+MIT License
+
+Copyright (c) 2020-2021 Rive
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+
+## lottie-web 5.13.0
+
+`HituCharacter` 按需加载的生产播放依赖，采用 MIT 许可。人物挥手适用 CC BY 4.0，行走适用 Lottie Simple License。 [lottie-web 源码](https://github.com/airbnb/lottie-web)
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2015 Bodymovin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+
+## Walk Cycle — animatedom（历史文档候选预览）
+
+原作来源: https://rive.app/marketplace/9779-18650-walk-cycle/ . 作者: animatedom. 许可: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [legal terms](https://creativecommons.org/licenses/by/4.0/legalcode).
+
+历史候选审计链接原作动作的离线录制、慢放及关键姿态图，没有改动动作、比例或配色，不代表原作者认可本项目。候选包含原作图像部件，尚未通过生产转换与视觉验收。npm 包不包含这些预览或候选原作。

@@ -177,6 +177,7 @@ try {
     "This empty state is rendered by a server component.",
     'data-testid="next-client-count">0<',
     'data-testid="next-client-button"',
+    'data-testid="next-server-character"',
   ])
     assert.ok(html.includes(expected), `Server HTML is missing: ${expected}`);
   assert.ok(!/Hydration|did not match/i.test(html), "Server HTML contains a hydration diagnostic");
@@ -186,11 +187,16 @@ try {
   const { chromium } = await import("@playwright/test");
   browser = await chromium.launch();
   const page = await browser.newPage();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   const problems = [];
   page.on("console", (message) => {
     if (message.type() === "error" || message.type() === "warning") problems.push(`${message.type()}: ${message.text()}`);
   });
   page.on("pageerror", (error) => problems.push(`pageerror: ${error.message}`));
+  const characterResources = [];
+  page.on("request", request => {
+    if (/(?:wave-vector|walk-sequence)[^/]*\.json(?:\?|$)/.test(request.url())) characterResources.push(request.url());
+  });
   await page.goto(base, { waitUntil: "networkidle" });
   const count = page.getByTestId("next-client-count");
   assert.equal((await count.textContent())?.trim(), "0", "Initial client count was not server-rendered as 0");
@@ -208,6 +214,20 @@ try {
     `Uncaught page errors were reported:\n${problems.join("\n")}`,
   );
   console.log("Hydration and client interaction assertions passed (count 0 -> 1).");
+  const character = page.getByTestId("next-client-character");
+  assert.equal(await character.getAttribute("data-state"), "static");
+  assert.deepEqual(characterResources, []);
+  await character.scrollIntoViewIfNeeded();
+  await page.getByTestId("next-character-play").click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="next-client-character"]')?.getAttribute("data-playing") === "true");
+  const firstFrame = await character.locator("canvas").evaluate(canvas => canvas.toDataURL());
+  await page.waitForTimeout(150);
+  assert.notEqual(await character.locator("canvas").evaluate(canvas => canvas.toDataURL()), firstFrame);
+  await page.getByTestId("next-character-pause").click();
+  assert.equal(characterResources.length, 1);
+  assert.ok(characterResources.every(url => new URL(url).origin === base));
+  assert.deepEqual(problems.filter(problem => problem.startsWith("pageerror:")), []);
+  console.log("Character SSR fallback and local, lazy animation assertions passed.");
 
   // The layout imports @hustradio/unitary-ui/styles.css from the tarball.
   const styleSheets = await page.evaluate(() => document.styleSheets.length);
