@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { PNG } from "pngjs";
 import { getComponentDocsPath } from "../../docs/site/src/data/docs-routes";
 
 type Theme = "light" | "dark";
@@ -197,6 +198,32 @@ test.describe("Tabs vertical overflow", () => {
 });
 
 for (const theme of ["light", "dark"] as const) {
+  test(`sidebar indicator stays in front of hovered rows while moving (${theme})`, async ({ page }) => {
+    await open(page, getComponentDocsPath("sidebar-nav"), theme);
+    const sidebar = page.locator('[data-demo-container="default"] [data-slot="sidebar-nav"]');
+    await sidebar.scrollIntoViewIfNeeded();
+    const overview = sidebar.getByRole("link", { name: "Overview", exact: true });
+    const projects = sidebar.getByRole("link", { name: "Projects", exact: true });
+    const active = sidebar.locator('[data-slot="sidebar-nav-indicator"]');
+    // Keep the pointer on the old selection when keyboard or external state
+    // selects another row. Its opaque hover background must stay behind the
+    // moving marker, including when that row occurs later in DOM paint order.
+    for (const [source, target] of [[projects, overview], [overview, projects]]) {
+      await activate(source, "link");
+      await finish(active);
+      await source.hover();
+      await activate(target, "link");
+      for (const progress of [0, 0.05, 0.2, 0.5]) {
+        await scrub(active, progress);
+        const expected = await active.evaluate(node => getComputedStyle(node).backgroundColor.match(/\d+/g)!.slice(0, 3).map(Number));
+        const image = PNG.sync.read(await active.screenshot({ animations: "allow" }));
+        const offset = (Math.floor(image.height / 2) * image.width + Math.floor(image.width / 2)) * 4;
+        expect([...image.data.subarray(offset, offset + 3)]).toEqual(expected);
+      }
+      await finish(active);
+    }
+  });
+
   test(`docs blue indicator stretches nonlinearly and continues interrupted motion (${theme})`, async ({ page }) => {
     await open(page, "/materials", theme);
     const sidebar = page.locator('[data-slot="docs-sidebar"] [data-slot="sidebar-nav"]');
