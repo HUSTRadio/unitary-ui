@@ -69,6 +69,13 @@ for (const format of ["CJS", "ESM"]) test(`a browser bundling the ${format} entr
     await character.waitFor().catch(error => assert.fail(`${error.message}\nBrowser errors: ${JSON.stringify(errors)}`));
     assert.deepEqual(errors, []);
     assert.equal(await character.getAttribute("data-state"), "static");
+    await page.evaluate(async () => {
+      document.dispatchEvent(new Event("DOMContentLoaded"));
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+    });
+    assert.equal(await page.locator('[data-slot="code-block"] [data-code-line]').count(), 1,
+      "Late syntax initialization must preserve React-owned code lines");
     assert.ok(await page.locator('[data-slot="code-block"] .token.keyword').count(), "Published code blocks must initialize their grammar before rendering");
     assert.deepEqual(resources, [], "paused CJS import must not fetch animation resources");
     await page.getByRole("button", { name: "Play", exact: true }).click();
