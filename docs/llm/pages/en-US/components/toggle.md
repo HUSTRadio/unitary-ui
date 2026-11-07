@@ -59,7 +59,7 @@ Not applicable: Toggle is a small boolean switch whose behavior and layout remai
 ## Theme behavior
 
 - Toggle follows the theme color system; the filled-on state color switches automatically with the current theme, ensuring sufficient contrast in all palette schemes.
-- The thumb widens horizontally before contracting while retaining its height, with stretch limited to 25% of its original width and the original size at rest. Position and width share --uni-motion-state (250ms by default) and the nonlinear --ease-snap curve; the track color retains its existing transition.
+- The thumb widens horizontally before contracting while retaining its height, with stretch limited to 25% of its original width and the original size at rest. Position and width share --uni-motion-state (200ms by default) and the nonlinear --ease-snap curve; the track color retains its existing transition.
 
 ## Live Demo
 

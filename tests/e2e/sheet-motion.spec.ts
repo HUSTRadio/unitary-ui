@@ -69,7 +69,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 
         const otherAxis = axis === "x" ? "y" : "x";
         const direction = side === "left" || side === "top" ? -1 : 1;
         const distance = axis === "x" ? entry.frames[0].width : entry.frames[0].height;
-        expect(entry.duration).toBe(250);
+        expect(entry.duration).toBe(200);
         expect(entry.easing).toBe("cubic-bezier(0.22, 1, 0.36, 1)");
         expect(entry.frames[0][axis]).toBeCloseTo(direction * distance, 1);
         expect(entry.frames.at(-1)![axis]).toBeCloseTo(0, 1);
@@ -82,7 +82,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 
         await page.keyboard.press("Escape");
         await expect(panel).toHaveAttribute("data-state", "closed");
         const exit = await samples(panel);
-        expect(exit.duration).toBe(150);
+        expect(exit.duration).toBe(120);
         expect(exit.easing).toBe("cubic-bezier(0.4, 0, 1, 1)");
         expect(exit.frames[0][axis]).toBeCloseTo(0, 1);
         expect(Math.abs(exit.frames.at(-1)![axis] - direction * distance)).toBeLessThan(1);

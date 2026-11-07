@@ -18,12 +18,12 @@ All three defaults are monotonic, avoid overshoot and reach exact endpoints. Tim
 
 | Tier | Default duration | Semantic token |
 | --- | --- | --- |
-| feedback | 150ms | `--uni-motion-feedback` |
-| state | 250ms | `--uni-motion-state` |
-| overlay | 350ms | `--uni-motion-overlay` |
-| expansive | 500ms | `--uni-motion-expansive` |
+| feedback | 120ms | `--uni-motion-feedback` |
+| state | 200ms | `--uni-motion-state` |
+| overlay | 280ms | `--uni-motion-overlay` |
+| expansive | 400ms | `--uni-motion-expansive` |
 
-Existing durations, delays and choreography remain. Tailwind's default transition uses feedback timing and a quick-finish curve; enter and exit utilities explicitly select their tokens. Both themes use the same parameters, and scoped CSS overrides remain available.
+The four default duration tiers are about 20% shorter; curves, delays and choreography remain. Tailwind's default transition uses feedback timing and a quick-finish curve; enter and exit utilities explicitly select their tokens. Both themes use the same parameters, and scoped CSS overrides remain available.
 
 ## Contracts for each animation implementation
 

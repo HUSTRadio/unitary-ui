@@ -722,20 +722,16 @@ html[data-font-tier="system"],
   /* 动画时长档位：微交互/标准过渡/内容切换/大面积位移。
      放 @theme static 保证无条件发射到 :root；消费方式是 duration-(--uni-duration-*)。
      CSS token 是当前唯一真源；实际出现 JS 消费者后再抽象共享读取层。
-     取值依据（2026-09-20 全量动效审核，docs/audits/motion-duration-audit-2026-09-20.md）：
-     - fast 150ms：项目基线。高频微反馈保持短促（HIG Motion「Aim for brevity and
-       precision in feedback animations」），并与 Tailwind transition-* 隐式默认同值，
-       下方 --default-transition-duration 绑定后零观感变化。
-     - base 250ms：Apple 平台实现层公开惯例——Core Animation 隐式事务默认时长约
-       0.25s（业界长期观测值，现行 Apple 文档未标注数值）。原 200ms。
-     - slow 350ms：Apple 平台实现层公开惯例——UIKit 导航推/弹转场约 0.35s（社区
-       实测惯例，非官方文档数值）。原 300ms。
-     - slower 500ms：项目基线。大面积位移（drawer/expand-panel）；Geist Drawer
-       官方实现为 500ms 滑入。 */
-  --uni-duration-fast: 150ms;
-  --uni-duration-base: 250ms;
-  --uni-duration-slow: 350ms;
-  --uni-duration-slower: 500ms;
+     2026-10-22：四档在原 150 / 250 / 350 / 500ms 基线上统一缩短 20%，
+     保留反馈、状态、浮层、大面积位移的相对节奏与既有非线性缓动。
+     - fast 120ms：高频微反馈保持短促。
+     - base 200ms：状态变化和常规进入过渡。
+     - slow 280ms：浮层与模态出入场。
+     - slower 400ms：大面积位移（drawer/expand-panel）。 */
+  --uni-duration-fast: 120ms;
+  --uni-duration-base: 200ms;
+  --uni-duration-slow: 280ms;
+  --uni-duration-slower: 400ms;
 
   /* 语义别名族：按交互语义消费、指向档位，供后续组件迁移替换字面量
      （duration-(--uni-motion-*) 或内联 var(--uni-motion-*)）。 */
@@ -749,7 +745,7 @@ html[data-font-tier="system"],
   --uni-loop-standard: 1400ms;
 
   /* Tailwind 隐式默认时长绑定到 fast 档：全仓裸 transition-*（不带 duration-*
-     类）统一纳入 token 体系；与原隐式默认 150ms 同值，零观感变化。 */
+     类）统一纳入 token 体系，与显式使用 fast 档的反馈保持同步。 */
   --default-transition-duration: var(--uni-duration-fast);
 
   /* 曲线唯一真源：快速收尾、平滑起止、加速离场。数值为项目选择，非 Apple 官方常数。
@@ -2082,7 +2078,7 @@ html[data-font-tier="system"],
 }
 
 /* Force-mounted Radix content gets an inline 0s transition during presence setup.
-   时长跟折叠语义档位（--uni-motion-state = 250ms），与组件类上的 duration token 保持一致。 */
+   时长跟折叠语义档位（--uni-motion-state = 200ms），与组件类上的 duration token 保持一致。 */
 @utility collapse-content-motion {
   transition-duration: var(--uni-motion-state) !important;
 }

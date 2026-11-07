@@ -3546,7 +3546,7 @@ export const GLOBAL_TOKENS = {
     "group": "layout"
   },
   "--uni-duration-base": {
-    "value": "250ms",
+    "value": "200ms",
     "darkValue": "",
     "kind": "runtime",
     "variants": {},
@@ -3554,7 +3554,7 @@ export const GLOBAL_TOKENS = {
     "group": "motion"
   },
   "--uni-duration-fast": {
-    "value": "150ms",
+    "value": "120ms",
     "darkValue": "",
     "kind": "runtime",
     "variants": {},
@@ -3562,7 +3562,7 @@ export const GLOBAL_TOKENS = {
     "group": "motion"
   },
   "--uni-duration-slow": {
-    "value": "350ms",
+    "value": "280ms",
     "darkValue": "",
     "kind": "runtime",
     "variants": {},
@@ -3570,7 +3570,7 @@ export const GLOBAL_TOKENS = {
     "group": "motion"
   },
   "--uni-duration-slower": {
-    "value": "500ms",
+    "value": "400ms",
     "darkValue": "",
     "kind": "runtime",
     "variants": {},

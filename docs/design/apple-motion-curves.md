@@ -18,12 +18,12 @@
 
 | 档位 | 默认时长 | 语义 token |
 | --- | --- | --- |
-| feedback | 150ms | `--uni-motion-feedback` |
-| state | 250ms | `--uni-motion-state` |
-| overlay | 350ms | `--uni-motion-overlay` |
-| expansive | 500ms | `--uni-motion-expansive` |
+| feedback | 120ms | `--uni-motion-feedback` |
+| state | 200ms | `--uni-motion-state` |
+| overlay | 280ms | `--uni-motion-overlay` |
+| expansive | 400ms | `--uni-motion-expansive` |
 
-保留原有时长、延迟与编排。Tailwind 默认 transition 使用 feedback 时长与快速收尾曲线；进入、退出工具类显式选择对应 token。明暗主题使用相同参数，局部 CSS 级联仍可覆盖。
+四档默认时长统一缩短约 20%，保留曲线、延迟与编排。Tailwind 默认 transition 使用 feedback 时长与快速收尾曲线；进入、退出工具类显式选择对应 token。明暗主题使用相同参数，局部 CSS 级联仍可覆盖。
 
 ## 各动画实现的契约
 

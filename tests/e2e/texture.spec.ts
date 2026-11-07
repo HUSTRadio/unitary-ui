@@ -162,13 +162,13 @@ for (const theme of ["light", "dark"]) test(`Glass preserves author transition u
   const slow = page.getByRole("button", { name: "Author slow transition", exact: true });
   const standard = page.getByRole("button", { name: "Default Glass transition", exact: true });
   await expect(none).toHaveCSS("transition-property", "none");
-  await expect(slow).toHaveCSS("transition-duration", "0.35s");
+  await expect(slow).toHaveCSS("transition-duration", "0.28s");
   await select(page, materials, "glass");
   await expect(none).toHaveCSS("transition-property", "none");
-  await expect(slow).toHaveCSS("transition-duration", "0.35s");
-  await expect(standard).toHaveCSS("transition-duration", "0.15s");
+  await expect(slow).toHaveCSS("transition-duration", "0.28s");
+  await expect(standard).toHaveCSS("transition-duration", "0.12s");
   await expect(materials.locator('[data-glass-variant-example="regular"] [data-slot="toolbar"]'))
-    .toHaveCSS("transition-duration", "0.15s");
+    .toHaveCSS("transition-duration", "0.12s");
 });
 
 for (const theme of ["light", "dark"] as const) {

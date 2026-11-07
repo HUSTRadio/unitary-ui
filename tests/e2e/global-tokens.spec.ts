@@ -79,7 +79,7 @@ for (const theme of ["light", "dark"] as const) {
     await editor.getByRole("combobox", { name: "Feedback duration", exact: true }).click();
     await page.getByRole("option", { name: "500ms", exact: true }).click();
     await expect(button).toHaveCSS("transition-duration", "0.5s");
-    await expect(outsideButton).toHaveCSS("transition-duration", "0.15s");
+    await expect(outsideButton).toHaveCSS("transition-duration", "0.12s");
     expect(
       await page.evaluate(() => document.documentElement.style.getPropertyValue("--uni-duration-fast")),
     ).toBe("");
@@ -91,7 +91,7 @@ for (const theme of ["light", "dark"] as const) {
     await expect(preview).toHaveCSS("border-radius", "16px");
     await expect(editor.locator('[data-token-value="--radius"]')).toHaveText("16px");
     await editor.getByRole("button", { name: "Reset to theme", exact: true }).click();
-    await expect(button).toHaveCSS("transition-duration", "0.15s");
+    await expect(button).toHaveCSS("transition-duration", "0.12s");
     await expect(button).not.toHaveCSS("background-color", "rgb(0, 112, 243)");
     await expect(editor.getByRole("combobox", { name: "Radius", exact: true })).toContainText(
       "Choose radius",
@@ -119,8 +119,8 @@ for (const theme of ["light", "dark"] as const) {
     });
     await expect(editor.locator('[data-token-value="--primary"]')).toHaveText("#0b7a53");
     await editor.getByRole("button", { name: "Reset to theme", exact: true }).click();
-    await expect(button).toHaveCSS("transition-duration", "0.15s");
-    await expect(outsideButton).toHaveCSS("transition-duration", "0.15s");
+    await expect(button).toHaveCSS("transition-duration", "0.12s");
+    await expect(outsideButton).toHaveCSS("transition-duration", "0.12s");
     const afterReset = await page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue("--primary").trim(),
     );
@@ -128,7 +128,7 @@ for (const theme of ["light", "dark"] as const) {
     await expect(editor.locator('[data-token-value="--primary"]')).toHaveText(afterReset);
     await page.getByRole("searchbox", { name: "Search tokens" }).fill("--uni-duration-fast");
     await expect(page.locator("[data-token-name]")).toHaveCount(3);
-    await expect(page.locator('[data-token-name="--uni-duration-fast"]')).toContainText("150ms");
+    await expect(page.locator('[data-token-name="--uni-duration-fast"]')).toContainText("120ms");
     await page.getByRole("searchbox", { name: "Search tokens" }).fill("does-not-exist");
     await expect(page.locator("[data-token-name]")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(

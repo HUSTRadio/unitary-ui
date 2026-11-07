@@ -48,7 +48,7 @@ export const GUIDES_11_ZH: Record<string, ComponentGuide> = {
     },
     themeBehavior: {
       status: "covered",
-      content: ["支持自定义滚动区域的边框、圆角及暗色主题适配，边缘渐隐遮罩也可通过样式微调。", "按钮滚动使用 --uni-motion-state（默认 250ms）与 --ease-in-out；减少动画时直接到达目标，运行期间开启该偏好也会完成定位。"],
+      content: ["支持自定义滚动区域的边框、圆角及暗色主题适配，边缘渐隐遮罩也可通过样式微调。", "按钮滚动使用 --uni-motion-state（默认 200ms）与 --ease-in-out；减少动画时直接到达目标，运行期间开启该偏好也会完成定位。"],
     },
   },
   "search-input": {
@@ -237,7 +237,7 @@ export const GUIDES_11_ZH: Record<string, ComponentGuide> = {
       status: "covered",
       content: [
         "支持通过外部状态（如 isOpen 变量）或回调函数控制面板的打开与关闭，适合构建复杂的交互模式。",
-        "面板保持不透明，沿 side 指定的同一边缘完整滑入和滑出：入场 250ms，退场 150ms；模态遮罩单独淡入淡出。启用减少动态效果时跳过动画。",
+        "面板保持不透明，沿 side 指定的同一边缘完整滑入和滑出：入场 200ms，退场 120ms；模态遮罩单独淡入淡出。启用减少动态效果时跳过动画。",
       ],
     },
     responsiveBehavior: {
@@ -304,7 +304,7 @@ export const GUIDES_11_EN: Record<string, ComponentGuide> = {
       status: "covered",
       content: [
         "Supports custom border radius, shadows, and dark-mode adaptation on the scroll area; edge-fade masks can also be tweaked via styles.",
-        "Button scrolling uses --uni-motion-state (250ms by default) and --ease-in-out; reduced motion reaches the target immediately, including when enabled during a scroll.",
+        "Button scrolling uses --uni-motion-state (200ms by default) and --ease-in-out; reduced motion reaches the target immediately, including when enabled during a scroll.",
       ],
     },
   },
@@ -515,7 +515,7 @@ export const GUIDES_11_EN: Record<string, ComponentGuide> = {
       status: "covered",
       content: [
         "Open and close are managed through external state (e.g., an isOpen variable) or callback functions, supporting complex interaction patterns.",
-        "The panel stays opaque and slides fully in and out along the same edge selected by side: 250ms to enter and 150ms to exit. The modal backdrop fades separately. Animations are skipped with reduced motion enabled.",
+        "The panel stays opaque and slides fully in and out along the same edge selected by side: 200ms to enter and 120ms to exit. The modal backdrop fades separately. Animations are skipped with reduced motion enabled.",
       ],
     },
     responsiveBehavior: {

@@ -33,7 +33,7 @@ Toggle local content with the state tier and AnimatePresence exit animation.
 
 ## Controlled behavior
 
-- The caller owns application state; useMotionTransition accepts feedback, state, overlay and expansive tiers plus an optional TokenOptions.target. The four defaults are 150 / 250 / 350 / 500ms, all reading --ease-snap.
+- The caller owns application state; useMotionTransition accepts feedback, state, overlay and expansive tiers plus an optional TokenOptions.target. The four defaults are 120 / 200 / 280 / 400ms, all reading --ease-snap.
 
 ## Responsive behavior
 

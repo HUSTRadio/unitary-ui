@@ -144,11 +144,11 @@ for (const theme of ["light", "dark"] as const) {
     const on = { ...off, x: off.x + 15 };
     await activate(toggle.input, true);
     const first = await expectMotion(toggle.thumb, toggle.track, off, on);
-    expect(first.timing.duration).toBe(250);
+    expect(first.timing.duration).toBe(200);
     expect(off.width).toBe(10);
     await activate(toggle.input, false);
     await expectMotion(toggle.thumb, toggle.track, on, off);
-    await expect(toggle.track).toHaveCSS("transition-duration", "0.25s");
+    await expect(toggle.track).toHaveCSS("transition-duration", "0.2s");
     const sizes = page.locator('[data-demo-container="sizes"] [data-slot="toggle-thumb"]');
     for (const [index, diameter] of [10, 16, 20].entries()) {
       const measured = await box(sizes.nth(index));
