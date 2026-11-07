@@ -34,7 +34,7 @@ Open the menu, switch between items, empty and loading data, or search for an un
 
 ## Controlled behavior
 
-- The panel enters in 250ms and exits in 150ms; staggerIn only sequences visual entrances and does not block visible links.
+- The panel enters in 200ms and exits in 120ms; staggerIn only sequences visual entrances and does not block visible links.
 - Use open with onOpenChange for controlled state; omit open for internal state.
 - Set loading while data loads; emptyMessage optionally overrides both empty-navigation and unmatched-search messages.
 - While the menu stays open, its regular list is shown, activeTo changes within the same leaf list slide the indicator smoothly, elongating nonlinearly in the direction of motion before contracting to the target height while retaining its thickness: a subgroup when present, otherwise a top-level group; flat items share one list. Initial display, cross-group changes and search-state changes position immediately; rapid changes continue from the current visible position and length.
@@ -46,7 +46,7 @@ Open the menu, switch between items, empty and loading data, or search for an un
 ## Theme behavior
 
 - The panel and links use shared semantic color tokens.
-- At rest, the indicator is 3×14px and vertically centered in the row, sitting 6px from the pill edge inside its 14px leading gutter. It retains the theme accent color; sliding and stretching reuse --uni-motion-state (250ms by default) and the nonlinear --ease-snap curve.
+- At rest, the indicator is 3×14px and vertically centered in the row, sitting 6px from the pill edge inside its 14px leading gutter. It retains the theme accent color; sliding and stretching reuse --uni-motion-state (200ms by default) and the nonlinear --ease-snap curve.
 
 ## Live Demo
 

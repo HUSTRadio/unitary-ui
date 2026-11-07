@@ -17,7 +17,7 @@ for (const theme of ["light", "dark"] as const) {
         const tooltip = plot.locator(".recharts-tooltip-wrapper");
         await expect(tooltip).toHaveCount(1);
         await expect(tooltip).toHaveCSS("transition-property", "transform");
-        await expect(tooltip).toHaveCSS("transition-duration", "0.15s");
+        await expect(tooltip).toHaveCSS("transition-duration", "0.12s");
         await expect(tooltip).toHaveCSS("transition-timing-function", "cubic-bezier(0.22, 1, 0.36, 1)");
         await plot.evaluate(element => {
           const scope = element.closest<HTMLElement>("[data-demo-container]")!;

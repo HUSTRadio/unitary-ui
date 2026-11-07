@@ -58,8 +58,8 @@ type CollapseContentProps = React.ComponentProps<typeof CollapsiblePrimitive.Con
  * Collapse（根，size=default/small 控制标题 padding py-6/py-3，icon=chevron/plus）
  * / CollapseTrigger（h3 内，含指示图标）/ CollapseContent（内容）。
  * 官方关闭态保留内容节点，使用 height:0 + inert；展开时测量实际高度并做过渡。
- * 动效走项目 Apple HIG 口径 token：开合 --uni-motion-state（250ms）+ ease-snap，
- * 图标旋转 --uni-motion-feedback（150ms）+ ease-snap。
+ * 动效走项目 Apple HIG 口径 token：开合 --uni-motion-state（200ms）+ ease-snap，
+ * 图标旋转 --uni-motion-feedback（120ms）+ ease-snap。
  */
 function Collapse({
   size = "default",

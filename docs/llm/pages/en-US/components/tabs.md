@@ -69,8 +69,8 @@ Compare disabled, on-reload and always; select a tab externally, reload the demo
 
 - Tab colors, underline indicators, and activation highlights follow theme variables with corresponding palettes for dark and light modes.
 - Secondary mode automatically adjusts to lower-contrast variant colors that adapt across themes.
-- The primary underline retains its foreground color; sliding and stretching reuse --uni-motion-state (250ms by default) and the nonlinear --ease-snap curve.
-- Scroll tracking reuses --uni-motion-state (250ms by default) and the nonlinear --ease-in-out curve; both themes share these motion tokens.
+- The primary underline retains its foreground color; sliding and stretching reuse --uni-motion-state (200ms by default) and the nonlinear --ease-snap curve.
+- Scroll tracking reuses --uni-motion-state (200ms by default) and the nonlinear --ease-in-out curve; both themes share these motion tokens.
 
 ## Live Demo
 

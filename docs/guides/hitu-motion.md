@@ -67,7 +67,7 @@ export function MotionDemo() {
 | `overlay` | `--uni-motion-overlay` | `--ease-snap` |
 | `expansive` | `--uni-motion-expansive` | `--ease-snap` |
 
-四档默认时长分别为 150 / 250 / 350 / 500ms，均使用 `--ease-snap: cubic-bezier(0.22, 1, 0.36, 1)`，快速响应并柔和收尾。时长支持 `ms` / `s`，转换为 Motion 的秒；缓动支持有效的非线性 `cubic-bezier(...)` 及 `ease`、`ease-in`、`ease-out`、`ease-in-out`。缺失、非法、`linear` 或恒等贝塞尔、零时长或减少动画时，返回零时长、零延迟且 `skipAnimations: true` 的过渡，不补入数字默认时长。
+四档默认时长分别为 120 / 200 / 280 / 400ms，均使用 `--ease-snap: cubic-bezier(0.22, 1, 0.36, 1)`，快速响应并柔和收尾。时长支持 `ms` / `s`，转换为 Motion 的秒；缓动支持有效的非线性 `cubic-bezier(...)` 及 `ease`、`ease-in`、`ease-out`、`ease-in-out`。缺失、非法、`linear` 或恒等贝塞尔、零时长或减少动画时，返回零时长、零延迟且 `skipAnimations: true` 的过渡，不补入数字默认时长。
 
 这些数值是本项目的设计选择，不是 Apple 官方参数，也不是弹簧动画。曲线来源、CSS / JS 一致性和迁移步骤见[非线性动效规范](../design/apple-motion-curves.md)。
 

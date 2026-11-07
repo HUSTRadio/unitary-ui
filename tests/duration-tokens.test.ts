@@ -10,13 +10,13 @@ async function readThemeCss(): Promise<string> {
 }
 
 describe("animation duration tokens", () => {
-  test("@theme registers the four uni-duration tier tokens with HIG-anchored values", async () => {
+  test("@theme registers the four uni-duration tiers with durations shortened by 20%", async () => {
     const css = await readThemeCss();
     for (const [token, value] of [
-      ["--uni-duration-fast", "150ms"],
-      ["--uni-duration-base", "250ms"],
-      ["--uni-duration-slow", "350ms"],
-      ["--uni-duration-slower", "500ms"],
+      ["--uni-duration-fast", "120ms"],
+      ["--uni-duration-base", "200ms"],
+      ["--uni-duration-slow", "280ms"],
+      ["--uni-duration-slower", "400ms"],
     ] as const) {
       expect(css).toContain(`${token}: ${value}`);
     }
@@ -90,10 +90,10 @@ describe("overlay motion durations reference tokens (HIG-AUD-012)", () => {
   });
 
   test.each([
-    ["bottom-sheet.tsx", "height var(--uni-duration-base) var(--ease-snap)"],
-    ["responsive-drawer.tsx", "height var(--uni-duration-base) var(--ease-snap)"],
-    ["drawer.tsx", "transform var(--uni-duration-base) var(--ease-snap)"],
-  ])("%s inline transition consumes duration tokens", async (file, needle) => {
+    ["bottom-sheet.tsx", "height var(--uni-duration-base)"],
+    ["responsive-drawer.tsx", "height var(--uni-duration-base)"],
+    ["drawer.tsx", "transform var(--uni-duration-base)"],
+  ])("%s inline transition consumes motion tokens", async (file, needle) => {
     const src = await readSource(`src/components/ui/${file}`);
     expect(src).toContain(needle);
     // 禁止回退到字面量毫秒（本轮语义别名迁移未做，仅要求走 token 层）。

@@ -33,7 +33,7 @@ motion
 
 ## 受控行为
 
-- 调用方管理业务状态；useMotionTransition 接受 feedback、state、overlay、expansive 四档及可选 TokenOptions.target。四档默认 150 / 250 / 350 / 500ms，均读取 --ease-snap。
+- 调用方管理业务状态；useMotionTransition 接受 feedback、state、overlay、expansive 四档及可选 TokenOptions.target。四档默认 120 / 200 / 280 / 400ms，均读取 --ease-snap。
 
 ## 响应式行为
 

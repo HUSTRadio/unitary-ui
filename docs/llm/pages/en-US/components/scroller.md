@@ -48,7 +48,7 @@ Not applicable: There is no controlled scroll-position prop. Wheel, touch and dr
 ## Theme behavior
 
 - Supports custom border radius, shadows, and dark-mode adaptation on the scroll area; edge-fade masks can also be tweaked via styles.
-- Button scrolling uses --uni-motion-state (250ms by default) and --ease-in-out; reduced motion reaches the target immediately, including when enabled during a scroll.
+- Button scrolling uses --uni-motion-state (200ms by default) and --ease-in-out; reduced motion reaches the target immediately, including when enabled during a scroll.
 
 ## Live Demo
 

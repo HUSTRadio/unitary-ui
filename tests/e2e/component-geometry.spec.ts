@@ -368,7 +368,7 @@ test("bottom sheet animates without moving the document", async ({ page }) => {
     };
   });
   expect(styles.animationName).not.toBe("none");
-  expect(styles.animationDuration).toBe("0.25s");
+  expect(styles.animationDuration).toBe("0.2s");
   expect(styles.radius).toBe("6px 6px 0px 0px");
 
   await page.keyboard.press("Escape");

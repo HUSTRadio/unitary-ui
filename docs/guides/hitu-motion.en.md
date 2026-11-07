@@ -67,7 +67,7 @@ export function MotionDemo() {
 | `overlay` | `--uni-motion-overlay` | `--ease-snap` |
 | `expansive` | `--uni-motion-expansive` | `--ease-snap` |
 
-The four default durations are 150 / 250 / 350 / 500ms. All use `--ease-snap: cubic-bezier(0.22, 1, 0.36, 1)` for a quick response and soft finish. Durations support `ms` / `s`, converted into Motion's seconds. Easing supports valid nonlinear `cubic-bezier(...)` values and `ease`, `ease-in`, `ease-out`, `ease-in-out`. Missing or invalid tokens, `linear` or an identity Bezier, zero durations, and reduced motion return a zero-duration, zero-delay transition with `skipAnimations: true`; no numeric fallback duration is added.
+The four default durations are 120 / 200 / 280 / 400ms. All use `--ease-snap: cubic-bezier(0.22, 1, 0.36, 1)` for a quick response and soft finish. Durations support `ms` / `s`, converted into Motion's seconds. Easing supports valid nonlinear `cubic-bezier(...)` values and `ease`, `ease-in`, `ease-out`, `ease-in-out`. Missing or invalid tokens, `linear` or an identity Bezier, zero durations, and reduced motion return a zero-duration, zero-delay transition with `skipAnimations: true`; no numeric fallback duration is added.
 
 These values are this project's design choices, not official Apple parameters or spring animations. See the [nonlinear motion specification](../design/apple-motion-curves.en.md) for provenance, CSS / JS consistency and migration steps.
 

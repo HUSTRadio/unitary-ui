@@ -32,7 +32,7 @@ beforeEach(() => {
   media = Object.assign(events, { get matches() { return matches; }, media: "(prefers-reduced-motion: reduce)", addListener: vi.fn(), removeListener: vi.fn() }) as unknown as MediaQueryList;
   Object.defineProperty(media, "matches", { get: () => matches });
   vi.stubGlobal("matchMedia", vi.fn(() => media));
-  for (const [tier, value] of Object.entries({ feedback: "150ms", state: "250ms", overlay: "350ms", expansive: "500ms" })) {
+  for (const [tier, value] of Object.entries({ feedback: "120ms", state: "200ms", overlay: "280ms", expansive: "400ms" })) {
     document.documentElement.style.setProperty(`--uni-motion-${tier}`, value);
   }
   document.documentElement.style.setProperty("--ease-snap", "cubic-bezier(0.22, 1, 0.36, 1)");
@@ -50,7 +50,7 @@ afterEach(() => {
 
 describe("Motion timing and policy", () => {
   it("keeps semantic durations and uses the same settling curve without overshoot", () => {
-    for (const [tier, seconds] of Object.entries({ feedback: 0.15, state: 0.25, overlay: 0.35, expansive: 0.5 })) {
+    for (const [tier, seconds] of Object.entries({ feedback: 0.12, state: 0.2, overlay: 0.28, expansive: 0.4 })) {
       act(() => root.render(<Probe tier={tier as MotionTier} />));
       expect(captured.duration).toBe(seconds);
       expect(captured.ease).toEqual([0.22, 1, 0.36, 1]);
@@ -86,11 +86,11 @@ describe("Motion timing and policy", () => {
     const mounted = vi.fn();
     function Child() { React.useEffect(mounted, []); return <Probe />; }
     act(() => root.render(<MotionProvider><Child /></MotionProvider>));
-    expect(captured.duration).toBe(0.25);
+    expect(captured.duration).toBe(0.2);
     preference(true);
     expect(captured).toMatchObject({ duration: 0, skipAnimations: true });
     preference(false);
-    expect(captured.duration).toBe(0.25);
+    expect(captured.duration).toBe(0.2);
     expect(mounted).toHaveBeenCalledTimes(1);
   });
 
@@ -162,7 +162,7 @@ describe("Motion timing and policy", () => {
     expect(html).toBe("<output>0</output>");
     container.innerHTML = html;
     await act(async () => { root = hydrateRoot(container, tree, { onRecoverableError: recoverable }); });
-    expect(container.textContent).toBe("0.25");
+    expect(container.textContent).toBe("0.2");
     expect(recoverable).not.toHaveBeenCalled();
   });
 });

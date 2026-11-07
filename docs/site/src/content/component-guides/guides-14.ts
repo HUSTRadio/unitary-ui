@@ -79,8 +79,8 @@ export const GUIDES_14_ZH: Record<string, ComponentGuide> = {
       content: [
         "标签页的颜色、下划线和激活高亮跟随主题变量变化，在暗色/亮色模式下各有对应的配色方案。",
         "Secondary 模式在不同主题下会自动调整为对比度更低的变体颜色。",
-        "primary 下划线沿用前景色，滑动与拉伸复用 --uni-motion-state（默认 250ms）与 --ease-snap 非线性曲线。",
-        "滚动跟踪复用 --uni-motion-state（默认 250ms）与 --ease-in-out 非线性曲线；两种主题使用相同的动效 token。",
+        "primary 下划线沿用前景色，滑动与拉伸复用 --uni-motion-state（默认 200ms）与 --ease-snap 非线性曲线。",
+        "滚动跟踪复用 --uni-motion-state（默认 200ms）与 --ease-in-out 非线性曲线；两种主题使用相同的动效 token。",
       ],
     },
   },
@@ -312,7 +312,7 @@ export const GUIDES_14_ZH: Record<string, ComponentGuide> = {
     controlledBehavior: {
       status: "covered",
       content: [
-        "进入 250ms、退出 150ms；内置 store 等待所有已挂载视口的实际退场完成后移除记录，外部 store 仍管理自己的快照。",
+        "进入 200ms、退出 120ms；内置 store 等待所有已挂载视口的实际退场完成后移除记录，外部 store 仍管理自己的快照。",
         "Toast 通过 useToasts() hook 编程式触发：message / success / warning / error 各自对应一种消息类型，可在任何组件上下文中弹出一条消息。",
         "默认情况下 toast 会自动消失；传入 preserve={true} 时可防止自动关闭，要求用户先阅读或采取行动后再手动关闭。",
         "不同类型的 toast（.success(), .warning(), .error()）提供对应的语义化和色彩区分。",
@@ -418,8 +418,8 @@ export const GUIDES_14_EN: Record<string, ComponentGuide> = {
       content: [
         "Tab colors, underline indicators, and activation highlights follow theme variables with corresponding palettes for dark and light modes.",
         "Secondary mode automatically adjusts to lower-contrast variant colors that adapt across themes.",
-        "The primary underline retains its foreground color; sliding and stretching reuse --uni-motion-state (250ms by default) and the nonlinear --ease-snap curve.",
-        "Scroll tracking reuses --uni-motion-state (250ms by default) and the nonlinear --ease-in-out curve; both themes share these motion tokens.",
+        "The primary underline retains its foreground color; sliding and stretching reuse --uni-motion-state (200ms by default) and the nonlinear --ease-snap curve.",
+        "Scroll tracking reuses --uni-motion-state (200ms by default) and the nonlinear --ease-in-out curve; both themes share these motion tokens.",
       ],
     },
   },
@@ -664,7 +664,7 @@ export const GUIDES_14_EN: Record<string, ComponentGuide> = {
     controlledBehavior: {
       status: "covered",
       content: [
-        "Entrances take 250ms and exits 150ms. Built-in stores remove a record after all mounted viewports finish exiting; external stores retain ownership of their snapshots.",
+        "Entrances take 200ms and exits 120ms. Built-in stores remove a record after all mounted viewports finish exiting; external stores retain ownership of their snapshots.",
         "Trigger toasts programmatically via the useToasts() hook—message / success / warning / error each map to a toast kind—available in any component context.",
         "Toasts auto-dismiss by default; pass preserve={true} to prevent auto-close, requiring the user to dismiss manually.",
         "Different toast types (.success(), .warning(), .error()) provide corresponding semantic styling and color differentiation.",

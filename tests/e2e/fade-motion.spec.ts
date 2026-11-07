@@ -49,12 +49,12 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1280]) {
       }
       const entry = await sampleMotion(panel, ["transform"], 50);
       const overlay = await sampleMotion(page.locator('[data-material^="mask-"]').last(), ["opacity"], 50);
-      expect({ panel: entry.duration, mask: overlay.duration, opacity: entry.opacity }).toEqual({ panel: 250, mask: 250, opacity: "1" });
+      expect({ panel: entry.duration, mask: overlay.duration, opacity: entry.opacity }).toEqual({ panel: 200, mask: 200, opacity: "1" });
       await finish(page.locator('[role="dialog"], [data-material^="mask-"]'));
       await page.keyboard.press("Escape");
       await expect(panel).toHaveAttribute("data-state", "closed");
-      expect((await sampleMotion(panel, ["transform"])).duration).toBe(150);
-      expect((await sampleMotion(page.locator('[data-material^="mask-"]').last(), ["opacity"])).duration).toBe(150);
+      expect((await sampleMotion(panel, ["transform"])).duration).toBe(120);
+      expect((await sampleMotion(page.locator('[data-material^="mask-"]').last(), ["opacity"])).duration).toBe(120);
       await finish(page.locator('[data-material^="mask-"], [role="dialog"]'));
       await expect(panel).toHaveCount(0);
       await expect(page.locator('[data-material^="mask-"]')).toHaveCount(0);
@@ -103,7 +103,7 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1280]) {
     await sampleMotion(fast, ["opacity"], 50);
     await page.locator("[data-dismiss-toast]").click();
     await expect(fast).toHaveAttribute("data-exiting", "");
-    expect((await sampleMotion(fast, ["opacity"])).duration).toBe(150);
+    expect((await sampleMotion(fast, ["opacity"])).duration).toBe(120);
     expect((await sampleMotion(slow, ["opacity"])).duration).toBe(400);
     await finish(fast);
     await expect(slow).toBeAttached();

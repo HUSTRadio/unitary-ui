@@ -194,7 +194,7 @@ export const GUIDES_05_ZH: Record<string, ComponentGuide> = {
     controlledBehavior: {
       status: "covered",
       content: [
-        "面板保持不透明并从底部滑入，遮罩同步淡入淡出；进入 250ms、退出 150ms，拖拽关闭从释放位置继续。",
+        "面板保持不透明并从底部滑入，遮罩同步淡入淡出；进入 200ms、退出 120ms，拖拽关闭从释放位置继续。",
         "open 状态由父组件完全控制，内部不自行管理打开与关闭。",
         "关闭时通过回调通知父组件以同步外部状态。",
         "打开时禁止页面滚动，关闭后恢复。",
@@ -843,7 +843,7 @@ export const GUIDES_05_EN: Record<string, ComponentGuide> = {
     controlledBehavior: {
       status: "covered",
       content: [
-        "The opaque panel slides from the bottom while its backdrop fades in sync: 250ms to enter and 150ms to exit. Swipe dismissal continues from the release position.",
+        "The opaque panel slides from the bottom while its backdrop fades in sync: 200ms to enter and 120ms to exit. Swipe dismissal continues from the release position.",
         "The open state is fully controlled by the parent — internals do not manage open/close independently.",
         "Close callbacks notify the parent to synchronize external state.",
         "Lock page scrolling while open and restore it on close.",

@@ -85,7 +85,7 @@ for (const theme of ["light", "dark"]) {
       await expect(player.locator("..")).toHaveCSS("opacity", "1");
       await expect(player).toHaveAttribute("data-playing", "false");
       await expect(player).toHaveAttribute("data-frame", "0");
-      await expect(player.locator("[data-hitu-layer]")).toHaveCount(2);
+      await expect(player.locator("[data-hitu-layer]")).toHaveCount(3);
       expect(
         await player.evaluate((element) =>
           [...element.querySelectorAll("[data-hitu-layer]")].every(

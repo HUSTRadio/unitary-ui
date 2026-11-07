@@ -69,8 +69,8 @@ tabs
 
 - 标签页的颜色、下划线和激活高亮跟随主题变量变化，在暗色/亮色模式下各有对应的配色方案。
 - Secondary 模式在不同主题下会自动调整为对比度更低的变体颜色。
-- primary 下划线沿用前景色，滑动与拉伸复用 --uni-motion-state（默认 250ms）与 --ease-snap 非线性曲线。
-- 滚动跟踪复用 --uni-motion-state（默认 250ms）与 --ease-in-out 非线性曲线；两种主题使用相同的动效 token。
+- primary 下划线沿用前景色，滑动与拉伸复用 --uni-motion-state（默认 200ms）与 --ease-snap 非线性曲线。
+- 滚动跟踪复用 --uni-motion-state（默认 200ms）与 --ease-in-out 非线性曲线；两种主题使用相同的动效 token。
 
 ## 实时示例
 

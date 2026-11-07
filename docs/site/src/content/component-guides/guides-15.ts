@@ -69,7 +69,7 @@ export const GUIDES_15_ZH: Record<string, ComponentGuide> = {
       status: "covered",
       content: [
         "Toggle 跟随主题色系统，开启状态的填充颜色随当前主题自动切换，确保在所有配色方案中保持足够的对比度。",
-        "圆钮沿水平方向先拉宽再收回，保持高度；拉伸幅度不超过原宽的 25%，两端静止时保持原有尺寸。位移与宽度变化共同使用 --uni-motion-state（默认 250ms）和 --ease-snap 非线性曲线，轨道颜色仍按原有过渡变化。",
+        "圆钮沿水平方向先拉宽再收回，保持高度；拉伸幅度不超过原宽的 25%，两端静止时保持原有尺寸。位移与宽度变化共同使用 --uni-motion-state（默认 200ms）和 --ease-snap 非线性曲线，轨道颜色仍按原有过渡变化。",
       ],
     },
   },
@@ -261,7 +261,7 @@ export const GUIDES_15_EN: Record<string, ComponentGuide> = {
       status: "covered",
       content: [
         "Toggle follows the theme color system; the filled-on state color switches automatically with the current theme, ensuring sufficient contrast in all palette schemes.",
-        "The thumb widens horizontally before contracting while retaining its height, with stretch limited to 25% of its original width and the original size at rest. Position and width share --uni-motion-state (250ms by default) and the nonlinear --ease-snap curve; the track color retains its existing transition.",
+        "The thumb widens horizontally before contracting while retaining its height, with stretch limited to 25% of its original width and the original size at rest. Position and width share --uni-motion-state (200ms by default) and the nonlinear --ease-snap curve; the track color retains its existing transition.",
       ],
     },
   },

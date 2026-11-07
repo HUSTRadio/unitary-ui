@@ -24,7 +24,7 @@ const LayerDialogPrimitiveOverlay = withLayerBridge(DialogPrimitive.Overlay);
  * - detents / showIndicator / gestures：沿用 BottomSheet 语义，仅 bottom 形态生效
  *   （吸附纯函数复用 BottomSheet 的 snapToDetent，拖拽手势只从 Grabber 启动）
  * - Header 内置关闭按钮；Body 独立滚动；Footer 移动端纵向倒序、桌面端右对齐横排
- * - 动效：进入 base（250ms）、退出 fast（150ms），进入快速收尾、退出加速离场；拖拽跟手阶段零过渡
+ * - 动效：进入 base（200ms）、退出 fast（120ms），进入快速收尾、退出加速离场；拖拽跟手阶段零过渡
  */
 
 type ResponsiveDrawerPlacement = "bottom" | "right" | "left" | "top";
