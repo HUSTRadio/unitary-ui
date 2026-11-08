@@ -532,4 +532,4 @@ SOFTWARE.
 
 新增 12 幅静态插画来自 ant-design/HiTu 的固定版本 `92119663fb5e551ccab5d0b46532c0a3317e0cc8`，继续使用 MIT。包括讲解、思考、电脑、盆栽、团队、日历、数据图表、云端、服务器、护盾、文档和灯泡。保留几何与绘制顺序，适配主题配色与独立引用 ID。[原稿及变更说明](src/vendor/hitu/library/SOURCE.md)
 
-**Walking Man Character Animation** 由 **Poritos Roy** 创作，使用 **Lottie Simple License（FL 9.13.21）**，完整条款同本文现有 Lottie Simple License，原稿及衍生物继续适用。Unitary UI contributors 于 2026 年加入整体淡入淡出、等比适配、静态回退和播放控制，保留原人物与原作步态。[原作](https://lottiefiles.com/free-animation/walking-man-character-animation-orpHAMNQNB) · [来源与许可原文](src/vendor/hitu/characters/poritos-walk/SOURCE.md)
+**Walking Man Character Animation** 由 **Poritos Roy** 创作，使用 **Lottie Simple License（FL 9.13.21）**，完整条款同本文现有 Lottie Simple License，原稿及衍生物继续适用。Unitary UI contributors 于 2026 年加入整体淡入淡出、等比适配、静态回退和播放控制，保留 Poritos 人物原画，并按 Haider Irshad 的日常行走轨迹适配直立姿态、摆臂与交替落脚，补齐关节重叠轮廓。循环为 25fps、1.2 秒，两端整体淡入淡出各 0.16 秒。[人物原作](https://lottiefiles.com/free-animation/walking-man-character-animation-orpHAMNQNB) · [步态参考](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [来源与许可原文](src/vendor/hitu/characters/poritos-walk/SOURCE.md)

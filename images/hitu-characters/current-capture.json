@@ -76,34 +76,34 @@
     {
       "action": "walk-man",
       "source": "poritos-walk/man-walk-sequence.json",
-      "sourceSha256": "815841f8fdc31ddf401d8376a61a5ccc145322fc33d377da862aa49f96349ac8",
-      "fps": 29.9700012207031,
-      "completeAt": 56.0000018736184,
+      "sourceSha256": "fc8ec51c10f7d82055e901a47a2edd00b74a9d8ca26fea4256c7996b467a4208",
+      "fps": 25,
+      "completeAt": 38,
       "videos": [
         {
           "file": "current-walk-man-normal.mp4",
-          "frames": 114,
+          "frames": 93,
           "outputFps": 60,
-          "sourceFrameStep": 0.49950002034505164
+          "sourceFrameStep": 0.4166666666666667
         },
         {
           "file": "current-walk-man-quarter.mp4",
-          "frames": 450,
+          "frames": 366,
           "outputFps": 60,
-          "sourceFrameStep": 0.12487500508626291
+          "sourceFrameStep": 0.10416666666666667
         }
       ],
       "keyFrames": [
         0,
         2,
-        5,
-        12,
-        20,
-        28,
+        4,
+        10,
+        18,
+        26,
+        30,
+        34,
         36,
-        46,
-        51,
-        56.0000018736184
+        38
       ]
     }
   ]

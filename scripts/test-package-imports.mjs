@@ -19,7 +19,7 @@ const subpathLoader = mode => mode === "module"
   : `require(${JSON.stringify(`${packageName}/`)} + sub)`;
 test("published character vectors and runtime licenses are present", () => {
   const directory = path.dirname(requireFromConsumer.resolve(packageName));
-  for (const [file, dimensions] of [["wave-vector.json", [512, 512, 60]], ["walk-sequence.json", [613, 1080, 25]], ["man-walk-sequence.json", [1000, 1000, 29.9700012207031]]]) {
+  for (const [file, dimensions] of [["wave-vector.json", [512, 512, 60]], ["walk-sequence.json", [613, 1080, 25]], ["man-walk-sequence.json", [1000, 1000, 25]]]) {
     const animation = JSON.parse(readFileSync(path.join(directory, file), "utf8"));
     assert.deepEqual([animation.w, animation.h, animation.fr], dimensions);
     const layers = animation.layers.concat(animation.assets.flatMap(asset => asset.layers ?? []));
