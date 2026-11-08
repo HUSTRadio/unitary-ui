@@ -1,0 +1,28 @@
+{
+  "drawingSha256": "ccfb5dd7397e589e29a29f41b22449faf840bb52e669a9d711129edd577f57c0",
+  "referenceSha256": "b09c8799dbba60e96555606ea2ccc5745060bad0ef5de0222f8aac4ddd240116",
+  "fps": 25,
+  "cycleFrames": 30,
+  "sampleStep": 0.25,
+  "hip": [465, 480],
+  "ground": 910,
+  "referenceGround": 1013.263,
+  "referenceAnkle": 960.76799,
+  "legScale": 0.8,
+  "swingLiftScale": 0.55,
+  "shoePitchScale": 0.65,
+  "trunkRotation": -2,
+  "headRotationOffset": -6,
+  "rest": {
+    "hip": [459.618, 485.274],
+    "shoulder": [438.544, 246.112],
+    "farShoulder": [480, 246],
+    "elbow": [375, 402],
+    "wrist": [355, 533],
+    "knee": [529.653, 670.687],
+    "ankle": [565, 864],
+    "shoePosition": [607.369, 876.718],
+    "shoeRotation": 11.3,
+    "flatShoeRotation": 8.9
+  }
+}

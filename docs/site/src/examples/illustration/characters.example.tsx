@@ -24,6 +24,7 @@ function CharacterCard({ action, variant = "default" }: { action: "wave" | "walk
     <h3 className="mt-3 text-label-14 font-medium">{label}</h3>
     <p className="mt-1 text-label-12 text-muted-foreground">
       <a href={source.url} target="_blank" rel="noreferrer" className="underline">{source.author}</a>
+      {man && action === "walk" && <>{" · "}<a href="https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS" target="_blank" rel="noreferrer" className="underline">{zh ? "步态参考 Haider Irshad" : "Gait reference by Haider Irshad"}</a></>}
       {" · "}<a href={source.terms} target="_blank" rel="noreferrer" className="underline">{source.license}</a>
     </p>
     <div className="mt-4 flex flex-wrap items-center gap-2">

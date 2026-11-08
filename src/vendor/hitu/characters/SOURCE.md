@@ -92,6 +92,6 @@ The historical list in the Chinese section retains the earlier custom HiTu studi
 
 ## Walking Man
 
-`action="walk" variant="man"` 使用 Poritos Roy 的原始矢量步态与整体淡入淡出。[来源、哈希与完整条款](./poritos-walk/SOURCE.md)
+`action="walk" variant="man"` 使用 Poritos Roy 的人物原画，按 Haider Irshad 的日常步态适配姿态、摆臂与交替落脚，并采用整体淡入淡出。[来源、哈希与完整条款](./poritos-walk/SOURCE.md)
 
-`action="walk" variant="man"` uses Poritos Roy’s native vector motion and whole-character fades. [Source, hashes and full terms](./poritos-walk/SOURCE.md)
+`action="walk" variant="man"` uses Poritos Roy’s artwork with posture, arm swing and alternating steps adapted from Haider Irshad’s casual gait, plus whole-character fades. [Source, hashes and full terms](./poritos-walk/SOURCE.md)

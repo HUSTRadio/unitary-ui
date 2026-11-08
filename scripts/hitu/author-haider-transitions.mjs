@@ -4,7 +4,8 @@ import {createHash} from 'node:crypto';
 // Opacity transitions around an unchanged, continuously advancing native gait.
 // There is no authored standing pose or physical startup/stopping movement.
 const directory = process.argv[2] || 'src/vendor/hitu/characters/haider-walk';
-const bytes = fs.readFileSync(`${directory}/walk-native.json`);
+const sourceFile = process.argv[5] || 'walk-native.json';
+const bytes = fs.readFileSync(`${directory}/${sourceFile}`);
 const source = JSON.parse(bytes);
 const fade = Math.round(source.fr * 0.16), cycle = source.op - source.ip;
 const loopEnd = fade + cycle, end = loopEnd + fade, tail = 15;
@@ -27,7 +28,9 @@ const data = {
 const evidence = {
   sourceSha256:createHash('sha256').update(bytes).digest('hex'),fps:source.fr,
   fadeInFrames:fade,cycleFrames:cycle,fadeOutFrames:fade,completedAt:end,posterAt:fade,
-  motion:'Original layers unchanged; native time advances through both fades and the complete loop',
+  motion:sourceFile === 'walk-native.json'
+    ? 'Original layers unchanged; native time advances through both fades and the complete loop'
+    : 'Haider-referenced casual gait advances through both fades and the complete loop',
   boundaries:'start/stop markers drive final-canvas opacity only; internal artwork stays opaque; completion hides the canvas',
   naturalStanding:false,
 };

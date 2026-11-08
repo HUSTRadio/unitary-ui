@@ -35,7 +35,9 @@ export function WalkingCharacter() {
 | --- | --- | --- | --- |
 | `action="wave"` | 默认挥手人物 | 约 1.52 秒 | — |
 | `action="walk"` | 默认行走人物 | 约 1.52 秒 | 1.2 秒 |
-| `action="walk" variant="man"` | Walking Man | 约 1.87 秒 | 约 1.53 秒 |
+| `action="walk" variant="man"` | Walking Man | 约 1.52 秒 | 1.2 秒 |
+
+Walking Man 保留 Poritos Roy 的人物形象，按 Haider Irshad 的日常行走适配直立姿态、摆臂与交替落脚。步态按人物比例调整，人物保持居中。
 
 默认暂停且不循环。`play()` 继续，`pause()` 冻结当前画面，`replay()` 从头开始。`onPlay` 报告实际播放状态，`onComplete` 在单次结束时触发一次。行走在播放边界整体淡入淡出，循环期间持续行走，关闭循环后在当前周期结束时淡出。`playbackRate={0.25}` 提供慢放。
 

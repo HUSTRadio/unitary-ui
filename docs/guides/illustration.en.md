@@ -35,7 +35,9 @@ export function WalkingCharacter() {
 | --- | --- | --- | --- |
 | `action="wave"` | Default greeting | About 1.52 seconds | — |
 | `action="walk"` | Default walker | About 1.52 seconds | 1.2 seconds |
-| `action="walk" variant="man"` | Walking Man | About 1.87 seconds | About 1.53 seconds |
+| `action="walk" variant="man"` | Walking Man | About 1.52 seconds | 1.2 seconds |
+
+Walking Man retains Poritos Roy's character with an upright posture, arm swing and alternating steps adapted from Haider Irshad's casual walk. Motion is fitted to the character's proportions and keeps the character centered.
 
 Playback starts paused and non-looping. `play()` resumes, `pause()` freezes the current image and `replay()` restarts. `onPlay` reports effective playback and `onComplete` fires once after single playback finishes. Walking fades the whole character at playback boundaries and keeps walking while looping. Disabling looping finishes the current cycle and fades out. Use `playbackRate={0.25}` for slow playback.
 

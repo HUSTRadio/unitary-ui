@@ -282,6 +282,22 @@ test("quarter speed completes in one pass and loading failure retains the static
   expect(errors).toEqual([]);
 });
 
+test("the adapted walking man completes a daily gait at quarter speed", async ({ page }) => {
+  const { errors, external } = await open(page);
+  const demo = card(page, "walk-man");
+  await demo.scrollIntoViewIfNeeded();
+  await demo.locator("[data-character-slow]").check();
+  await begin(demo);
+  const start = Date.now();
+  await expect(demo.getByRole("status")).toHaveText("Completed", { timeout: 10_000 });
+  expect(Date.now() - start).toBeGreaterThan(5500);
+  expect(Date.now() - start).toBeLessThan(8500);
+  await expect(character(demo)).toHaveAttribute("data-playing", "false");
+  await expect(character(demo).locator("canvas")).toHaveCSS("opacity", "0");
+  expect(errors).toEqual([]);
+  expect(external).toEqual([]);
+});
+
 for (const theme of ["light", "dark"] as const) for (const origin of [60, -24]) test(`nonzero source in point retains the rendered rest frame (${theme}, ${origin})`, async ({ page }) => {
   // Marker times are composition frames; Lottie's scrub API is relative to ip.
   // Two moving fills give an unambiguous actual-render check of the rest pose.

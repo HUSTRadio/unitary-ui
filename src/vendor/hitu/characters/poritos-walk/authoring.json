@@ -1,12 +1,12 @@
 {
-  "sourceSha256": "ccfb5dd7397e589e29a29f41b22449faf840bb52e669a9d711129edd577f57c0",
-  "fps": 29.9700012207031,
-  "fadeInFrames": 5,
-  "cycleFrames": 46.0000018736184,
-  "fadeOutFrames": 5,
-  "completedAt": 56.0000018736184,
-  "posterAt": 5,
-  "motion": "Original layers unchanged; native time advances through both fades and the complete loop",
+  "sourceSha256": "f847a117821e49890e83f7acab4ffd09d4ad2e4f48343828491ea44fd6fc5175",
+  "fps": 25,
+  "fadeInFrames": 4,
+  "cycleFrames": 30,
+  "fadeOutFrames": 4,
+  "completedAt": 38,
+  "posterAt": 4,
+  "motion": "Haider-referenced casual gait advances through both fades and the complete loop",
   "boundaries": "start/stop markers drive final-canvas opacity only; internal artwork stays opaque; completion hides the canvas",
   "naturalStanding": false
 }

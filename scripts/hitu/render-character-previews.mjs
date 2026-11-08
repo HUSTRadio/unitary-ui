@@ -67,8 +67,7 @@ await withCharacterWorkspace(async directory => {
         report.videos.push({ file: name, frames: last + 1, outputFps: 60, sourceFrameStep: data.fr * multiplier / 60 });
       }
       const poses = action === "wave" ? [0, 8, 14, 20, 26, 44, 62, 74, 82, 91]
-        : action === "walk" ? [0, 2, 4, 10, 18, 26, 30, 34, 36, 38]
-        : [0, 2, 5, 12, 20, 28, 36, 46, 51, end];
+        : [0, 2, 4, 10, 18, 26, 30, 34, 36, 38];
       const images = await page.evaluate(({ poses, end, fadeFrames, wholeFade }) => {
         const composite = document.createElement("canvas");
         composite.width = composite.height = 512;
