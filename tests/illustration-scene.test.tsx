@@ -139,3 +139,10 @@ it("replays safely inside a completion callback", () => {
   expect(complete).toHaveBeenCalledTimes(1);
   expect(frame()).toBe(0);
 });
+it.each(['working','presenting'] as const)('server renders the %s matching poster with proportional sizing', scene => {
+  const html = renderToString(<IllustrationScene scene={scene} width={320} height={180} defaultPlay aria-label={scene} />);
+  expect(html).toContain('data-slot="illustration-scene"');
+  expect(html).toContain('data-playing="false"');
+  expect(html).toContain('<img'); expect(html).toContain('object-fit:contain');
+  expect(html).toContain('height:180px');
+});

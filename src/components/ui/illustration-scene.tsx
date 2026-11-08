@@ -4,8 +4,11 @@ import * as React from "react";
 import { useMotionReduced } from "@/lib/motion-policy";
 import { ProductSceneArtwork, sceneFrames, type ProductScene } from "@/vendor/hitu/scenes/artwork";
 import { Illustration, type IllustrationRef, type IllustrationShape } from "./illustration";
+import { IllustrationLottieView } from "./illustration-lottie-view";
+import workingPoster from "@/vendor/illustration/characters/working/poster.png?inline";
+import presentingPoster from "@/vendor/illustration/characters/presenting/poster.png?inline";
 
-export type IllustrationSceneName = ProductScene;
+export type IllustrationSceneName = ProductScene | "working" | "presenting";
 
 export interface IllustrationSceneProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "onPlay"> {
   scene: IllustrationSceneName;
@@ -30,7 +33,7 @@ const resetFrames = 14;
 
 /** 单次保留终态，重复时整体淡出并复位。SVG 时钟复用 Illustration。
  * Holds the completed scene. Repeats reset the whole drawing using Illustration's clock. */
-export const IllustrationScene = /* @__PURE__ */ React.forwardRef<IllustrationSceneRef, IllustrationSceneProps>(function IllustrationScene({
+const ProductScenePlayer = /* @__PURE__ */ React.forwardRef<IllustrationSceneRef, Omit<IllustrationSceneProps, "scene"> & { scene: ProductScene }>(function ProductScenePlayer({
   scene, defaultPlay = false, loop = false, playbackRate = 1, width, height, onPlay, onComplete, style, ...props
 }, forwardedRef) {
   const player = React.useRef<IllustrationRef>(null);
@@ -99,4 +102,16 @@ export const IllustrationScene = /* @__PURE__ */ React.forwardRef<IllustrationSc
       <g opacity={opacity} data-scene-composite><ProductSceneArtwork scene={scene} frame={pose} /></g>
     </Illustration>
   </div>;
+});
+
+const posters = {
+  working: { url: workingPoster, width: 512, height: 512 },
+  presenting: { url: presentingPoster, width: 512, height: 512 },
+};
+
+export const IllustrationScene = /* @__PURE__ */ React.forwardRef<IllustrationSceneRef, IllustrationSceneProps>(function IllustrationScene({ scene, ...props }, ref) {
+  if (scene === "working" || scene === "presenting") {
+    return <IllustrationLottieView {...props} ref={ref} action={scene} poster={posters[scene]} dataSlot="illustration-scene" data-scene={scene} />;
+  }
+  return <ProductScenePlayer {...props} ref={ref} scene={scene} />;
 });

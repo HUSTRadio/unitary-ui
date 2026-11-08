@@ -109,7 +109,7 @@ for (const resource of manifest.resources) {
   const { colors, cycles } = prepared;
   const data = cycles ? await bakeExpressions(prepared.data) : prepared.data;
   const output = JSON.stringify(data) + "\n";
-  const file = path.join(folder, "animation.json");
+  const file = path.join(folder, `${resource.id}-scene.json`);
   if (check) assert.ok(fs.readFileSync(file, "utf8") === output, `${resource.id}: generated scene data differs`);
   else fs.writeFileSync(file, output);
   console.log(`${resource.id}: ${colors} stored colors, ${cycles} sampled loop expressions, ${resource.frames / resource.fps}s`);

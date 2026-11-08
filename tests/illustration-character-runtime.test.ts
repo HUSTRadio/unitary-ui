@@ -24,13 +24,17 @@ function surface() {
 beforeEach(async () => {
   vi.resetModules(); pending = new Map(); next = 0; paints = []; instances = [];
   library.loadAnimation.mockReset().mockImplementation(() => { const result = animation(); paints.push(result); return result; });
-  vi.stubGlobal("fetch", vi.fn(async (url: string) => ({ ok: true, json: async () => url.includes("man-walk") ? JSON.parse(readFileSync("src/vendor/hitu/characters/poritos-walk/man-walk-sequence.json", "utf8")) : json(url.includes("wave") ? "wave" : "walk") })));
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => ({ ok: true, json: async () => {
+    const scene = ["working", "presenting"].find(id => url.includes(`${id}-scene`));
+    if (scene) return JSON.parse(readFileSync(`src/vendor/illustration/characters/${scene}/${scene}-scene.json`, "utf8"));
+    return url.includes("man-walk") ? JSON.parse(readFileSync("src/vendor/hitu/characters/poritos-walk/man-walk-sequence.json", "utf8")) : json(url.includes("wave") ? "wave" : "walk");
+  } })));
   ({ createCharacter } = await import("../src/components/ui/illustration-character-runtime"));
 });
 afterEach(() => { instances.forEach(p => p.dispose()); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 function tick(time: number) { const callbacks = [...pending.values()]; pending.clear(); callbacks.forEach(callback => callback(time)); }
 function run(from: number, seconds: number) { for (let i = 0; i <= Math.ceil(seconds * 60); i++) tick(from + i * 1000 / 60); }
-async function create(action: "wave" | "walk", rate: 1 | 0.25 = 1, signal = new AbortController().signal) {
+async function create(action: Parameters<typeof createCharacter>[1], rate: 1 | 0.25 = 1, signal = new AbortController().signal) {
   const complete = vi.fn(), canvas = surface();
   const player = await createCharacter(canvas, action, rate, complete, signal); instances.push(player);
   return { player, complete, canvas, paint: paints.at(-1)! };
@@ -162,4 +166,29 @@ it("plays the additional walking character from its own timeline and resource", 
   player.play(); run(0, 2);
   expect(complete).toHaveBeenCalledTimes(1);
   expect(canvas.style.opacity).toBe("0");
+});
+it.each([['working', 2, 90], ['presenting', 4, 150]] as const)('plays the complete %s original with smooth nonlinear timing', async (action, seconds, frames) => {
+  const {player, paint, complete, canvas} = await create(action);
+  expect(paint.goToAndStop).toHaveBeenLastCalledWith(0, true);
+  player.play(); tick(0);
+  run(0, seconds / 4);
+  expect(paint.goToAndStop.mock.calls.at(-1)![0]).toBeCloseTo(frames * (.25 + .125 / (2 * Math.PI)));
+  const positions = paint.goToAndStop.mock.calls.map(call => call[0]);
+  expect(positions.every((value, i) => i === 0 || value >= positions[i - 1])).toBe(true);
+  player.pause(); const count = paint.goToAndStop.mock.calls.length; run(10_000, 1);
+  expect(paint.goToAndStop).toHaveBeenCalledTimes(count);
+  player.play(); run(20_000, seconds); expect(complete).toHaveBeenCalledTimes(1);
+  expect(paint.goToAndStop).toHaveBeenLastCalledWith(frames - .0001, true);
+  expect(canvas.style.opacity).toBe('1');
+  run(30_000, seconds); expect(complete).toHaveBeenCalledTimes(1);
+});
+it.each(['working','presenting'] as const)('keeps %s quarter speed and loop intent independent', async action => {
+  const seconds = action === 'working' ? 2 : 4;
+  const {player, complete, paint} = await create(action, .25);
+  player.loop(true); player.play(); run(0, seconds * 40);
+  expect(complete).not.toHaveBeenCalled(); expect(pending.size).toBe(1);
+  const frames = action === 'working' ? 90 : 150;
+  expect(paint.goToAndStop.mock.calls.at(-1)![0]).toBeLessThan(frames);
+  player.loop(false); run(seconds * 40_000, seconds * 4 + .1);
+  expect(complete).toHaveBeenCalledTimes(1); expect(pending.size).toBe(0);
 });

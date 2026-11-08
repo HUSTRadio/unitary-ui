@@ -3,6 +3,8 @@ import lottie, { type AnimationConfigWithData, type AnimationItem } from "lottie
 import waveUrl from "@/vendor/hitu/characters/lottie-study/wave-vector.json?url&no-inline";
 import walkUrl from "@/vendor/hitu/characters/haider-walk/walk-sequence.json?url&no-inline";
 import manUrl from "@/vendor/hitu/characters/poritos-walk/man-walk-sequence.json?url&no-inline";
+import workingUrl from "@/vendor/illustration/characters/working/working-scene.json?url&no-inline";
+import presentingUrl from "@/vendor/illustration/characters/presenting/presenting-scene.json?url&no-inline";
 
 export interface CharacterController {
   play(): void;
@@ -55,29 +57,41 @@ function loadAnimationData(url: string) {
 /** Sequence authored vector timelines; joint motion stays in the animation data. */
 export async function createCharacter(
   canvas: HTMLCanvasElement,
-  action: "wave" | "walk",
+  action: "wave" | "walk" | "working" | "presenting",
   playbackRate: 1 | 0.25,
   complete: () => void,
   signal: AbortSignal,
   variant: "default" | "man" = "default",
 ): Promise<CharacterController> {
   signal.throwIfAborted();
-  const urls = { wave: waveUrl, walk: walkUrl, man: manUrl };
+  const urls = { wave: waveUrl, walk: walkUrl, man: manUrl, working: workingUrl, presenting: presentingUrl };
   const url = urls[action === "walk" && variant === "man" ? "man" : action];
   const data = await loadAnimationData(url);
   signal.throwIfAborted();
   let timeline: ReturnType<typeof sequence>;
-  try { timeline = sequence(data, action); }
+  const native = action === "working" || action === "presenting";
+  try {
+    if (native) {
+      const { fr, ip, op } = data as { fr: number; ip: number; op: number };
+      if (![fr, ip, op].every(Number.isFinite) || fr <= 0 || op <= ip) throw new Error("Invalid native scene timeline");
+      timeline = { fps: fr * 1.5, begin: 0, cycle: 0, cycleEnd: op - ip, cycleDuration: op - ip, end: op - ip };
+    } else timeline = sequence(data, action);
+  }
   catch (error) { resources.delete(url); throw error; }
   const view = canvas.ownerDocument.defaultView;
   const context = canvas.getContext("2d");
   if (!view || !context) throw new Error("Character canvas is unavailable");
   let animation: AnimationItem | undefined;
   let disposed = false, playing = false, started = false, looping = false, stopping = false;
-  let frame: number | undefined, previous: number | undefined, position = timeline.end;
+  let frame: number | undefined, previous: number | undefined, position = native ? 0 : timeline.end;
   const end = timeline.end;
   const paint = () => {
-    animation?.goToAndStop(position, true);
+    // 周期时间映射保持首尾速度一致，局部速度在平均速度的 ±12.5% 内变化。
+    // Periodic time mapping joins endpoint velocities and varies speed by ±12.5%.
+    const progress = position / timeline.cycleDuration;
+    const warped = progress + 0.125 / (2 * Math.PI) * (1 - Math.cos(2 * Math.PI * progress));
+    const renderedFrame = native ? Math.min(timeline.end - 0.0001, warped * timeline.cycleDuration) : position;
+    animation?.goToAndStop(renderedFrame, true);
     // Fade the already-composited character. Propagating alpha into Lottie
     // parts exposes overlapping joints and changes the authored paint order.
     canvas.style.opacity = action === "walk"

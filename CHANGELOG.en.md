@@ -8,6 +8,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Added
 
+- **Character illustration scenes** add `working` and `presenting`, retaining Aniee’s complete authored motion with smooth nonlinear timing at 2 and 4 seconds, local lazy loading and matching posters.
+
 - **Product illustration scenes `IllustrationScene`** provide cloud upload, analytics, security checks and message delivery with play, pause, replay, looping, slow playback, static server rendering and live reduced motion.
 
 - **Original character scene review** adds Aniee’s seated working and presenting candidates with normal-speed, quarter-speed and ten-loop previews, complete source files and Lottie Simple License attribution.

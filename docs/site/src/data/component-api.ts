@@ -52,8 +52,8 @@ const O = {
   "illustration": {
     importPath: "@hustradio/unitary-ui",
     ...component(["Illustration","IllustrationCharacter","IllustrationScene","IllustrationBox","IllustrationFile","IllustrationGreeting","IllustrationWorking","IllustrationWalking","IllustrationCelebrating","IllustrationPresenting","IllustrationThinking","IllustrationComputer","IllustrationPlant","IllustrationTeam","IllustrationCalendar","IllustrationAnalytics","IllustrationCloud","IllustrationServer","IllustrationShield","IllustrationDocument","IllustrationIdea"], [
-      row("IllustrationScene.scene", '"upload" | "analytics" | "security" | "message"', "A ready-to-use product illustration scene.", "可直接使用的产品插画场景。", { required: true, origin: "extension" }),
-      row("IllustrationScene.defaultPlay / loop", "boolean", "Initially paused and non-looping. Repeated scenes fade as a whole before resetting.", "初始暂停且不循环，重复播放时整体淡出、复位并淡入。", { defaultValue: "false", origin: "extension" }),
+      row("IllustrationScene.scene", '"upload" | "analytics" | "security" | "message" | "working" | "presenting"', "A ready-to-use product or character illustration scene.", "可直接使用的产品或人物插画场景。", { required: true, origin: "extension" }),
+      row("IllustrationScene.defaultPlay / loop", "boolean", "Initially paused and non-looping. Product scenes fade as a whole before resetting; character scenes retain their authored loop.", "初始暂停且不循环，产品场景整体淡出复位，人物场景保留原作循环。", { defaultValue: "false", origin: "extension" }),
       row("IllustrationScene.playbackRate", "1 | 0.25", "Normal or quarter-speed playback. Changes reset the scene and preserve playback intent.", "原速或四分之一速度，切换后重置场景并保留播放请求。", { defaultValue: "1", origin: "extension" }),
       row("IllustrationScene.width / height", "number", "CSS display size with centered proportional fitting. Supports style and className.", "CSS 显示尺寸，居中等比适配，支持 style 与 className。", { origin: "extension" }),
       row("IllustrationScene.onPlay / onComplete", "((playing: boolean) => void) / (() => void)", "Reports effective playback and completes once when a non-looping scene reaches its terminal pose.", "报告实际播放状态，单次到达终态时触发一次完成事件。", { origin: "extension" }),

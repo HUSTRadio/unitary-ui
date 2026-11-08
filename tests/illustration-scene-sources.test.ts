@@ -16,6 +16,9 @@ it("preserves the complete published originals and their recorded timing", () =>
   for (const resource of manifest.resources) {
     const bytes = readFileSync(`src/vendor/illustration/characters/${resource.id}/original.json`);
     expect(createHash("sha256").update(bytes).digest("hex")).toBe(resource.sha256);
+    for (const [file, hash] of [[`${resource.id}-scene.json`, resource.animationSha256], ["poster.png", resource.posterSha256]]) {
+      expect(createHash("sha256").update(readFileSync(`src/vendor/illustration/characters/${resource.id}/${file}`)).digest("hex")).toBe(hash);
+    }
     const data = JSON.parse(bytes.toString());
     expect(data.fr).toBe(resource.fps);
     expect(data.op - data.ip).toBe(resource.frames);
@@ -25,7 +28,7 @@ it("preserves the complete published originals and their recorded timing", () =>
 });
 
 it("keeps the working drawing and motion keys when resolving missing color controllers", () => {
-  const data = JSON.parse(readFileSync("src/vendor/illustration/characters/working/animation.json", "utf8"));
+  const data = JSON.parse(readFileSync("src/vendor/illustration/characters/working/working-scene.json", "utf8"));
   const original = JSON.parse(readFileSync("src/vendor/illustration/characters/working/original.json", "utf8"));
   function strip(value: Record<string, unknown>) {
     if (typeof value.x === "string") delete value.x;
@@ -37,7 +40,7 @@ it("keeps the working drawing and motion keys when resolving missing color contr
 });
 
 it("retains the initial blink hold when sampling duration-based loops", () => {
-  const data = JSON.parse(readFileSync("src/vendor/illustration/characters/presenting/animation.json", "utf8"));
+  const data = JSON.parse(readFileSync("src/vendor/illustration/characters/presenting/presenting-scene.json", "utf8"));
   const original = JSON.parse(readFileSync("src/vendor/illustration/characters/presenting/original.json", "utf8"));
   const source = original.assets[3].layers[2].ks.s.k;
   const expanded = data.assets[3].layers[2].ks.s.k;

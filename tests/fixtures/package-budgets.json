@@ -55,8 +55,8 @@
     "tarball.published.total": {
       "unit": "bytes",
       "baseline": 26633684,
-      "limit": 27000000,
-      "rationale": "含人物资产与模块化产物的实测包为 26,633,684 B，保留现有 27 MB 阈值。"
+      "limit": 27500000,
+      "rationale": "基线为 26,633,684 B；2026-11-08 新增四类 SVG 场景及两项获接受的 Aniee 矢量动作、海报后实测 27,218,646 B。仅将完整 tarball 上限调至 27.5 MB，保留所有入口 JS、CSS 和字体预算；动画 JSON 仍按播放请求单独加载。"
     }
   },
   "knownGaps": [

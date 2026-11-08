@@ -1,0 +1,69 @@
+{
+  "browser": "151.0.7922.34",
+  "viewport": [
+    1440,
+    900
+  ],
+  "sampleMilliseconds": 2200,
+  "environment": "Localhost, headless Chromium, real clock, one playing instance, cold context per scene. Cold-ready time includes automation polling and is an observation, not a benchmark guarantee. Other validation processes were active during sampling.",
+  "records": [
+    {
+      "scene": "upload",
+      "coldReadyMs": 22,
+      "intervals": 131,
+      "medianMs": 16.6,
+      "p95Ms": 18.8,
+      "resources": []
+    },
+    {
+      "scene": "analytics",
+      "coldReadyMs": 10,
+      "intervals": 123,
+      "medianMs": 16.8,
+      "p95Ms": 28.1,
+      "resources": []
+    },
+    {
+      "scene": "security",
+      "coldReadyMs": 29,
+      "intervals": 100,
+      "medianMs": 19.5,
+      "p95Ms": 33,
+      "resources": []
+    },
+    {
+      "scene": "message",
+      "coldReadyMs": 16,
+      "intervals": 108,
+      "medianMs": 17.5,
+      "p95Ms": 33.3,
+      "resources": []
+    },
+    {
+      "scene": "working",
+      "coldReadyMs": 117,
+      "intervals": 126,
+      "medianMs": 16.6,
+      "p95Ms": 18.2,
+      "resources": [
+        {
+          "file": "working-scene-DUN4VZvn.json",
+          "bytes": 188915
+        }
+      ]
+    },
+    {
+      "scene": "presenting",
+      "coldReadyMs": 233,
+      "intervals": 131,
+      "medianMs": 16.6,
+      "p95Ms": 18,
+      "resources": [
+        {
+          "file": "presenting-scene-ngNjbQDQ.json",
+          "bytes": 1412513
+        }
+      ]
+    }
+  ]
+}

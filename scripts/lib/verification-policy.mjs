@@ -21,7 +21,7 @@ export const INDIRECT_INPUT_GROUPS = [
   },
   {
     tests: unitFiles("illustration-character-runtime.test.ts hitu-cc-assets.test.ts"),
-    inputs: ["src/vendor/hitu/characters/expressive-character.riv", "src/vendor/hitu/characters/lottie-study/**", "src/vendor/hitu/characters/haider-walk/**", "src/vendor/hitu/characters/poritos-walk/**", "src/vendor/hitu/characters/poster.png", "CREDITS.md", "CREDITS.en.md", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.en.md"],
+    inputs: ["src/vendor/hitu/characters/expressive-character.riv", "src/vendor/hitu/characters/lottie-study/**", "src/vendor/hitu/characters/haider-walk/**", "src/vendor/hitu/characters/poritos-walk/**", "src/vendor/hitu/characters/poster.png", "src/vendor/illustration/characters/**", "CREDITS.md", "CREDITS.en.md", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.en.md"],
   },
   {
     tests: unitFiles("illustration-character-authoring.test.ts"),
@@ -418,9 +418,9 @@ export const BROWSER_INPUT_GROUPS = [
     ],
   },
   {
-    specs: names("illustration-scene"),
+    specs: names("illustration-scene illustration-scene-native"),
     owners: names("illustration"),
-    inputs: ["src/components/ui/illustration-scene.tsx", "src/vendor/hitu/scenes/**", "docs/site/src/examples/illustration/scenes.example.tsx"],
+    inputs: ["src/components/ui/illustration-scene.tsx", "src/components/ui/illustration-lottie-view.tsx", "src/components/ui/illustration-character-runtime.ts", "src/vendor/illustration/characters/**", "src/vendor/hitu/scenes/**", "docs/site/src/examples/illustration/scenes.example.tsx"],
   },
   {
     specs: names("global-tokens"),
