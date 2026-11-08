@@ -33,4 +33,6 @@ src/vendor/hitu/characters/expressive-study/original-source/scene.rml -text whit
 
 # Retain pinned illustration originals for reproducible attribution hashes.
 src/vendor/hitu/library/original/*.svg -text whitespace=-blank-at-eol,cr-at-eol
+src/vendor/hitu/scenes/original/*.svg -text whitespace=-blank-at-eol,cr-at-eol
+src/vendor/illustration/characters/*/original.json -text
 src/vendor/hitu/characters/poritos-walk/walk-native.json -text
