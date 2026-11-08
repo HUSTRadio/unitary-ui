@@ -72,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   [`templates`](./templates/README.md)。模板持续跟随本库当前用法更新。
 
 - 文档站：`vp dev docs`
-- 动效与插画接入：[`Hitu + Motion 指南`](./docs/guides/hitu-motion.md)
+- 动效与插画接入：[`插画指南`](./docs/guides/illustration.md)
 - 非线性动效与迁移：[`曲线规范`](./docs/design/apple-motion-curves.md)
 - 动效接入验收：[`测试与包体积记录`](./docs/audits/hitu-motion-2026-10-08.md)
 - 官方规范快照：[`docs/geist-markdown-refs`](./docs/geist-markdown-refs)

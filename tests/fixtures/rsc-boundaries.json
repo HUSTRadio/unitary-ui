@@ -764,13 +764,13 @@
       "reason": "client indicators: dom, event, hook"
     },
     {
-      "file": "src/components/ui/hitu-character-runtime.ts",
+      "file": "src/components/ui/illustration-character-runtime.ts",
       "classification": "server-pure",
       "indicators": [],
       "reason": "No client indicators; initialization and deferred helpers support Node SSR"
     },
     {
-      "file": "src/components/ui/hitu-character.tsx",
+      "file": "src/components/ui/illustration-character.tsx",
       "classification": "client",
       "indicators": [
         "hook:useCallback",
@@ -784,7 +784,7 @@
       "reason": "Character playback hooks require a client boundary"
     },
     {
-      "file": "src/components/ui/hitu-player.tsx",
+      "file": "src/components/ui/illustration.tsx",
       "classification": "client",
       "indicators": [
         "hook:useCallback",

@@ -28,11 +28,11 @@ export interface ComponentMeta {
 
 const COMPONENTS_EN: ComponentMeta[] = [
 {
-  name: "hitu-player",
-  label: "Hitu Player",
-  labelZh: "Hitu 插画播放器",
-  description: "Plays HiTu SVG illustrations and CC-licensed character animation with explicit playback controls.",
-  descriptionZh: "通过显式播放控制展示 HiTu SVG 插画与 CC 许可的人物动画。",
+  name: "illustration",
+  label: "Illustration",
+  labelZh: "插画",
+  description: "Themed SVG artwork and character motion for empty states, onboarding and layered scenes.",
+  descriptionZh: "用于空状态、引导和内容说明的主题化 SVG 与人物动作。",
   bestPractices: ["Keep decorative illustrations hidden from assistive technology; use aria-label for meaningful content.", "Provide playback controls and reserve the illustration dimensions before mounting."],
 },
 {

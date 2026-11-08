@@ -177,13 +177,13 @@ describe("verification selection", () => {
     "src/lib/motion-features.ts",
     "src/vendor/hitu/layer.tsx",
     "src/vendor/hitu/assets.tsx",
-    "src/components/ui/hitu-player.tsx",
+    "src/components/ui/illustration.tsx",
     "src/components/ui/empty-state.tsx",
     "docs/site/src/components/docs-pages.tsx",
     "docs/site/src/examples/motion/default.example.tsx",
-    "docs/site/src/examples/hitu-player/default.example.tsx",
+    "docs/site/src/examples/illustration/default.example.tsx",
   ])("selects the Motion/Hitu browser contracts for %s", (file) => {
-    const spec = "tests/e2e/motion-hitu.spec.ts";
+    const spec = "tests/e2e/motion-illustration.spec.ts";
     expect(selectBrowserSpecs([file], [spec], [])).toEqual({
       selected: [spec],
       missing: [],
@@ -205,16 +205,16 @@ describe("verification selection", () => {
     });
   });
 
-  it.each(["/components/motion", "/components/hitu-player", "/components/empty-state"])(
+  it.each(["/components/motion", "/components/illustration", "/components/empty-state"])(
     "retains layout coverage with the Motion/Hitu contracts for %s",
     (route) => {
-      const specs = ["tests/e2e/docs-layout.spec.ts", "tests/e2e/motion-hitu.spec.ts"];
+      const specs = ["tests/e2e/docs-layout.spec.ts", "tests/e2e/motion-illustration.spec.ts"];
       expect(selectBrowserSpecs([], specs, [route])).toEqual({ selected: specs, missing: [] });
     },
   );
 
   it("does not let the Motion/Hitu mapping hide unrelated or unknown browser inputs", () => {
-    const spec = "tests/e2e/motion-hitu.spec.ts";
+    const spec = "tests/e2e/motion-illustration.spec.ts";
     const unknown = "tests/e2e/new-motion-contract.spec.ts";
     expect(selectBrowserSpecs(["src/components/ui/button.tsx"], [spec], []).selected).toEqual([]);
     expect(selectBrowserSpecs(["src/lib/motion.tsx"], [spec, unknown], [])).toEqual({

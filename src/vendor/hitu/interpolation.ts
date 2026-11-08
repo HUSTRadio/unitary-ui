@@ -1,5 +1,5 @@
 // Adapted from ant-design/HiTu (MIT). See SOURCE.md and LICENSE.
-import type { HituShape, HituTransform } from "./types";
+import type { IllustrationShape, HituTransform } from "./types";
 import { cubicProgress, isNonlinearCubic } from "../../lib/motion-easing";
 import { MOTION_EASINGS } from "../../lib/motion-easing-defaults";
 
@@ -18,7 +18,7 @@ function fill(base: Required<HituTransform>, value: HituTransform) {
 }
 
 /** Sparse frames inherit prior values, including the shape's initial transform. */
-export function interpolateShape(shape: HituShape, frame: number): Required<HituTransform> {
+export function interpolateShape(shape: IllustrationShape, frame: number): Required<HituTransform> {
   let start = fill(defaults, shape);
   const frames = shape.frames ?? [];
   for (let index = 0; index < frames.length; index += 1) {

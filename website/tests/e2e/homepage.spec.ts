@@ -284,7 +284,7 @@ test("motion plays only on its active screen and reduced motion remains static",
   for (let index = 0; index < 3; index++) await page.getByRole("button", { name: "Next screen" }).click();
   await expect(page.locator('[data-slot="full-page-scroller"]')).toHaveAttribute("data-index", "3");
   await expect.poll(() => page.locator('[data-slot="full-page-track"]').evaluate(element => element.getAnimations().length)).toBe(0);
-  const player = page.locator('[data-slot="hitu-player"]');
+  const player = page.locator('[data-slot="illustration"]');
   await expect(player).toBeInViewport();
   await expect(player).toHaveAttribute("data-playing", "false");
   await page.getByRole("button", { name: "Play", exact: true }).click();

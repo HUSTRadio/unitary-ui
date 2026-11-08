@@ -1,7 +1,7 @@
 import type * as React from "react";
 
 /** A React SVG asset with the intrinsic dimensions used by HiTu's layer engine. */
-export type HituShapeSource = React.ComponentType<React.SVGProps<SVGSVGElement>> & {
+export type IllustrationShapeSource = React.ComponentType<React.SVGProps<SVGSVGElement>> & {
   width: number;
   height: number;
 };
@@ -19,13 +19,13 @@ export interface HituTransform {
   opacity?: number;
 }
 
-export interface HituFrame extends HituTransform {
+export interface IllustrationFrame extends HituTransform {
   frame: number;
   /** Nonlinear cubic Bezier for the outgoing segment; missing/invalid values use the project's smooth curve. */
   cubic?: [number, number, number, number];
 }
 
-export interface HituShape extends HituTransform {
-  source: HituShapeSource;
-  frames?: readonly HituFrame[];
+export interface IllustrationShape extends HituTransform {
+  source: IllustrationShapeSource;
+  frames?: readonly IllustrationFrame[];
 }

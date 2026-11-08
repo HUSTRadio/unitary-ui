@@ -1,0 +1,151 @@
+{
+  "revision": "92119663fb5e551ccab5d0b46532c0a3317e0cc8",
+  "license": "MIT",
+  "colors": {
+    "#12183F": "--gray-1000",
+    "#253368": "--blue-1000",
+    "#253369": "--blue-1000",
+    "#389E0D": "--green-800",
+    "#3B4A7A": "--blue-900",
+    "#4E5C93": "--blue-800",
+    "#51342D": "--amber-1000",
+    "#597EF7": "--blue-600",
+    "#604346": "--amber-1000",
+    "#7B8DAF": "--gray-600",
+    "#7C5B4D": "--amber-900",
+    "#7CB305": "--green-700",
+    "#7F6567": "--amber-900",
+    "#8EA6F8": "--blue-400",
+    "#96A7CA": "--gray-500",
+    "#A08889": "--amber-800",
+    "#A3B5D6": "--gray-500",
+    "#A8ABC4": "--gray-500",
+    "#A8C1EF": "--blue-300",
+    "#ADC6FF": "--blue-300",
+    "#B0BEDC": "--gray-400",
+    "#B69882": "--amber-700",
+    "#BAE637": "--green-500",
+    "#CCD7EE": "--gray-300",
+    "#E1E7F3": "--gray-200",
+    "#E4EBF7": "--gray-200",
+    "#F1F2F6": "--gray-100",
+    "#F7F7F7": "--gray-100",
+    "#FF7946": "--red-600",
+    "#FFC53D": "--amber-500",
+    "#FFC540": "--amber-500",
+    "#FFE58F": "--amber-300",
+    "#FFFFFF": "--background-100",
+    "#707070": "--gray-700",
+    "#C1C1C1": "--gray-400"
+  },
+  "assets": [
+    {
+      "id": "presenting",
+      "name": "IllustrationPresenting",
+      "zh": "讲解",
+      "en": "Presenting",
+      "group": "people",
+      "source": "packages/hitu-assets/svg/2.人物组件/1.商人/站立/讲解.svg",
+      "sha256": "3fa3f2769093e9d5b10037998aa589427aade52a8738de7281fda66ef76a4514"
+    },
+    {
+      "id": "thinking",
+      "name": "IllustrationThinking",
+      "zh": "思考",
+      "en": "Thinking",
+      "group": "people",
+      "source": "packages/hitu-assets/svg/2.人物组件/3.商务经理/站立/思考.svg",
+      "sha256": "3ddb8b59c4af24fd027e4e616954a93d58d9f847e1259959858e4d78de361bfd"
+    },
+    {
+      "id": "computer",
+      "name": "IllustrationComputer",
+      "zh": "电脑",
+      "en": "Computer",
+      "group": "work",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/电脑.svg",
+      "sha256": "67e09480d7fedd5e720de683ed66704d437ce5b8f1d8829556bffdec27faf61c"
+    },
+    {
+      "id": "plant",
+      "name": "IllustrationPlant",
+      "zh": "盆栽",
+      "en": "Plant",
+      "group": "work",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/盆栽01.svg",
+      "sha256": "ff1efafdeba32807ecd7b48043dd8f6a04bf8f4122d5ae9e0f93f35e742f9f3b"
+    },
+    {
+      "id": "team",
+      "name": "IllustrationTeam",
+      "zh": "团队",
+      "en": "Team",
+      "group": "work",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/团队.svg",
+      "sha256": "6ef10ebf8bcf309480ebfca5eb9066272f4d994f0503379f220764781ccd9223"
+    },
+    {
+      "id": "calendar",
+      "name": "IllustrationCalendar",
+      "zh": "日历",
+      "en": "Calendar",
+      "group": "work",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/日历.svg",
+      "sha256": "ac5b054cf413ff5bcd6bda6e3b9fe738370e08920bcd407197dd2596f3270650"
+    },
+    {
+      "id": "analytics",
+      "name": "IllustrationAnalytics",
+      "zh": "数据分析",
+      "en": "Analytics",
+      "group": "system",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/柱状图表01.svg",
+      "sha256": "d2baba3450bd6c28274aecd9a3ca4dc3246947952ab1495d5cac4e261fd967ab"
+    },
+    {
+      "id": "cloud",
+      "name": "IllustrationCloud",
+      "zh": "云端",
+      "en": "Cloud",
+      "group": "system",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/云端.svg",
+      "sha256": "6237b0adf3757485def8bbcabdde10f9d2fa34a8302dcb749bc07c733a709b44"
+    },
+    {
+      "id": "server",
+      "name": "IllustrationServer",
+      "zh": "服务器",
+      "en": "Server",
+      "group": "system",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/服务器.svg",
+      "sha256": "e59242b4bc5ca7649d0d233abf5ad066ec520ffe2b1779dd1935176221617949"
+    },
+    {
+      "id": "shield",
+      "name": "IllustrationShield",
+      "zh": "安全",
+      "en": "Security",
+      "group": "system",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/护盾.svg",
+      "sha256": "7271464711cbec384804376bf1d47cbc4d992896244f1f1ca076bd9a41018f6b"
+    },
+    {
+      "id": "document",
+      "name": "IllustrationDocument",
+      "zh": "文档",
+      "en": "Document",
+      "group": "work",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/文档.svg",
+      "sha256": "0c6bf92383cae1791bfa9501905e85c3e31de0272a1b9fb26fa7bff702b5fd0a"
+    },
+    {
+      "id": "idea",
+      "name": "IllustrationIdea",
+      "zh": "灵感",
+      "en": "Idea",
+      "group": "work",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/灯泡.svg",
+      "sha256": "7acc837910ee896779a10cb1a219cfc5340a34092f578c952694006ee7ecb889"
+    }
+  ]
+}

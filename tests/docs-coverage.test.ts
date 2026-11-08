@@ -55,7 +55,7 @@ describe("Geist documentation coverage", () => {
       "footer",
       "full-page-scroller",
       "hamburger-menu",
-      "hitu-player",
+      "illustration",
       "import-mapper",
       "layer",
       "lazy-load",

@@ -407,8 +407,8 @@ SOFTWARE.
 ## HiTu runtime and selected assets
 
 - Source and pinned commit: <https://github.com/ant-design/HiTu/tree/92119663fb5e551ccab5d0b46532c0a3317e0cc8>
-- Dependency form: vendored and adapted Hitu layer interpolation and frame engine, plus the Box/File assets and four character SVG assets: `HituGreeting`, `HituWorking`, `HituWalking` and `HituCelebrating`. Each character has intrinsic dimensions of 512 × 1024; original paths and pinned provenance are recorded in [`src/vendor/hitu/SOURCE.md`](src/vendor/hitu/SOURCE.md).
-- Local changes include React 19 types, SSR, playback lifecycle, visibility and reduced-motion policy, token colors, and React `useId` isolation for character mask references. The four assets above retain their original geometry and internal paint order, displayed as complete static poses in the character artwork gallery. The separate `HituCharacter` uses Raihan_DesignPX's CC BY 4.0 wave and Haider Irshad's Simple License walk below. This project maintains the HiTu adaptation and upstream remains a prototype.
+- Dependency form: vendored and adapted Hitu layer interpolation and frame engine, plus the Box/File assets and four character SVG assets: `IllustrationGreeting`, `IllustrationWorking`, `IllustrationWalking` and `IllustrationCelebrating`. Each character has intrinsic dimensions of 512 × 1024; original paths and pinned provenance are recorded in [`src/vendor/hitu/SOURCE.md`](src/vendor/hitu/SOURCE.md).
+- Local changes include React 19 types, SSR, playback lifecycle, visibility and reduced-motion policy, token colors, and React `useId` isolation for character mask references. The four assets above retain their original geometry and internal paint order, displayed as complete static poses in the character artwork gallery. The separate `IllustrationCharacter` uses Raihan_DesignPX's CC BY 4.0 wave and Haider Irshad's Simple License walk below. This project maintains the HiTu adaptation and upstream remains a prototype.
 - The preference for expressive people and actions in OPPO Borderless Illustration informed the asset selection. These characters come from MIT-licensed HiTu at the pinned commit; no OPPO assets are used or claimed as OPPO artwork.
 - Full license and provenance: `src/vendor/hitu/LICENSE` and `src/vendor/hitu/SOURCE.md`. The complete license below ships in the published package.
 
@@ -440,13 +440,13 @@ Historical references: [shuding/liquid-glass](https://github.com/shuding/liquid-
 - Author: **Raihan_DesignPX**.
 - License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/); [full legal terms](https://creativecommons.org/licenses/by/4.0/legalcode). This artwork and its extracted static frames are not relicensed under the repository's MIT license.
 - Original download: <https://public.rive.app/community/runtime-files/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more.riv>.
-- The current wave file is `lottie-study/wave-vector.json`, served locally for `HituCharacter action="wave"`. The earlier `walk-vector.json` in that directory remains historical walking research. The original `expressive-character.riv` remains in the source archive at 20,532 bytes with SHA-256 `e906c409a828030b2b3ff0e64e3c4ef5291ea61fff42ffc21d6510a200527f29`.
+- The current wave file is `lottie-study/wave-vector.json`, served locally for `IllustrationCharacter action="wave"`. The earlier `walk-vector.json` in that directory remains historical walking research. The original `expressive-character.riv` remains in the source archive at 20,532 bytes with SHA-256 `e906c409a828030b2b3ff0e64e3c4ef5291ea61fff42ffc21d6510a200527f29`.
 - Local work by Unitary UI contributors, 2026, preserves Raihan_DesignPX's proportions, curved artwork and palette for the current wave, adapting waving and body response and sampling native contours, clipping, opacity and paint order into Lottie. Leg overlap, foot contact and continuous-gait startup/stopping belong to the retained historical walking adaptation, with its archived RML / REV bone sources. React adds playback, pause, replay, loop, slow review, visibility, reduced motion and static fallback. Official watermarked Rive exports remain unchanged.
 - See [`src/vendor/hitu/characters/SOURCE.md`](src/vendor/hitu/characters/SOURCE.md) and [`CREDITS.en.md`](CREDITS.en.md) for provenance.
 
 ### Current walking artwork — Haider Irshad
 
-**Character Walk Using Rubber hose**, by **Haider Irshad**, supplies `HituCharacter action="walk"`. Original `haider-walk/walk-native.json` is 114,965 bytes with SHA-256 `b09c8799dbba60e96555606ea2ccc5745060bad0ef5de0222f8aac4ddd240116`, at 613×1080, 25fps and 30 frames, lasting 1.2 seconds per cycle. [Original work](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [Original download](https://assets-v2.lottiefiles.com/a/edb52f00-117c-11ee-b016-5b3af7f51067/azgOPnBgTQ.json)
+**Character Walk Using Rubber hose**, by **Haider Irshad**, supplies `IllustrationCharacter action="walk"`. Original `haider-walk/walk-native.json` is 114,965 bytes with SHA-256 `b09c8799dbba60e96555606ea2ccc5745060bad0ef5de0222f8aac4ddd240116`, at 613×1080, 25fps and 30 frames, lasting 1.2 seconds per cycle. [Original work](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [Original download](https://assets-v2.lottiefiles.com/a/edb52f00-117c-11ee-b016-5b3af7f51067/azgOPnBgTQ.json)
 
 The original, opacity-only `walk-sequence.json` and frame-4 `haider-walk/poster.png` remain under **Lottie Simple License (FL 9.13.21)**. The license permits commercial use, modification and distribution, requires the same terms for the files and their derivatives, and restricts collecting or compiling files to replicate or develop a similar or competing service. This animation's license applies separately from the wave's CC BY 4.0 and the repository's MIT license. Full terms follow and also remain in the source `haider-walk/LICENSE.txt`. [Official license](https://lottiefiles.com/page/license)
 
@@ -495,7 +495,7 @@ SOFTWARE.
 
 ## lottie-web 5.13.0
 
-Lazy production playback dependency of `HituCharacter`, under MIT. The character wave uses CC BY 4.0 and the walk uses Lottie Simple License. [lottie-web source](https://github.com/airbnb/lottie-web)
+Lazy production playback dependency of `IllustrationCharacter`, under MIT. The character wave uses CC BY 4.0 and the walk uses Lottie Simple License. [lottie-web source](https://github.com/airbnb/lottie-web)
 
 ```text
 The MIT License (MIT)
@@ -527,3 +527,9 @@ SOFTWARE.
 Original source: https://rive.app/marketplace/9779-18650-walk-cycle/ . Creator: animatedom. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [legal terms](https://creativecommons.org/licenses/by/4.0/legalcode).
 
 The archived candidate audit links offline captures, slow review and key poses of the original motion, without changing motion, proportions or palette or implying endorsement. The candidate includes original image parts and has not passed production conversion or visual acceptance. The npm package contains neither these previews nor the candidate source.
+
+## Illustration additions
+
+Twelve static illustrations come from ant-design/HiTu revision `92119663fb5e551ccab5d0b46532c0a3317e0cc8` under MIT. They cover presenting, thinking, computer, plant, team, calendar, analytics, cloud, server, shield, document and idea. Geometry and paint order are retained, with theme color bindings and per-instance reference IDs. [Originals and adaptation details](src/vendor/hitu/library/SOURCE.md)
+
+**Walking Man Character Animation** is by **Poritos Roy**, under **Lottie Simple License (FL 9.13.21)**. The full Lottie Simple License already reproduced in this notice applies to the original and derivatives. Unitary UI contributors added whole-character fades, proportional fitting, posters and playback controls in 2026, retaining the original character and gait. [Original](https://lottiefiles.com/free-animation/walking-man-character-animation-orpHAMNQNB) · [Provenance and full license](src/vendor/hitu/characters/poritos-walk/SOURCE.md)

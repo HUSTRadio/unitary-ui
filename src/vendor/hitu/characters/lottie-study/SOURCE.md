@@ -1,14 +1,14 @@
 # Raihan 人物 Lottie 资源 / Raihan character Lottie assets
 
 本目录保存 Raihan_DesignPX 的 CC BY 4.0 人物转换资源，制作始于 2026-10-28。
-`wave-vector.json` 用于当前 `HituCharacter action="wave"`。`walk-vector.json`
+`wave-vector.json` 用于当前 `IllustrationCharacter action="wave"`。`walk-vector.json`
 和 `characters.lottie` 中的行走属于历史改编记录。当前 `action="walk"` 使用
 Haider Irshad 的原始 Lottie，采用 Lottie Simple License，制作源与许可记录见
 [Haider 原作目录](../haider-walk/SOURCE.md)。当前播放通过本地 lottie-web 5.13.0
 按动作加载资源。
 
 This directory retains Raihan_DesignPX’s CC BY 4.0 character conversions, begun
-2026-10-28. `wave-vector.json` supplies the current `HituCharacter action="wave"`.
+2026-10-28. `wave-vector.json` supplies the current `IllustrationCharacter action="wave"`.
 `walk-vector.json` and the walk inside `characters.lottie` are historical motion
 adaptations. Current `action="walk"` uses Haider Irshad’s original Lottie under
 Lottie Simple License, with source and license records in the

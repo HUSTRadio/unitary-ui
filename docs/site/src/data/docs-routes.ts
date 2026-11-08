@@ -219,7 +219,7 @@ const MOBILE_ONLY_SUBGROUP_ID: ComponentSubgroupId = "mobile";
  */
 const COMPONENT_SUBGROUP_BY_NAME: Readonly<Record<string, ComponentSubgroupId>> = {
   motion: "content",
-  "hitu-player": "content",
+  "illustration": "content",
   /* Actions —— 触发动作、命令与菜单 */
   button: "actions",
   "command-menu": "actions",

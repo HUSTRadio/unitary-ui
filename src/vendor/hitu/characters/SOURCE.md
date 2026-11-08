@@ -1,6 +1,6 @@
 # 人物动画来源
 
-`HituCharacter` 使用两组本地 Lottie 矢量资源，保留公开组件名称。挥手来自 Raihan_DesignPX，行走来自 Haider Irshad。HiTu 静态人物原画继续独立采用 MIT 许可。
+`IllustrationCharacter` 提供本地 Lottie 人物动作。挥手来自 Raihan_DesignPX，行走来自 Haider Irshad 与 Poritos Roy。HiTu 静态人物原画继续独立采用 MIT 许可。
 
 ## 当前资源与许可
 
@@ -46,14 +46,14 @@ Raihan 的最新可编辑 RML 与旧 REV 继续保留在 [expressive-study](./ex
 - `designer.svg`、`product-manager.svg`。
 - `scene.rml`、`rive.yaml`、`characters.riv`、`characters.rev`。
 - `posters.json` 与旧 `manifest.json`。
-- `scripts/build-hitu-characters.mjs` 与早期制作辅助脚本。
+- `scripts/build-illustration-characters.mjs` 与早期制作辅助脚本。
 - `lottie-study/walk-vector.json` 与其 RML / REV 制作源。
 
 这些历史生成命令的输出属于早期研究。当前 Haider 原作的精确字节和来源记录由独立的 `haider-walk` 目录维护。[早期动作审计](../../../../docs/audits/hitu-human-motion-2026-10-24.md)、[修整审计](../../../../docs/audits/hitu-motion-refinement-2026-10-25.md) 和 [账户交付审计](../../../../docs/audits/hitu-rive-handoff-2026-10-24.md) 继续描述其对应阶段，研究参考的作者署名保留在第三方声明中。
 
 # Character animation provenance
 
-`HituCharacter` uses two local Lottie vector resources and retains its public component name. Raihan_DesignPX supplies the wave and Haider Irshad supplies the walk. HiTu static character illustrations remain independently MIT-licensed.
+`IllustrationCharacter` provides local Lottie character motion. Raihan_DesignPX supplies the wave, with walking by Haider Irshad and Poritos Roy. HiTu static character illustrations remain independently MIT-licensed.
 
 ## Current resources and licenses
 
@@ -89,3 +89,9 @@ are recorded in the delivery audit. [Delivery audit](../../../../docs/audits/hit
 ## Retained historical authoring material
 
 The historical list in the Chinese section retains the earlier custom HiTu studies and the replaced Raihan walking adaptation with their attribution. Those historical generation commands produce the earlier studies. The independent `haider-walk` directory maintains the current original's exact bytes and provenance. The earlier [motion audit](../../../../docs/audits/hitu-human-motion-2026-10-24.md), [refinement audit](../../../../docs/audits/hitu-motion-refinement-2026-10-25.md) and [account handoff audit](../../../../docs/audits/hitu-rive-handoff-2026-10-24.md) continue to document their respective stages. Historical reference authors remain attributed in the third-party notices.
+
+## Walking Man
+
+`action="walk" variant="man"` 使用 Poritos Roy 的原始矢量步态与整体淡入淡出。[来源、哈希与完整条款](./poritos-walk/SOURCE.md)
+
+`action="walk" variant="man"` uses Poritos Roy’s native vector motion and whole-character fades. [Source, hashes and full terms](./poritos-walk/SOURCE.md)

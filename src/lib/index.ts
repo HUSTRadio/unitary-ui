@@ -9,11 +9,13 @@ export { I18nProvider, useI18n } from "./i18n";
 // Motion uses the existing timing tokens; HiTu owns illustration frames.
 export { MotionProvider, motion, AnimatePresence, useMotionTransition } from "./motion";
 export type { MotionProviderProps, MotionTier } from "./motion";
-export { HituPlayer } from "@/components/ui/hitu-player";
-export type { HituPlayerProps, HituPlayerRef, HituShape, HituFrame, HituShapeSource } from "@/components/ui/hitu-player";
-export { HituCharacter } from "@/components/ui/hitu-character";
-export type { HituCharacterProps, HituCharacterRef } from "@/components/ui/hitu-character";
-export { HituBox, HituFile, HituGreeting, HituWorking, HituWalking, HituCelebrating } from "@/vendor/hitu/assets";
+export { Illustration } from "@/components/ui/illustration";
+export type { IllustrationProps, IllustrationRef, IllustrationShape, IllustrationFrame, IllustrationShapeSource } from "@/components/ui/illustration";
+export { IllustrationCharacter } from "@/components/ui/illustration-character";
+export type { IllustrationCharacterProps, IllustrationCharacterRef } from "@/components/ui/illustration-character";
+export { IllustrationBox, IllustrationFile, IllustrationGreeting, IllustrationWorking, IllustrationWalking, IllustrationCelebrating } from "@/vendor/hitu/assets";
+
+export { IllustrationPresenting, IllustrationThinking, IllustrationComputer, IllustrationPlant, IllustrationTeam, IllustrationCalendar, IllustrationAnalytics, IllustrationCloud, IllustrationServer, IllustrationShield, IllustrationDocument, IllustrationIdea } from "@/vendor/hitu/library/artwork";
 
 // Global design tokens / 全局设计 token
 export { GLOBAL_TOKENS, TOKEN_NAMES, RUNTIME_TOKEN_NAMES } from "./token-catalog";

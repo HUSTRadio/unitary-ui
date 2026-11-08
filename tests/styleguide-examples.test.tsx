@@ -76,12 +76,12 @@ describe("living styleguide examples track the current component contracts", () 
     expect(entry.getAttribute("data-styleguide-label-en")).toBe("Motion and illustrations");
     clickPage("motion");
     expect(container.querySelector("[data-motion-demo]")).not.toBeNull();
-    const player = container.querySelector('[data-slot="hitu-player"]')!;
+    const player = container.querySelector('[data-slot="illustration"]')!;
     expect(player.closest('[data-slot="empty-state"]')).not.toBeNull();
     expect(player.getAttribute("data-playing")).toBe("false");
     expect(container.querySelector("[data-motion-play]")?.textContent).toBe("播放");
-    expect(player.querySelectorAll("[data-hitu-layer]")).toHaveLength(3);
-    expect(container.querySelectorAll("[data-hitu-person]")).toHaveLength(4);
+    expect(player.querySelectorAll("[data-illustration-layer]")).toHaveLength(3);
+    expect(container.querySelectorAll("[data-illustration-asset]")).toHaveLength(18);
   });
 
   test("overview uses semantic action labels and current form components", () => {

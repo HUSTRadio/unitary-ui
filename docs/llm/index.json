@@ -289,8 +289,8 @@
         "en-US": "pages/en-US/components.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:933076f415dc806e0865617848d7e6e5bce2d01f1cabae75e7b0636aaff83c86",
-        "en-US": "sha256:1b06c79256ae9554bf4abe79d366ffc76bf305a175a52902b3c92b065d92f48d"
+        "zh-CN": "sha256:91fc2e2a99278266ed2037e3f0cc6228aee76fd67da3fea4b64976187ae776c2",
+        "en-US": "sha256:fed67c17fb462aadd528103d53e99a04e4e09884dc376fd5f48b47d8dcd1b4ab"
       }
     },
     {
@@ -1718,19 +1718,19 @@
       }
     },
     {
-      "path": "/components/hitu-player",
+      "path": "/components/illustration",
       "title": {
-        "zh-CN": "Hitu 插画播放器",
-        "en-US": "Hitu Player"
+        "zh-CN": "插画",
+        "en-US": "Illustration"
       },
       "category": "component",
       "locales": {
-        "zh-CN": "pages/zh-CN/components/hitu-player.md",
-        "en-US": "pages/en-US/components/hitu-player.md"
+        "zh-CN": "pages/zh-CN/components/illustration.md",
+        "en-US": "pages/en-US/components/illustration.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:09f2d93e56a365489d1aa841b1333ad52943c78d62bfe6679aa25850ba86723b",
-        "en-US": "sha256:e32950557b9662bbf6cb566112099ad42103bbd9932a1097b246082fad7a89d4"
+        "zh-CN": "sha256:0c8471a5bc032f707d84f5ac1b4b35b480eb92526f43a56118dceb2b7dea64a5",
+        "en-US": "sha256:07866a057319171bb8f8745a379f06cb572b2b6a9beaf30333179c09018c47af"
       }
     },
     {
@@ -1745,8 +1745,8 @@
         "en-US": "pages/en-US/components/motion.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:ab0317e4bc09e9efc7b1cc5afcaf0a691289cc3f829f578b2782b9e2afb0997a",
-        "en-US": "sha256:880216918569a4f530b2e92988f177253d29b228291f268dfd6968f33c823e1f"
+        "zh-CN": "sha256:eccf12e3abdaa488c17fc205c7d3f77572f12ab9bf88041af0292966b83b1600",
+        "en-US": "sha256:36badad624428fcf32e8997fc3c61e32436ae953ece7ca1d73443e1cbd22a390"
       }
     },
     {
