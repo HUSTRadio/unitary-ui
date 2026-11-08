@@ -2,7 +2,7 @@
 
 > Route: `/components/illustration`
 
-用于空状态、引导和内容说明的主题化 SVG 与人物动作。
+用于空状态与引导的主题化插画、产品场景和人物动作。
 
 [返回组件](#/components)
 
@@ -10,7 +10,7 @@
 
 illustration
 
-用于空状态、引导和内容说明的主题化 SVG 与人物动作。
+用于空状态与引导的主题化插画、产品场景和人物动作。
 
 ## 何时使用
 
@@ -26,6 +26,10 @@ illustration
 
 将文件放入箱体，使用播放、暂停、重播和循环控制。
 
+### 产品场景
+
+云端上传、数据分析、安全检查与消息送达，支持播放、暂停、重播、循环和慢放。
+
 ### 插画集
 
 18 幅主题化 SVG，覆盖人物、办公协作、数据与安全。
@@ -34,6 +38,10 @@ illustration
 
 挥手问候与两种人物的连续侧身行走。Poritos 人物采用 Haider 日常行走的姿态与节奏，支持慢放和循环。
 
+### 人物场景原作审阅
+
+已接受的 Aniee 工作与讲解原作，保留原速、四分之一速度和十轮循环对照。
+
 ## 无障碍
 
 - 装饰插画设置 aria-hidden；承载信息的插画通过 aria-label 命名。用文字提供重要说明。
@@ -41,6 +49,7 @@ illustration
 
 ## 受控行为
 
+- IllustrationScene 必填 scene，支持 upload、analytics、security、message，默认暂停且不循环。ref.play/pause/replay 控制播放，onPlay 报告实际状态，onComplete 在单次到达终态时触发一次。循环通过整体淡出、复位和淡入衔接，playbackRate=0.25 提供慢放。
 - IllustrationCharacter 默认 action=wave、variant=default、defaultPlay=false、loop=false。action=walk 可选择 variant=man。ref.play/pause/replay 用于继续、暂停和重播，onPlay 报告实际播放状态，onComplete 在单次结束时触发。
 - playbackRate=0.25 提供慢放。行走在开始与结束时整体淡入淡出，循环期间保持连续步态，关闭循环后在当前周期末尾淡出。Illustration 的 shapes 按数组顺序从后向前绘制，frames 按 60fps 编排；ref.triggerMotion/setFrame 控制播放和定位。
 
@@ -555,6 +564,265 @@ export default function IllustrationCharactersExample() {
 }
 ```
 
+## Scene review
+
+### 坐姿工作
+
+已接受原作 · 3 秒
+
+[Aniee](https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz) · [Lottie Simple License](https://lottiefiles.com/page/license)
+
+### 讲解演示
+
+已接受原作 · 6 秒
+
+[Aniee](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va) · [Lottie Simple License](https://lottiefiles.com/page/license)
+
+```tsx
+import { useState } from "react";
+import { Button, useI18n } from "@hustradio/unitary-ui";
+import workingNormal from "../../assets/illustration-scene-review/working-normal.mp4?url";
+import workingQuarter from "../../assets/illustration-scene-review/working-quarter.mp4?url";
+import workingLoops from "../../assets/illustration-scene-review/working-ten-loops.mp4?url";
+import presentingNormal from "../../assets/illustration-scene-review/presenting-normal.mp4?url";
+import presentingQuarter from "../../assets/illustration-scene-review/presenting-quarter.mp4?url";
+import presentingLoops from "../../assets/illustration-scene-review/presenting-ten-loops.mp4?url";
+
+const candidates = [
+  {
+    id: "working",
+    zh: "坐姿工作",
+    en: "Working",
+    seconds: 3,
+    source: "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz",
+    videos: [workingNormal, workingQuarter, workingLoops],
+  },
+  {
+    id: "presenting",
+    zh: "讲解演示",
+    en: "Presenting",
+    seconds: 6,
+    source: "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va",
+    videos: [presentingNormal, presentingQuarter, presentingLoops],
+  },
+];
+
+function Candidate({ candidate }: { candidate: (typeof candidates)[number] }) {
+  const zh = useI18n().locale === "zh-CN";
+  const [mode, setMode] = useState(0);
+  return (
+    <figure
+      data-scene-candidate={candidate.id}
+      className="min-w-0 rounded-lg border border-gray-200 bg-background p-4"
+    >
+      <video
+        key={mode}
+        controls
+        playsInline
+        preload="none"
+        src={candidate.videos[mode]}
+        aria-label={zh ? `${candidate.zh}原作审阅` : `${candidate.en} original review`}
+        className="aspect-square w-full rounded-md bg-white"
+      />
+      <figcaption className="mt-3 space-y-2">
+        <h3 className="text-label-14 font-medium">{zh ? candidate.zh : candidate.en}</h3>
+        <p className="text-copy-14 text-muted-foreground">
+          {zh
+            ? `已接受原作 · ${candidate.seconds} 秒`
+            : `Accepted original · ${candidate.seconds}s`}
+        </p>
+        <p className="text-label-12 text-muted-foreground">
+          <a href={candidate.source} target="_blank" rel="noreferrer" className="underline">
+            Aniee
+          </a>
+          {" · "}
+          <a
+            href="https://lottiefiles.com/page/license"
+            target="_blank"
+            rel="noreferrer"
+            className="underline"
+          >
+            Lottie Simple License
+          </a>
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {[
+            zh ? "原速" : "Normal",
+            zh ? "四分之一速度" : "Quarter speed",
+            zh ? "十轮循环" : "Ten loops",
+          ].map((label, index) => (
+            <Button
+              key={index}
+              size="small"
+              type={mode === index ? "default" : "secondary"}
+              aria-pressed={mode === index}
+              onClick={() => setMode(index)}
+            >
+              {label}
+            </Button>
+          ))}
+        </div>
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function IllustrationSceneReview() {
+  return (
+    <div data-illustration-scene-review className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
+      {candidates.map((candidate) => (
+        <Candidate key={candidate.id} candidate={candidate} />
+      ))}
+    </div>
+  );
+}
+```
+
+## Scenes
+
+### 云端上传
+
+1.4 秒
+
+循环慢放
+
+已暂停
+
+### 数据分析
+
+1.2 秒
+
+循环慢放
+
+已暂停
+
+### 安全检查
+
+1.2 秒
+
+循环慢放
+
+已暂停
+
+### 消息送达
+
+1.2 秒
+
+循环慢放
+
+已暂停
+
+```tsx
+import { useRef, useState } from "react";
+import {
+  Button,
+  Checkbox,
+  IllustrationScene,
+  MotionProvider,
+  useI18n,
+  type IllustrationSceneName,
+  type IllustrationSceneRef,
+} from "@hustradio/unitary-ui";
+
+const scenes: { id: IllustrationSceneName; zh: string; en: string; seconds: number }[] = [
+  { id: "upload", zh: "云端上传", en: "Cloud upload", seconds: 1.4 },
+  { id: "analytics", zh: "数据分析", en: "Data analysis", seconds: 1.2 },
+  { id: "security", zh: "安全检查", en: "Security check", seconds: 1.2 },
+  { id: "message", zh: "消息送达", en: "Message delivered", seconds: 1.2 },
+];
+
+function SceneCard({ scene }: { scene: (typeof scenes)[number] }) {
+  const zh = useI18n().locale === "zh-CN";
+  const player = useRef<IllustrationSceneRef>(null);
+  const [playing, setPlaying] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const [loop, setLoop] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const label = zh ? scene.zh : scene.en;
+  return (
+    <div
+      data-scene-demo={scene.id}
+      className="min-w-0 rounded-lg border border-gray-200 bg-background p-4"
+    >
+      <div className="mx-auto max-w-xs">
+        <IllustrationScene
+          ref={player}
+          scene={scene.id}
+          loop={loop}
+          playbackRate={slow ? 0.25 : 1}
+          aria-label={label}
+          className="w-full"
+          onPlay={(value) => {
+            setPlaying(value);
+            if (value) setCompleted(false);
+          }}
+          onComplete={() => setCompleted(true)}
+        />
+      </div>
+      <h3 className="mt-3 text-label-14 font-medium">{label}</h3>
+      <p className="mt-1 text-label-12 text-muted-foreground">
+        {scene.seconds}
+        {zh ? " 秒" : " seconds"}
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button size="small" data-scene-play onClick={() => player.current?.play()}>
+          {zh ? "播放" : "Play"}
+        </Button>
+        <Button
+          size="small"
+          type="secondary"
+          data-scene-pause
+          onClick={() => player.current?.pause()}
+        >
+          {zh ? "暂停" : "Pause"}
+        </Button>
+        <Button
+          size="small"
+          type="secondary"
+          data-scene-replay
+          onClick={() => player.current?.replay()}
+        >
+          {zh ? "重播" : "Replay"}
+        </Button>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-4">
+        <Checkbox checked={loop} data-scene-loop onChange={() => setLoop(!loop)}>
+          {zh ? "循环" : "Loop"}
+        </Checkbox>
+        <Checkbox checked={slow} data-scene-slow onChange={() => setSlow(!slow)}>
+          {zh ? "慢放" : "Slow motion"}
+        </Checkbox>
+      </div>
+      <p role="status" className="mt-2 text-label-12 text-muted-foreground">
+        {playing
+          ? zh
+            ? "正在播放"
+            : "Playing"
+          : completed
+            ? zh
+              ? "已完成"
+              : "Completed"
+            : zh
+              ? "已暂停"
+              : "Paused"}
+      </p>
+    </div>
+  );
+}
+
+export default function IllustrationScenesExample() {
+  return (
+    <MotionProvider>
+      <div data-illustration-scenes className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
+        {scenes.map((scene) => (
+          <SceneCard key={scene.id} scene={scene} />
+        ))}
+      </div>
+    </MotionProvider>
+  );
+}
+```
+
 ## API 参考
 
 组件的导入方式和 API 如下。\* 表示必填属性。
@@ -565,6 +833,7 @@ export default function IllustrationCharactersExample() {
 import {
   Illustration,
   IllustrationCharacter,
+  IllustrationScene,
   IllustrationBox,
   IllustrationFile,
   IllustrationGreeting,
@@ -590,7 +859,7 @@ import {
 
 本表 API 均为 Unitary 扩展。
 
-<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">名称</th><th class="px-3 py-2 font-medium">类型</th><th class="px-3 py-2 font-medium">说明</th><th class="px-3 py-2 font-medium">默认值</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.action</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"wave" | "walk"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">挥手问候或连续侧身行走。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"wave"</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.variant</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"default" | "man"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">action=walk 时使用 man 选择新增人物，挥手使用默认人物。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"default"</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.defaultPlay / loop</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">初始暂停且不循环，关闭行走循环后在当前周期末尾整体淡出。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.playbackRate</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1 | 0.25</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">正常速度或四分之一速度，切换后重置场景并保留播放请求。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.width / height</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">CSS 显示尺寸，静态图与动画均居中等比适配，支持 style 与 className。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.onPlay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">报告应用加载、可见性和动效偏好后的实际播放状态。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.onComplete</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">单次结束时触发一次，行走在整体淡出后完成。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.ref.play / pause / replay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">继续当前姿态、暂停或从头重播。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">width / height</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">SVG 画布坐标，通过 CSS 控制显示尺寸。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shapes</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">readonly IllustrationShape[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">SVG 资源与变换，按数组顺序从后向前绘制。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">frames</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">60fps 时间线的总帧数，零帧表示静态插画。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">defaultFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">初始帧，限制在时间线范围内，减弱动效时恢复此帧。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">defaultPlay / loop</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">初始播放与循环请求，离屏或页面隐藏时暂停。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onPlay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">报告 SVG 的实际播放状态。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(frame: number) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">报告到达的帧，包括主动定位。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.triggerMotion</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing?: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">请求播放或暂停，省略参数时切换。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.setFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(frame: number) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">定位到帧范围内的指定位置。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.getFramerInfo</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; { play: boolean; frame: number }</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">读取当前播放状态与帧号。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.source</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">IllustrationShapeSource</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">带有固有宽高的 SVG 组件，内置 18 幅主题化素材。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.x / y / scaleX / scaleY / rotate / opacity</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">图层的基础位置、缩放、旋转和透明度。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.originX / originY</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">相对变换原点。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0.5</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.frames</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">readonly IllustrationFrame[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">按帧排序的关键帧，未提供的变换继承此前值。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr></tbody></table>
+<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">名称</th><th class="px-3 py-2 font-medium">类型</th><th class="px-3 py-2 font-medium">说明</th><th class="px-3 py-2 font-medium">默认值</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene.scene</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"upload" | "analytics" | "security" | "message"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">可直接使用的产品插画场景。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene.defaultPlay / loop</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">初始暂停且不循环，重复播放时整体淡出、复位并淡入。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene.playbackRate</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1 | 0.25</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">原速或四分之一速度，切换后重置场景并保留播放请求。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene.width / height</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">CSS 显示尺寸，居中等比适配，支持 style 与 className。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene.onPlay / onComplete</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">((playing: boolean) =&gt; void) / (() =&gt; void)</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">报告实际播放状态，单次到达终态时触发一次完成事件。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene ref.play / pause / replay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">继续播放、冻结当前姿态或从头重播。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.action</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"wave" | "walk"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">挥手问候或连续侧身行走。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"wave"</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.variant</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"default" | "man"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">action=walk 时使用 man 选择新增人物，挥手使用默认人物。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"default"</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.defaultPlay / loop</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">初始暂停且不循环，关闭行走循环后在当前周期末尾整体淡出。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.playbackRate</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1 | 0.25</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">正常速度或四分之一速度，切换后重置场景并保留播放请求。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.width / height</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">CSS 显示尺寸，静态图与动画均居中等比适配，支持 style 与 className。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.onPlay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">报告应用加载、可见性和动效偏好后的实际播放状态。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.onComplete</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">单次结束时触发一次，行走在整体淡出后完成。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.ref.play / pause / replay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">继续当前姿态、暂停或从头重播。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">width / height</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">SVG 画布坐标，通过 CSS 控制显示尺寸。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shapes</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">readonly IllustrationShape[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">SVG 资源与变换，按数组顺序从后向前绘制。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">frames</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">60fps 时间线的总帧数，零帧表示静态插画。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">defaultFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">初始帧，限制在时间线范围内，减弱动效时恢复此帧。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">defaultPlay / loop</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">初始播放与循环请求，离屏或页面隐藏时暂停。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onPlay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">报告 SVG 的实际播放状态。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(frame: number) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">报告到达的帧，包括主动定位。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.triggerMotion</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing?: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">请求播放或暂停，省略参数时切换。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.setFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(frame: number) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">定位到帧范围内的指定位置。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.getFramerInfo</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; { play: boolean; frame: number }</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">读取当前播放状态与帧号。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.source</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">IllustrationShapeSource</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">带有固有宽高的 SVG 组件，内置 18 幅主题化素材。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.x / y / scaleX / scaleY / rotate / opacity</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">图层的基础位置、缩放、旋转和透明度。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.originX / originY</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">相对变换原点。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0.5</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.frames</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">readonly IllustrationFrame[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">按帧排序的关键帧，未提供的变换继承此前值。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr></tbody></table>
 
 ## 最佳实践
 

@@ -15,6 +15,34 @@ export function WorkspaceArtwork() {
 
 静态资源接受标准 SVG 属性。装饰图片使用 `aria-hidden`，重要信息在图片旁用文字说明。可用资源在官网“插画集”中按主题展示，每幅插画同时标注对应导出名称。
 
+## 产品场景
+
+```tsx
+import { useRef } from "react";
+import { Button, IllustrationScene, type IllustrationSceneRef } from "@hustradio/unitary-ui";
+
+export function UploadIllustration() {
+  const scene = useRef<IllustrationSceneRef>(null);
+  return <>
+    <IllustrationScene ref={scene} scene="upload" width={320} height={240} aria-label="文档上传到云端" />
+    <Button onClick={() => scene.current?.play()}>播放</Button>
+    <Button onClick={() => scene.current?.pause()}>暂停</Button>
+    <Button onClick={() => scene.current?.replay()}>重播</Button>
+  </>;
+}
+```
+
+| `scene` | 内容 | 单次时长 |
+| --- | --- | --- |
+| `upload` | 云端上传 | 1.4 秒 |
+| `analytics` | 数据分析 | 1.2 秒 |
+| `security` | 安全检查 | 1.2 秒 |
+| `message` | 消息送达 | 1.2 秒 |
+
+`scene` 必填。默认暂停且单次播放，完成后保持终态并触发一次 `onComplete`。`loop` 重复完整段落，通过整体淡出、复位与淡入衔接。暂停保留当前姿态，关闭循环后完成当前段落。
+
+`playbackRate={0.25}` 用于慢放，切换速度会重置场景并保留播放请求。`onPlay` 报告应用可见性和减弱动效偏好后的实际播放状态。静态服务端画面与减弱动效使用场景的初始构图，横竖矩形尺寸均居中等比适配。配色跟随主题。
+
 ## 人物动作
 
 ```tsx

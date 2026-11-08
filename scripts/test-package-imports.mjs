@@ -129,6 +129,14 @@ function consume(mode) {
     assert.ok(api.motion.div, 'slim motion components are available from the package root');
     assert.ok(api.Illustration, 'Illustration is available from the package root');
     assert.ok(api.IllustrationCharacter, 'IllustrationCharacter is available from the package root');
+    assert.ok(api.IllustrationScene, 'IllustrationScene is available from the package root');
+    for (const scene of ['upload', 'analytics', 'security', 'message']) {
+      const artwork = render(h(api.IllustrationScene, {scene, width: 320, height: 180, 'aria-label': scene}));
+      assert.match(artwork, /data-slot="illustration-scene"/);
+      assert.match(artwork, /data-playing="false"/);
+      assert.match(artwork, /<path/);
+      assert.match(artwork, /height:180px/);
+    }
     for (const action of ['wave', 'walk']) {
       const character = render(h(api.IllustrationCharacter, {action, defaultPlay: true, 'aria-label': action}));
       assert.match(character, /data-slot="illustration-character"/);

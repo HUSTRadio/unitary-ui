@@ -1,0 +1,9 @@
+# 动态场景审阅预览
+
+这些视频与关键姿态来自实际 `IllustrationScene` 官网示例。正常速度、四分之一速度与一个完整循环逐帧截取浏览器合成结果，模拟时钟每 16ms 推进一次，按 62.5fps 输入重采样为 60fps。十轮视频拼接同一实际捕获循环十次，并另外推进播放器九轮，验证持续播放。它不用于真实帧率性能测量。关键姿态为正常速度的首帧、三分之一、三分之二与末帧。
+
+四个产品场景采用 HiTu MIT 原画及本项目编排，来源和哈希见 [SOURCE](../../src/vendor/hitu/scenes/SOURCE.md)。捕获参数见同目录 JSON；使用 `node scripts/illustration/capture-scene-previews.mjs --built-dir <docs-build>` 重建。
+
+## English
+
+Previews capture the actual public component rendered in the documentation. The browser clock advances by 16ms; 62.5fps input is resampled to 60fps. Ten-loop videos repeat one captured cycle ten times, with nine additional cycles exercised in the player. These controlled captures do not measure real frame performance. Pose sheets show the first, one-third, two-thirds and last frames. Hitu product scenes use MIT artwork and local sequencing; source provenance is linked above.

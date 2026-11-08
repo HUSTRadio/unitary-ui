@@ -539,3 +539,7 @@ Twelve static illustrations come from ant-design/HiTu revision `92119663fb5e551c
 - [Coding office work](https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz), 3 seconds, and [Business man explaining](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va), 6 seconds, by Aniee.
 - Original vectors, previews and compatibility studies use Lottie Simple License FL 9.13.21. Complete terms remain in the third-party notices and `src/vendor/illustration/characters/LICENSE.txt`.
 - Unitary UI contributors prepared normal-speed, slow, ten-loop and expression-compatibility studies in 2026, retaining the authored drawings and motion. Candidates have a separate documentation review. Provenance and hashes are recorded in `src/vendor/illustration/characters/SOURCE.md`.
+
+## Hitu animated product scenes
+
+Uploading, analytics, security checks and message delivery adapt MIT artwork from ant-design/HiTu revision `92119663fb5e551ccab5d0b46532c0a3317e0cc8`. Unitary UI contributors separated parts, applied theme colors and authored timelines and feedback marks in 2026. [Originals, hashes and modifications](src/vendor/hitu/scenes/SOURCE.md)

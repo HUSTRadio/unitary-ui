@@ -1,0 +1,89 @@
+{
+  "revision": "92119663fb5e551ccab5d0b46532c0a3317e0cc8",
+  "license": "MIT",
+  "assets": [
+    {
+      "id": "cloud",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/云端.svg",
+      "sha256": "6237b0adf3757485def8bbcabdde10f9d2fa34a8302dcb749bc07c733a709b44",
+      "parts": {
+        "CloudRear": [
+          0
+        ],
+        "CloudFront": [
+          1
+        ],
+        "CloudAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "analytics",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/柱状图表01.svg",
+      "sha256": "d2baba3450bd6c28274aecd9a3ca4dc3246947952ab1495d5cac4e261fd967ab",
+      "parts": {
+        "AnalyticsPanel": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8
+        ],
+        "AnalyticsBarOne": [
+          9
+        ],
+        "AnalyticsBarTwo": [
+          10
+        ],
+        "AnalyticsBarThree": [
+          6
+        ],
+        "AnalyticsBarFour": [
+          11
+        ]
+      }
+    },
+    {
+      "id": "shield",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/护盾.svg",
+      "sha256": "7271464711cbec384804376bf1d47cbc4d992896244f1f1ca076bd9a41018f6b",
+      "parts": {
+        "ShieldBody": [
+          0,
+          1
+        ],
+        "ShieldInterior": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "message",
+      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/已读信息.svg",
+      "sha256": "cd40bafe54da1fb9720b1e002e5cc485adf3f8f96c28b58fb65a96131938e0c3",
+      "parts": {
+        "EnvelopeBack": [
+          0,
+          1
+        ],
+        "EnvelopeFront": [
+          2,
+          3,
+          5
+        ],
+        "EnvelopeLetter": [
+          4,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    }
+  ]
+}

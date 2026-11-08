@@ -1,0 +1,97 @@
+{
+  "browser": "151.0.7922.34",
+  "records": [
+    {
+      "scene": "upload",
+      "videos": [
+        {
+          "mode": "normal",
+          "authoredSeconds": 1.4,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 88
+        },
+        {
+          "mode": "quarter",
+          "authoredSeconds": 1.4,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 350
+        },
+        {
+          "mode": "cycle",
+          "authoredSeconds": 1.4,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 104
+        }
+      ]
+    },
+    {
+      "scene": "analytics",
+      "videos": [
+        {
+          "mode": "normal",
+          "authoredSeconds": 1.2,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 75
+        },
+        {
+          "mode": "quarter",
+          "authoredSeconds": 1.2,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 300
+        },
+        {
+          "mode": "cycle",
+          "authoredSeconds": 1.2,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 91
+        }
+      ]
+    },
+    {
+      "scene": "security",
+      "videos": [
+        {
+          "mode": "normal",
+          "authoredSeconds": 1.2,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 75
+        },
+        {
+          "mode": "quarter",
+          "authoredSeconds": 1.2,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 300
+        },
+        {
+          "mode": "cycle",
+          "authoredSeconds": 1.2,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 91
+        }
+      ]
+    },
+    {
+      "scene": "message",
+      "videos": [
+        {
+          "mode": "normal",
+          "authoredSeconds": 1.2,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 75
+        },
+        {
+          "mode": "quarter",
+          "authoredSeconds": 1.2,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 300
+        },
+        {
+          "mode": "cycle",
+          "authoredSeconds": 1.2,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 91
+        }
+      ]
+    }
+  ]
+}

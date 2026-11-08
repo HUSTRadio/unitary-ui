@@ -8,6 +8,7 @@ const unitFiles = (text) => names(text).map((name) => `tests/${name}`);
 /** Explicit non-import inputs. Exact test identities make new opaque consumers fail closed. */
 export const INDIRECT_INPUT_GROUPS = [
   { tests: unitFiles("illustration-scene-sources.test.ts"), inputs: ["src/vendor/illustration/characters/**", "scripts/illustration/prepare-scene-characters.mjs", "scripts/illustration/review-scene-characters.mjs"] },
+  { tests: unitFiles("illustration-scene.test.tsx"), inputs: ["src/vendor/hitu/scenes/**", "scripts/illustration/import-scene-artwork.mjs"] },
   { tests: unitFiles("poritos-casual-gait.test.ts"), inputs: ["src/vendor/hitu/characters/poritos-walk/**", "src/vendor/hitu/characters/haider-walk/walk-native.json", "scripts/hitu/author-poritos-casual-walk.mjs"] },
   { tests: unitFiles("illustration-artwork.test.tsx"), inputs: ["src/vendor/hitu/library/**", "scripts/illustration/import-hitu-artwork.mjs"] },
   {
@@ -403,7 +404,7 @@ export const BROWSER_INPUT_GROUPS = [
   { specs: names("log-view-follow"), owners: names("log-view") },
   { specs: names("sheet-motion"), owners: names("sheet") },
   {
-    specs: names("illustration-character illustration-character-review"),
+    specs: names("illustration-character illustration-character-review illustration-scene-review"),
     owners: names("illustration"),
     inputs: ["src/components/ui/illustration-character*", "src/vendor/hitu/characters/**", "scripts/hitu/**", "scripts/build-illustration-characters.mjs", "scripts/test-illustration-characters.mjs", "playwright.illustration.config.ts", "docs/site/src/examples/illustration/characters.example.tsx"],
   },
@@ -415,6 +416,11 @@ export const BROWSER_INPUT_GROUPS = [
       "src/vendor/hitu/**",
       "docs/site/src/components/docs-pages.tsx",
     ],
+  },
+  {
+    specs: names("illustration-scene"),
+    owners: names("illustration"),
+    inputs: ["src/components/ui/illustration-scene.tsx", "src/vendor/hitu/scenes/**", "docs/site/src/examples/illustration/scenes.example.tsx"],
   },
   {
     specs: names("global-tokens"),

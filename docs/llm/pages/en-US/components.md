@@ -364,7 +364,7 @@ illustration
 
 ### Illustration
 
-Themed SVG artwork and character motion for empty states, onboarding and layered scenes.
+Themed artwork, product scenes and character motion for empty states and onboarding.
 
 ](#/components/illustration)[
 

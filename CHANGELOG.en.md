@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Added
 
+- **Product illustration scenes `IllustrationScene`** provide cloud upload, analytics, security checks and message delivery with play, pause, replay, looping, slow playback, static server rendering and live reduced motion.
+
+- **Original character scene review** adds Aniee’s seated working and presenting candidates with normal-speed, quarter-speed and ten-loop previews, complete source files and Lottie Simple License attribution.
+
 - **DataTable cell editing and block paste**: columns declare `editable` (boolean or per-row), `getValue` and `validate`, with a table-level `readOnly` switch. Double click opens the editor, blur commits, Escape cancels, and an unchanged value reports nothing; a failed validation keeps the editor open with a cell error. Commits arrive through `onCellChange({ rowKey, columnId, value, previousValue, row, index })` and the component still holds no rows copy. Multi-cell pastes are parsed from tabs or commas into a block reported once through `onPasteBlock`.
 - **Import mapping `ImportMapper`**: takes the caller's parsed `source` (columns plus records) and target `fields`, with a controlled `mapping`. Missing required fields, duplicate columns and out-of-range columns are reported per field and block submission; the preview shows only mapped fields; `onSubmit` receives field-keyed rows. Ships the pure helpers `validateImportMapping`, `buildImportPreview`, `resolveImportRows` and `canSubmitImport`.
 - **DataTable controlled selection**: adds `selection={{ selectedKeys, onChange, selectAll?, selectable? }}` and a leading checkbox column. Select-all covers the visible, selectable rows while keeping other selections, partial selections render as indeterminate, and selection clicks never trigger `onRowClick`.
