@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { exampleSourcePlugin } from "./site/build/example-source-plugin.ts";
 import { componentExamplesPlugin } from "./site/build/component-examples-plugin.ts";
+import { moduleMapPlugin } from "./site/build/module-map-plugin.ts";
 
 // docs 是文档站的 Vite 根：入口为 docs/index.html，应用源码在 docs/site/。
 // 本地开发将公共包入口映射到源码，独立消费者使用已安装的 npm 包。
@@ -16,7 +17,7 @@ export default defineConfig({
   // The root styleguide has a different dependency graph. Keep its optimizer
   // from replacing docs dependencies while both dev servers are running.
   cacheDir: path.resolve(import.meta.dirname, "../node_modules/.vite/docs"),
-  plugins: [componentExamplesPlugin(), exampleSourcePlugin(), react(), tailwindcss()],
+  plugins: [componentExamplesPlugin(), exampleSourcePlugin(), moduleMapPlugin(), react(), tailwindcss()],
   resolve: {
     // Source mode preserves the public import contract during local development.
     alias: packageMode ? [] : [

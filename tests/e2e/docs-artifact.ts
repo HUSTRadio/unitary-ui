@@ -1,11 +1,18 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 export const artifactMode = Boolean(process.env.UNITARY_DOCS_ARTIFACT);
 type Entry = { file: string; src?: string; imports?: string[]; dynamicImports?: string[]; isDynamicEntry?: boolean };
-const manifest: Record<string, Entry> = artifactMode
-  ? JSON.parse(readFileSync(path.join(process.env.UNITARY_DOCS_ARTIFACT!, ".vite/manifest.json"), "utf8"))
-  : {};
+const manifest: Record<string, Entry> = {};
+if (artifactMode) {
+  const directory = process.env.UNITARY_DOCS_ARTIFACT!;
+  const ownership = path.join(directory, ".vite/module-map.json");
+  if (existsSync(ownership)) {
+    const modules: Record<string, string> = JSON.parse(readFileSync(ownership, "utf8"));
+    for (const [src, file] of Object.entries(modules)) manifest[src] = { src, file };
+  }
+  Object.assign(manifest, JSON.parse(readFileSync(path.join(directory, ".vite/manifest.json"), "utf8")));
+}
 
 /** Resolve a real output chunk for delayed loading and prefetch assertions. */
 export function artifactModule(source: string): string {
