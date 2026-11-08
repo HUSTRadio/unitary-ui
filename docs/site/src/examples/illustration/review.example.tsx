@@ -1,0 +1,44 @@
+import { useState } from "react";
+import { Button, useI18n } from "@hustradio/unitary-ui";
+import workingNormal from "../../assets/illustration-scene-review/working-normal.mp4?url";
+import workingQuarter from "../../assets/illustration-scene-review/working-quarter.mp4?url";
+import workingLoops from "../../assets/illustration-scene-review/working-ten-loops.mp4?url";
+import presentingNormal from "../../assets/illustration-scene-review/presenting-normal.mp4?url";
+import presentingQuarter from "../../assets/illustration-scene-review/presenting-quarter.mp4?url";
+import presentingLoops from "../../assets/illustration-scene-review/presenting-ten-loops.mp4?url";
+
+const candidates = [
+  { id: "working", zh: "坐姿工作", en: "Working", seconds: 3,
+    source: "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz",
+    videos: [workingNormal, workingQuarter, workingLoops] },
+  { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 6,
+    source: "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va",
+    videos: [presentingNormal, presentingQuarter, presentingLoops] },
+];
+
+function Candidate({ candidate }: { candidate: typeof candidates[number] }) {
+  const zh = useI18n().locale === "zh-CN";
+  const [mode, setMode] = useState(0);
+  return <figure data-scene-candidate={candidate.id} className="min-w-0 rounded-lg border border-gray-200 bg-background p-4">
+    <video key={mode} controls playsInline preload="none" src={candidate.videos[mode]}
+      aria-label={zh ? `${candidate.zh}原作审阅` : `${candidate.en} original review`} className="aspect-square w-full rounded-md bg-white" />
+    <figcaption className="mt-3 space-y-2">
+      <h3 className="text-label-14 font-medium">{zh ? candidate.zh : candidate.en}</h3>
+      <p className="text-copy-14 text-muted-foreground">{zh ? `已接受原作 · ${candidate.seconds} 秒` : `Accepted original · ${candidate.seconds}s`}</p>
+      <p className="text-label-12 text-muted-foreground">
+        <a href={candidate.source} target="_blank" rel="noreferrer" className="underline">Aniee</a>{" · "}
+        <a href="https://lottiefiles.com/page/license" target="_blank" rel="noreferrer" className="underline">Lottie Simple License</a>
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {[zh ? "原速" : "Normal", zh ? "四分之一速度" : "Quarter speed", zh ? "十轮循环" : "Ten loops"].map((label, index) =>
+          <Button key={index} size="small" type={mode === index ? "default" : "secondary"} aria-pressed={mode === index} onClick={() => setMode(index)}>{label}</Button>)}
+      </div>
+    </figcaption>
+  </figure>;
+}
+
+export default function IllustrationSceneReview() {
+  return <div data-illustration-scene-review className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
+    {candidates.map(candidate => <Candidate key={candidate.id} candidate={candidate} />)}
+  </div>;
+}

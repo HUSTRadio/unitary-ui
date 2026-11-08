@@ -15,6 +15,34 @@ export function WorkspaceArtwork() {
 
 Static assets accept standard SVG props. Use `aria-hidden` for decoration and keep essential information in adjacent text. The documentation artwork collection groups assets by theme and displays each exported name.
 
+## Product scenes
+
+```tsx
+import { useRef } from "react";
+import { Button, IllustrationScene, type IllustrationSceneRef } from "@hustradio/unitary-ui";
+
+export function UploadIllustration() {
+  const scene = useRef<IllustrationSceneRef>(null);
+  return <>
+    <IllustrationScene ref={scene} scene="upload" width={320} height={240} aria-label="Document uploading to the cloud" />
+    <Button onClick={() => scene.current?.play()}>Play</Button>
+    <Button onClick={() => scene.current?.pause()}>Pause</Button>
+    <Button onClick={() => scene.current?.replay()}>Replay</Button>
+  </>;
+}
+```
+
+| `scene` | Content | Single duration |
+| --- | --- | --- |
+| `upload` | Cloud upload | 1.4 seconds |
+| `analytics` | Data analysis | 1.2 seconds |
+| `security` | Security check | 1.2 seconds |
+| `message` | Message delivery | 1.2 seconds |
+
+`scene` is required. Playback defaults to paused and non-looping. Single playback holds the terminal pose and reports `onComplete` once. `loop` repeats complete sequences using a whole-scene fade, reset and fade-in. Pause freezes the current pose. Disabling looping completes the current sequence.
+
+`playbackRate={0.25}` provides slow playback. Changing speed resets the scene and preserves playback intent. `onPlay` reports effective playback after visibility and reduced-motion policy. Server rendering and reduced motion show the initial composition. Square and rectangular containers use centered proportional fitting. Colors follow the theme.
+
 ## Character motion
 
 ```tsx

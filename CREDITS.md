@@ -153,3 +153,7 @@
 - 工作原作 [Coding office work](https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz)，3 秒。讲解原作 [Business man explaining](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va)，6 秒。
 - 原始矢量、预览与兼容研究采用 Lottie Simple License FL 9.13.21，完整条款位于第三方声明和 `src/vendor/illustration/characters/LICENSE.txt`。
 - Unitary UI contributors 于 2026 年制作原速、慢放、十轮循环与表达式兼容研究，保留原作者绘制和动作。候选在官网单独审阅，来源及哈希见 `src/vendor/illustration/characters/SOURCE.md`。
+
+## Hitu 动态产品场景
+
+云端上传、数据分析、安全检查与消息送达基于 ant-design/HiTu 固定版本 `92119663fb5e551ccab5d0b46532c0a3317e0cc8` 的 MIT 原画。Unitary UI contributors 于 2026 年拆分部件、适配主题并制作时间线及反馈标记。[原稿、哈希及修改记录](src/vendor/hitu/scenes/SOURCE.md)

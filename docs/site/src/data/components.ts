@@ -31,8 +31,8 @@ const COMPONENTS_EN: ComponentMeta[] = [
   name: "illustration",
   label: "Illustration",
   labelZh: "插画",
-  description: "Themed SVG artwork and character motion for empty states, onboarding and layered scenes.",
-  descriptionZh: "用于空状态、引导和内容说明的主题化 SVG 与人物动作。",
+  description: "Themed artwork, product scenes and character motion for empty states and onboarding.",
+  descriptionZh: "用于空状态与引导的主题化插画、产品场景和人物动作。",
   bestPractices: ["Keep decorative illustrations hidden from assistive technology; use aria-label for meaningful content.", "Provide playback controls and reserve the illustration dimensions before mounting."],
 },
 {

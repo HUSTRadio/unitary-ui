@@ -2,7 +2,7 @@
 
 > Route: `/components/illustration`
 
-Themed SVG artwork and character motion for empty states, onboarding and layered scenes.
+Themed artwork, product scenes and character motion for empty states and onboarding.
 
 [Back to Components](#/components)
 
@@ -10,7 +10,7 @@ Themed SVG artwork and character motion for empty states, onboarding and layered
 
 illustration
 
-Themed SVG artwork and character motion for empty states, onboarding and layered scenes.
+Themed artwork, product scenes and character motion for empty states and onboarding.
 
 ## When to use
 
@@ -26,6 +26,10 @@ Themed SVG artwork and character motion for empty states, onboarding and layered
 
 Move a file into a box with play, pause, replay and loop controls.
 
+### Product scenes
+
+Cloud upload, analytics, security checks and message delivery, with play, pause, replay, loop and slow playback.
+
 ### Artwork
 
 18 themed SVG illustrations covering people, work, collaboration, data and security.
@@ -34,6 +38,10 @@ Move a file into a box with play, pause, replay and loop controls.
 
 A greeting and continuous side-view walking with two characters. The Poritos character follows Haider’s casual-walk posture and cadence, with slow playback and looping.
 
+### Original character scene review
+
+Accepted working and presenting originals by Aniee, retained at original speed, quarter speed and ten loops.
+
 ## Accessibility
 
 - Set aria-hidden on decorative artwork and aria-label on meaningful illustrations. Keep essential explanations in text.
@@ -41,6 +49,7 @@ A greeting and continuous side-view walking with two characters. The Poritos cha
 
 ## Controlled behavior
 
+- IllustrationScene requires scene, supporting upload, analytics, security and message. It defaults to paused and non-looping. ref.play/pause/replay controls playback, onPlay reports effective state and onComplete fires once at the terminal pose. Loops use whole-scene fade, reset and fade-in. playbackRate=0.25 provides slow playback.
 - IllustrationCharacter defaults to action=wave, variant=default, defaultPlay=false and loop=false. Use variant=man with action=walk. ref.play/pause/replay resumes, pauses or restarts. onPlay reports effective playback and onComplete fires after a single playback finishes.
 - playbackRate=0.25 provides slow playback. Walking fades the whole character at playback boundaries, keeps a continuous gait while looping and fades out at the end of the current cycle when looping is disabled. Illustration paints shapes back to front in array order and uses a 60fps frame timeline. ref.triggerMotion/setFrame controls playback and seeking.
 
@@ -555,6 +564,265 @@ export default function IllustrationCharactersExample() {
 }
 ```
 
+## Scene review
+
+### Working
+
+Accepted original · 3s
+
+[Aniee](https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz) · [Lottie Simple License](https://lottiefiles.com/page/license)
+
+### Presenting
+
+Accepted original · 6s
+
+[Aniee](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va) · [Lottie Simple License](https://lottiefiles.com/page/license)
+
+```tsx
+import { useState } from "react";
+import { Button, useI18n } from "@hustradio/unitary-ui";
+import workingNormal from "../../assets/illustration-scene-review/working-normal.mp4?url";
+import workingQuarter from "../../assets/illustration-scene-review/working-quarter.mp4?url";
+import workingLoops from "../../assets/illustration-scene-review/working-ten-loops.mp4?url";
+import presentingNormal from "../../assets/illustration-scene-review/presenting-normal.mp4?url";
+import presentingQuarter from "../../assets/illustration-scene-review/presenting-quarter.mp4?url";
+import presentingLoops from "../../assets/illustration-scene-review/presenting-ten-loops.mp4?url";
+
+const candidates = [
+  {
+    id: "working",
+    zh: "坐姿工作",
+    en: "Working",
+    seconds: 3,
+    source: "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz",
+    videos: [workingNormal, workingQuarter, workingLoops],
+  },
+  {
+    id: "presenting",
+    zh: "讲解演示",
+    en: "Presenting",
+    seconds: 6,
+    source: "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va",
+    videos: [presentingNormal, presentingQuarter, presentingLoops],
+  },
+];
+
+function Candidate({ candidate }: { candidate: (typeof candidates)[number] }) {
+  const zh = useI18n().locale === "zh-CN";
+  const [mode, setMode] = useState(0);
+  return (
+    <figure
+      data-scene-candidate={candidate.id}
+      className="min-w-0 rounded-lg border border-gray-200 bg-background p-4"
+    >
+      <video
+        key={mode}
+        controls
+        playsInline
+        preload="none"
+        src={candidate.videos[mode]}
+        aria-label={zh ? `${candidate.zh}原作审阅` : `${candidate.en} original review`}
+        className="aspect-square w-full rounded-md bg-white"
+      />
+      <figcaption className="mt-3 space-y-2">
+        <h3 className="text-label-14 font-medium">{zh ? candidate.zh : candidate.en}</h3>
+        <p className="text-copy-14 text-muted-foreground">
+          {zh
+            ? `已接受原作 · ${candidate.seconds} 秒`
+            : `Accepted original · ${candidate.seconds}s`}
+        </p>
+        <p className="text-label-12 text-muted-foreground">
+          <a href={candidate.source} target="_blank" rel="noreferrer" className="underline">
+            Aniee
+          </a>
+          {" · "}
+          <a
+            href="https://lottiefiles.com/page/license"
+            target="_blank"
+            rel="noreferrer"
+            className="underline"
+          >
+            Lottie Simple License
+          </a>
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {[
+            zh ? "原速" : "Normal",
+            zh ? "四分之一速度" : "Quarter speed",
+            zh ? "十轮循环" : "Ten loops",
+          ].map((label, index) => (
+            <Button
+              key={index}
+              size="small"
+              type={mode === index ? "default" : "secondary"}
+              aria-pressed={mode === index}
+              onClick={() => setMode(index)}
+            >
+              {label}
+            </Button>
+          ))}
+        </div>
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function IllustrationSceneReview() {
+  return (
+    <div data-illustration-scene-review className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
+      {candidates.map((candidate) => (
+        <Candidate key={candidate.id} candidate={candidate} />
+      ))}
+    </div>
+  );
+}
+```
+
+## Scenes
+
+### Cloud upload
+
+1.4 seconds
+
+LoopSlow motion
+
+Paused
+
+### Data analysis
+
+1.2 seconds
+
+LoopSlow motion
+
+Paused
+
+### Security check
+
+1.2 seconds
+
+LoopSlow motion
+
+Paused
+
+### Message delivered
+
+1.2 seconds
+
+LoopSlow motion
+
+Paused
+
+```tsx
+import { useRef, useState } from "react";
+import {
+  Button,
+  Checkbox,
+  IllustrationScene,
+  MotionProvider,
+  useI18n,
+  type IllustrationSceneName,
+  type IllustrationSceneRef,
+} from "@hustradio/unitary-ui";
+
+const scenes: { id: IllustrationSceneName; zh: string; en: string; seconds: number }[] = [
+  { id: "upload", zh: "云端上传", en: "Cloud upload", seconds: 1.4 },
+  { id: "analytics", zh: "数据分析", en: "Data analysis", seconds: 1.2 },
+  { id: "security", zh: "安全检查", en: "Security check", seconds: 1.2 },
+  { id: "message", zh: "消息送达", en: "Message delivered", seconds: 1.2 },
+];
+
+function SceneCard({ scene }: { scene: (typeof scenes)[number] }) {
+  const zh = useI18n().locale === "zh-CN";
+  const player = useRef<IllustrationSceneRef>(null);
+  const [playing, setPlaying] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const [loop, setLoop] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const label = zh ? scene.zh : scene.en;
+  return (
+    <div
+      data-scene-demo={scene.id}
+      className="min-w-0 rounded-lg border border-gray-200 bg-background p-4"
+    >
+      <div className="mx-auto max-w-xs">
+        <IllustrationScene
+          ref={player}
+          scene={scene.id}
+          loop={loop}
+          playbackRate={slow ? 0.25 : 1}
+          aria-label={label}
+          className="w-full"
+          onPlay={(value) => {
+            setPlaying(value);
+            if (value) setCompleted(false);
+          }}
+          onComplete={() => setCompleted(true)}
+        />
+      </div>
+      <h3 className="mt-3 text-label-14 font-medium">{label}</h3>
+      <p className="mt-1 text-label-12 text-muted-foreground">
+        {scene.seconds}
+        {zh ? " 秒" : " seconds"}
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button size="small" data-scene-play onClick={() => player.current?.play()}>
+          {zh ? "播放" : "Play"}
+        </Button>
+        <Button
+          size="small"
+          type="secondary"
+          data-scene-pause
+          onClick={() => player.current?.pause()}
+        >
+          {zh ? "暂停" : "Pause"}
+        </Button>
+        <Button
+          size="small"
+          type="secondary"
+          data-scene-replay
+          onClick={() => player.current?.replay()}
+        >
+          {zh ? "重播" : "Replay"}
+        </Button>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-4">
+        <Checkbox checked={loop} data-scene-loop onChange={() => setLoop(!loop)}>
+          {zh ? "循环" : "Loop"}
+        </Checkbox>
+        <Checkbox checked={slow} data-scene-slow onChange={() => setSlow(!slow)}>
+          {zh ? "慢放" : "Slow motion"}
+        </Checkbox>
+      </div>
+      <p role="status" className="mt-2 text-label-12 text-muted-foreground">
+        {playing
+          ? zh
+            ? "正在播放"
+            : "Playing"
+          : completed
+            ? zh
+              ? "已完成"
+              : "Completed"
+            : zh
+              ? "已暂停"
+              : "Paused"}
+      </p>
+    </div>
+  );
+}
+
+export default function IllustrationScenesExample() {
+  return (
+    <MotionProvider>
+      <div data-illustration-scenes className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
+        {scenes.map((scene) => (
+          <SceneCard key={scene.id} scene={scene} />
+        ))}
+      </div>
+    </MotionProvider>
+  );
+}
+```
+
 ## API Reference
 
 Component imports and API are listed below. \* marks a required prop.
@@ -565,6 +833,7 @@ Import
 import {
   Illustration,
   IllustrationCharacter,
+  IllustrationScene,
   IllustrationBox,
   IllustrationFile,
   IllustrationGreeting,
@@ -590,7 +859,7 @@ import {
 
 All APIs in this table are Unitary extensions.
 
-<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">Name</th><th class="px-3 py-2 font-medium">Type</th><th class="px-3 py-2 font-medium">Description</th><th class="px-3 py-2 font-medium">Default</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.action</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"wave" | "walk"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Greeting or continuous side-view walking.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"wave"</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.variant</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"default" | "man"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Use man with action=walk for the additional walking character. Waving uses the default character.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"default"</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.defaultPlay / loop</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Initially paused and non-looping. Disabling walking loops finishes the current cycle and fades out.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.playbackRate</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1 | 0.25</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Normal or quarter-speed playback. Changes restart the scene while preserving playback intent.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.width / height</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">CSS display size. Posters and motion use centered proportional fitting. Supports style and className.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.onPlay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Reports effective playback after loading, visibility and motion preferences.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.onComplete</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Fires once after a single action completes. Walking completes after fading out.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.ref.play / pause / replay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Resume the current pose, freeze playback or restart the action.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">width / height</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">SVG canvas coordinates, scaled through CSS for display.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shapes</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">readonly IllustrationShape[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">SVG sources and transforms, painted back to front in array order.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">frames</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Total timeline frames at 60fps. Zero produces static artwork.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">defaultFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Initial frame, clamped to the timeline. Reduced motion restores this frame.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">defaultPlay / loop</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Initial playback and loop requests. Playback pauses offscreen and while the page is hidden.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onPlay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Reports effective SVG playback.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(frame: number) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Reports reached frames, including explicit seeks.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.triggerMotion</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing?: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Request playback or pause. Omit the argument to toggle.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.setFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(frame: number) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Seek within the frame range.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.getFramerInfo</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; { play: boolean; frame: number }</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Read the current playback state and frame.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.source</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">IllustrationShapeSource</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">An SVG component with intrinsic width and height. Includes 18 built-in themed assets.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.x / y / scaleX / scaleY / rotate / opacity</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Base layer placement, scale, rotation and opacity.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.originX / originY</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Relative transform origin.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0.5</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.frames</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">readonly IllustrationFrame[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Ordered keyframes. Sparse transforms inherit preceding values.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr></tbody></table>
+<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">Name</th><th class="px-3 py-2 font-medium">Type</th><th class="px-3 py-2 font-medium">Description</th><th class="px-3 py-2 font-medium">Default</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene.scene</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"upload" | "analytics" | "security" | "message"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">A ready-to-use product illustration scene.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene.defaultPlay / loop</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Initially paused and non-looping. Repeated scenes fade as a whole before resetting.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene.playbackRate</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1 | 0.25</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Normal or quarter-speed playback. Changes reset the scene and preserve playback intent.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene.width / height</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">CSS display size with centered proportional fitting. Supports style and className.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene.onPlay / onComplete</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">((playing: boolean) =&gt; void) / (() =&gt; void)</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Reports effective playback and completes once when a non-looping scene reaches its terminal pose.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationScene ref.play / pause / replay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Resume, freeze the current pose, or restart from the beginning.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.action</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"wave" | "walk"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Greeting or continuous side-view walking.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"wave"</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.variant</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"default" | "man"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Use man with action=walk for the additional walking character. Waving uses the default character.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"default"</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.defaultPlay / loop</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Initially paused and non-looping. Disabling walking loops finishes the current cycle and fades out.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.playbackRate</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1 | 0.25</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Normal or quarter-speed playback. Changes restart the scene while preserving playback intent.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">1</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.width / height</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">CSS display size. Posters and motion use centered proportional fitting. Supports style and className.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.onPlay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Reports effective playback after loading, visibility and motion preferences.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.onComplete</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Fires once after a single action completes. Walking completes after fading out.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">IllustrationCharacter.ref.play / pause / replay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Resume the current pose, freeze playback or restart the action.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">width / height</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">SVG canvas coordinates, scaled through CSS for display.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shapes</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">readonly IllustrationShape[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">SVG sources and transforms, painted back to front in array order.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">frames</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Total timeline frames at 60fps. Zero produces static artwork.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">defaultFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Initial frame, clamped to the timeline. Reduced motion restores this frame.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">defaultPlay / loop</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Initial playback and loop requests. Playback pauses offscreen and while the page is hidden.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onPlay</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Reports effective SVG playback.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(frame: number) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Reports reached frames, including explicit seeks.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.triggerMotion</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(playing?: boolean) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Request playback or pause. Omit the argument to toggle.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.setFrame</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(frame: number) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Seek within the frame range.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">ref.getFramerInfo</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">() =&gt; { play: boolean; frame: number }</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Read the current playback state and frame.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.source</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">IllustrationShapeSource</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">An SVG component with intrinsic width and height. Includes 18 built-in themed assets.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.x / y / scaleX / scaleY / rotate / opacity</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Base layer placement, scale, rotation and opacity.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.originX / originY</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Relative transform origin.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">0.5</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">shape.frames</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">readonly IllustrationFrame[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Ordered keyframes. Sparse transforms inherit preceding values.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr></tbody></table>
 
 ## Best Practices
 

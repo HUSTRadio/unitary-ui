@@ -364,7 +364,7 @@ illustration
 
 ### 插画
 
-用于空状态、引导和内容说明的主题化 SVG 与人物动作。
+用于空状态与引导的主题化插画、产品场景和人物动作。
 
 ](#/components/illustration)[
 

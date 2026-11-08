@@ -2,6 +2,7 @@ import MotionDemo from "../../docs/site/src/examples/motion/default.example";
 import HituDemo from "../../docs/site/src/examples/illustration/default.example";
 import IllustrationArtworkDemo from "../../docs/site/src/examples/illustration/artwork.example";
 import IllustrationCharactersDemo from "../../docs/site/src/examples/illustration/characters.example";
+import IllustrationScenesDemo from "../../docs/site/src/examples/illustration/scenes.example";
 
 export function MotionExample() {
   return (
@@ -24,6 +25,10 @@ export function MotionExample() {
       <section className="space-y-3">
         <h2 className="text-heading-24">人物动作 · Character motion</h2>
         <IllustrationCharactersDemo />
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-heading-24">产品场景 · Product scenes</h2>
+        <IllustrationScenesDemo />
       </section>
     </div>
   );

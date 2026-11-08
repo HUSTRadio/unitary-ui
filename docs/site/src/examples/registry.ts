@@ -35,6 +35,10 @@ import IllustrationArtworkExample from "./illustration/artwork.example";
 import IllustrationArtworkExampleSource from "./illustration/artwork.example.tsx?example-source";
 import IllustrationCharactersExample from "./illustration/characters.example";
 import IllustrationCharactersExampleSource from "./illustration/characters.example.tsx?example-source";
+import IllustrationSceneReview from "./illustration/review.example";
+import IllustrationSceneReviewSource from "./illustration/review.example.tsx?example-source";
+import IllustrationScenesExample from "./illustration/scenes.example";
+import IllustrationScenesExampleSource from "./illustration/scenes.example.tsx?example-source";
 import SidebarNavExample from "./sidebar-nav/default-public.example";
 import SidebarNavExampleSource from "./sidebar-nav/default-public.example.tsx?example-source";
 import SidebarNavScrollTrackingExample from "./sidebar-nav/scroll-tracking.example";
@@ -917,6 +921,8 @@ export const EXAMPLE_RECORDS: readonly ExampleRecord[] = [
   { slug: "illustration", id: "default", Component: IllustrationExample, source: IllustrationExampleSource },
   { slug: "illustration", id: "artwork", Component: IllustrationArtworkExample, source: IllustrationArtworkExampleSource },
   { slug: "illustration", id: "characters", Component: IllustrationCharactersExample, source: IllustrationCharactersExampleSource },
+  { slug: "illustration", id: "scene-review", Component: IllustrationSceneReview, source: IllustrationSceneReviewSource },
+  { slug: "illustration", id: "scenes", Component: IllustrationScenesExample, source: IllustrationScenesExampleSource },
   { slug: "site-navigation", id: "default", Component: SiteNavigationExample, source: SiteNavigationSource },
   { slug: "scroll-reveal", id: "default", Component: ScrollRevealExample, source: ScrollRevealSource },
   { slug: "back-to-top", id: "default", Component: BackToTopExample, source: BackToTopSource },

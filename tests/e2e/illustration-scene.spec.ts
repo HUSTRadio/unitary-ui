@@ -1,0 +1,86 @@
+import { expect, test, type Page } from "@playwright/test";
+import { mkdirSync } from "node:fs";
+import path from "node:path";
+
+const scenes = ["upload", "analytics", "security", "message"] as const;
+async function open(page: Page, theme = "light", width = 1440) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(value => {
+    localStorage.setItem("unitary-docs-language", "en-US");
+    localStorage.setItem("unitary-theme-preference", value);
+  }, theme);
+  await page.goto("/#/components/illustration");
+  return page.locator("[data-illustration-scenes]").first();
+}
+
+for (const theme of ["light", "dark"]) for (const width of [390, 1440]) {
+  test(`product scenes render and complete (${theme}, ${width}px)`, async ({ page }) => {
+    const errors: string[] = [], vectors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("request", request => { if (/wave-vector|walk-sequence|man-walk/.test(request.url())) vectors.push(request.url()); });
+    const demo = await open(page, theme, width);
+    const output = path.resolve(".scratch/illustration-expansion-2026-11-08/visual");
+    mkdirSync(output, { recursive: true });
+    for (const scene of scenes) {
+      const card = demo.locator(`[data-scene-demo="${scene}"]`);
+      await card.scrollIntoViewIfNeeded();
+      const svg = card.locator('[data-slot="illustration"]');
+      await expect(svg).toHaveAttribute("data-frame", "0");
+      await svg.screenshot({ path: path.join(output, `${scene}-${theme}-${width}-static.png`) });
+      await card.locator("[data-scene-play]").click();
+      await expect(card.getByRole("status")).toHaveText("Completed");
+      await expect(svg).toHaveAttribute("data-frame", scene === "upload" ? "84" : "72");
+      await svg.screenshot({ path: path.join(output, `${scene}-${theme}-${width}-complete.png`) });
+    }
+    const parts = await demo.locator('[data-scene-demo="message"] [data-scene-part]').evaluateAll(nodes => nodes.map(node => node.getAttribute("data-scene-part")));
+    expect(parts.slice(0, 3)).toEqual(["envelope-back", "letter", "envelope-front"]);
+    const ids = await demo.locator("[id]").evaluateAll(nodes => nodes.map(node => node.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(vectors).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("product scene pause, replay, reduced motion and rectangular fitting", async ({ page }) => {
+  const demo = await open(page);
+  const card = demo.locator('[data-scene-demo="security"]');
+  const svg = card.locator('[data-slot="illustration"]');
+  await card.scrollIntoViewIfNeeded();
+  await card.locator("[data-scene-play]").click();
+  await expect.poll(async () => Number(await svg.getAttribute("data-frame"))).toBeGreaterThan(5);
+  await card.locator("[data-scene-pause]").click();
+  const frame = await svg.getAttribute("data-frame");
+  await page.waitForTimeout(150);
+  await expect(svg).toHaveAttribute("data-frame", frame!);
+  await card.locator("[data-scene-replay]").click();
+  await expect(card.getByRole("status")).toHaveText("Completed");
+  for (const [width, height] of [[320, 180], [180, 320], [256, 256]]) {
+    await card.locator('[data-slot="illustration-scene"]').evaluate((element, size) => {
+      element.style.width = `${size.width}px`; element.style.height = `${size.height}px`;
+    }, { width, height });
+    const scale = await svg.evaluate(element => {
+      const matrix = element.getScreenCTM()!;
+      return { x: matrix.a, y: matrix.d };
+    });
+    expect(scale.x).toBeCloseTo(scale.y, 5);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(svg).toHaveAttribute("data-frame", "0");
+  await card.locator("[data-scene-play]").click();
+  await expect(svg).toHaveAttribute("data-playing", "false");
+});
+
+test("product scene loops fade the entire drawing and stop at a completed pose", async ({ page }) => {
+  const demo = await open(page);
+  const card = demo.locator('[data-scene-demo="message"]');
+  const svg = card.locator('[data-slot="illustration"]');
+  await card.scrollIntoViewIfNeeded();
+  await card.locator("[data-scene-loop]").setChecked(true);
+  await card.locator("[data-scene-play]").click();
+  await expect.poll(() => card.locator("[data-scene-composite]").getAttribute("opacity"), { intervals: [16, 32, 64] }).not.toBe("1");
+  await card.locator("[data-scene-loop]").setChecked(false);
+  await expect(card.getByRole("status")).toHaveText("Completed");
+  await expect(svg).toHaveAttribute("data-frame", "72");
+  await expect(card.locator("[data-scene-composite]")).toHaveAttribute("opacity", "1");
+});

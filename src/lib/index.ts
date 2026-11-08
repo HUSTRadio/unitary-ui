@@ -13,6 +13,8 @@ export { Illustration } from "@/components/ui/illustration";
 export type { IllustrationProps, IllustrationRef, IllustrationShape, IllustrationFrame, IllustrationShapeSource } from "@/components/ui/illustration";
 export { IllustrationCharacter } from "@/components/ui/illustration-character";
 export type { IllustrationCharacterProps, IllustrationCharacterRef } from "@/components/ui/illustration-character";
+export { IllustrationScene } from "@/components/ui/illustration-scene";
+export type { IllustrationSceneName, IllustrationSceneProps, IllustrationSceneRef } from "@/components/ui/illustration-scene";
 export { IllustrationBox, IllustrationFile, IllustrationGreeting, IllustrationWorking, IllustrationWalking, IllustrationCelebrating } from "@/vendor/hitu/assets";
 
 export { IllustrationPresenting, IllustrationThinking, IllustrationComputer, IllustrationPlant, IllustrationTeam, IllustrationCalendar, IllustrationAnalytics, IllustrationCloud, IllustrationServer, IllustrationShield, IllustrationDocument, IllustrationIdea } from "@/vendor/hitu/library/artwork";

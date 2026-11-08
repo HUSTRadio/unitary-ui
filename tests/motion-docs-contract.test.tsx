@@ -74,7 +74,7 @@ describe("Motion and Hitu documentation contracts", () => {
         expect(getDocsRoute(`/components/${slug}`)?.renderer).toEqual({
           kind: "component-detail", componentName: slug,
         });
-        expect(getComponentGuide(slug, language)?.examples.map(({ demoKey }) => demoKey)).toEqual(slug === "illustration" ? ["default", "artwork", "characters"] : ["default"]);
+        expect(getComponentGuide(slug, language)?.examples.map(({ demoKey }) => demoKey)).toEqual(slug === "illustration" ? ["default", "scenes", "artwork", "characters", "scene-review"] : ["default"]);
         expect(getComponentApi(slug)?.importPath).toBe("@hustradio/unitary-ui");
       }
       expect(getComponentGuide("illustration", language)?.examples.find(({ id }) => id === "artwork")).toMatchObject({
