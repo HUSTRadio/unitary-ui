@@ -29,7 +29,7 @@ try {
   for (const resource of manifest.resources) {
     const folder = path.join(directory, resource.id);
     const original = JSON.parse(fs.readFileSync(path.join(folder, "original.json"), "utf8"));
-    const bakedBytes = fs.readFileSync(path.join(folder, "animation.json"));
+    const bakedBytes = fs.readFileSync(path.join(folder, `${resource.id}-scene.json`));
     const baked = JSON.parse(bakedBytes);
     await page.evaluate(async ({ original, baked }) => {
       window.players?.forEach(player => player.destroy());

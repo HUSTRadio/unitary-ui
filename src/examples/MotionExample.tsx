@@ -27,7 +27,7 @@ export function MotionExample() {
         <IllustrationCharactersDemo />
       </section>
       <section className="space-y-3">
-        <h2 className="text-heading-24">产品场景 · Product scenes</h2>
+        <h2 className="text-heading-24">动态场景 · Animated scenes</h2>
         <IllustrationScenesDemo />
       </section>
     </div>

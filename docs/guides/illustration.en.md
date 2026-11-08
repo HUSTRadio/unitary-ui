@@ -15,7 +15,7 @@ export function WorkspaceArtwork() {
 
 Static assets accept standard SVG props. Use `aria-hidden` for decoration and keep essential information in adjacent text. The documentation artwork collection groups assets by theme and displays each exported name.
 
-## Product scenes
+## Animated scenes
 
 ```tsx
 import { useRef } from "react";
@@ -38,10 +38,12 @@ export function UploadIllustration() {
 | `analytics` | Data analysis | 1.2 seconds |
 | `security` | Security check | 1.2 seconds |
 | `message` | Message delivery | 1.2 seconds |
+| `working` | Seated work | 2 seconds |
+| `presenting` | Presenting | 4 seconds |
 
-`scene` is required. Playback defaults to paused and non-looping. Single playback holds the terminal pose and reports `onComplete` once. `loop` repeats complete sequences using a whole-scene fade, reset and fade-in. Pause freezes the current pose. Disabling looping completes the current sequence.
+`scene` is required. Playback defaults to paused and non-looping. Single playback holds the terminal pose and reports `onComplete` once. `loop` repeats complete sequences: product scenes fade and reset as a whole; character scenes retain their authored loops. Pause freezes the current pose. Disabling looping completes the current sequence.
 
-`playbackRate={0.25}` provides slow playback. Changing speed resets the scene and preserves playback intent. `onPlay` reports effective playback after visibility and reduced-motion policy. Server rendering and reduced motion show the initial composition. Square and rectangular containers use centered proportional fitting. Colors follow the theme.
+`playbackRate={0.25}` provides slow playback. Changing speed resets the scene and preserves playback intent. `onPlay` reports effective playback after visibility and reduced-motion policy. Server rendering and reduced motion show the initial composition. Square and rectangular containers use centered proportional fitting. Product colors follow the theme; characters retain authored colors. Working and presenting are by Aniee under Lottie Simple License. Their original 3- and 6-second actions play in 2 and 4 seconds, using periodic time mapping with matched endpoint velocity and ±12.5% local speed variation. Posters use the actual first frame.
 
 ## Character motion
 
@@ -93,6 +95,6 @@ When combining `Illustration` with `MotionProvider`, give each engine its own no
 
 This breaking migration removes the old exports and documentation path. `HituPlayer` becomes `Illustration`, `HituCharacter` becomes `IllustrationCharacter`, and their Props, Ref, Shape, Frame and built-in asset names use the `Illustration` prefix. The component page moves to `/components/illustration`.
 
-Static HiTu artwork uses MIT, greeting uses CC BY 4.0 and both walking characters use Lottie Simple License. Sources, attribution, terms and adaptation details are included in [CREDITS](../../CREDITS.en.md) and [third-party notices](../../THIRD_PARTY_NOTICES.en.md).
+Static HiTu artwork uses MIT, greeting uses CC BY 4.0 and walking, working and presenting use Lottie Simple License. Sources, attribution, terms and adaptation details are included in [CREDITS](../../CREDITS.en.md) and [third-party notices](../../THIRD_PARTY_NOTICES.en.md).
 
 Run `node scripts/illustration/import-hitu-artwork.mjs --check` to verify static originals and generated output, or `pnpm run illustration:characters:check` to verify character authoring outputs. Editable sources and provenance are maintained under `src/vendor/hitu/`.

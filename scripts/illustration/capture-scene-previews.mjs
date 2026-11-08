@@ -55,14 +55,20 @@ try {
         });
         await stage.scrollIntoViewIfNeeded();
         await page.clock.pauseAt(new Date("2026-11-08T01:00:00Z"));
-        await card.locator("[data-scene-play]").evaluate(element => element.click());
-        await card.locator("[data-scene-pause]").evaluate(element => element.click());
         const svg = stage.locator('[data-slot="illustration"]');
         const vector = await svg.count() > 0;
+        await card.locator("[data-scene-play]").evaluate(element => element.click());
+        if (vector) await card.locator("[data-scene-pause]").evaluate(element => element.click());
         for (let attempt = 0; !vector && await stage.getAttribute("data-state") !== "ready"; attempt++) {
           assert.ok(attempt < 300, `${scene} did not become ready`);
           await page.clock.runFor(16);
           await page.waitForTimeout(10);
+        }
+        if (!vector) {
+          await card.locator("[data-scene-replay]").evaluate(element => element.click());
+          await card.locator("[data-scene-pause]").evaluate(element => element.click());
+          await page.waitForTimeout(30);
+          assert.equal(await stage.getAttribute("data-state"), "ready");
         }
         await card.locator("[data-scene-play]").evaluate(element => element.click());
         await page.clock.runFor(16);

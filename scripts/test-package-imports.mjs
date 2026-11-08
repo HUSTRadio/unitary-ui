@@ -19,7 +19,7 @@ const subpathLoader = mode => mode === "module"
   : `require(${JSON.stringify(`${packageName}/`)} + sub)`;
 test("published character vectors and runtime licenses are present", () => {
   const directory = path.dirname(requireFromConsumer.resolve(packageName));
-  for (const [file, dimensions] of [["wave-vector.json", [512, 512, 60]], ["walk-sequence.json", [613, 1080, 25]], ["man-walk-sequence.json", [1000, 1000, 25]]]) {
+  for (const [file, dimensions] of [["wave-vector.json", [512, 512, 60]], ["walk-sequence.json", [613, 1080, 25]], ["man-walk-sequence.json", [1000, 1000, 25]], ["working-scene.json", [1080, 1080, 30]], ["presenting-scene.json", [1080, 1080, 25]]]) {
     const animation = JSON.parse(readFileSync(path.join(directory, file), "utf8"));
     assert.deepEqual([animation.w, animation.h, animation.fr], dimensions);
     const layers = animation.layers.concat(animation.assets.flatMap(asset => asset.layers ?? []));
@@ -33,10 +33,15 @@ test("published character vectors and runtime licenses are present", () => {
     assert.ok(notice.includes("Copyright (c) 2020-2021 Rive"));
     assert.ok(notice.includes("Copyright (c) 2015 Bodymovin"));
     assert.ok(notice.includes("Raihan_DesignPX") && notice.includes("CC BY 4.0"));
-    assert.ok(notice.includes("Haider Irshad") && notice.includes("Lottie Simple License"));
+    assert.ok(notice.includes("Haider Irshad") && notice.includes("Aniee") && notice.includes("Lottie Simple License"));
   }
 });
-for (const format of ["CJS", "ESM"]) for (const variant of ["default", "man"]) test(`a browser bundling the ${format} ${variant} entry registers grammars and loads local character vectors lazily`, async () => {
+for (const format of ["CJS", "ESM"]) for (const preset of [
+  { component: "IllustrationCharacter", slot: "illustration-character", props: { action: "walk", variant: "default" } },
+  { component: "IllustrationCharacter", slot: "illustration-character", props: { action: "walk", variant: "man" } },
+  { component: "IllustrationScene", slot: "illustration-scene", props: { scene: "working" } },
+  { component: "IllustrationScene", slot: "illustration-scene", props: { scene: "presenting" } },
+]) test(`a browser bundling the ${format} ${JSON.stringify(preset.props)} entry registers grammars and loads local vectors lazily`, async () => {
   const { build } = await import("vite");
   const { chromium } = await import("@playwright/test");
   const directory = mkdtempSync(path.join(consumerRoot, ".hitu-cjs-"));
@@ -45,9 +50,9 @@ for (const format of ["CJS", "ESM"]) for (const variant of ["default", "man"]) t
     const entry = format === "CJS" ? requireFromConsumer.resolve(packageName).replaceAll("\\", "/") : packageName;
     writeFileSync(path.join(directory, "index.html"), '<div id="root"></div><script type="module" src="./main.js"></script>');
     writeFileSync(path.join(directory, "main.js"), `import React from 'react'; import {createRoot} from 'react-dom/client';
-      import {IllustrationCharacter,CodeBlock} from ${JSON.stringify(entry)};
+      import {${preset.component},CodeBlock} from ${JSON.stringify(entry)};
       const ref=React.createRef(); createRoot(document.getElementById('root')).render(React.createElement('div',null,
-        React.createElement(IllustrationCharacter,{ref,action:'walk',variant:${JSON.stringify(variant)},loop:true,width:512,'aria-label':'CJS character'}),
+        React.createElement(${preset.component},{...${JSON.stringify(preset.props)},ref,loop:true,width:512,'aria-label':'Package illustration'}),
         React.createElement('button',{onClick:()=>ref.current.play()},'Play'),
         React.createElement(CodeBlock,{language:'tsx'},'const View = () => <main>Hello</main>;')));`);
     await build({ configFile: false, root: directory, base: "./", logLevel: "silent",
@@ -61,11 +66,11 @@ for (const format of ["CJS", "ESM"]) for (const variant of ["default", "man"]) t
     const resources = [];
     const forbidden = [];
     page.on("request", request => {
-      if (/(wave-vector|walk-sequence)[^/]*\.json(?:\?|$)/.test(request.url())) resources.push(request.url());
+      if (/(wave-vector|walk-sequence|working-scene|presenting-scene)[^/]*\.json(?:\?|$)/.test(request.url())) resources.push(request.url());
       if (/\.wasm|\.riv(?:\?|$)|rive\.app|lottiefiles\.com|unpkg|jsdelivr/.test(request.url())) forbidden.push(request.url());
     });
     await page.goto(server.url);
-    const character = page.locator('[data-slot="illustration-character"]');
+    const character = page.locator(`[data-slot="${preset.slot}"]`);
     await character.waitFor().catch(error => assert.fail(`${error.message}\nBrowser errors: ${JSON.stringify(errors)}`));
     assert.deepEqual(errors, []);
     assert.equal(await character.getAttribute("data-state"), "static");
@@ -79,11 +84,13 @@ for (const format of ["CJS", "ESM"]) for (const variant of ["default", "man"]) t
     assert.ok(await page.locator('[data-slot="code-block"] .token.keyword').count(), "Published code blocks must initialize their grammar before rendering");
     assert.deepEqual(resources, [], "paused CJS import must not fetch animation resources");
     await page.getByRole("button", { name: "Play", exact: true }).click();
-    await page.waitForFunction(() => document.querySelector('[data-slot="illustration-character"]')?.getAttribute("data-state") === "ready");
+    await character.waitFor();
+    await page.waitForFunction(slot => document.querySelector(`[data-slot="${slot}"]`)?.getAttribute("data-state") === "ready", preset.slot);
     assert.equal(await character.getAttribute("data-playing"), "true");
     const pixels = () => character.locator("canvas").evaluate(canvas => canvas.toDataURL());
     const first = await pixels(); await page.waitForTimeout(200); assert.notEqual(await pixels(), first);
     assert.equal(resources.length, 1);
+    if (preset.props.scene) assert.ok(resources[0].includes(`${preset.props.scene}-scene`));
     assert.ok(resources.every(url => new URL(url).hostname === "127.0.0.1"));
     assert.deepEqual(forbidden, []);
   } finally {
@@ -130,11 +137,11 @@ function consume(mode) {
     assert.ok(api.Illustration, 'Illustration is available from the package root');
     assert.ok(api.IllustrationCharacter, 'IllustrationCharacter is available from the package root');
     assert.ok(api.IllustrationScene, 'IllustrationScene is available from the package root');
-    for (const scene of ['upload', 'analytics', 'security', 'message']) {
+    for (const scene of ['upload', 'analytics', 'security', 'message', 'working', 'presenting']) {
       const artwork = render(h(api.IllustrationScene, {scene, width: 320, height: 180, 'aria-label': scene}));
       assert.match(artwork, /data-slot="illustration-scene"/);
       assert.match(artwork, /data-playing="false"/);
-      assert.match(artwork, /<path/);
+      assert.match(artwork, scene === 'working' || scene === 'presenting' ? /<img/ : /<path/);
       assert.match(artwork, /height:180px/);
     }
     for (const action of ['wave', 'walk']) {

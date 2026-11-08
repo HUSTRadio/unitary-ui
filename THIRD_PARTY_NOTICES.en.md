@@ -534,11 +534,11 @@ Twelve static illustrations come from ant-design/HiTu revision `92119663fb5e551c
 
 **Walking Man Character Animation** is by **Poritos Roy**, under **Lottie Simple License (FL 9.13.21)**. The full Lottie Simple License already reproduced in this notice applies to the original and derivatives. Unitary UI contributors added whole-character fades, proportional fitting, posters and playback controls in 2026, retaining Poritos's artwork and adapting upright posture, arm swing and alternating steps from Haider Irshad's casual walk, with rounded joint overlaps. The cycle runs at 25fps for 1.2 seconds with 0.16-second whole-character fades. [Artwork](https://lottiefiles.com/free-animation/walking-man-character-animation-orpHAMNQNB) · [Gait reference](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [Provenance and full license](src/vendor/hitu/characters/poritos-walk/SOURCE.md)
 
-## Character scene candidates · Aniee
+## Character scenes · Aniee
 
 - [Coding office work](https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz), 3 seconds, and [Business man explaining](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va), 6 seconds, by Aniee.
 - Original vectors, previews and compatibility studies use Lottie Simple License FL 9.13.21. Complete terms remain in the third-party notices and `src/vendor/illustration/characters/LICENSE.txt`.
-- Unitary UI contributors prepared normal-speed, slow, ten-loop and expression-compatibility studies in 2026, retaining the authored drawings and motion. Candidates have a separate documentation review. Provenance and hashes are recorded in `src/vendor/illustration/characters/SOURCE.md`.
+- Unitary UI contributors prepared normal-speed, slow, ten-loop and expression-compatibility studies in 2026, retaining the authored drawings and motion. Working and presenting are integrated at 2 and 4 seconds with periodic nonlinear time mapping, matched endpoint velocity and ±12.5% local speed variation. Authored motion is retained. Provenance and hashes are recorded in `src/vendor/illustration/characters/SOURCE.md`.
 
 ## Hitu animated product scenes
 

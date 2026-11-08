@@ -1,0 +1,312 @@
+{
+  "planned": 76,
+  "passed": 70,
+  "existingLedgerSkips": 6,
+  "execution": "Focused accumulated evidence. Initial 600s wrapper interrupted remaining cases; recovery invocation passed. One legacy first-attempt pixel poll retried and passed, then passed separately. Native offscreen fixture was corrected to move the actual element. No whole-repository gate claim.",
+  "cases": [
+    {
+      "title": "fallback matches its reference in square and rectangular frames (light, wave)",
+      "status": "passed"
+    },
+    {
+      "title": "fallback matches its reference in square and rectangular frames (light, walk)",
+      "status": "passed"
+    },
+    {
+      "title": "fallback matches its reference in square and rectangular frames (light, walk-man)",
+      "status": "passed"
+    },
+    {
+      "title": "fallback matches its reference in square and rectangular frames (dark, wave)",
+      "status": "passed"
+    },
+    {
+      "title": "fallback matches its reference in square and rectangular frames (dark, walk)",
+      "status": "passed"
+    },
+    {
+      "title": "fallback matches its reference in square and rectangular frames (dark, walk-man)",
+      "status": "passed"
+    },
+    {
+      "title": "continuous walk fades at the boundaries and stays visible across loop seams",
+      "status": "passed"
+    },
+    {
+      "title": "continuous walk-man fades at the boundaries and stays visible across loop seams",
+      "status": "passed"
+    },
+    {
+      "title": "production illustration page displays all artwork and characters (zh-CN, light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "production illustration page displays all artwork and characters (zh-CN, light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "production illustration page displays all artwork and characters (zh-CN, dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "production illustration page displays all artwork and characters (zh-CN, dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "production illustration page displays all artwork and characters (en-US, light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "production illustration page displays all artwork and characters (en-US, light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "production illustration page displays all artwork and characters (en-US, dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "production illustration page displays all artwork and characters (en-US, dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "characters play, freeze and return to rest (light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "characters play, freeze and return to rest (light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "characters play, freeze and return to rest (dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "characters play, freeze and return to rest (dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "walk looping survives ten sequences, respects visibility, and preserves the original palette across themes",
+      "status": "passed"
+    },
+    {
+      "title": "walk-man looping survives ten sequences, respects visibility, and preserves the original palette across themes",
+      "status": "passed"
+    },
+    {
+      "title": "active wave stops at rest when looping is disabled (light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "active wave honors live reduced motion and preserves playback intent (light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "active wave stops at rest when looping is disabled (light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "active wave honors live reduced motion and preserves playback intent (light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "active wave stops at rest when looping is disabled (dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "active wave honors live reduced motion and preserves playback intent (dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "active wave stops at rest when looping is disabled (dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "active wave honors live reduced motion and preserves playback intent (dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "quarter speed completes in one pass and loading failure retains the static figure",
+      "status": "passed"
+    },
+    {
+      "title": "the adapted walking man completes a daily gait at quarter speed",
+      "status": "passed"
+    },
+    {
+      "title": "nonzero source in point retains the rendered rest frame (light, 60)",
+      "status": "passed"
+    },
+    {
+      "title": "nonzero source in point retains the rendered rest frame (light, -24)",
+      "status": "passed"
+    },
+    {
+      "title": "nonzero source in point retains the rendered rest frame (dark, 60)",
+      "status": "passed"
+    },
+    {
+      "title": "nonzero source in point retains the rendered rest frame (dark, -24)",
+      "status": "passed"
+    },
+    {
+      "title": "native scenes render and control playback (light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "native scenes render and control playback (light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "native scenes render and control playback (dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "native scenes render and control playback (dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "native scenes isolate playback and follow visibility and live reduced motion",
+      "status": "passed"
+    },
+    {
+      "title": "native loading failure retains a proportional poster and replay recovers",
+      "status": "passed"
+    },
+    {
+      "title": "original scene review media (light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "original scene review media (light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "original scene review media (dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "original scene review media (dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "product scenes render and complete (light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "product scenes render and complete (light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "product scenes render and complete (dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "product scenes render and complete (dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "product scene pause, replay, reduced motion and rectangular fitting",
+      "status": "passed"
+    },
+    {
+      "title": "product scene loops fade the entire drawing and stop at a completed pose",
+      "status": "passed"
+    },
+    {
+      "title": "Motion uses the response curve at intermediate browser progress (light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "Motion uses the response curve at intermediate browser progress (light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "Motion content completes entry and exit instantly under reduced motion (light)",
+      "status": "existing-a11y-ledger-skip"
+    },
+    {
+      "title": "Motion uses the response curve at intermediate browser progress (dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "Motion uses the response curve at intermediate browser progress (dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "Motion content completes entry and exit instantly under reduced motion (dark)",
+      "status": "existing-a11y-ledger-skip"
+    },
+    {
+      "title": "the introduction stays usable while its viewport illustration loads, then plays once",
+      "status": "passed"
+    },
+    {
+      "title": "changing reduced-motion preferences stops an in-flight Motion exit",
+      "status": "existing-a11y-ledger-skip"
+    },
+    {
+      "title": "reduced motion completes an infinite native exit without a finish exception",
+      "status": "existing-a11y-ledger-skip"
+    },
+    {
+      "title": "Hitu character artwork stays static with independent masks (light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "Hitu inserts the file between the rear and front of the box (light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "Hitu controls advance, pause and replay real SVG layers (light, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "Hitu character artwork stays static with independent masks (light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "Hitu inserts the file between the rear and front of the box (light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "Hitu controls advance, pause and replay real SVG layers (light, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "dynamic reduced motion resets and stops the JS timeline (light)",
+      "status": "existing-a11y-ledger-skip"
+    },
+    {
+      "title": "Hitu character artwork stays static with independent masks (dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "Hitu inserts the file between the rear and front of the box (dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "Hitu controls advance, pause and replay real SVG layers (dark, 390px)",
+      "status": "passed"
+    },
+    {
+      "title": "Hitu character artwork stays static with independent masks (dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "Hitu inserts the file between the rear and front of the box (dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "Hitu controls advance, pause and replay real SVG layers (dark, 1440px)",
+      "status": "passed"
+    },
+    {
+      "title": "dynamic reduced motion resets and stops the JS timeline (dark)",
+      "status": "existing-a11y-ledger-skip"
+    },
+    {
+      "title": "offscreen and page visibility pauses preserve intent, including a manual pause",
+      "status": "passed"
+    }
+  ]
+}

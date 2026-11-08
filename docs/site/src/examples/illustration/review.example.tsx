@@ -6,21 +6,23 @@ import workingLoops from "../../assets/illustration-scene-review/working-ten-loo
 import presentingNormal from "../../assets/illustration-scene-review/presenting-normal.mp4?url";
 import presentingQuarter from "../../assets/illustration-scene-review/presenting-quarter.mp4?url";
 import presentingLoops from "../../assets/illustration-scene-review/presenting-ten-loops.mp4?url";
+import workingPoster from "@/vendor/illustration/characters/working/poster.png?url";
+import presentingPoster from "@/vendor/illustration/characters/presenting/poster.png?url";
 
 const candidates = [
   { id: "working", zh: "坐姿工作", en: "Working", seconds: 3,
     source: "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz",
-    videos: [workingNormal, workingQuarter, workingLoops] },
+    poster: workingPoster, videos: [workingNormal, workingQuarter, workingLoops] },
   { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 6,
     source: "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va",
-    videos: [presentingNormal, presentingQuarter, presentingLoops] },
+    poster: presentingPoster, videos: [presentingNormal, presentingQuarter, presentingLoops] },
 ];
 
 function Candidate({ candidate }: { candidate: typeof candidates[number] }) {
   const zh = useI18n().locale === "zh-CN";
   const [mode, setMode] = useState(0);
   return <figure data-scene-candidate={candidate.id} className="min-w-0 rounded-lg border border-gray-200 bg-background p-4">
-    <video key={mode} controls playsInline preload="none" src={candidate.videos[mode]}
+    <video key={mode} controls playsInline preload="none" poster={candidate.poster} src={candidate.videos[mode]}
       aria-label={zh ? `${candidate.zh}原作审阅` : `${candidate.en} original review`} className="aspect-square w-full rounded-md bg-white" />
     <figcaption className="mt-3 space-y-2">
       <h3 className="text-label-14 font-medium">{zh ? candidate.zh : candidate.en}</h3>

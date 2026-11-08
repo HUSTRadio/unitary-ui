@@ -6,6 +6,8 @@ const scenes: { id: IllustrationSceneName; zh: string; en: string; seconds: numb
   { id: "analytics", zh: "数据分析", en: "Data analysis", seconds: 1.2 },
   { id: "security", zh: "安全检查", en: "Security check", seconds: 1.2 },
   { id: "message", zh: "消息送达", en: "Message delivered", seconds: 1.2 },
+  { id: "working", zh: "坐姿工作", en: "Working", seconds: 2 },
+  { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 4 },
 ];
 
 function SceneCard({ scene }: { scene: typeof scenes[number] }) {
@@ -16,13 +18,18 @@ function SceneCard({ scene }: { scene: typeof scenes[number] }) {
   const [loop, setLoop] = useState(false);
   const [slow, setSlow] = useState(false);
   const label = zh ? scene.zh : scene.en;
+  const native = scene.id === "working" || scene.id === "presenting";
   return <div data-scene-demo={scene.id} className="min-w-0 rounded-lg border border-gray-200 bg-background p-4">
-    <div className="mx-auto max-w-xs">
+    <div className={`mx-auto max-w-xs ${native ? "rounded-md bg-white" : ""}`}>
       <IllustrationScene ref={player} scene={scene.id} loop={loop} playbackRate={slow ? 0.25 : 1} aria-label={label} className="w-full"
         onPlay={value => { setPlaying(value); if (value) setCompleted(false); }} onComplete={() => setCompleted(true)} />
     </div>
     <h3 className="mt-3 text-label-14 font-medium">{label}</h3>
     <p className="mt-1 text-label-12 text-muted-foreground">{scene.seconds}{zh ? " 秒" : " seconds"}</p>
+    {native && <p className="mt-1 text-label-12 text-muted-foreground">
+      <a className="underline" href={scene.id === "working" ? "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz" : "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va"} target="_blank" rel="noreferrer">Aniee</a>{" · "}
+      <a className="underline" href="https://lottiefiles.com/page/license" target="_blank" rel="noreferrer">Lottie Simple License</a>
+    </p>}
     <div className="mt-4 flex flex-wrap gap-2">
       <Button size="small" data-scene-play onClick={() => player.current?.play()}>{zh ? "播放" : "Play"}</Button>
       <Button size="small" type="secondary" data-scene-pause onClick={() => player.current?.pause()}>{zh ? "暂停" : "Pause"}</Button>
