@@ -359,7 +359,7 @@ function Celebrating(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-export const HituWorking = Object.assign(Working, { width: 512, height: 1024 });
-export const HituGreeting = Object.assign(Greeting, { width: 512, height: 1024 });
-export const HituWalking = Object.assign(Walking, { width: 512, height: 1024 });
-export const HituCelebrating = Object.assign(Celebrating, { width: 512, height: 1024 });
+export const IllustrationWorking = Object.assign(Working, { width: 512, height: 1024 });
+export const IllustrationGreeting = Object.assign(Greeting, { width: 512, height: 1024 });
+export const IllustrationWalking = Object.assign(Walking, { width: 512, height: 1024 });
+export const IllustrationCelebrating = Object.assign(Celebrating, { width: 512, height: 1024 });

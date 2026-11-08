@@ -51,6 +51,10 @@ All notable changes to this project are documented in this file. The format foll
 
 - **Published documentation artifact recovery**: exempts only the receipt- and integrity-verified exact library version from the registry consumer's release-age wait; external dependencies retain the existing policy. Adds `--release-root` so current clean tooling can recover docs from a clean checkout of the original release commit, retaining source, frozen-lock, complete browser and bilingual corpus checks. These post-publication tooling fixes are not included in the beta.1 tarball.
 
+### Breaking changes
+
+- The illustration family now uses `Illustration`, `IllustrationCharacter` and `Illustration*` asset/type exports. The old Hitu exports and `/components/hitu-player` route are removed. Use `/components/illustration`. Adds 12 static assets and Poritos Roy’s Walking Man under its attributed Lottie Simple License.
+
 ## [0.1.0-beta.1] - 2026-10-12
 
 ### Added

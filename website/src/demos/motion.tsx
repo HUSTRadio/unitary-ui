@@ -1,23 +1,23 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, Button, HituBox, HituFile, HituPlayer, motion, useMotionTransition, type HituPlayerRef } from "@hustradio/unitary-ui";
+import { AnimatePresence, Button, IllustrationBox, IllustrationFile, Illustration, motion, useMotionTransition, type IllustrationRef } from "@hustradio/unitary-ui";
 import { useWebsiteLanguage } from "../language";
 
 // The same shipped illustrations and timeline used by the living docs example.
 const shapes = [
-  { source: HituFile, x: 160, y: 32, scaleX: 0.2, scaleY: 0.2, originX: 0, originY: 0, frames: [{ frame: 0, y: 32 }, { frame: 60, y: 96 }, { frame: 119, y: 32 }] },
-  { source: HituBox, x: 96, y: 160, scaleX: 0.32, scaleY: 0.32, originX: 0, originY: 0 },
+  { source: IllustrationFile, x: 160, y: 32, scaleX: 0.2, scaleY: 0.2, originX: 0, originY: 0, frames: [{ frame: 0, y: 32 }, { frame: 60, y: 96 }, { frame: 119, y: 32 }] },
+  { source: IllustrationBox, x: 96, y: 160, scaleX: 0.32, scaleY: 0.32, originX: 0, originY: 0 },
 ];
 
 export default function MotionDemo({ active }: { active: boolean }) {
   const zh = useWebsiteLanguage().language === "zh-CN";
-  const player = useRef<HituPlayerRef>(null);
+  const player = useRef<IllustrationRef>(null);
   const [playing, setPlaying] = useState(false);
   const [shown, setShown] = useState(true);
   const transition = useMotionTransition("state");
   useEffect(() => { if (!active) player.current?.triggerMotion(false); }, [active]);
   return <div className="website-motion" data-slot="motion-demo">
     <div className="website-illustration">
-      <HituPlayer ref={player} width={512} height={512} frames={120} shapes={shapes} defaultPlay={false} loop={false} onPlay={setPlaying} aria-label={zh ? "文件与盒子插画" : "File and box illustration"} />
+      <Illustration ref={player} width={512} height={512} frames={120} shapes={shapes} defaultPlay={false} loop={false} onPlay={setPlaying} aria-label={zh ? "文件与盒子插画" : "File and box illustration"} />
     </div>
     <div className="website-button-row">
       <Button typeName="button" onClick={() => player.current?.triggerMotion(true)} disabled={transition.skipAnimations}>{zh ? "播放" : "Play"}</Button>

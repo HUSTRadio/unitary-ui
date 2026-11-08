@@ -1,9 +1,9 @@
 // Adapted from ant-design/HiTu's Chip (MIT). See SOURCE.md and LICENSE.
-import type { HituShape } from "./types";
+import type { IllustrationShape } from "./types";
 import { interpolateShape } from "./interpolation";
 
 export function HituLayer({ shape, frame, index }: {
-  shape: HituShape;
+  shape: IllustrationShape;
   frame: number;
   index: number;
 }) {
@@ -12,7 +12,7 @@ export function HituLayer({ shape, frame, index }: {
   const centerX = Source.width * originX;
   const centerY = Source.height * originY;
   return (
-    <g data-hitu-layer={index} transform={`translate(${x - centerX}, ${y - centerY})`} opacity={opacity}>
+    <g data-illustration-layer={index} transform={`translate(${x - centerX}, ${y - centerY})`} opacity={opacity}>
       <g transform={`matrix(${scaleX}, 0, 0, ${scaleY}, ${centerX - scaleX * centerX}, ${centerY - scaleY * centerY})`}>
         <g transform={`rotate(${rotate}, ${centerX}, ${centerY})`}>
           <Source />

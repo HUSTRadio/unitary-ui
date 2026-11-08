@@ -1,7 +1,7 @@
 import MotionDemo from "../../docs/site/src/examples/motion/default.example";
-import HituDemo from "../../docs/site/src/examples/hitu-player/default.example";
-import HituPeopleDemo from "../../docs/site/src/examples/hitu-player/people.example";
-import HituCharactersDemo from "../../docs/site/src/examples/hitu-player/characters.example";
+import HituDemo from "../../docs/site/src/examples/illustration/default.example";
+import IllustrationArtworkDemo from "../../docs/site/src/examples/illustration/artwork.example";
+import IllustrationCharactersDemo from "../../docs/site/src/examples/illustration/characters.example";
 
 export function MotionExample() {
   return (
@@ -14,16 +14,16 @@ export function MotionExample() {
         <MotionDemo />
       </section>
       <section className="space-y-3">
-        <h2 className="text-heading-24">Hitu 插画 · Hitu illustration</h2>
+        <h2 className="text-heading-24">插画编排 · Layered illustration</h2>
         <HituDemo />
       </section>
       <section className="space-y-3">
-        <h2 className="text-heading-24">人物原画 · Character artwork</h2>
-        <HituPeopleDemo />
+        <h2 className="text-heading-24">插画集 · Artwork</h2>
+        <IllustrationArtworkDemo />
       </section>
       <section className="space-y-3">
-        <h2 className="text-heading-24">人物动画试播 · Character motion preview</h2>
-        <HituCharactersDemo />
+        <h2 className="text-heading-24">人物动作 · Character motion</h2>
+        <IllustrationCharactersDemo />
       </section>
     </div>
   );

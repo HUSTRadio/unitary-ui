@@ -6,7 +6,7 @@ Fixed revision: `92119663fb5e551ccab5d0b46532c0a3317e0cc8` (2021-09-03), corresp
 
 License: MIT for the HiTu adaptation and static illustrations described below; the original copyright and license are reproduced in `LICENSE`. The active animation in `characters/expressive-character.riv` is a separate CC BY 4.0 work by Raihan_DesignPX, documented in [characters/SOURCE.md](characters/SOURCE.md) and the repository CREDITS / third-party notices.
 
-`interpolation.ts` adapts `packages/hitu/src/utils/cubicUtil.ts`, `utils/svgUtil.ts`, and `hooks/useFramer.tsx`. `layer.tsx` retains the nested translation, origin-relative matrix scaling, rotation, and opacity of `packages/hitu/src/HiTu/Chip.tsx`. `HituPlayer` adapts the original component and frame playback for React 19, StrictMode, system motion preferences, viewport and page visibility, and SSR.
+`interpolation.ts` adapts `packages/hitu/src/utils/cubicUtil.ts`, `utils/svgUtil.ts`, and `hooks/useFramer.tsx`. `layer.tsx` retains the nested translation, origin-relative matrix scaling, rotation, and opacity of `packages/hitu/src/HiTu/Chip.tsx`. `Illustration` adapts the original component and frame playback for React 19, StrictMode, system motion preferences, viewport and page visibility, and SSR.
 
 `assets.tsx` contains the original vector geometry from these files at the fixed revision:
 

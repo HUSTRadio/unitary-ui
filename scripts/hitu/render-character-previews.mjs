@@ -22,9 +22,10 @@ await withCharacterWorkspace(async directory => {
     const page = await browser.newPage({ viewport: { width: 512, height: 512 }, deviceScaleFactor: 1 });
     await page.setContent('<canvas width="512" height="512" id="stage"></canvas>');
     await page.addScriptTag({ content: fs.readFileSync(require.resolve("lottie-web/build/player/lottie_light_canvas.min.js"), "utf8") });
-    for (const [action, source] of [["wave", "lottie-study/wave-vector.json"], ["walk", "haider-walk/walk-sequence.json"]]) {
+    for (const [action, source] of [["wave", "lottie-study/wave-vector.json"], ["walk", "haider-walk/walk-sequence.json"], ["walk-man", "poritos-walk/man-walk-sequence.json"]]) {
       const bytes = fs.readFileSync(path.join(sourceRoot, "src/vendor/hitu/characters", source));
       const data = JSON.parse(bytes);
+      const fadeFrames = data.markers.find(marker => marker.cm === "loop")?.tm ?? 0;
       const end = data.markers.find(marker => marker.cm === "rest").tm;
       await page.evaluate(async animationData => {
         window.player?.destroy();
@@ -41,7 +42,7 @@ await withCharacterWorkspace(async directory => {
         fs.mkdirSync(folder);
         const last = Math.ceil(end / data.fr * 60 / multiplier);
         for (let first = 0; first <= last; first += 24) {
-          const frames = await page.evaluate(({ first, last, fps, multiplier, end, wholeFade }) => {
+          const frames = await page.evaluate(({ first, last, fps, multiplier, end, fadeFrames, wholeFade }) => {
             const frames = [], canvas = document.querySelector("#stage"), composite = document.createElement("canvas");
             composite.width = composite.height = 512;
             const context = composite.getContext("2d");
@@ -51,12 +52,12 @@ await withCharacterWorkspace(async directory => {
               context.globalAlpha = 1;
               context.fillStyle = "white";
               context.fillRect(0, 0, 512, 512);
-              context.globalAlpha = wholeFade ? Math.max(0, Math.min(1, frame / 4, (end - frame) / 4)) : 1;
+              context.globalAlpha = wholeFade ? Math.max(0, Math.min(1, frame / fadeFrames, (end - frame) / fadeFrames)) : 1;
               context.drawImage(canvas, 0, 0);
               frames.push({ i, url: composite.toDataURL() });
             }
             return frames;
-          }, { first, last, fps: data.fr, multiplier, end, wholeFade: action === "walk" });
+          }, { first, last, fps: data.fr, multiplier, end, fadeFrames, wholeFade: action !== "wave" });
           for (const { i, url } of frames) fs.writeFileSync(path.join(folder, `frame-${String(i).padStart(4, "0")}.png`), Buffer.from(url.split(",")[1], "base64"));
         }
         const name = `current-${action}-${speed}.mp4`;
@@ -65,19 +66,21 @@ await withCharacterWorkspace(async directory => {
         files.push([target, path.join(output, name)]);
         report.videos.push({ file: name, frames: last + 1, outputFps: 60, sourceFrameStep: data.fr * multiplier / 60 });
       }
-      const poses = action === "wave" ? [0, 8, 14, 20, 26, 44, 62, 74, 82, 91] : [0, 2, 4, 10, 18, 26, 30, 34, 36, 38];
-      const images = await page.evaluate(({ poses, end, wholeFade }) => {
+      const poses = action === "wave" ? [0, 8, 14, 20, 26, 44, 62, 74, 82, 91]
+        : action === "walk" ? [0, 2, 4, 10, 18, 26, 30, 34, 36, 38]
+        : [0, 2, 5, 12, 20, 28, 36, 46, 51, end];
+      const images = await page.evaluate(({ poses, end, fadeFrames, wholeFade }) => {
         const composite = document.createElement("canvas");
         composite.width = composite.height = 512;
         const context = composite.getContext("2d");
         return poses.map(frame => {
           player.goToAndStop(frame, true);
           context.clearRect(0, 0, 512, 512);
-          context.globalAlpha = wholeFade ? Math.max(0, Math.min(1, frame / 4, (end - frame) / 4)) : 1;
+          context.globalAlpha = wholeFade ? Math.max(0, Math.min(1, frame / fadeFrames, (end - frame) / fadeFrames)) : 1;
           context.drawImage(document.querySelector("#stage"), 0, 0);
           return composite.toDataURL();
         });
-      }, { poses, end, wholeFade: action === "walk" });
+      }, { poses, end, fadeFrames, wholeFade: action !== "wave" });
       const sheet = new PNG({ width: 1280, height: 512 });
       sheet.data.fill(255);
       for (let i = 0; i < images.length; i++) {
@@ -104,5 +107,5 @@ await withCharacterWorkspace(async directory => {
   }, timing: "Output endpoints round up to the next 60fps frame", actions: reports }, null, 2) + "\n");
   files.push([capture, path.join(output, "current-capture.json")]);
   replaceCharacterFiles(files);
-  console.log("Rendered normal speed, quarter speed and key poses for both characters");
+  console.log("Rendered normal speed, quarter speed and key poses for all three character actions");
 });

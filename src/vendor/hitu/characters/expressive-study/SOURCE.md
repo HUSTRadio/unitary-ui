@@ -1,7 +1,7 @@
 # Character motion study — 2026-10-27
 
 **The official Rive export remains `watermarked` and is not a production runtime
-resource. Current `HituCharacter` uses the separate [Lottie vector adaptation](../lottie-study/SOURCE.md)
+resource. Current `IllustrationCharacter` uses the separate [Lottie vector adaptation](../lottie-study/SOURCE.md)
 of this motion source. The Rive export and its provenance are retained unchanged.**
 
 The historical `componentRuntimeReplaced: false` in `provenance.json` records that

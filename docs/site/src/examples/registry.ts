@@ -29,12 +29,12 @@ import PrefetchStrategiesExampleSource from "./prefetch/strategies.example.tsx?e
 import type { ComponentType } from "react";
 import MotionExample from "./motion/default.example";
 import MotionExampleSource from "./motion/default.example.tsx?example-source";
-import HituPlayerExample from "./hitu-player/default.example";
-import HituPlayerExampleSource from "./hitu-player/default.example.tsx?example-source";
-import HituPeopleExample from "./hitu-player/people.example";
-import HituPeopleExampleSource from "./hitu-player/people.example.tsx?example-source";
-import HituCharactersExample from "./hitu-player/characters.example";
-import HituCharactersExampleSource from "./hitu-player/characters.example.tsx?example-source";
+import IllustrationExample from "./illustration/default.example";
+import IllustrationExampleSource from "./illustration/default.example.tsx?example-source";
+import IllustrationArtworkExample from "./illustration/artwork.example";
+import IllustrationArtworkExampleSource from "./illustration/artwork.example.tsx?example-source";
+import IllustrationCharactersExample from "./illustration/characters.example";
+import IllustrationCharactersExampleSource from "./illustration/characters.example.tsx?example-source";
 import SidebarNavExample from "./sidebar-nav/default-public.example";
 import SidebarNavExampleSource from "./sidebar-nav/default-public.example.tsx?example-source";
 import SidebarNavScrollTrackingExample from "./sidebar-nav/scroll-tracking.example";
@@ -914,9 +914,9 @@ export const EXAMPLE_RECORDS: readonly ExampleRecord[] = [
   { slug: "prefetch", id: "default", Component: PrefetchExample, source: PrefetchExampleSource },
   { slug: "prefetch", id: "strategies", Component: PrefetchStrategiesExample, source: PrefetchStrategiesExampleSource },
   { slug: "motion", id: "default", Component: MotionExample, source: MotionExampleSource },
-  { slug: "hitu-player", id: "default", Component: HituPlayerExample, source: HituPlayerExampleSource },
-  { slug: "hitu-player", id: "people", Component: HituPeopleExample, source: HituPeopleExampleSource },
-  { slug: "hitu-player", id: "characters", Component: HituCharactersExample, source: HituCharactersExampleSource },
+  { slug: "illustration", id: "default", Component: IllustrationExample, source: IllustrationExampleSource },
+  { slug: "illustration", id: "artwork", Component: IllustrationArtworkExample, source: IllustrationArtworkExampleSource },
+  { slug: "illustration", id: "characters", Component: IllustrationCharactersExample, source: IllustrationCharactersExampleSource },
   { slug: "site-navigation", id: "default", Component: SiteNavigationExample, source: SiteNavigationSource },
   { slug: "scroll-reveal", id: "default", Component: ScrollRevealExample, source: ScrollRevealSource },
   { slug: "back-to-top", id: "default", Component: BackToTopExample, source: BackToTopSource },

@@ -51,6 +51,10 @@
 
 - **已发布文档产物恢复**：独立 registry consumer 仅为经回执和 integrity 核验的本库精确版本豁免发布时间等待，外部依赖继续遵循原有政策；新增 `--release-root`，允许当前干净工具链从原发布提交的干净 checkout 恢复文档产物，继续核对源码、冻结锁、完整浏览器和双语语料。这些发布后的工具链修复不在 beta.1 压缩包内。
 
+### 破坏性变更
+
+- 插画接口统一为 `Illustration`、`IllustrationCharacter` 及 `Illustration*` 素材和类型导出。旧 Hitu 导出与 `/components/hitu-player` 路径移除，组件页改为 `/components/illustration`。新增 12 幅静态素材与 Poritos Roy 的 Walking Man 行走，分别保留来源与许可。
+
 ## [0.1.0-beta.1] - 2026-10-12
 
 ### Added

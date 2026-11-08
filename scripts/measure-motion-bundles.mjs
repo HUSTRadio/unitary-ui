@@ -40,13 +40,13 @@ const samples = {
     tree: "h(MotionProvider, null, h(Scene))",
   },
   hitu: {
-    imports: "Button, HituPlayer, HituBox, HituFile",
-    setup: "const shapes = [{source: HituFile, x: 160, y: 32, scaleX: 0.2, scaleY: 0.2, originX: 0, originY: 0, frames: [{frame: 0, y: 32}, {frame: 60, y: 96}, {frame: 119, y: 32}]}, {source: HituBox, x: 96, y: 160, scaleX: 0.32, scaleY: 0.32, originX: 0, originY: 0}];",
-    tree: "h('div', null, h(Button, null, 'Consumer button'), h(HituPlayer, {width: 512, height: 512, frames: 120, defaultPlay: true, shapes}))",
+    imports: "Button, Illustration, IllustrationBox, IllustrationFile",
+    setup: "const shapes = [{source: IllustrationFile, x: 160, y: 32, scaleX: 0.2, scaleY: 0.2, originX: 0, originY: 0, frames: [{frame: 0, y: 32}, {frame: 60, y: 96}, {frame: 119, y: 32}]}, {source: IllustrationBox, x: 96, y: 160, scaleX: 0.32, scaleY: 0.32, originX: 0, originY: 0}];",
+    tree: "h('div', null, h(Button, null, 'Consumer button'), h(Illustration, {width: 512, height: 512, frames: 120, defaultPlay: true, shapes}))",
   },
   combined: {
-    imports: "Button, MotionProvider, motion, AnimatePresence, useMotionTransition, HituPlayer, HituBox, HituFile",
-    setup: "const shapes = [{source: HituFile, x: 160, y: 32, scaleX: 0.2, scaleY: 0.2, originX: 0, originY: 0, frames: [{frame: 0, y: 32}, {frame: 60, y: 96}, {frame: 119, y: 32}]}, {source: HituBox, x: 96, y: 160, scaleX: 0.32, scaleY: 0.32, originX: 0, originY: 0}]; function Scene() { const transition = useMotionTransition('state'); return h(AnimatePresence, null, h(motion.div, {initial: {opacity: 0}, animate: {opacity: 1}, transition}, h(Button, null, 'Consumer button'), h(HituPlayer, {width: 512, height: 512, frames: 120, defaultPlay: true, shapes}))); }",
+    imports: "Button, MotionProvider, motion, AnimatePresence, useMotionTransition, Illustration, IllustrationBox, IllustrationFile",
+    setup: "const shapes = [{source: IllustrationFile, x: 160, y: 32, scaleX: 0.2, scaleY: 0.2, originX: 0, originY: 0, frames: [{frame: 0, y: 32}, {frame: 60, y: 96}, {frame: 119, y: 32}]}, {source: IllustrationBox, x: 96, y: 160, scaleX: 0.32, scaleY: 0.32, originX: 0, originY: 0}]; function Scene() { const transition = useMotionTransition('state'); return h(AnimatePresence, null, h(motion.div, {initial: {opacity: 0}, animate: {opacity: 1}, transition}, h(Button, null, 'Consumer button'), h(Illustration, {width: 512, height: 512, frames: 120, defaultPlay: true, shapes}))); }",
     tree: "h(MotionProvider, null, h(Scene))",
   },
 };

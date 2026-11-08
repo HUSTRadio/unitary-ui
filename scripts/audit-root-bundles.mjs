@@ -18,8 +18,8 @@ export function compareRootBundles(results, before) {
     assert.ok(previous, `Missing baseline ${result.id}`);
     assert.ok(result.initialGzipBytes <= previous.initialGzipBytes, `${result.id} gzip regression`);
     assert.ok(!result.packages.includes("prismjs"), `${result.id} retains an unused highlighter`);
-    if (["theme", "button", "select", "hitu-character", "hitu-player"].includes(result.id)) assert.ok(!result.packages.includes("recharts"), `${result.id} retains unused charts`);
-    if (["theme", "button", "select", "chart", "hitu-player"].includes(result.id)) {
+    if (["theme", "button", "select", "illustration-character", "illustration"].includes(result.id)) assert.ok(!result.packages.includes("recharts"), `${result.id} retains unused charts`);
+    if (["theme", "button", "select", "chart", "illustration"].includes(result.id)) {
       assert.equal(result.inlineImageBytes, 0, `${result.id} retains character posters`);
       assert.ok(!result.packages.includes("lottie-web"), `${result.id} retains an unused player`);
     }
@@ -92,9 +92,9 @@ export async function auditRootBundles({ artifact, output, baseline }) {
         const fontMetricCjkRatio = await page.evaluate(() => Number.parseFloat(document.documentElement.style.getPropertyValue("--font-metric-cjk-ratio")));
         const firstPaintRequests = [...requested];
         assert.equal(requested.filter(url => /(?:wave-vector|walk-sequence).*\.json/.test(url)).length, 0);
-        if (fixture.id === "hitu-character") {
+        if (fixture.id === "illustration-character") {
           await page.getByRole("button", { name: "Play", exact: true }).click();
-          await page.locator('[data-slot="hitu-character"][data-state="ready"]').waitFor();
+          await page.locator('[data-slot="illustration-character"][data-state="ready"]').waitFor();
           assert.equal(requested.filter(url => /wave-vector.*\.json/.test(url)).length, 1);
         }
         assert.deepEqual(errors, [], `${fixture.id} page errors`);

@@ -64,7 +64,7 @@
       "id": "root.button.excludes-charts",
       "status": "resolved",
       "task": "根入口 tree-shaking 专项（TODO.md Future）",
-      "detail": "2026-11-07 保留内部模块边界后，Button-only 的 recharts / AreaChart / HituPlayer / Prism 诊断标记均为 0；实际安装包六种消费者检查未使用依赖与人物资源，并收紧体积阈值。"
+      "detail": "2026-11-07 保留内部模块边界后，Button-only 的 recharts / AreaChart / Illustration / Prism 诊断标记均为 0；实际安装包六种消费者检查未使用依赖与人物资源，并收紧体积阈值。"
     },
     {
       "id": "subpath.download-reduction",

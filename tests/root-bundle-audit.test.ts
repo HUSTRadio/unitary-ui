@@ -11,7 +11,7 @@ it("accepts lighter root consumers while allowing chart dependencies for the cha
   expect(() => compareRootBundles(after, baseline)).not.toThrow();
 });
 
-it.each(["theme", "button", "select", "hitu-player", "hitu-character"])("rejects unused chart retention in %s", id => {
+it.each(["theme", "button", "select", "illustration", "illustration-character"])("rejects unused chart retention in %s", id => {
   const after = results();
   after.find(item => item.id === id)!.packages.push("recharts");
   expect(() => compareRootBundles(after, baseline)).toThrow("retains unused charts");

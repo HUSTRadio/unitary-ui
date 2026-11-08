@@ -360,13 +360,13 @@ An expandable navigation menu with grouped links and built-in search.
 
 ](#/components/hamburger-menu)[
 
-hitu-player
+illustration
 
-### Hitu Player
+### Illustration
 
-Plays HiTu SVG illustrations and CC-licensed character animation with explicit playback controls.
+Themed SVG artwork and character motion for empty states, onboarding and layered scenes.
 
-](#/components/hitu-player)[
+](#/components/illustration)[
 
 import-mapper
 

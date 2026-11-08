@@ -72,7 +72,7 @@ See the documentation's Integrations guide for the style entry, client boundarie
   [`templates`](./templates/README.en.md). These are dynamic consumers of the current library.
 
 - Documentation site: `vp dev docs`
-- Motion and illustrations: [`Hitu + Motion guide`](./docs/guides/hitu-motion.en.md)
+- Motion and illustrations: [`Illustration guide`](./docs/guides/illustration.en.md)
 - Nonlinear motion and migration: [`Curve specification`](./docs/design/apple-motion-curves.en.md)
 - Integration verification: [`Tests and bundle measurements`](./docs/audits/hitu-motion-2026-10-08.md)
 - Official specification snapshot: [`docs/geist-markdown-refs`](./docs/geist-markdown-refs)

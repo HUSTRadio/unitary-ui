@@ -9,7 +9,7 @@
   "authoredCurve": {
     "property": "cubic",
     "frameProperty": "frame",
-    "reason": "HituFrame.cubic is a public numeric tuple for an authored outgoing keyframe segment. A sibling frame property identifies the keyframe data; valid nonlinear curves remain supported instead of being replaced by UI transition tokens."
+    "reason": "IllustrationFrame.cubic is a public numeric tuple for an authored outgoing keyframe segment. A sibling frame property identifies the keyframe data; valid nonlinear curves remain supported instead of being replaced by UI transition tokens."
   },
   "rotationFiles": [
     "src/components/ui/destructive-action-modal.tsx",

@@ -32,11 +32,11 @@ try {
   const installed = path.join(consumer, "node_modules", manifest.name);
   validateInstalledPackage(installed, readdirSync(path.join(root, "public/fonts")));
   writeFileSync(path.join(consumer, "consumer.tsx"), `
-import { Button, ThemeProvider, motion, HituPlayer, HituBox, type ButtonProps, type HituPlayerProps } from '${manifest.name}';
+import { Button, ThemeProvider, motion, Illustration, IllustrationBox, type ButtonProps, type IllustrationProps } from '${manifest.name}';
 import '${manifest.name}/styles.css';
 const button: ButtonProps = {children: 'Consumer'};
-const hitu: HituPlayerProps = {width: 128, height: 128, shapes: [{source: HituBox}]};
-export const app = <ThemeProvider><Button {...button}/><motion.div/><HituPlayer {...hitu}/></ThemeProvider>;
+const hitu: IllustrationProps = {width: 128, height: 128, shapes: [{source: IllustrationBox}]};
+export const app = <ThemeProvider><Button {...button}/><motion.div/><Illustration {...hitu}/></ThemeProvider>;
 `);
   writeFileSync(path.join(consumer, "tsconfig.json"), JSON.stringify({ compilerOptions: {
     target: "ES2023", module: "ESNext", moduleResolution: "bundler", jsx: "react-jsx", strict: true,

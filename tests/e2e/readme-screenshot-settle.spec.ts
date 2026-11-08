@@ -74,8 +74,8 @@ for (const theme of ["light", "dark"]) {
       localStorage.setItem("unitary-theme-preference", value);
     }, theme);
     try {
-      await page.goto(`${baseURL}/#/components/hitu-player`, { waitUntil: "domcontentloaded" });
-      const player = page.locator('[data-motion-hitu-demo] [data-slot="hitu-player"]').first();
+      await page.goto(`${baseURL}/#/components/illustration`, { waitUntil: "domcontentloaded" });
+      const player = page.locator('[data-motion-illustration-demo] [data-slot="illustration"]').first();
       await player.scrollIntoViewIfNeeded();
       await expect.poll(() => featuresRequested).toBe(true);
       expect(
@@ -85,10 +85,10 @@ for (const theme of ["light", "dark"]) {
       await expect(player.locator("..")).toHaveCSS("opacity", "1");
       await expect(player).toHaveAttribute("data-playing", "false");
       await expect(player).toHaveAttribute("data-frame", "0");
-      await expect(player.locator("[data-hitu-layer]")).toHaveCount(3);
+      await expect(player.locator("[data-illustration-layer]")).toHaveCount(3);
       expect(
         await player.evaluate((element) =>
-          [...element.querySelectorAll("[data-hitu-layer]")].every(
+          [...element.querySelectorAll("[data-illustration-layer]")].every(
             (layer) => (layer as SVGGraphicsElement).getBBox().width > 0,
           ),
         ),
@@ -106,9 +106,9 @@ for (const theme of ["light", "dark"]) {
     await page.addInitScript((value) => {
       localStorage.setItem("unitary-theme-preference", value);
     }, theme);
-    await page.goto("/#/components/hitu-player");
-    const demo = page.locator("[data-motion-hitu-demo]").first();
-    const player = demo.locator('[data-slot="hitu-player"]');
+    await page.goto("/#/components/illustration");
+    const demo = page.locator("[data-motion-illustration-demo]").first();
+    const player = demo.locator('[data-slot="illustration"]');
     await player.scrollIntoViewIfNeeded();
     await demo.locator("[data-motion-play]").click();
     await expect(player).toHaveAttribute("data-playing", "true");

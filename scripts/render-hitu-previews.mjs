@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { PNG } from "pngjs";
 
-const input = path.resolve(process.argv[2] || ".scratch/hitu-character/review");
+const input = path.resolve(process.argv[2] || ".scratch/illustration-character/review");
 const output = path.resolve(process.argv[3] || input);
 mkdirSync(output, { recursive: true });
 const executable = process.env.HITU_FFMPEG || "ffmpeg";

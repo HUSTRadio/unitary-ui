@@ -19,7 +19,7 @@ const subpathLoader = mode => mode === "module"
   : `require(${JSON.stringify(`${packageName}/`)} + sub)`;
 test("published character vectors and runtime licenses are present", () => {
   const directory = path.dirname(requireFromConsumer.resolve(packageName));
-  for (const [file, dimensions] of [["wave-vector.json", [512, 512, 60]], ["walk-sequence.json", [613, 1080, 25]]]) {
+  for (const [file, dimensions] of [["wave-vector.json", [512, 512, 60]], ["walk-sequence.json", [613, 1080, 25]], ["man-walk-sequence.json", [1000, 1000, 29.9700012207031]]]) {
     const animation = JSON.parse(readFileSync(path.join(directory, file), "utf8"));
     assert.deepEqual([animation.w, animation.h, animation.fr], dimensions);
     const layers = animation.layers.concat(animation.assets.flatMap(asset => asset.layers ?? []));
@@ -36,7 +36,7 @@ test("published character vectors and runtime licenses are present", () => {
     assert.ok(notice.includes("Haider Irshad") && notice.includes("Lottie Simple License"));
   }
 });
-for (const format of ["CJS", "ESM"]) test(`a browser bundling the ${format} entry registers grammars and loads local character vectors lazily`, async () => {
+for (const format of ["CJS", "ESM"]) for (const variant of ["default", "man"]) test(`a browser bundling the ${format} ${variant} entry registers grammars and loads local character vectors lazily`, async () => {
   const { build } = await import("vite");
   const { chromium } = await import("@playwright/test");
   const directory = mkdtempSync(path.join(consumerRoot, ".hitu-cjs-"));
@@ -45,9 +45,9 @@ for (const format of ["CJS", "ESM"]) test(`a browser bundling the ${format} entr
     const entry = format === "CJS" ? requireFromConsumer.resolve(packageName).replaceAll("\\", "/") : packageName;
     writeFileSync(path.join(directory, "index.html"), '<div id="root"></div><script type="module" src="./main.js"></script>');
     writeFileSync(path.join(directory, "main.js"), `import React from 'react'; import {createRoot} from 'react-dom/client';
-      import {HituCharacter,CodeBlock} from ${JSON.stringify(entry)};
+      import {IllustrationCharacter,CodeBlock} from ${JSON.stringify(entry)};
       const ref=React.createRef(); createRoot(document.getElementById('root')).render(React.createElement('div',null,
-        React.createElement(HituCharacter,{ref,action:'walk',loop:true,width:512,'aria-label':'CJS character'}),
+        React.createElement(IllustrationCharacter,{ref,action:'walk',variant:${JSON.stringify(variant)},loop:true,width:512,'aria-label':'CJS character'}),
         React.createElement('button',{onClick:()=>ref.current.play()},'Play'),
         React.createElement(CodeBlock,{language:'tsx'},'const View = () => <main>Hello</main>;')));`);
     await build({ configFile: false, root: directory, base: "./", logLevel: "silent",
@@ -65,7 +65,7 @@ for (const format of ["CJS", "ESM"]) test(`a browser bundling the ${format} entr
       if (/\.wasm|\.riv(?:\?|$)|rive\.app|lottiefiles\.com|unpkg|jsdelivr/.test(request.url())) forbidden.push(request.url());
     });
     await page.goto(server.url);
-    const character = page.locator('[data-slot="hitu-character"]');
+    const character = page.locator('[data-slot="illustration-character"]');
     await character.waitFor().catch(error => assert.fail(`${error.message}\nBrowser errors: ${JSON.stringify(errors)}`));
     assert.deepEqual(errors, []);
     assert.equal(await character.getAttribute("data-state"), "static");
@@ -79,7 +79,7 @@ for (const format of ["CJS", "ESM"]) test(`a browser bundling the ${format} entr
     assert.ok(await page.locator('[data-slot="code-block"] .token.keyword').count(), "Published code blocks must initialize their grammar before rendering");
     assert.deepEqual(resources, [], "paused CJS import must not fetch animation resources");
     await page.getByRole("button", { name: "Play", exact: true }).click();
-    await page.waitForFunction(() => document.querySelector('[data-slot="hitu-character"]')?.getAttribute("data-state") === "ready");
+    await page.waitForFunction(() => document.querySelector('[data-slot="illustration-character"]')?.getAttribute("data-state") === "ready");
     assert.equal(await character.getAttribute("data-playing"), "true");
     const pixels = () => character.locator("canvas").evaluate(canvas => canvas.toDataURL());
     const first = await pixels(); await page.waitForTimeout(200); assert.notEqual(await pixels(), first);
@@ -115,30 +115,32 @@ function consume(mode) {
       assert.equal(typeof api[name], 'function', name);
     }
     assert.equal(Object.hasOwn(api, 'Stack'), false);
+    for (const name of ['HituPlayer','HituCharacter','HituBox','HituFile','HituGreeting','HituWorking','HituWalking','HituCelebrating']) assert.equal(Object.hasOwn(api,name),false,name);
+    for (const name of ['IllustrationComputer','IllustrationPlant','IllustrationTeam','IllustrationCalendar','IllustrationAnalytics','IllustrationCloud','IllustrationServer','IllustrationShield','IllustrationDocument','IllustrationIdea','IllustrationPresenting','IllustrationThinking']) assert.equal(typeof api[name], 'function',name);
     assert.equal(typeof api.ThemeProvider, 'function');
     assert.equal(typeof api.useTheme, 'function');
     for (const [sub, name] of ${JSON.stringify(subpathPairs)}) {
       const mod = ${subpathLoader(mode)};
       assert.equal(mod[name], api[name], "subpath " + sub + " must share the root module instance");
     }
-    for (const name of ['MotionProvider', 'AnimatePresence', 'useMotionTransition', 'HituBox', 'HituFile', 'HituGreeting', 'HituWorking', 'HituWalking', 'HituCelebrating']) {
+    for (const name of ['MotionProvider', 'AnimatePresence', 'useMotionTransition', 'IllustrationBox', 'IllustrationFile', 'IllustrationGreeting', 'IllustrationWorking', 'IllustrationWalking', 'IllustrationCelebrating']) {
       assert.equal(typeof api[name], 'function', name);
     }
     assert.ok(api.motion.div, 'slim motion components are available from the package root');
-    assert.ok(api.HituPlayer, 'HituPlayer is available from the package root');
-    assert.ok(api.HituCharacter, 'HituCharacter is available from the package root');
+    assert.ok(api.Illustration, 'Illustration is available from the package root');
+    assert.ok(api.IllustrationCharacter, 'IllustrationCharacter is available from the package root');
     for (const action of ['wave', 'walk']) {
-      const character = render(h(api.HituCharacter, {action, defaultPlay: true, 'aria-label': action}));
-      assert.match(character, /data-slot="hitu-character"/);
+      const character = render(h(api.IllustrationCharacter, {action, defaultPlay: true, 'aria-label': action}));
+      assert.match(character, /data-slot="illustration-character"/);
       assert.match(character, /data-playing="false"/);
       assert.match(character, /<img/);
-      assert.equal(render(h(api.HituCharacter, {action, defaultPlay: true, 'aria-label': action})), character);
+      assert.equal(render(h(api.IllustrationCharacter, {action, defaultPlay: true, 'aria-label': action})), character);
     }
-    assert.equal(api.HituBox.width, 1024);
-    assert.equal(api.HituBox.height, 1024);
-    assert.equal(api.HituFile.width, 1024);
-    assert.equal(api.HituFile.height, 1024);
-    for (const name of ['HituGreeting', 'HituWorking', 'HituWalking', 'HituCelebrating']) {
+    assert.equal(api.IllustrationBox.width, 1024);
+    assert.equal(api.IllustrationBox.height, 1024);
+    assert.equal(api.IllustrationFile.width, 1024);
+    assert.equal(api.IllustrationFile.height, 1024);
+    for (const name of ['IllustrationGreeting', 'IllustrationWorking', 'IllustrationWalking', 'IllustrationCelebrating']) {
       assert.equal(api[name].width, 512);
       assert.equal(api[name].height, 1024);
       assert.match(render(h(api[name])), /<path/);
@@ -154,24 +156,24 @@ function consume(mode) {
     const Shape = Object.assign(() => h('rect', {width: 10, height: 10, fill: 'currentColor'}), {width: 10, height: 10});
     const scene = {width: 100, height: 100, frames: 120, defaultPlay: true, defaultFrame: 12,
       shapes: [{source: Shape, frames: [{frame: 0, x: 0}, {frame: 119, x: 60}]}]};
-    const hituHtml = render(h(api.HituPlayer, scene));
-    assert.equal(render(h(api.HituPlayer, scene)), hituHtml, 'Hitu SSR markup is deterministic');
-    assert.match(hituHtml, /data-slot="hitu-player"/);
+    const hituHtml = render(h(api.Illustration, scene));
+    assert.equal(render(h(api.Illustration, scene)), hituHtml, 'Hitu SSR markup is deterministic');
+    assert.match(hituHtml, /data-slot="illustration"/);
     assert.match(hituHtml, /data-frame="12"/);
     assert.match(hituHtml, /data-playing="false"/);
     assert.match(hituHtml, /aria-hidden="true"/);
     assert.match(hituHtml, /<rect/);
-    const namedHitu = render(h(api.HituPlayer, {...scene, 'aria-label': 'Illustrated file'}));
+    const namedHitu = render(h(api.Illustration, {...scene, 'aria-label': 'Illustrated file'}));
     assert.match(namedHitu, /aria-label="Illustrated file"/);
     assert.doesNotMatch(namedHitu, /aria-hidden="true"/);
-    assert.match(render(h(api.HituPlayer, {width: 128, height: 128,
-      shapes: [{source: api.HituBox}, {source: api.HituFile}]})), /<path/);
+    assert.match(render(h(api.Illustration, {width: 128, height: 128,
+      shapes: [{source: api.IllustrationBox}, {source: api.IllustrationFile}]})), /<path/);
     const HydrationTree = () => {
       useEffect(() => {}, []);
       return h(api.MotionProvider, null,
         h(api.motion.div, {initial: false, animate: {opacity: 1}},
-          h(api.HituPlayer, {width: 128, height: 128, frames: 120, defaultFrame: 12,
-            shapes: [{source: api.HituBox, x: 64, y: 64, scaleX: 0.1, scaleY: 0.1}]})));
+          h(api.Illustration, {width: 128, height: 128, frames: 120, defaultFrame: 12,
+            shapes: [{source: api.IllustrationBox, x: 64, y: 64, scaleX: 0.1, scaleY: 0.1}]})));
     };
     const hydrationHtml = render(h(HydrationTree));
     const TextureState = () => {
@@ -281,14 +283,14 @@ test("package-root Motion and Hitu SSR hydrate without recoverable errors", asyn
   writeFileSync(entry, `
 import {createElement as h, useEffect} from 'react';
 import {hydrateRoot} from 'react-dom/client';
-import {MotionProvider, motion, HituPlayer, HituBox} from '${packageName}';
+import {MotionProvider, motion, Illustration, IllustrationBox} from '${packageName}';
 window.packageHydrationErrors = [];
 function HydrationTree() {
   useEffect(() => { window.packageHydrated = true; }, []);
   return h(MotionProvider, null,
     h(motion.div, {initial: false, animate: {opacity: 1}},
-      h(HituPlayer, {width: 128, height: 128, frames: 120, defaultFrame: 12,
-        shapes: [{source: HituBox, x: 64, y: 64, scaleX: 0.1, scaleY: 0.1}]})));
+      h(Illustration, {width: 128, height: 128, frames: 120, defaultFrame: 12,
+        shapes: [{source: IllustrationBox, x: 64, y: 64, scaleX: 0.1, scaleY: 0.1}]})));
 }
 hydrateRoot(document.getElementById('root'), h(HydrationTree), {
   onRecoverableError(error) { window.packageHydrationErrors.push(error.message); }
@@ -320,8 +322,8 @@ hydrateRoot(document.getElementById('root'), h(HydrationTree), {
     }
     assert.deepEqual(await page.evaluate(() => window.packageHydrationErrors), []);
     assert.deepEqual(errors, []);
-    assert.equal(await page.locator('[data-slot="hitu-player"]').getAttribute("data-frame"), "12");
-    assert.equal(await page.locator('[data-slot="hitu-player"]').getAttribute("data-playing"), "false");
+    assert.equal(await page.locator('[data-slot="illustration"]').getAttribute("data-frame"), "12");
+    assert.equal(await page.locator('[data-slot="illustration"]').getAttribute("data-playing"), "false");
   } finally {
     await browser.close();
   }

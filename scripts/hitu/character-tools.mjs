@@ -74,12 +74,18 @@ async function stage(directory) {
   const wavePoster = path.join(directory, "poster.png");
   await node("scripts/hitu/render-character-poster.mjs", ["--source", path.join(lottie, "wave-vector.json"), "--output", wavePoster]);
   await node("scripts/hitu/render-character-poster.mjs", ["--walk", "--source", path.join(walk, "walk-sequence.json"), "--output", path.join(walk, "poster.png")]);
+  const man = path.join(directory, "man");
+  fs.mkdirSync(man);
+  copy(`${assets}/poritos-walk/walk-native.json`, path.join(man, "walk-native.json"));
+  await node("scripts/hitu/author-haider-transitions.mjs", [man, "Poritos Roy continuous walk with fades", "man-walk-sequence.json"]);
+  await node("scripts/hitu/render-character-poster.mjs", ["--walk", "--source", path.join(man, "man-walk-sequence.json"), "--output", path.join(man, "poster.png")]);
   const files = [
     [path.join(project, "scene.rml"), `${study}/scene.rml`],
     [path.join(project, "authoring-metrics.json"), `${study}/authoring-metrics.json`],
     [path.join(lottie, "wave-vector.json"), `${assets}/lottie-study/wave-vector.json`],
     [wavePoster, `${assets}/poster.png`],
     ...["walk-sequence.json", "authoring.json", "poster.png"].map(file => [path.join(walk, file), `${assets}/haider-walk/${file}`]),
+    ...["man-walk-sequence.json", "authoring.json", "poster.png"].map(file => [path.join(man, file), `${assets}/poritos-walk/${file}`]),
   ].map(([source, target]) => [source, path.join(root, target)]);
   return { files, native, project };
 }

@@ -9,9 +9,9 @@ import { IntroductionPage } from "../docs/site/src/components/docs-pages";
 import { getComponentGuide } from "../docs/site/src/content/component-guides";
 import { getComponentApi } from "../docs/site/src/data/component-api";
 import { getDocsRoute } from "../docs/site/src/data/docs-routes";
-import HituExample from "../docs/site/src/examples/hitu-player/default.example";
-import HituPeopleExample from "../docs/site/src/examples/hitu-player/people.example";
-import HituCharactersExample from "../docs/site/src/examples/hitu-player/characters.example";
+import HituExample from "../docs/site/src/examples/illustration/default.example";
+import IllustrationArtworkExample from "../docs/site/src/examples/illustration/artwork.example";
+import IllustrationCharactersExample from "../docs/site/src/examples/illustration/characters.example";
 import MotionExample from "../docs/site/src/examples/motion/default.example";
 import { LanguageProvider, type DocsLanguage } from "../docs/site/src/i18n/language";
 
@@ -60,39 +60,39 @@ async function render(children: React.ReactNode, language: DocsLanguage = "en-US
 describe("Motion and Hitu documentation contracts", () => {
   for (const language of ["zh-CN", "en-US"] as const) {
     it(`documents the Lottie action timing and continuous gait in ${language}`, () => {
-      const guide = getComponentGuide("hitu-player", language)!;
-      expect(guide.examples.find(({ id }) => id === "characters")?.description).toContain("Lottie");
+      const guide = getComponentGuide("illustration", language)!;
+      expect(guide.examples.find(({ id }) => id === "characters")?.description).toContain(language === "zh-CN" ? "两种人物" : "two characters");
       expect(guide.controlledBehavior.status).toBe("covered");
       if (guide.controlledBehavior.status === "not-applicable") throw new Error("Missing character behavior documentation");
       const behavior = guide.controlledBehavior.content.join(" ");
-      for (const timing of ["1.52", "1.2", "0.16", "6.07", "6.08"]) expect(behavior).toContain(timing);
-      expect(behavior).toContain(language === "zh-CN" ? "关闭循环后走完当前周期并淡出" : "Disabling looping finishes the current cycle and fades out");
-      expect(behavior).not.toContain("2.73");
+      expect(behavior).toContain("variant=man");
+      expect(behavior).toContain("onComplete");
     });
 
     it(`registers a real API, guide and component route in ${language}`, async () => {
-      for (const slug of ["motion", "hitu-player"]) {
+      for (const slug of ["motion", "illustration"]) {
         expect(getDocsRoute(`/components/${slug}`)?.renderer).toEqual({
           kind: "component-detail", componentName: slug,
         });
-        expect(getComponentGuide(slug, language)?.examples.map(({ demoKey }) => demoKey)).toEqual(slug === "hitu-player" ? ["default", "people", "characters"] : ["default"]);
+        expect(getComponentGuide(slug, language)?.examples.map(({ demoKey }) => demoKey)).toEqual(slug === "illustration" ? ["default", "artwork", "characters"] : ["default"]);
         expect(getComponentApi(slug)?.importPath).toBe("@hustradio/unitary-ui");
       }
-      expect(getComponentGuide("hitu-player", language)?.examples.find(({ id }) => id === "people")).toMatchObject({
-        kind: "variant", title: language === "zh-CN" ? "人物原画" : "Character artwork",
+      expect(getComponentGuide("illustration", language)?.examples.find(({ id }) => id === "artwork")).toMatchObject({
+        kind: "variant", title: language === "zh-CN" ? "插画集" : "Artwork",
       });
-      await render(<><ComponentApiReference componentName="motion" /><ComponentApiReference componentName="hitu-player" /></>, language);
+      await render(<><ComponentApiReference componentName="motion" /><ComponentApiReference componentName="illustration" /></>, language);
       const imports = [...container.querySelectorAll("pre code")].map((node) => node.textContent);
       expect(imports.join(" ")).toContain("MotionProvider, motion, AnimatePresence, useMotionTransition");
-      expect(imports.join(" ")).toContain("HituPlayer, HituBox, HituFile");
-      expect(container.textContent).toContain(language === "zh-CN" ? "不会自动恢复" : "prevents automatic resumption");
+      for (const name of getComponentApi("illustration")!.exports) expect(imports.join(" ")).toContain(name);
+      expect(container.textContent).toContain(language === "zh-CN" ? "静态图与动画均居中等比适配" : "Posters and motion use centered proportional fitting");
+      expect(getDocsRoute("/components/hitu-player")).toBeUndefined();
     });
 
     it(`renders translated controls and a decorative Hitu scene in ${language}`, async () => {
       await render(<HituExample />, language);
-      const player = container.querySelector('[data-slot="hitu-player"]')!;
+      const player = container.querySelector('[data-slot="illustration"]')!;
       expect(player.getAttribute("aria-hidden")).toBe("true");
-      expect(player.querySelectorAll("[data-hitu-layer]")).toHaveLength(3);
+      expect(player.querySelectorAll("[data-illustration-layer]")).toHaveLength(3);
       expect(container.querySelector("[data-motion-play]")?.textContent).toBe(language === "zh-CN" ? "播放" : "Play");
       expect(container.querySelector("[data-motion-pause]")?.textContent).toBe(language === "zh-CN" ? "暂停" : "Pause");
       expect(container.querySelector("[data-motion-replay]")?.textContent).toBe(language === "zh-CN" ? "重播" : "Replay");
@@ -103,10 +103,10 @@ describe("Motion and Hitu documentation contracts", () => {
       expect(loop.checked).toBe(true);
     });
     it(`shows accepted character actions and the research archive in ${language}`, async () => {
-      await render(<HituCharactersExample />, language);
-      expect([...container.querySelectorAll("[data-hitu-character-demo]")].map(node => node.getAttribute("data-hitu-character-demo"))).toEqual(["wave", "walk"]);
+      await render(<IllustrationCharactersExample />, language);
+      expect([...container.querySelectorAll("[data-illustration-character-demo]")].map(node => node.getAttribute("data-illustration-character-demo"))).toEqual(["wave", "walk", "walk-man"]);
       expect(container.querySelector("[data-cc-candidate-review], video")).toBeNull();
-      expect(container.querySelector("[data-hitu-research]")?.getAttribute("href")).toContain("cc-character-candidate-review-2026-10-29.md");
+      expect(container.querySelector("[data-illustration-research]")).toBeNull();
     });
 
     it(`completes reduced-motion UI state changes in ${language}`, async () => {
@@ -121,19 +121,19 @@ describe("Motion and Hitu documentation contracts", () => {
     });
 
     it(`presents four static character artworks without playback controls in ${language}`, async () => {
-      await render(<HituPeopleExample />, language);
-      const gallery = container.querySelector("[data-hitu-people-demo]")!;
-      const cards = [...gallery.querySelectorAll("[data-hitu-person]")];
-      expect(cards).toHaveLength(4);
+      await render(<IllustrationArtworkExample />, language);
+      const gallery = container.querySelector("[data-illustration-artwork]")!;
+      const cards = [...gallery.querySelectorAll("[data-illustration-asset]")];
+      expect(cards).toHaveLength(18);
       expect(gallery.querySelector("button, [role=status]")).toBeNull();
       for (const card of cards) {
-        const image = card.querySelector('[data-slot="hitu-player"]')!;
+        const image = card.querySelector('[data-slot="illustration"]')!;
         expect(image.getAttribute("role")).toBe("img");
         expect(image.getAttribute("data-frame")).toBe("0");
         expect(image.getAttribute("data-playing")).toBe("false");
         expect(image.getAttribute("aria-label")).toBe(card.querySelector("figcaption")?.textContent);
       }
-      expect(gallery.textContent).toContain(language === "zh-CN" ? "原画" : "artwork");
+      expect(gallery.textContent).toContain("IllustrationComputer");
       const ids = [...gallery.querySelectorAll("[id]")].map(node => node.id);
       expect(new Set(ids).size).toBe(ids.length);
     });
@@ -144,14 +144,14 @@ describe("Motion and Hitu documentation contracts", () => {
     expect(container.querySelector("h1")?.textContent).toBe("Unitary");
     expect(container.querySelectorAll('[data-slot="docs-card"]')).toHaveLength(5);
     expect(container.querySelector("[data-motion-intro]")).not.toBeNull();
-    expect(container.querySelector('[data-slot="hitu-player"]')).toBeNull();
+    expect(container.querySelector('[data-slot="illustration"]')).toBeNull();
     expect(observers[0].options?.rootMargin).toBe("0px");
     await act(async () => reveal([{ isIntersecting: true, intersectionRatio: 1 } as IntersectionObserverEntry], {} as IntersectionObserver));
     await vi.waitFor(async () => {
       await act(async () => {});
-      expect(container.querySelector('[data-slot="hitu-player"]')).not.toBeNull();
+      expect(container.querySelector('[data-slot="illustration"]')).not.toBeNull();
     });
-    expect(container.querySelector('[data-slot="hitu-player"]')?.getAttribute("data-playing")).toBe("false");
+    expect(container.querySelector('[data-slot="illustration"]')?.getAttribute("data-playing")).toBe("false");
     expect(container.querySelectorAll('[data-slot="docs-card"]')).toHaveLength(5);
   });
 });

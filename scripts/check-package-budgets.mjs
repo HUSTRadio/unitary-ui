@@ -109,7 +109,7 @@ createRoot(document.getElementById('root')).render(${sample.tree});
     // Diagnostic only: the absence of heavy entry points is a known gap this
     // contract records, not one it can enforce yet (see knownGaps).
     const source = bundlerSource(path.join(consumer, "dist"));
-    const markers = { recharts: "recharts", areaChart: "AreaChart", hituPlayer: "HituPlayer", prism: "Prism" };
+    const markers = { recharts: "recharts", areaChart: "AreaChart", hituPlayer: "Illustration", prism: "Prism" };
     measured["root.button.diagnosticMarkers"] = Object.fromEntries(
       Object.entries(markers).map(([name, marker]) => [name, source.split(marker).length - 1]),
     );

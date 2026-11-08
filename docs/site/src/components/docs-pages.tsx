@@ -36,7 +36,7 @@ import { useLanguage, type DocsLanguage } from "../i18n/language";
 import { demoText } from "../i18n/components-demo";
 import { LazyLoad } from "@hustradio/unitary-ui";
 
-const IntroductionIllustration = lazy(() => import("../examples/hitu-player/default.example"));
+const IntroductionIllustration = lazy(() => import("../examples/illustration/default.example"));
 
 /**
  * 文档站页面组件（docs/site 专用）。

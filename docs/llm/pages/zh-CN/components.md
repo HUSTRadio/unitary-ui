@@ -360,13 +360,13 @@ An expandable navigation menu with grouped links and built-in search.
 
 ](#/components/hamburger-menu)[
 
-hitu-player
+illustration
 
-### Hitu 插画播放器
+### 插画
 
-通过显式播放控制展示 HiTu SVG 插画与 CC 许可的人物动画。
+用于空状态、引导和内容说明的主题化 SVG 与人物动作。
 
-](#/components/hitu-player)[
+](#/components/illustration)[
 
 import-mapper
 

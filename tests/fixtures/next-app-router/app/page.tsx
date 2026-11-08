@@ -1,4 +1,4 @@
-import { Badge, EmptyState, HituCharacter, Separator } from "@hustradio/unitary-ui";
+import { Badge, EmptyState, IllustrationCharacter, Separator } from "@hustradio/unitary-ui";
 
 import ClientPanel from "./client-panel";
 
@@ -14,7 +14,7 @@ export default function Page() {
         <span>server-rendered through the package root entry</span>
       </div>
       <Separator />
-      <HituCharacter width={64} height={64} aria-label="Server greeting" data-testid="next-server-character" />
+      <IllustrationCharacter width={64} height={64} aria-label="Server greeting" data-testid="next-server-character" />
       <EmptyState
         data-testid="next-server-empty-state"
         title="Nothing here yet"

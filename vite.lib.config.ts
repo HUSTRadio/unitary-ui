@@ -14,12 +14,12 @@ function characterRuntime(): Plugin {
   return {
     name: "unitary-character-runtime",
     generateBundle(options, bundle) {
-      const runtime = Object.values(bundle).find(item => item.type === "chunk" && item.facadeModuleId?.replaceAll("\\", "/").endsWith("/hitu-character-runtime.ts"));
+      const runtime = Object.values(bundle).find(item => item.type === "chunk" && item.facadeModuleId?.replaceAll("\\", "/").endsWith("/illustration-character-runtime.ts"));
       if (!runtime || runtime.type !== "chunk") return;
       if (options.format === "es") { esm = runtime.fileName; return; }
       if (options.format !== "cjs") return;
       if (!esm) throw new Error("Build the ESM character renderer before CJS");
-      const loader = "hitu-character-loader.js";
+      const loader = "illustration-character-loader.js";
       this.emitFile({ type: "asset", fileName: loader,
         source: `export const createCharacter = (...args) => import(${JSON.stringify(`./${esm}`)}).then(module => module.createCharacter(...args));\n` });
       for (const item of Object.values(bundle)) if (item.type === "chunk") {

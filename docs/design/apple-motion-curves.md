@@ -29,7 +29,7 @@
 
 - **CSS**：组件、CSS 模块和官网消费曲线 token，替换硬编码缓动。ProgressCircle 数值反馈、Avatar、Skeleton 和 CopyButton 等路径同样遵循规范。
 - **Motion**：`useMotionTransition(tier, options)` 签名不变，四档均读取 `--ease-snap`，保留 `TokenOptions` 作用域和单位转换。有效的自定义非线性曲线继续生效；缺失、非法、线性、恒等贝塞尔、零时长或减少动画时即时完成，不新增数字默认时长。
-- **Hitu**：缺省、非法或恒等线性 `HituFrame.cubic` 使用平滑起止曲线；有效的显式非线性配置保留，属于从当前关键帧开始的片段。稀疏变换继承前值，首末帧精确命中。Motion 控制外围节点，Hitu 控制 SVG 内部图层，分别拥有变换属性。
+- **Hitu**：缺省、非法或恒等线性 `IllustrationFrame.cubic` 使用平滑起止曲线；有效的显式非线性配置保留，属于从当前关键帧开始的片段。稀疏变换继承前值，首末帧精确命中。Motion 控制外围节点，Hitu 控制 SVG 内部图层，分别拥有变换属性。
 - **图表**：AreaChart、BarChart、LineChart、ComboChart 关闭 Recharts Tooltip 内建位移动画，包装层通过 CSS 使用 feedback 时长和 `--ease-snap`。减少动画时不设置该过渡，坐标、裁剪与内容交互保持原语义；数据线的几何插值不变。
 
 没有更换现有 Modal、Drawer、Toast、Collapse 或 Tabs 动画实现，也没有增加第二套 UI 动画引擎。曲线变化保留各组件的焦点、presence、测量、回调和取消流程。

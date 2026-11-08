@@ -73,7 +73,7 @@ export const DEMO_COPY: Record<DocsLanguage, Record<string, string>> = {
 
     // Section titles
     "Scroll tracking": "活动项滚动跟随",
-    People: "人物原画",
+    Artwork: "插画集",
     Characters: "人物动画",
     Candidates: "CC 原作候选审阅",
     Sizes: "尺寸",
@@ -817,7 +817,7 @@ export const DEMO_COPY: Record<DocsLanguage, Record<string, string>> = {
     "Full-width bottom sheet with swipe-to-dismiss.": "全宽底部抽屉，下拉手势关闭。",
   },
   "en-US": {
-    People: "Character artwork",
+    Artwork: "Artwork",
     "Semantic tokens communicate interface roles while resolving to the current theme value.":
       "Semantic tokens are named for uses such as backgrounds, text, and borders. Their colors follow the current theme.",
     "Numbered color steps group by their intended interface role.":

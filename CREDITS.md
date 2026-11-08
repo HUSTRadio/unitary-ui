@@ -109,16 +109,16 @@
 - 作品：[*Expressive Character Animation Showcase: Hello, Walk Cycle, Angry & More!*](https://rive.app/marketplace/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/)
 - 作者：**Raihan_DesignPX**。
 - 许可：[Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)，独立于本仓库的 MIT 许可；[完整许可条款](https://creativecommons.org/licenses/by/4.0/legalcode)。
-- 使用范围：`HituCharacter action="wave"` 以本地 `lottie-study/wave-vector.json` 播放已认可的米色人物挥手。上游原始 `expressive-character.riv` 仍以原始 20,532 字节保留在源目录。旧改编行走保留为历史研究，当前行走来源见下节。
+- 使用范围：`IllustrationCharacter action="wave"` 以本地 `lottie-study/wave-vector.json` 播放已认可的米色人物挥手。上游原始 `expressive-character.riv` 仍以原始 20,532 字节保留在源目录。旧改编行走保留为历史研究，当前行走来源见下节。
 - 本地改编：Unitary UI contributors，2026。保留人物比例、曲线原画与配色，改编挥手和身体响应，通过真实矢量绘制操作烘焙为轮廓关键帧，保留裁剪、透明度和绘制顺序，并增加播放控制及静态回退。肩胯、前后腿遮挡、足部接触和连续步态起停改编属于保留的旧行走研究。
-- 配色作用域：`HituCharacter` 保留各动作作者的原配色。此选择仅作用于该动画内容，UI 基础色盘继续使用现有 token。
+- 配色作用域：`IllustrationCharacter` 保留各动作作者的原配色。此选择仅作用于该动画内容，UI 基础色盘继续使用现有 token。
 - HiTu 静态原画仍独立来自 [ant-design/HiTu](https://github.com/ant-design/HiTu/tree/92119663fb5e551ccab5d0b46532c0a3317e0cc8)，采用 MIT 许可。人物动画的来源记录见 [SOURCE.md](src/vendor/hitu/characters/SOURCE.md)；第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ### 当前行走 — Haider Irshad
 
 - 作品为 **Character Walk Using Rubber hose**，作者为 **Haider Irshad**。[原作页面](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS)
 - 使用 **Lottie Simple License（FL 9.13.21）**。资源及衍生资源保持该条款，许可允许商用、修改和分发，并限制收集或汇编素材以复制或开发同类竞争服务。完整条款见随包 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与制作源 [LICENSE.txt](src/vendor/hitu/characters/haider-walk/LICENSE.txt)。[官方许可](https://lottiefiles.com/page/license)
-- `HituCharacter action="walk"` 加载 `haider-walk/walk-sequence.json`，以完整原作预合成保持人物、路径、动作、配色和绘制顺序。原始 `walk-native.json` 为 114,965 字节、25fps、30 帧，每轮 1.2 秒；衍生时间线只添加透明度过渡。`poster.png` 取原作第 4 帧，保持 613×1080 比例。资源及衍生物继续适用 Simple License。
+- `IllustrationCharacter action="walk"` 加载 `haider-walk/walk-sequence.json`，以完整原作预合成保持人物、路径、动作、配色和绘制顺序。原始 `walk-native.json` 为 114,965 字节、25fps、30 帧，每轮 1.2 秒；衍生时间线只添加透明度过渡。`poster.png` 取原作第 4 帧，保持 613×1080 比例。资源及衍生物继续适用 Simple License。
 - 本地工作为 Unitary UI contributors，2026，包含居中等比适配、播放控制、静态回退和各 0.16 秒的淡入淡出。循环保持连续步态；结束淡出，不添加站姿或身体起停动作。可编辑源为原始及衍生矢量 JSON，原始 AE 工程尚未取得。[源记录](src/vendor/hitu/characters/haider-walk/SOURCE.md)
 
 ### 真人动作研究参考
@@ -141,3 +141,9 @@
 - [Walk Cycle — animatedom](https://rive.app/marketplace/9779-18650-walk-cycle/)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。历史文档研究包含原作挥手、行走、十轮循环的离线录制、慢放和关键姿态图，动作、人物比例与配色均取自原作。该素材保留为历史研究资源，不暗示原作者认可本项目。预览与来源记录见[候选审计](docs/audits/cc-character-candidate-review-2026-10-29.md)。
 - 首批其余七项及追加五项仅作筛选，来源、作者与排除原因列于历史候选审计；没有随包分发其动画或原画。LottieFiles 的免费许可不被当作 CC。
 - 米色人物挥手已获认可，当前行走采用上节 Haider 原作。两组静态回退分别来自对应动作的参考姿态，保持加载、失败和减弱动效画面的匹配。
+
+## 插画扩充
+
+新增 12 幅静态插画来自 ant-design/HiTu 的固定版本 `92119663fb5e551ccab5d0b46532c0a3317e0cc8`，继续使用 MIT。包括讲解、思考、电脑、盆栽、团队、日历、数据图表、云端、服务器、护盾、文档和灯泡。保留几何与绘制顺序，适配主题配色与独立引用 ID。[原稿及变更说明](src/vendor/hitu/library/SOURCE.md)
+
+**Walking Man Character Animation** 由 **Poritos Roy** 创作，使用 **Lottie Simple License（FL 9.13.21）**，完整条款见 THIRD_PARTY_NOTICES.md，原稿及衍生物继续适用。Unitary UI contributors 于 2026 年加入整体淡入淡出、等比适配、静态回退和播放控制，保留原人物与原作步态。[原作](https://lottiefiles.com/free-animation/walking-man-character-animation-orpHAMNQNB) · [来源与许可原文](src/vendor/hitu/characters/poritos-walk/SOURCE.md)
