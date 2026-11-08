@@ -1,0 +1,26 @@
+# 人物场景候选
+
+作者为 Aniee。两项原作使用 Lottie Simple License FL 9.13.21，完整条款见 `LICENSE.txt`。`manifest.json` 保留公开下载地址、原始 SHA-256、帧率和完整动作范围。
+
+| 候选 | 原作 | 范围 | 转换观察 |
+| --- | --- | --- | --- |
+| 工作 | [Coding office work](https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz) | 30fps，0–90，3 秒 | 153 个配色表达式回退到已存颜色，移除后 64 个实际采样帧像素一致。 |
+| 讲解 | [Business man explaining](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va) | 25fps，0–150，6 秒 | 21 个循环表达式由完整播放器按 0.25 帧间隔烘焙。64 帧对照中，差异超过 1/255 的像素占比最高约 0.019%，保留实际分数帧插值误差记录。 |
+
+两个目录中的 `original.json` 保留作者下载字节。`animation.json` 为 Unitary UI contributors 于 2026 年制作的表达式兼容版本，继承原许可。原作视频由完整 Canvas 播放器渲染，保留作者绘制、动作和配色。用户已接受两项原作，并要求加快播放及加入非线性调速。默认播放目标分别为 2 秒和 4 秒，使用整体时间映射，周期局部速度相对平均值变化 ±12.5%，首尾速度一致。
+
+```sh
+node scripts/illustration/prepare-scene-characters.mjs
+node scripts/illustration/prepare-scene-characters.mjs --check
+node scripts/illustration/review-scene-characters.mjs
+```
+
+审阅脚本分别保存原作视频和转换对照记录。`--check` 检查实际海报、最坏平均通道差异和受影响像素比例。转换阈值允许少量分数帧插值与边缘采样差异，完整指标保存在 `evidence.json`。视频和关键姿态图随官网提供。
+
+## English
+
+Both originals are by Aniee under Lottie Simple License FL 9.13.21. `LICENSE.txt` retains the complete terms. `manifest.json` records public downloads, original SHA-256 hashes, frame rates and complete action ranges.
+
+Working lasts 3 seconds at 30fps, frames 0–90. Its 153 color expressions fall back to stored colors. Removing them produces identical pixels at 64 rendered samples. Presenting lasts 6 seconds at 25fps, frames 0–150, with 21 loop expressions sampled from the full renderer every quarter frame. Across 64 comparisons, pixels differing by more than 1/255 occupy at most about 0.019% of a frame. The recorded metrics retain interpolation differences between samples.
+
+`original.json` preserves downloaded bytes. `animation.json` is an expression-compatible version by Unitary UI contributors, 2026, under the same terms. Original videos use the full Canvas renderer and retain authored drawings, motion and colors. The user accepted both originals and requested faster, nonlinear playback. Target durations are 2 and 4 seconds. Periodic time mapping varies speed by ±12.5% around the mean and joins endpoint velocities. The commands above rebuild and check the resources. The review check validates actual posters, worst mean channel error and changed-pixel fraction, allowing small subframe interpolation and edge-sampling differences. Videos and key poses belong to the documentation site.

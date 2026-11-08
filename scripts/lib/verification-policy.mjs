@@ -7,6 +7,7 @@ const unitFiles = (text) => names(text).map((name) => `tests/${name}`);
 
 /** Explicit non-import inputs. Exact test identities make new opaque consumers fail closed. */
 export const INDIRECT_INPUT_GROUPS = [
+  { tests: unitFiles("illustration-scene-sources.test.ts"), inputs: ["src/vendor/illustration/characters/**", "scripts/illustration/prepare-scene-characters.mjs", "scripts/illustration/review-scene-characters.mjs"] },
   { tests: unitFiles("poritos-casual-gait.test.ts"), inputs: ["src/vendor/hitu/characters/poritos-walk/**", "src/vendor/hitu/characters/haider-walk/walk-native.json", "scripts/hitu/author-poritos-casual-walk.mjs"] },
   { tests: unitFiles("illustration-artwork.test.tsx"), inputs: ["src/vendor/hitu/library/**", "scripts/illustration/import-hitu-artwork.mjs"] },
   {

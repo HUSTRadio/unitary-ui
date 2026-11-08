@@ -1,0 +1,29 @@
+{
+  "author": "Aniee",
+  "license": "Lottie Simple License FL 9.13.21",
+  "licenseUrl": "https://lottiefiles.com/page/license",
+  "resources": [
+    {
+      "id": "working",
+      "title": "Coding office work",
+      "source": "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz",
+      "download": "https://assets-v2.lottiefiles.com/a/89625034-1189-11ee-8b70-97126644cec1/lA7RI5Q6u7.json",
+      "sha256": "47eb72d152c982008b5640d65bff861b503e47ca76df77c8de4458faaffd3365",
+      "fps": 30,
+      "frames": 90,
+      "playbackSeconds": 2,
+      "posterFrame": 0
+    },
+    {
+      "id": "presenting",
+      "title": "Business man explaining",
+      "source": "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va",
+      "download": "https://assets-v2.lottiefiles.com/a/2591adc8-118b-11ee-842a-d7dbeb51056f/2ssWQUUB2K.json",
+      "sha256": "b2e14038053ed3b12eb6a262097d615b7e4bebf4b81109ae1c866a25a67783b0",
+      "fps": 25,
+      "frames": 150,
+      "playbackSeconds": 4,
+      "posterFrame": 0
+    }
+  ]
+}
