@@ -20,6 +20,7 @@ const REQUIRED_PUBLIC_COMPONENT_MODULES = [
 
 const DOCUMENT_OWNER_BY_MODULE: Readonly<Record<string, readonly string[]>> = {
   "illustration-character": ["illustration"],
+  "illustration-scene": ["illustration"],
   "nav-layout": ["sidebar-nav", "hamburger-menu"],
   layout: ["safe-area", "flex"],
   "skeleton-mask": ["skeleton"],

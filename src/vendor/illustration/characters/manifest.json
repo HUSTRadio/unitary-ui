@@ -38,6 +38,25 @@
         "periodicSpeedAmplitude": 0.4,
         "periodsPerCycle": 2
       }
+    },
+    {
+      "id": "reading",
+      "title": "reading book",
+      "source": "https://lottiefiles.com/free-animation/reading-book-912aaJXfUf",
+      "download": "https://assets-v2.lottiefiles.com/a/6781ab18-1189-11ee-9791-178600de170f/bpzXui7XbT.lottie",
+      "archiveSha256": "3385b4d2e79b308ee1a7a39f28f4c4e9566035ef5f7d3c81270d991d9da3c67a",
+      "sha256": "b163536f94311e1421b23a4fb3e0d9e1c1724e422cad45be931da035bf913e3f",
+      "fps": 29.9700012207031,
+      "frames": 180.00000733155,
+      "playbackSeconds": 3,
+      "posterFrame": 0,
+      "timeMapping": {
+        "meanSpeed": 2.0020020020020004,
+        "periodicSpeedAmplitude": 0.15,
+        "periodsPerCycle": 1
+      },
+      "animationSha256": "99d9dff26f86f8d0c5d0583c353a373fe5b9b1c970deefa700937795ef7a1a8c",
+      "posterSha256": "b1511f9f00dd25381ce54316f6883df4318ea494a9fde53f12f516151f66faff"
     }
   ]
 }

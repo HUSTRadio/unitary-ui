@@ -1,0 +1,28 @@
+{
+  "browser": "151.0.7922.34",
+  "records": [
+    {
+      "scene": "reading",
+      "videos": [
+        {
+          "mode": "normal",
+          "authoredSeconds": 3,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 188
+        },
+        {
+          "mode": "quarter",
+          "authoredSeconds": 3,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 750
+        },
+        {
+          "mode": "cycle",
+          "authoredSeconds": 3,
+          "sampleMilliseconds": 16,
+          "capturedFrames": 188
+        }
+      ]
+    }
+  ]
+}

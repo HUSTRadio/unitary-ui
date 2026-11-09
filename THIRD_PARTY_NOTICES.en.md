@@ -536,6 +536,8 @@ Twelve static illustrations come from ant-design/HiTu revision `92119663fb5e551c
 
 ## Character scenes · Aniee
 
+- [reading book](https://lottiefiles.com/free-animation/reading-book-912aaJXfUf) lasts about 6.006 seconds at approximately 29.97fps. Its complete vectors and motion are redistributed under Lottie Simple License FL 9.13.21 and play in 3 seconds with ±15% periodic nonlinear timing. Unitary UI contributors extracted the original JSON from the public dotLottie archive and prepared matching posters and previews in 2026, preserving the archive and its hash.
+
 - [Coding office work](https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz), 3 seconds, and [Business man explaining](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va), 6 seconds, by Aniee.
 - Original vectors, previews and compatibility studies use Lottie Simple License FL 9.13.21. Complete terms remain in the third-party notices and `src/vendor/illustration/characters/LICENSE.txt`.
 - Unitary UI contributors prepared normal-speed, slow, ten-loop and expression-compatibility studies in 2026, retaining the authored drawings and motion. Working and presenting are integrated at 2 seconds each with periodic nonlinear time mapping, matched endpoint velocity and ±20% speed variation for working and ±40% for presenting. The player samples the authored joint and shape keyframes through this time mapping. Provenance and hashes are recorded in `src/vendor/illustration/characters/SOURCE.md`.

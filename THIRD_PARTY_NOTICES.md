@@ -536,6 +536,8 @@ SOFTWARE.
 
 ## 人物场景 · Aniee
 
+- 阅读原作 [reading book](https://lottiefiles.com/free-animation/reading-book-912aaJXfUf)，约 6.006 秒，约 29.97fps。完整矢量与动作按 Lottie Simple License FL 9.13.21 再分发，默认播放 3 秒，采用 ±15% 的周期非线性调速。Unitary UI contributors 于 2026 年提取公开 dotLottie 中的原始 JSON，制作匹配海报和预览，保留原始归档及哈希。
+
 - 工作原作 [Coding office work](https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz)，3 秒。讲解原作 [Business man explaining](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va)，6 秒。
 - 原始矢量、预览与兼容研究采用 Lottie Simple License FL 9.13.21，完整条款位于第三方声明和 `src/vendor/illustration/characters/LICENSE.txt`。
 - Unitary UI contributors 于 2026 年制作原速、慢放、十轮循环与表达式兼容研究，保留原作者绘制和动作。已接入工作与讲解，默认均为 2 秒，使用首尾速度连续的周期非线性时间映射，工作局部速度变化 ±20%，讲解变化 ±40%。播放器按该时间映射采样原作者的关节与形状关键帧。来源及哈希见 `src/vendor/illustration/characters/SOURCE.md`。

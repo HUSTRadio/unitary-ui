@@ -3,11 +3,11 @@
 import * as React from "react";
 
 import { useMotionReduced } from "@/lib/motion-policy";
-import type { CharacterController } from "./illustration-character-runtime";
+import type { CharacterController, NativeSceneName } from "./illustration-character-runtime";
 
 export interface LottieViewProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "onPlay"> {
   /** Local vector action with shared playback and fallback lifecycle. */
-  action?: "wave" | "walk" | "working" | "presenting";
+  action?: "wave" | "walk" | NativeSceneName;
   poster: { url: string; width: number; height: number };
   dataSlot?: "illustration-character" | "illustration-scene";
   /** The additional side-view walking character is available for action="walk". */

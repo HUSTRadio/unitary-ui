@@ -11,3 +11,7 @@ Previews capture the actual public component rendered in the documentation. The 
 工作与讲解由 Aniee 创作，采用 Lottie Simple License FL 9.13.21。此处为接入后均为 2 秒的非线性调速预览，工作采用 ±20% 单周期调速，讲解采用 ±40% 双周期调速；官网原作审阅仍保留 3 秒与 6 秒。完整作者源文件、兼容数据、海报及哈希见 [人物场景来源](../../src/vendor/illustration/characters/SOURCE.md)。
 
 Working and presenting are by Aniee under Lottie Simple License FL 9.13.21. These previews use 2-second nonlinear timing, with ±20% single-period modulation for working and ±40% two-period modulation for presenting. Original review videos remain at 3 and 6 seconds. Original editable JSON, compatible vectors, posters and hashes are recorded in the character source directory.
+
+阅读学习同样来自 Aniee，采用 Lottie Simple License FL 9.13.21。此处完整播放 3 秒，采用 ±15% 单周期非线性调速；官网原作审阅保留约 6.006 秒的完整原作。`reading-capture.json` 记录实际捕获参数，主题截图覆盖浅深主题与 390/1440px。
+
+Reading is also by Aniee under Lottie Simple License FL 9.13.21. These previews play the complete action in 3 seconds with ±15% single-period nonlinear timing. The original review retains the approximately 6.006-second source. `reading-capture.json` records actual capture settings. Theme screenshots cover light and dark at 390/1440px.

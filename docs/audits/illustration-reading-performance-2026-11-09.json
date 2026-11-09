@@ -1,0 +1,20 @@
+{
+  "browser": "151.0.7922.34",
+  "viewport": [
+    1440,
+    900
+  ],
+  "scene": "reading",
+  "coldReadyMs": 128,
+  "sampleMilliseconds": 3200,
+  "intervals": 192,
+  "medianMs": 16.7,
+  "p95Ms": 16.8,
+  "resources": [
+    {
+      "file": "reading-scene-BpnZUQeZ.json",
+      "bytes": 146613
+    }
+  ],
+  "environment": "Localhost, headless Chromium, real clock, one looping instance. Cold-ready time includes automation. Other verification processes were active. Frame intervals are observations, not a benchmark guarantee."
+}

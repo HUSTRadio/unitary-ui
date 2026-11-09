@@ -8,6 +8,10 @@ import presentingQuarter from "../../assets/illustration-scene-review/presenting
 import presentingLoops from "../../assets/illustration-scene-review/presenting-ten-loops.mp4?url";
 import workingPoster from "@/vendor/illustration/characters/working/poster.png?url";
 import presentingPoster from "@/vendor/illustration/characters/presenting/poster.png?url";
+import readingNormal from "../../assets/illustration-scene-review/reading-normal.mp4?url";
+import readingQuarter from "../../assets/illustration-scene-review/reading-quarter.mp4?url";
+import readingLoops from "../../assets/illustration-scene-review/reading-ten-loops.mp4?url";
+import readingPoster from "@/vendor/illustration/characters/reading/poster.png?url";
 
 const candidates = [
   { id: "working", zh: "坐姿工作", en: "Working", seconds: 3,
@@ -16,6 +20,9 @@ const candidates = [
   { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 6,
     source: "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va",
     poster: presentingPoster, videos: [presentingNormal, presentingQuarter, presentingLoops] },
+  { id: "reading", zh: "阅读学习", en: "Reading", seconds: 6.006,
+    source: "https://lottiefiles.com/free-animation/reading-book-912aaJXfUf",
+    poster: readingPoster, videos: [readingNormal, readingQuarter, readingLoops] },
 ];
 
 function Candidate({ candidate }: { candidate: typeof candidates[number] }) {

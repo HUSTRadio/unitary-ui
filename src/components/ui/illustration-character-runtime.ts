@@ -5,6 +5,8 @@ import walkUrl from "@/vendor/hitu/characters/haider-walk/walk-sequence.json?url
 import manUrl from "@/vendor/hitu/characters/poritos-walk/man-walk-sequence.json?url&no-inline";
 import workingUrl from "@/vendor/illustration/characters/working/working-scene.json?url&no-inline";
 import presentingUrl from "@/vendor/illustration/characters/presenting/presenting-scene.json?url&no-inline";
+import readingUrl from "@/vendor/illustration/characters/reading/reading-scene.json?url&no-inline";
+import sceneManifest from "@/vendor/illustration/characters/manifest.json";
 
 export interface CharacterController {
   play(): void;
@@ -16,10 +18,8 @@ export interface CharacterController {
 }
 
 const resources = new Map<string, Promise<unknown>>();
-const sceneTiming = {
-  working: { amplitude: 0.2, periods: 1 },
-  presenting: { amplitude: 0.4, periods: 2 },
-};
+const nativeScenes = { working: workingUrl, presenting: presentingUrl, reading: readingUrl };
+export type NativeSceneName = keyof typeof nativeScenes;
 function sequence(data: unknown, action: "wave" | "walk") {
   if (!data || typeof data !== "object") throw new Error("Character animation has no timeline");
   const { fr, ip, op, markers } = data as { fr?: number; ip?: number; op?: number; markers?: { cm: string; tm: number; dr: number }[] };
@@ -61,25 +61,26 @@ function loadAnimationData(url: string) {
 /** Sequence authored vector timelines; joint motion stays in the animation data. */
 export async function createCharacter(
   canvas: HTMLCanvasElement,
-  action: "wave" | "walk" | "working" | "presenting",
+  action: "wave" | "walk" | NativeSceneName,
   playbackRate: 1 | 0.25,
   complete: () => void,
   signal: AbortSignal,
   variant: "default" | "man" = "default",
 ): Promise<CharacterController> {
   signal.throwIfAborted();
-  const urls = { wave: waveUrl, walk: walkUrl, man: manUrl, working: workingUrl, presenting: presentingUrl };
+  const urls = { wave: waveUrl, walk: walkUrl, man: manUrl, ...nativeScenes };
   const url = urls[action === "walk" && variant === "man" ? "man" : action];
   const data = await loadAnimationData(url);
   signal.throwIfAborted();
   let timeline: ReturnType<typeof sequence>;
-  const native = action === "working" || action === "presenting";
+  const native = action !== "wave" && action !== "walk";
+  const preset = native ? sceneManifest.resources.find(resource => resource.id === action) : undefined;
   try {
     if (native) {
       const { fr, ip, op } = data as { fr: number; ip: number; op: number };
       if (![fr, ip, op].every(Number.isFinite) || fr <= 0 || op <= ip) throw new Error("Invalid native scene timeline");
-      const playbackSeconds = 2;
-      timeline = { fps: (op - ip) / playbackSeconds, begin: 0, cycle: 0, cycleEnd: op - ip, cycleDuration: op - ip, end: op - ip };
+      if (!preset || !Number.isFinite(preset.playbackSeconds) || preset.playbackSeconds <= 0) throw new Error("Invalid native scene duration");
+      timeline = { fps: (op - ip) / preset.playbackSeconds, begin: 0, cycle: 0, cycleEnd: op - ip, cycleDuration: op - ip, end: op - ip };
     } else timeline = sequence(data, action);
   }
   catch (error) { resources.delete(url); throw error; }
@@ -92,13 +93,13 @@ export async function createCharacter(
   const end = timeline.end;
   const paint = () => {
     let renderedFrame = position;
-    if (native) {
-      // 工作柔和加减速，讲解在抬臂、收臂时加速。首尾速度和加速度连续。
-      // Work gently accelerates. Presenting speeds up the lift and return, with seamless loop derivatives.
-      const timing = sceneTiming[action];
+    if (preset) {
+      // 各场景使用自身的周期调速参数，首尾速度和加速度连续。
+      // Each scene uses its own periodic timing with seamless loop derivatives.
+      const timing = preset.timeMapping;
       const progress = position / timeline.cycleDuration;
-      const frequency = 2 * Math.PI * timing.periods;
-      const warped = progress - timing.amplitude / frequency * Math.sin(frequency * progress);
+      const frequency = 2 * Math.PI * timing.periodsPerCycle;
+      const warped = progress - timing.periodicSpeedAmplitude / frequency * Math.sin(frequency * progress);
       renderedFrame = Math.min(timeline.end - 0.0001, warped * timeline.cycleDuration);
     }
     animation?.goToAndStop(renderedFrame, true);
