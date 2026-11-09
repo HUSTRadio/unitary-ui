@@ -17,7 +17,8 @@
       "posterSha256": "c0437180dbcfd47bd14595af78e7396e0e48edf8c45d12ff97a14332f74902d7",
       "timeMapping": {
         "meanSpeed": 1.5,
-        "periodicSpeedAmplitude": 0.125
+        "periodicSpeedAmplitude": 0.2,
+        "periodsPerCycle": 1
       }
     },
     {
@@ -34,7 +35,8 @@
       "posterSha256": "f525d9f2f7b507ab35209c213565ef61873c20e766b601fc3a02fdaa0da13522",
       "timeMapping": {
         "meanSpeed": 3,
-        "periodicSpeedAmplitude": 0.125
+        "periodicSpeedAmplitude": 0.4,
+        "periodsPerCycle": 2
       }
     }
   ]
