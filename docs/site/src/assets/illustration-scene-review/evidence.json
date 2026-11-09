@@ -22,6 +22,17 @@
       "maxChannelDelta": 44,
       "meanChannelDelta": 0.000713348388671875,
       "changedPixelFraction": 0.000186920166015625
+    },
+    {
+      "id": "reading",
+      "fps": 29.9700012207031,
+      "seconds": 6.006006006006001,
+      "sourceSha256": "b163536f94311e1421b23a4fb3e0d9e1c1724e422cad45be931da035bf913e3f",
+      "animationSha256": "99d9dff26f86f8d0c5d0583c353a373fe5b9b1c970deefa700937795ef7a1a8c",
+      "comparedFrames": 64,
+      "maxChannelDelta": 0,
+      "meanChannelDelta": 0,
+      "changedPixelFraction": 0
     }
   ]
 }

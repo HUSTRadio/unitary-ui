@@ -22,10 +22,23 @@ it("preserves the complete published originals and their recorded timing", () =>
     const data = JSON.parse(bytes.toString());
     expect(data.fr).toBe(resource.fps);
     expect(data.op - data.ip).toBe(resource.frames);
-    expect(resource.frames / resource.fps / resource.timeMapping.meanSpeed).toBe(resource.playbackSeconds);
+    expect(resource.frames / resource.fps / resource.timeMapping.meanSpeed).toBeCloseTo(resource.playbackSeconds, 10);
     expect(data.assets.filter((asset: { p?: string }) => asset.p)).toEqual([]);
-    expect(expressions(data)).toHaveLength(resource.id === "working" ? 153 : 21);
+    const expressionCounts: Record<string, number> = { working: 153, presenting: 21, reading: 0 };
+    expect(expressions(data)).toHaveLength(expressionCounts[resource.id]);
+    if ("archiveSha256" in resource) {
+      const archive = readFileSync(`src/vendor/illustration/characters/${resource.id}/original.lottie`);
+      expect(createHash("sha256").update(archive).digest("hex")).toBe(resource.archiveSha256);
+    }
   }
+});
+
+it("retains the complete vector-only reading original without rewriting its motion", () => {
+  const original = JSON.parse(readFileSync("src/vendor/illustration/characters/reading/original.json", "utf8"));
+  const animation = JSON.parse(readFileSync("src/vendor/illustration/characters/reading/reading-scene.json", "utf8"));
+  expect(animation).toEqual(original);
+  expect(original.fonts).toBeUndefined();
+  expect(original.assets.every((asset: { p?: string; u?: string }) => !asset.p && !asset.u)).toBe(true);
 });
 
 it("keeps the working drawing and motion keys when resolving missing color controllers", () => {

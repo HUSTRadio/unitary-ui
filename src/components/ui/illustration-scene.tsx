@@ -7,8 +7,10 @@ import { Illustration, type IllustrationRef, type IllustrationShape } from "./il
 import { IllustrationLottieView } from "./illustration-lottie-view";
 import workingPoster from "@/vendor/illustration/characters/working/poster.png?inline";
 import presentingPoster from "@/vendor/illustration/characters/presenting/poster.png?inline";
+import readingPoster from "@/vendor/illustration/characters/reading/poster.png?inline";
+import type { NativeSceneName } from "./illustration-character-runtime";
 
-export type IllustrationSceneName = ProductScene | "working" | "presenting";
+export type IllustrationSceneName = ProductScene | NativeSceneName;
 
 export interface IllustrationSceneProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "onPlay"> {
   scene: IllustrationSceneName;
@@ -107,10 +109,11 @@ const ProductScenePlayer = /* @__PURE__ */ React.forwardRef<IllustrationSceneRef
 const posters = {
   working: { url: workingPoster, width: 512, height: 512 },
   presenting: { url: presentingPoster, width: 512, height: 512 },
+  reading: { url: readingPoster, width: 512, height: 512 },
 };
 
 export const IllustrationScene = /* @__PURE__ */ React.forwardRef<IllustrationSceneRef, IllustrationSceneProps>(function IllustrationScene({ scene, ...props }, ref) {
-  if (scene === "working" || scene === "presenting") {
+  if (scene === "working" || scene === "presenting" || scene === "reading") {
     return <IllustrationLottieView {...props} ref={ref} action={scene} poster={posters[scene]} dataSlot="illustration-scene" data-scene={scene} />;
   }
   return <ProductScenePlayer {...props} ref={ref} scene={scene} />;

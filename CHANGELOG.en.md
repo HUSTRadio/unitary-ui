@@ -14,6 +14,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Added
 
+- **Reading illustration** adds `IllustrationScene scene="reading"` with Aniee’s complete vector original, 3-second playback, slow motion, looping, a matching poster and local lazy loading.
+
 - **Character illustration scenes** add `working` and `presenting`, retaining Aniee’s complete authored motion with smooth nonlinear timing at 2 seconds each, local lazy loading and matching posters.
 
 - **Product illustration scenes `IllustrationScene`** provide cloud upload, analytics, security checks and message delivery with play, pause, replay, looping, slow playback, static server rendering and live reduced motion.

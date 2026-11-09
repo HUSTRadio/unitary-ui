@@ -8,7 +8,14 @@ const scenes: { id: IllustrationSceneName; zh: string; en: string; seconds: numb
   { id: "message", zh: "消息送达", en: "Message delivered", seconds: 1.2 },
   { id: "working", zh: "坐姿工作", en: "Working", seconds: 2 },
   { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 2 },
+  { id: "reading", zh: "阅读学习", en: "Reading", seconds: 3 },
 ];
+
+const nativeSources: Partial<Record<IllustrationSceneName, string>> = {
+  working: "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz",
+  presenting: "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va",
+  reading: "https://lottiefiles.com/free-animation/reading-book-912aaJXfUf",
+};
 
 function SceneCard({ scene }: { scene: typeof scenes[number] }) {
   const zh = useI18n().locale === "zh-CN";
@@ -18,7 +25,8 @@ function SceneCard({ scene }: { scene: typeof scenes[number] }) {
   const [loop, setLoop] = useState(false);
   const [slow, setSlow] = useState(false);
   const label = zh ? scene.zh : scene.en;
-  const native = scene.id === "working" || scene.id === "presenting";
+  const source = nativeSources[scene.id];
+  const native = source !== undefined;
   return <div data-scene-demo={scene.id} className="min-w-0 rounded-lg border border-gray-200 bg-background p-4">
     <div className={`mx-auto max-w-xs ${native ? "rounded-md bg-white" : ""}`}>
       <IllustrationScene ref={player} scene={scene.id} loop={loop} playbackRate={slow ? 0.25 : 1} aria-label={label} className="w-full"
@@ -27,7 +35,7 @@ function SceneCard({ scene }: { scene: typeof scenes[number] }) {
     <h3 className="mt-3 text-label-14 font-medium">{label}</h3>
     <p className="mt-1 text-label-12 text-muted-foreground">{scene.seconds}{zh ? " 秒" : " seconds"}</p>
     {native && <p className="mt-1 text-label-12 text-muted-foreground">
-      <a className="underline" href={scene.id === "working" ? "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz" : "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va"} target="_blank" rel="noreferrer">Aniee</a>{" · "}
+      <a className="underline" href={source} target="_blank" rel="noreferrer">Aniee</a>{" · "}
       <a className="underline" href="https://lottiefiles.com/page/license" target="_blank" rel="noreferrer">Lottie Simple License</a>
     </p>}
     <div className="mt-4 flex flex-wrap gap-2">
