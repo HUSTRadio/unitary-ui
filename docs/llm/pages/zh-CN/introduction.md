@@ -64,4 +64,13 @@ unitary-docs
 
 ## 动效与插画
 
-组合局部交互动效与可控制的 SVG 插画。
+使用可控制的插画预设与局部交互动效。
+
+```tsx
+import { IllustrationScene } from "@hustradio/unitary-ui";
+import "@hustradio/unitary-ui/styles.css";
+
+export default function Example() {
+  return <IllustrationScene scene="message" defaultPlay aria-label="消息送出" />;
+}
+```

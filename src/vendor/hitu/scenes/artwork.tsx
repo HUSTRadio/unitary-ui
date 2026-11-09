@@ -1,14 +1,13 @@
 import * as React from "react";
 import { cubicProgress } from "@/lib/motion-easing";
 import { MOTION_EASINGS } from "@/lib/motion-easing-defaults";
-import { IllustrationDocument } from "@/vendor/hitu/library/artwork";
 import {
   AnalyticsPanel, AnalyticsBarOne, AnalyticsBarTwo, AnalyticsBarThree, AnalyticsBarFour,
-  CloudRear, CloudFront, CloudAccent, ShieldBody, ShieldInterior,
+  ShieldBody, ShieldInterior,
 } from "./parts";
 
-export type ProductScene = "upload" | "analytics" | "security";
-export const sceneFrames: Record<ProductScene, number> = { upload: 84, analytics: 72, security: 72 };
+export type ProductScene = "analytics" | "security";
+export const sceneFrames: Record<ProductScene, number> = { analytics: 72, security: 72 };
 
 // 先在父层解析界面 token，再在子层绑定材质，避免同名变量循环引用。
 // Resolve interface tokens on the parent before rebinding material colors below.
@@ -42,28 +41,6 @@ const materialColors = {
 
 function progress(frame: number, start: number, end: number) {
   return cubicProgress((frame - start) / (end - start), MOTION_EASINGS["--ease-snap"]);
-}
-
-function CompletionMark({ amount, x, y }: { amount: number; x: number; y: number }) {
-  return <g transform={`translate(${x} ${y})`} opacity={amount} data-scene-part="completion">
-    <circle r={56} fill="var(--green-700)" />
-    <path d="M-24 0 -6 19 28-23" fill="none" stroke="var(--background-100)" strokeWidth={11}
-      strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - amount} />
-  </g>;
-}
-
-function UploadArtwork({ frame }: { frame: number }) {
-  const lift = progress(frame, 8, 54);
-  return <>
-    <g transform="translate(77 -70) scale(.85)" data-scene-part="cloud-rear"><CloudRear /></g>
-    <g transform={`translate(384 ${720 - 410 * lift}) scale(.25)`} data-scene-part="document">
-      <IllustrationDocument />
-    </g>
-    <g transform="translate(77 -70) scale(.85)" data-scene-part="cloud-front"><CloudFront /><CloudAccent /></g>
-    <path d="M512 745V654M486 681 512 654 538 681" fill="none" stroke="var(--blue-600)" strokeWidth={13}
-      strokeLinecap="round" strokeLinejoin="round" opacity={1 - progress(frame, 8, 26)} />
-    <CompletionMark amount={progress(frame, 52, 68)} x={770} y={625} />
-  </>;
 }
 
 const bars = [AnalyticsBarOne, AnalyticsBarTwo, AnalyticsBarThree, AnalyticsBarFour];
@@ -101,7 +78,7 @@ function SecurityArtwork({ frame }: { frame: number }) {
   </>;
 }
 
-const artwork = { upload: UploadArtwork, analytics: AnalyticsArtwork, security: SecurityArtwork };
+const artwork = { analytics: AnalyticsArtwork, security: SecurityArtwork };
 
 /** 每个场景明确维护遮挡与局部坐标，时间推进由 Illustration 负责。
  * Illustration owns timing. Each scene owns its drawing order and local coordinates. */

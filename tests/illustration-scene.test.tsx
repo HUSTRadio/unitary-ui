@@ -5,7 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, expectTypeOf, it, vi } from "vitest";
 import { IllustrationScene, type IllustrationSceneProps, type IllustrationSceneRef } from "../src/components/ui/illustration-scene";
 import sources from "../src/vendor/hitu/scenes/manifest.json";
 
@@ -28,7 +28,7 @@ class Observer {
   disconnect() { this.target = undefined; }
 }
 function mount(props: Partial<IllustrationSceneProps> = {}) {
-  act(() => root.render(<IllustrationScene ref={ref} scene="upload" {...props} />));
+  act(() => root.render(<IllustrationScene ref={ref} scene="analytics" {...props} />));
 }
 function visible(value: boolean) {
   act(() => {
@@ -42,6 +42,10 @@ function advance(milliseconds: number) {
   act(() => callbacks.forEach(callback => callback(clock)));
 }
 function frame() { return Number(container.querySelector('[data-slot="illustration"]')!.getAttribute("data-frame")); }
+
+it("publishes the curated scene identifiers", () => {
+  expectTypeOf<IllustrationSceneProps["scene"]>().toEqualTypeOf<"analytics" | "security" | "message" | "reading">();
+});
 
 beforeEach(() => {
   container = document.createElement("div");
@@ -71,7 +75,7 @@ it("preserves pinned original drawings and isolates mask references across insta
     const bytes = readFileSync(`src/vendor/hitu/scenes/original/${asset.id}.svg`);
     expect(createHash("sha256").update(bytes).digest("hex")).toBe(asset.sha256);
   }
-  container.innerHTML = renderToString(<><IllustrationScene scene="security" /><IllustrationScene scene="security" /><IllustrationScene scene="upload" /></>);
+  container.innerHTML = renderToString(<><IllustrationScene scene="security" /><IllustrationScene scene="security" /><IllustrationScene scene="analytics" /></>);
   const ids = [...container.querySelectorAll("[id]")].map(element => element.id);
   expect(new Set(ids).size).toBe(ids.length);
   for (const element of container.querySelectorAll("[mask]")) {
@@ -80,7 +84,7 @@ it("preserves pinned original drawings and isolates mask references across insta
   }
 });
 
-it.each(["upload", "analytics", "security"] as const)("keeps %s static by default and serves meaningful SVG on the server", scene => {
+it.each(["analytics", "security"] as const)("keeps %s static by default and serves meaningful SVG on the server", scene => {
   const html = renderToString(<IllustrationScene scene={scene} width={320} height={180} aria-label={scene} />);
   expect(html).toContain('role="img"');
   expect(html).toContain(`data-scene="${scene}"`);
@@ -90,14 +94,14 @@ it.each(["upload", "analytics", "security"] as const)("keeps %s static by defaul
   expect(pending.size).toBe(0);
 });
 
-it("finishes once at the uploaded terminal pose and supports replay from completion", () => {
+it("finishes once at the completed analytics pose and supports replay from completion", () => {
   const complete = vi.fn();
   mount({ defaultPlay: true, onComplete: complete }); visible(true); advance(0); advance(2000);
-  expect(frame()).toBe(84);
+  expect(frame()).toBe(72);
   expect(complete).toHaveBeenCalledTimes(1);
   expect(container.querySelector('[data-slot="illustration-scene"]')!.getAttribute("data-state")).toBe("complete");
   advance(5000); expect(complete).toHaveBeenCalledTimes(1);
-  act(() => ref.current!.play()); advance(0); advance(1400);
+  act(() => ref.current!.play()); advance(0); advance(1200);
   expect(complete).toHaveBeenCalledTimes(2);
 });
 
@@ -111,13 +115,13 @@ it("pauses at the current pose, resumes without elapsed hidden time and slows ac
 
 it("repeats with whole-scene opacity and completes after loops are disabled", () => {
   const complete = vi.fn();
-  mount({ defaultPlay: true, loop: true, onComplete: complete }); visible(true); advance(0); advance(1450);
-  expect(frame()).toBe(87);
+  mount({ defaultPlay: true, loop: true, onComplete: complete }); visible(true); advance(0); advance(1250);
+  expect(frame()).toBe(75);
   expect(Number(container.querySelector("[data-scene-composite]")!.getAttribute("opacity"))).toBeCloseTo(0.5);
   expect(complete).not.toHaveBeenCalled();
   mount({ defaultPlay: true, loop: false, onComplete: complete }); advance(0); advance(4000);
   expect(complete).toHaveBeenCalledTimes(1);
-  expect(frame()).toBe(84);
+  expect(frame()).toBe(72);
 });
 
 it("retains playback intent offscreen and uses a static pose for live reduced motion", () => {
@@ -139,7 +143,7 @@ it("replays safely inside a completion callback", () => {
   expect(complete).toHaveBeenCalledTimes(1);
   expect(frame()).toBe(0);
 });
-it.each(['working','presenting','reading','message'] as const)('server renders the %s matching poster with proportional sizing', scene => {
+it.each(['reading','message'] as const)('server renders the %s matching poster with proportional sizing', scene => {
   const html = renderToString(<IllustrationScene scene={scene} width={320} height={180} defaultPlay aria-label={scene} />);
   expect(html).toContain('data-slot="illustration-scene"');
   expect(html).toContain('data-playing="false"');

@@ -35,8 +35,6 @@ import IllustrationArtworkExample from "./illustration/artwork.example";
 import IllustrationArtworkExampleSource from "./illustration/artwork.example.tsx?example-source";
 import IllustrationCharactersExample from "./illustration/characters.example";
 import IllustrationCharactersExampleSource from "./illustration/characters.example.tsx?example-source";
-import IllustrationSceneReview from "./illustration/review.example";
-import IllustrationSceneReviewSource from "./illustration/review.example.tsx?example-source";
 import IllustrationScenesExample from "./illustration/scenes.example";
 import IllustrationScenesExampleSource from "./illustration/scenes.example.tsx?example-source";
 import SidebarNavExample from "./sidebar-nav/default-public.example";
@@ -904,6 +902,7 @@ export interface ExampleRecord {
   Component: ComponentType;
   source: string;
   renderInSection?: boolean;
+  codeDisplay?: "per-item";
 }
 
 export const EXAMPLE_RECORDS: readonly ExampleRecord[] = [
@@ -919,10 +918,9 @@ export const EXAMPLE_RECORDS: readonly ExampleRecord[] = [
   { slug: "prefetch", id: "strategies", Component: PrefetchStrategiesExample, source: PrefetchStrategiesExampleSource },
   { slug: "motion", id: "default", Component: MotionExample, source: MotionExampleSource },
   { slug: "illustration", id: "default", Component: IllustrationExample, source: IllustrationExampleSource },
-  { slug: "illustration", id: "artwork", Component: IllustrationArtworkExample, source: IllustrationArtworkExampleSource },
-  { slug: "illustration", id: "characters", Component: IllustrationCharactersExample, source: IllustrationCharactersExampleSource },
-  { slug: "illustration", id: "scene-review", Component: IllustrationSceneReview, source: IllustrationSceneReviewSource },
-  { slug: "illustration", id: "scenes", Component: IllustrationScenesExample, source: IllustrationScenesExampleSource },
+  { slug: "illustration", id: "artwork", Component: IllustrationArtworkExample, source: IllustrationArtworkExampleSource, codeDisplay: "per-item" },
+  { slug: "illustration", id: "characters", Component: IllustrationCharactersExample, source: IllustrationCharactersExampleSource, codeDisplay: "per-item" },
+  { slug: "illustration", id: "scenes", Component: IllustrationScenesExample, source: IllustrationScenesExampleSource, codeDisplay: "per-item" },
   { slug: "site-navigation", id: "default", Component: SiteNavigationExample, source: SiteNavigationSource },
   { slug: "scroll-reveal", id: "default", Component: ScrollRevealExample, source: ScrollRevealSource },
   { slug: "back-to-top", id: "default", Component: BackToTopExample, source: BackToTopSource },

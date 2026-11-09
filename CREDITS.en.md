@@ -146,17 +146,13 @@ Twelve static illustrations come from ant-design/HiTu revision `92119663fb5e551c
 
 **Walking Man Character Animation** is by **Poritos Roy**, under **Lottie Simple License (FL 9.13.21)**. The full Lottie Simple License in THIRD_PARTY_NOTICES.en.md applies to the original and derivatives. Unitary UI contributors added whole-character fades, proportional fitting, posters and playback controls in 2026, retaining Poritos's artwork and adapting upright posture, arm swing and alternating steps from Haider Irshad's casual walk, with rounded joint overlaps. The cycle runs at 25fps for 1.2 seconds with 0.16-second whole-character fades. [Artwork](https://lottiefiles.com/free-animation/walking-man-character-animation-orpHAMNQNB) · [Gait reference](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [Provenance and full license](src/vendor/hitu/characters/poritos-walk/SOURCE.md)
 
-## Character scenes · Aniee
+## Reading · Aniee
 
-- [reading book](https://lottiefiles.com/free-animation/reading-book-912aaJXfUf) lasts about 6.006 seconds at approximately 29.97fps. Its complete vectors and motion are redistributed under Lottie Simple License FL 9.13.21 and play in 3 seconds with ±15% periodic nonlinear timing. Unitary UI contributors extracted the original JSON from the public dotLottie archive and prepared matching posters and previews in 2026, preserving the archive and its hash.
-
-- [Coding office work](https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz), 3 seconds, and [Business man explaining](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va), 6 seconds, by Aniee.
-- Original vectors, previews and compatibility studies use Lottie Simple License FL 9.13.21. Complete terms remain in the third-party notices and `src/vendor/illustration/characters/LICENSE.txt`.
-- Unitary UI contributors prepared normal-speed, slow, ten-loop and expression-compatibility studies in 2026, retaining the authored drawings and motion. Working and presenting are integrated at 2 seconds each with periodic nonlinear time mapping, matched endpoint velocity and ±20% speed variation for working and ±40% for presenting. The player samples the authored joint and shape keyframes through this time mapping. Provenance and hashes are recorded in `src/vendor/illustration/characters/SOURCE.md`.
+[reading book](https://lottiefiles.com/free-animation/reading-book-912aaJXfUf) uses Lottie Simple License FL 9.13.21. Its complete approximately 29.97fps, 6.006-second action plays in 3 seconds with ±15% single-period nonlinear timing. Unitary UI contributors extracted the public dotLottie vector JSON and prepared matching posters and previews in 2026. Archives, editable source and hashes are recorded in src/vendor/illustration/characters/. Full terms are in that directory’s LICENSE.txt and the third-party notices.
 
 ## Hitu animated product scenes
 
-Uploading, analytics and security checks adapt MIT artwork from ant-design/HiTu revision `92119663fb5e551ccab5d0b46532c0a3317e0cc8`. Unitary UI contributors separated parts, applied theme colors and authored timelines and feedback marks in 2026. [Originals, hashes and modifications](src/vendor/hitu/scenes/SOURCE.md)
+Analytics and security checks adapt MIT artwork from ant-design/HiTu revision `92119663fb5e551ccab5d0b46532c0a3317e0cc8`. Unitary UI contributors separated parts, applied theme colors and authored timelines and feedback marks in 2026. [Originals, hashes and modifications](src/vendor/hitu/scenes/SOURCE.md)
 
 ## Message sent · Abdul Latif
 

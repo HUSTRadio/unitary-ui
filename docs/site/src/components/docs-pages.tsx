@@ -13,6 +13,7 @@ import {
 import { Button } from "@hustradio/unitary-ui";
 import { Snippet } from "@hustradio/unitary-ui";
 import { INSTALL_COMMAND, QUICK_START_CODE } from "../content/getting-started";
+import { DemoShowCode } from "./demo-show-code";
 import { Link } from "@hustradio/unitary-ui";
 import {
   Table,
@@ -76,7 +77,7 @@ export function IntroductionPage() {
       </DocsSection>
       <DocsSection data-motion-intro>
         <DocsSectionTitle>{demoText(language, "Motion and Illustrations")}</DocsSectionTitle>
-        <DocsParagraph>{demoText(language, "Compose local interaction motion and a controllable SVG illustration.")}</DocsParagraph>
+        <DocsParagraph>{demoText(language, "Use controllable illustration presets with local interaction motion.")}</DocsParagraph>
         <LazyLoad rootMargin="0px" className="docs-introduction-illustration mt-6" placeholder={
           <p className="text-copy-14 text-muted-foreground">{demoText(language, "Loading illustration…")}</p>
         }>
@@ -84,6 +85,13 @@ export function IntroductionPage() {
             <IntroductionIllustration autoPlay />
           </Suspense>
         </LazyLoad>
+        <DemoShowCode code={`import { IllustrationScene } from "@hustradio/unitary-ui";
+import "@hustradio/unitary-ui/styles.css";
+
+export default function Example() {
+  return <IllustrationScene scene="message" defaultPlay aria-label="${language === "zh-CN" ? "消息送出" : "Message sent"}" />;
+}
+`} />
       </DocsSection>
     </div>
   );

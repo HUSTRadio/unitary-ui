@@ -55,4 +55,4 @@ const source = "// 固定版本 HiTu 原稿拆层，运行 import-scene-artwork.
 const target = path.join(directory, "parts.tsx");
 if (process.argv.includes("--check")) assert.equal(fs.readFileSync(target, "utf8"), source);
 else fs.writeFileSync(target, source);
-console.log("Verified four original SVG hashes and thirteen reusable drawing parts");
+console.log(`Verified ${manifest.assets.length} original SVG hashes and ${manifest.assets.reduce((count, asset) => count + Object.keys(asset.parts).length, 0)} reusable drawing parts`);

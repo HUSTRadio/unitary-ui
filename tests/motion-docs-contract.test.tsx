@@ -12,6 +12,7 @@ import { getDocsRoute } from "../docs/site/src/data/docs-routes";
 import HituExample from "../docs/site/src/examples/illustration/default.example";
 import IllustrationArtworkExample from "../docs/site/src/examples/illustration/artwork.example";
 import IllustrationCharactersExample from "../docs/site/src/examples/illustration/characters.example";
+import IllustrationScenesExample from "../docs/site/src/examples/illustration/scenes.example";
 import MotionExample from "../docs/site/src/examples/motion/default.example";
 import { LanguageProvider, type DocsLanguage } from "../docs/site/src/i18n/language";
 
@@ -74,7 +75,7 @@ describe("Motion and Hitu documentation contracts", () => {
         expect(getDocsRoute(`/components/${slug}`)?.renderer).toEqual({
           kind: "component-detail", componentName: slug,
         });
-        expect(getComponentGuide(slug, language)?.examples.map(({ demoKey }) => demoKey)).toEqual(slug === "illustration" ? ["default", "scenes", "artwork", "characters", "scene-review"] : ["default"]);
+        expect(getComponentGuide(slug, language)?.examples.map(({ demoKey }) => demoKey)).toEqual(slug === "illustration" ? ["default", "scenes", "artwork", "characters"] : ["default"]);
         expect(getComponentApi(slug)?.importPath).toBe("@hustradio/unitary-ui");
       }
       expect(getComponentGuide("illustration", language)?.examples.find(({ id }) => id === "artwork")).toMatchObject({
@@ -88,11 +89,12 @@ describe("Motion and Hitu documentation contracts", () => {
       expect(getDocsRoute("/components/hitu-player")).toBeUndefined();
     });
 
-    it(`renders translated controls and a decorative Hitu scene in ${language}`, async () => {
+    it(`renders translated controls and the message preset in ${language}`, async () => {
       await render(<HituExample />, language);
-      const player = container.querySelector('[data-slot="illustration"]')!;
-      expect(player.getAttribute("aria-hidden")).toBe("true");
-      expect(player.querySelectorAll("[data-illustration-layer]")).toHaveLength(3);
+      const player = container.querySelector('[data-slot="illustration-scene"]')!;
+      expect(player.getAttribute("data-scene")).toBe("message");
+      expect(player.getAttribute("role")).toBe("img");
+      expect(player.querySelector("img")).not.toBeNull();
       expect(container.querySelector("[data-motion-play]")?.textContent).toBe(language === "zh-CN" ? "播放" : "Play");
       expect(container.querySelector("[data-motion-pause]")?.textContent).toBe(language === "zh-CN" ? "暂停" : "Pause");
       expect(container.querySelector("[data-motion-replay]")?.textContent).toBe(language === "zh-CN" ? "重播" : "Replay");
@@ -107,6 +109,21 @@ describe("Motion and Hitu documentation contracts", () => {
       expect([...container.querySelectorAll("[data-illustration-character-demo]")].map(node => node.getAttribute("data-illustration-character-demo"))).toEqual(["wave", "walk", "walk-man"]);
       expect(container.querySelector("[data-cc-candidate-review], video")).toBeNull();
       expect(container.querySelector("[data-illustration-research]")).toBeNull();
+    });
+
+    it(`gives every animation its own ready-to-use public tag in ${language}`, async () => {
+      await render(<><IllustrationScenesExample /><IllustrationCharactersExample /></>, language);
+      expect([...container.querySelectorAll("[data-scene-demo]")].map(node => node.getAttribute("data-scene-demo")))
+        .toEqual(["analytics", "security", "message", "reading"]);
+      const snippets = [...container.querySelectorAll("[data-illustration-snippet]")];
+      expect(snippets).toHaveLength(7);
+      for (const snippet of snippets) {
+        await act(async () => (snippet.querySelector("button[aria-expanded]") as HTMLButtonElement).click());
+        const code = snippet.querySelector("pre")?.textContent ?? "";
+        expect(code).toContain('from "@hustradio/unitary-ui"');
+        expect(code).toMatch(/<Illustration(?:Scene|Character)/);
+        expect(code).not.toMatch(/<svg|<path|clipPath|BoxSurface|artwork-data/);
+      }
     });
 
     it(`completes reduced-motion UI state changes in ${language}`, async () => {
@@ -125,7 +142,7 @@ describe("Motion and Hitu documentation contracts", () => {
       const gallery = container.querySelector("[data-illustration-artwork]")!;
       const cards = [...gallery.querySelectorAll("[data-illustration-asset]")];
       expect(cards).toHaveLength(18);
-      expect(gallery.querySelector("button, [role=status]")).toBeNull();
+      expect(gallery.querySelector("[data-character-play], [data-scene-play], [role=status]")).toBeNull();
       for (const card of cards) {
         const image = card.querySelector('[data-slot="illustration"]')!;
         expect(image.getAttribute("role")).toBe("img");
@@ -139,19 +156,26 @@ describe("Motion and Hitu documentation contracts", () => {
     });
   }
 
+  it("uses copyable examples in the standalone styleguide without the docs language provider", async () => {
+    await act(async () => root.render(<IllustrationScenesExample />));
+    const snippet = container.querySelector("[data-illustration-snippet]")!;
+    await act(async () => (snippet.querySelector("button[aria-expanded]") as HTMLButtonElement).click());
+    expect(snippet.querySelector("pre")?.textContent).toContain("IllustrationScene");
+  });
+
   it("keeps the introduction title and cards rendered while the independent illustration waits for the viewport", async () => {
     await render(<IntroductionPage />);
     expect(container.querySelector("h1")?.textContent).toBe("Unitary");
     expect(container.querySelectorAll('[data-slot="docs-card"]')).toHaveLength(5);
     expect(container.querySelector("[data-motion-intro]")).not.toBeNull();
-    expect(container.querySelector('[data-slot="illustration"]')).toBeNull();
+    expect(container.querySelector('[data-slot="illustration-scene"]')).toBeNull();
     expect(observers[0].options?.rootMargin).toBe("0px");
     await act(async () => reveal([{ isIntersecting: true, intersectionRatio: 1 } as IntersectionObserverEntry], {} as IntersectionObserver));
     await vi.waitFor(async () => {
       await act(async () => {});
-      expect(container.querySelector('[data-slot="illustration"]')).not.toBeNull();
+      expect(container.querySelector('[data-slot="illustration-scene"]')).not.toBeNull();
     });
-    expect(container.querySelector('[data-slot="illustration"]')?.getAttribute("data-playing")).toBe("false");
+    expect(container.querySelector('[data-slot="illustration-scene"]')?.getAttribute("data-playing")).toBe("false");
     expect(container.querySelectorAll('[data-slot="docs-card"]')).toHaveLength(5);
   });
 });

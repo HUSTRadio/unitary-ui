@@ -20,7 +20,7 @@ async function openDemo(page: Page, theme: "light" | "dark", width = 1440) {
   await page.goto("/#/components/illustration");
   await expect(page.locator("#main-content h1")).toHaveText("Illustration");
   const demo = page.locator("[data-motion-illustration-demo]").first();
-  const player = demo.locator('[data-slot="illustration"]');
+  const player = demo.locator('[data-slot="illustration-scene"]');
   await player.scrollIntoViewIfNeeded();
   await expect(player).toBeVisible();
   return { demo, player, errors };
@@ -103,17 +103,15 @@ test("the introduction stays usable while its viewport illustration loads, then 
   await expect(intro).toContainText("Loading illustration");
   await expect(page.getByRole("link", { name: "GitHub Repository", exact: true })).toBeAttached();
   release();
-  const player = intro.locator('[data-slot="illustration"]');
+  const player = intro.locator('[data-slot="illustration-scene"]');
   await player.scrollIntoViewIfNeeded();
   await expect(player).toHaveAttribute("data-playing", "true");
   await expectAdvancing(player);
-  await expect(player).toHaveAttribute("data-frame", "71");
   await expectStopped(player);
   await player.evaluate(element => { element.style.transform = "translateX(-200vw)"; });
   await expectStopped(player);
   await player.evaluate(element => { element.style.removeProperty("transform"); });
   await expectStopped(player);
-  await expect(player).toHaveAttribute("data-frame", "71");
   await page.screenshot({ path: ".scratch/motion-illustration/introduction.png" });
 });
 
@@ -168,10 +166,14 @@ test.skip("reduced motion completes an infinite native exit without a finish exc
 });
 
 async function frame(player: Locator) {
+  if (await player.getAttribute("data-slot") === "illustration-scene") {
+    return player.locator("canvas").evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+  }
   return Number(await player.getAttribute("data-frame"));
 }
 
 async function expectAdvancing(player: Locator) {
+  if (await player.getAttribute("data-slot") === "illustration-scene") await expect(player).toHaveAttribute("data-state", "ready");
   const before = await frame(player);
   await expect.poll(() => frame(player), { message: "the RAF timeline advances" }).not.toBe(before);
 }
@@ -196,7 +198,7 @@ for (const theme of ["light", "dark"] as const) {
       const gallery = page.locator("[data-illustration-artwork]");
       const cards = gallery.locator("[data-illustration-asset]");
       await expect(cards).toHaveCount(18);
-      await expect(gallery.getByRole("button")).toHaveCount(0);
+      await expect(gallery.locator("[data-character-play], [data-scene-play]")).toHaveCount(0);
       await expect(gallery.getByRole("status")).toHaveCount(0);
       const ids = await gallery.locator("[id]").evaluateAll(nodes => nodes.map(node => node.id));
       expect(new Set(ids).size).toBe(ids.length);
@@ -235,69 +237,35 @@ for (const theme of ["light", "dark"] as const) {
       expect(errors).toEqual([]);
     });
 
-    test(`Hitu inserts the file between the rear and front of the box (${theme}, ${width}px)`, async ({ page }) => {
+    test(`message live example exposes a ready-to-use tag (${theme}, ${width}px)`, async ({ page }) => {
       const { demo, player, errors } = await openDemo(page, theme, width);
-      await page.clock.install({ time: new Date("2020-01-01T00:00:00Z") });
-      await page.clock.pauseAt(new Date("2020-01-01T00:00:01Z"));
-      await demo.locator("[data-motion-play]").click();
-      await page.clock.runFor(600);
-      await demo.locator("[data-motion-pause]").click();
-      await expect(player).toHaveAttribute("data-playing", "false");
-      expect(await frame(player)).toBeGreaterThanOrEqual(31);
-      expect(await frame(player)).toBeLessThanOrEqual(41);
-
-      // Hit-test the painted SVG, including its real transforms and clipping.
-      // At x=250 the file overlaps both surfaces: it covers the rear at y=240,
-      // but the front lip must cover it at y=280. A two-layer scene fails one.
-      const hits = await player.evaluate(element => {
-        const svg = element as SVGSVGElement;
-        const layerAt = (x: number, y: number) => {
-          const point = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM()!);
-          return document.elementFromPoint(point.x, point.y)?.closest("[data-illustration-layer]")?.getAttribute("data-illustration-layer");
-        };
-        return {
-          rear: layerAt(350, 240),
-          exposedFile: layerAt(250, 200),
-          fileOverRear: layerAt(250, 240),
-          frontOverFile: layerAt(250, 280),
-        };
-      });
-      expect(hits).toEqual({ rear: "0", exposedFile: "1", fileOverRear: "1", frontOverFile: "2" });
-      await player.screenshot({ path: `.scratch/motion-illustration/insertion-${theme}-${width}.png` });
+      await expect(player).toHaveAttribute("data-scene", "message");
+      await expect(player.locator("img")).toBeVisible();
+      await expect(player.locator("svg")).toHaveCount(0);
+      const card = page.locator('[data-demo-card="default"]').first();
+      await card.locator('button[aria-expanded]').last().click();
+      const code = await card.locator("pre").innerText();
+      expect(code).toContain('scene="message"');
+      expect(code).not.toMatch(/BoxSurface|clipPath|<svg|<path/);
       expect(errors).toEqual([]);
     });
 
-    test(`Hitu controls advance, pause and replay real SVG layers (${theme}, ${width}px)`, async ({ page }) => {
+    test(`message live controls play, freeze and replay (${theme}, ${width}px)`, async ({ page }) => {
       const { demo, player, errors } = await openDemo(page, theme, width);
-      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await demo.locator("[data-motion-loop]").check();
       await demo.locator("[data-motion-replay]").click();
       await expect(player).toHaveAttribute("data-playing", "true");
-      const layer = player.locator('[data-illustration-layer="1"]');
-      const initialTransform = await layer.getAttribute("transform");
       await expectAdvancing(player);
-      await expect.poll(() => layer.getAttribute("transform")).not.toBe(initialTransform);
-
       await demo.locator("[data-motion-pause]").click();
       await expectStopped(player);
-      const pausedFrame = await frame(player);
-      expect(pausedFrame).toBeGreaterThan(0);
-      const y = await layer.evaluate(element => (element as SVGGraphicsElement).transform.baseVal.consolidate()!.matrix.f);
-      const progress = pausedFrame <= 36 ? pausedFrame / 36 : (pausedFrame - 36) / 35;
-      const displacement = cubicProgress(progress, MOTION_EASINGS["--ease-in-out"]);
-      expect(y).toBeCloseTo(pausedFrame <= 36 ? 32 + 128 * displacement : 160 - 128 * displacement, 3);
       await demo.locator("[data-motion-play]").click();
       await expectAdvancing(player);
       await demo.locator("[data-motion-pause]").click();
       await expectStopped(player);
-
-      const geometry = await player.boundingBox();
-      expect(geometry!.width).toBeGreaterThan(0);
-      expect(geometry!.width).toBeLessThanOrEqual(width);
-      expect(geometry!.height).toBeGreaterThan(0);
-      await expect(player).toHaveAttribute("aria-hidden", "true");
-      await expect(player).not.toHaveAttribute("role", "img");
-      await page.screenshot({ path: `.scratch/motion-illustration/playback-${theme}-${width}.png` });
+      const bounds = await player.boundingBox();
+      expect(bounds!.width).toBeGreaterThan(0);
+      expect(bounds!.width).toBeLessThanOrEqual(width);
+      await player.screenshot({ path: `.scratch/motion-illustration/live-${theme}-${width}.png` });
       expect(errors).toEqual([]);
     });
   }
@@ -307,15 +275,16 @@ for (const theme of ["light", "dark"] as const) {
     const { demo, player, errors } = await openDemo(page, theme);
     await demo.locator("[data-motion-loop]").check();
     await demo.locator("[data-motion-replay]").click();
-    await expect.poll(() => frame(player)).toBeGreaterThan(0);
+    await expectAdvancing(player);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(player).toHaveAttribute("data-frame", "0");
+    await expect(player).toHaveAttribute("data-state", "static");
+    await expect(player.locator("img")).toBeVisible();
     await expectStopped(player);
     await demo.locator("[data-motion-play]").click();
     await expectStopped(player);
-    await expect(player).toHaveAttribute("data-frame", "0");
     await demo.locator("[data-motion-pause]").click();
     await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect(player).toHaveAttribute("data-state", "ready");
     await expectStopped(player);
     await demo.locator("[data-motion-play]").click();
     await expectAdvancing(player);
@@ -328,7 +297,7 @@ test("offscreen and page visibility pauses preserve intent, including a manual p
   await demo.locator("[data-motion-loop]").check();
   await demo.locator("[data-motion-replay]").click();
   await expectAdvancing(player);
-  // Move the rendered SVG outside the viewport and exercise the browser's real
+  // Move the rendered preset outside the viewport and exercise the browser's real
   // IntersectionObserver, without depending on a docs page's scroll length.
   await player.evaluate(element => { element.style.transform = "translateX(-200vw)"; });
   await expectStopped(player);

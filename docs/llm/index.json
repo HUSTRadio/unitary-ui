@@ -17,8 +17,8 @@
         "en-US": "pages/en-US/introduction.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:f8e58bff4f087a8a81c0b1ca854c045aa9714909ae4bd2a1fee5681b87c06ac8",
-        "en-US": "sha256:a918e0eb501e1d17c460891deaf574dc8478c45bd15674fb49b2553ba0698924"
+        "zh-CN": "sha256:a8d0b8c3d3899b1c9bb86adfe40c2bddde4d433c93c3794ae7e880a6b83f9f83",
+        "en-US": "sha256:919ab6da3c330429c6cf67db2f0fbc23fc1773effbeb6b2d4ef04b812286c65e"
       }
     },
     {
@@ -1729,8 +1729,8 @@
         "en-US": "pages/en-US/components/illustration.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:bc40fa073dc4af8ab5f04f4f8629919a50ae984ac773f46e8c5f27e4b6022dcc",
-        "en-US": "sha256:7ba011019a1c61cd5214c1f641b42d23f5d56681b2894971415bb491aecab100"
+        "zh-CN": "sha256:965502385f3fcf882cb429938fa65d65b8c42683b04a8c06a85ff1deb1cce730",
+        "en-US": "sha256:df609fa9f725add02982263d8876f751bc7ec6bc8b6dce8d706fbc74115cd55e"
       }
     },
     {

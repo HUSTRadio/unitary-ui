@@ -15,7 +15,7 @@ export function MotionExample() {
         <MotionDemo />
       </section>
       <section className="space-y-3">
-        <h2 className="text-heading-24">插画编排 · Layered illustration</h2>
+        <h2 className="text-heading-24">消息插画 · Message illustration</h2>
         <HituDemo />
       </section>
       <section className="space-y-3">

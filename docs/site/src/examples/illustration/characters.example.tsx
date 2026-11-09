@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Button, Checkbox, IllustrationCharacter, MotionProvider, useI18n, type IllustrationCharacterRef } from "@hustradio/unitary-ui";
+import { DemoShowCode } from "../../components/demo-show-code";
 
 function CharacterCard({ action, variant = "default" }: { action: "wave" | "walk"; variant?: "default" | "man" }) {
   const player = useRef<IllustrationCharacterRef>(null);
@@ -12,6 +13,21 @@ function CharacterCard({ action, variant = "default" }: { action: "wave" | "walk
   const name = action === "wave" ? "wave" : man ? "walk-man" : "walk";
   const labels = { wave: ["挥手问候", "Greeting"], walk: ["日常行走", "Casual walking"], "walk-man": ["侧身行走", "Walking man"] };
   const label = labels[name][zh ? 0 : 1];
+  const code = `import { IllustrationCharacter } from "@hustradio/unitary-ui";
+import "@hustradio/unitary-ui/styles.css";
+
+export default function Example() {
+  return (
+    <IllustrationCharacter
+      action="${action}"${man ? '\n      variant="man"' : ""}
+      defaultPlay${loop ? "\n      loop" : ""}${slow ? "\n      playbackRate={0.25}" : ""}
+      width={320}
+      height={320}
+      aria-label="${label}"
+    />
+  );
+}
+`;
   const source = action === "wave"
     ? { author: "Raihan_DesignPX", url: "https://rive.app/community/files/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/", license: "CC BY 4.0", terms: "https://creativecommons.org/licenses/by/4.0/" }
     : { author: man ? "Poritos Roy" : "Haider Irshad", url: man ? "https://lottiefiles.com/free-animation/walking-man-character-animation-orpHAMNQNB" : "https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS", license: "Lottie Simple License", terms: "https://lottiefiles.com/page/license" };
@@ -37,6 +53,7 @@ function CharacterCard({ action, variant = "default" }: { action: "wave" | "walk
       <Checkbox checked={slow} data-character-slow onChange={() => setSlow(!slow)}>{zh ? "慢放" : "Slow motion"}</Checkbox>
     </div>
     <p role="status" className="mt-2 text-label-12 text-muted-foreground">{playing ? (zh ? "正在播放" : "Playing") : completed ? (zh ? "已完成" : "Completed") : (zh ? "已暂停" : "Paused")}</p>
+    <div data-illustration-snippet={name} className="-mx-4 -mb-4 mt-4"><DemoShowCode code={code} /></div>
   </div>;
 }
 

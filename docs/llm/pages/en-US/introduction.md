@@ -64,4 +64,13 @@ Install the library, import the stylesheet in your browser application, and star
 
 ## Motion and Illustrations
 
-Compose local interaction motion and a controllable SVG illustration.
+Use controllable illustration presets with local interaction motion.
+
+```tsx
+import { IllustrationScene } from "@hustradio/unitary-ui";
+import "@hustradio/unitary-ui/styles.css";
+
+export default function Example() {
+  return <IllustrationScene scene="message" defaultPlay aria-label="Message sent" />;
+}
+```

@@ -9,7 +9,7 @@ import type { DocsLanguage } from "./language";
 export const DEMO_COPY: Record<DocsLanguage, Record<string, string>> = {
   "zh-CN": {
     "Motion and Illustrations": "动效与插画",
-    "Compose local interaction motion and a controllable SVG illustration.": "组合局部交互动效与可控制的 SVG 插画。",
+    "Use controllable illustration presets with local interaction motion.": "使用可控制的插画预设与局部交互动效。",
     "Loading illustration…": "正在加载插画…",
     "Toggle Content": "切换内容",
     "Content follows the state timing token and your motion preference.": "内容遵循状态切换时序 token 和你的动画偏好。",

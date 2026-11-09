@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Removed
+
+- **Illustration animation presets** remove `upload`, `working`, `presenting` and their animation assets. `IllustrationScene.scene` now supports `analytics`, `security`, `message` and `reading`.
+
+### Changed
+
+- **Illustration examples** use the message preset for the live example. Every animated and static illustration card includes a copyable public component-tag example.
+
 ### Fixed
 
 - **Character scene pacing** adds stronger nonlinear timing with ±20% single-period modulation for working and ±40% two-period modulation for presenting, each taking 2 seconds.

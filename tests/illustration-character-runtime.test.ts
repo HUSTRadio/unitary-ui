@@ -25,7 +25,7 @@ beforeEach(async () => {
   vi.resetModules(); pending = new Map(); next = 0; paints = []; instances = [];
   library.loadAnimation.mockReset().mockImplementation(() => { const result = animation(); paints.push(result); return result; });
   vi.stubGlobal("fetch", vi.fn(async (url: string) => ({ ok: true, json: async () => {
-    const scene = ["working", "presenting", "reading", "message"].find(id => url.includes(`${id}-scene`));
+    const scene = ["reading", "message"].find(id => url.includes(`${id}-scene`));
     if (scene) return JSON.parse(readFileSync(`src/vendor/illustration/characters/${scene}/${scene}-scene.json`, "utf8"));
     return url.includes("man-walk") ? JSON.parse(readFileSync("src/vendor/hitu/characters/poritos-walk/man-walk-sequence.json", "utf8")) : json(url.includes("wave") ? "wave" : "walk");
   } })));
@@ -167,61 +167,6 @@ it("plays the additional walking character from its own timeline and resource", 
   expect(complete).toHaveBeenCalledTimes(1);
   expect(canvas.style.opacity).toBe("0");
 });
-it.each([['working', 2, 90], ['presenting', 2, 150]] as const)('plays the complete %s original with smooth nonlinear timing', async (action, seconds, frames) => {
-  const {player, paint, complete, canvas} = await create(action);
-  expect(paint.goToAndStop).toHaveBeenLastCalledWith(0, true);
-  player.play(); tick(0);
-  run(0, seconds / 4);
-  const expectedProgress = action === "working" ? .25 - .2 / (2 * Math.PI) : .25;
-  expect(paint.goToAndStop.mock.calls.at(-1)![0]).toBeCloseTo(frames * expectedProgress);
-  const positions = paint.goToAndStop.mock.calls.map(call => call[0]);
-  expect(positions.every((value, i) => i === 0 || value >= positions[i - 1])).toBe(true);
-  player.pause(); const count = paint.goToAndStop.mock.calls.length; run(10_000, 1);
-  expect(paint.goToAndStop).toHaveBeenCalledTimes(count);
-  player.play(); run(20_000, seconds); expect(complete).toHaveBeenCalledTimes(1);
-  expect(paint.goToAndStop).toHaveBeenLastCalledWith(frames - .0001, true);
-  expect(canvas.style.opacity).toBe('1');
-  run(30_000, seconds); expect(complete).toHaveBeenCalledTimes(1);
-});
-it.each(["working", "presenting"] as const)("keeps %s retiming forward and smooth across the loop", async action => {
-  const { player, paint } = await create(action);
-  const frames = action === "working" ? 90 : 150;
-  player.loop(true);
-  player.play();
-  tick(0);
-  let previous = 0;
-  const speeds: number[] = [];
-  for (let milliseconds = 2; milliseconds <= 2002; milliseconds += 2) {
-    tick(milliseconds);
-    const current = paint.goToAndStop.mock.calls.at(-1)![0];
-    const distance = current < previous ? current + frames - previous : current - previous;
-    speeds.push(distance / frames * 1000);
-    previous = current;
-  }
-  const minimum = action === "working" ? .8 : .6;
-  const maximum = action === "working" ? 1.2 : 1.4;
-  expect(Math.min(...speeds)).toBeCloseTo(minimum, 2);
-  expect(Math.max(...speeds)).toBeCloseTo(maximum, 2);
-  expect(speeds[0]).toBeCloseTo(speeds.at(-1)!, 3);
-  if (action === "presenting") {
-    expect(speeds[249]).toBeGreaterThan(speeds[499]);
-    expect(speeds[749]).toBeGreaterThan(speeds[499]);
-  } else {
-    expect(speeds[499]).toBeGreaterThan(speeds[249]);
-    expect(speeds[499]).toBeGreaterThan(speeds[749]);
-  }
-});
-it.each(['working','presenting'] as const)('keeps %s quarter speed and loop intent independent', async action => {
-  const seconds = 2;
-  const {player, complete, paint} = await create(action, .25);
-  player.loop(true); player.play(); run(0, seconds * 40);
-  expect(complete).not.toHaveBeenCalled(); expect(pending.size).toBe(1);
-  const frames = action === 'working' ? 90 : 150;
-  expect(paint.goToAndStop.mock.calls.at(-1)![0]).toBeLessThan(frames);
-  player.loop(false); run(seconds * 40_000, seconds * 4 + .1);
-  expect(complete).toHaveBeenCalledTimes(1); expect(pending.size).toBe(0);
-});
-
 it.each(["reading", "message"] as const)("plays %s for its own duration and finishes ten loops safely", async action => {
   const source = JSON.parse(readFileSync(`src/vendor/illustration/characters/${action}/original.json`, "utf8"));
   const frames = source.op - source.ip;

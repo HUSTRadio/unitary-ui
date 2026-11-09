@@ -2,28 +2,6 @@
   "renderer": "lottie-web 5.13.0",
   "records": [
     {
-      "id": "working",
-      "fps": 30,
-      "seconds": 3,
-      "sourceSha256": "47eb72d152c982008b5640d65bff861b503e47ca76df77c8de4458faaffd3365",
-      "animationSha256": "2073af58a8a2de43f207e6147f48687705a60d7a713a00f8f06518d9535af73d",
-      "comparedFrames": 64,
-      "maxChannelDelta": 0,
-      "meanChannelDelta": 0,
-      "changedPixelFraction": 0
-    },
-    {
-      "id": "presenting",
-      "fps": 25,
-      "seconds": 6,
-      "sourceSha256": "b2e14038053ed3b12eb6a262097d615b7e4bebf4b81109ae1c866a25a67783b0",
-      "animationSha256": "6eb97b82ef66c9b8debce6e5a9274a075562b5419260c88b20df132c91170010",
-      "comparedFrames": 64,
-      "maxChannelDelta": 44,
-      "meanChannelDelta": 0.000713348388671875,
-      "changedPixelFraction": 0.000186920166015625
-    },
-    {
       "id": "reading",
       "fps": 29.9700012207031,
       "seconds": 6.006006006006001,

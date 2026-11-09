@@ -3,8 +3,6 @@ import lottie, { type AnimationConfigWithData, type AnimationItem } from "lottie
 import waveUrl from "@/vendor/hitu/characters/lottie-study/wave-vector.json?url&no-inline";
 import walkUrl from "@/vendor/hitu/characters/haider-walk/walk-sequence.json?url&no-inline";
 import manUrl from "@/vendor/hitu/characters/poritos-walk/man-walk-sequence.json?url&no-inline";
-import workingUrl from "@/vendor/illustration/characters/working/working-scene.json?url&no-inline";
-import presentingUrl from "@/vendor/illustration/characters/presenting/presenting-scene.json?url&no-inline";
 import readingUrl from "@/vendor/illustration/characters/reading/reading-scene.json?url&no-inline";
 import messageUrl from "@/vendor/illustration/characters/message/message-scene.json?url&no-inline";
 import sceneManifest from "@/vendor/illustration/characters/manifest.json";
@@ -19,7 +17,7 @@ export interface CharacterController {
 }
 
 const resources = new Map<string, Promise<unknown>>();
-const nativeScenes = { working: workingUrl, presenting: presentingUrl, reading: readingUrl, message: messageUrl };
+const nativeScenes = { reading: readingUrl, message: messageUrl };
 export type NativeSceneName = keyof typeof nativeScenes;
 function sequence(data: unknown, action: "wave" | "walk") {
   if (!data || typeof data !== "object") throw new Error("Character animation has no timeline");

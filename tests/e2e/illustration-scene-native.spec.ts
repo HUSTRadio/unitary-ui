@@ -17,7 +17,7 @@ async function begin(card: Locator) {
 for(const theme of ['light','dark']) for(const width of [390,1440]) test(`native scenes render and control playback (${theme}, ${width}px)`, async ({page}) => {
   const errors: string[] = []; page.on('pageerror',error=>errors.push(error.message));
   await open(page,theme,width);
-  for(const id of ['working','presenting','reading','message']) {
+  for(const id of ['reading','message']) {
     const card=demo(page,id); await card.scrollIntoViewIfNeeded();
     await expect(stage(card)).toHaveAttribute('data-state','static');
     await expect(card.locator('img')).toBeVisible();
@@ -40,22 +40,22 @@ for(const theme of ['light','dark']) for(const width of [390,1440]) test(`native
   expect(errors).toEqual([]);
 });
 test('native scenes isolate playback and follow visibility and live reduced motion',async({page})=>{
-  await open(page); const working=demo(page,'working'), presenting=demo(page,'presenting');
-  await working.locator('[data-scene-loop]').setChecked(true); await begin(working);
-  await presenting.locator('[data-scene-loop]').setChecked(true); await begin(presenting);
-  await working.locator('[data-scene-pause]').click(); await expect(stage(presenting)).toHaveAttribute('data-playing','true');
+  await open(page); const reading=demo(page,'reading'), message=demo(page,'message');
+  await reading.locator('[data-scene-loop]').setChecked(true); await begin(reading);
+  await message.locator('[data-scene-loop]').setChecked(true); await begin(message);
+  await reading.locator('[data-scene-pause]').click(); await expect(stage(message)).toHaveAttribute('data-playing','true');
   await page.emulateMedia({reducedMotion:'reduce'});
-  for(const card of [working,presenting]) {await expect(stage(card)).toHaveAttribute('data-state','static');await expect(card.locator('img')).toBeVisible();}
+  for(const card of [reading,message]) {await expect(stage(card)).toHaveAttribute('data-state','static');await expect(card.locator('img')).toBeVisible();}
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await expect(stage(presenting)).toHaveAttribute('data-playing','true');await expect(stage(working)).toHaveAttribute('data-playing','false');
-  await stage(presenting).evaluate(element => { element.style.transform = 'translateX(-200vw)'; });
-  await expect(stage(presenting)).toHaveAttribute('data-playing','false');
-  await stage(presenting).evaluate(element => { element.style.removeProperty('transform'); });
-  await expect(stage(presenting)).toHaveAttribute('data-playing','true');
-  await presenting.locator('[data-scene-loop]').setChecked(false);
-  await expect(presenting.getByRole('status')).toHaveText('Completed',{timeout:8_000});
+  await expect(stage(message)).toHaveAttribute('data-playing','true');await expect(stage(reading)).toHaveAttribute('data-playing','false');
+  await stage(message).evaluate(element => { element.style.transform = 'translateX(-200vw)'; });
+  await expect(stage(message)).toHaveAttribute('data-playing','false');
+  await stage(message).evaluate(element => { element.style.removeProperty('transform'); });
+  await expect(stage(message)).toHaveAttribute('data-playing','true');
+  await message.locator('[data-scene-loop]').setChecked(false);
+  await expect(message.getByRole('status')).toHaveText('Completed',{timeout:8_000});
 });
-for (const scene of ['working', 'message']) test(`${scene} loading failure retains a proportional poster and replay recovers`,async({page})=>{
+for (const scene of ['reading', 'message']) test(`${scene} loading failure retains a proportional poster and replay recovers`,async({page})=>{
   await page.route(`**/${scene}-scene*.json`,route=>route.abort()); await open(page);
   const card=demo(page,scene);await card.scrollIntoViewIfNeeded();await card.locator('[data-scene-play]').click();
   await expect(stage(card)).toHaveAttribute('data-state','error'); await expect(card.locator('img')).toBeVisible();
