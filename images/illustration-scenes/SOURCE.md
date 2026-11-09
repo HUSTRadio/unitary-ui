@@ -8,6 +8,6 @@
 
 Previews capture the actual public component rendered in the documentation. The browser clock advances by 16ms; 62.5fps input is resampled to 60fps. Ten-loop videos repeat one captured cycle ten times, with nine additional cycles exercised in the player. These controlled captures do not measure real frame performance. Pose sheets show the first, one-third, two-thirds and last frames. Hitu product scenes use MIT artwork and local sequencing; source provenance is linked above.
 
-工作与讲解由 Aniee 创作，采用 Lottie Simple License FL 9.13.21。此处为接入后的 2 秒与 4 秒非线性调速预览；官网原作审阅仍保留 3 秒与 6 秒。完整作者源文件、兼容数据、海报及哈希见 [人物场景来源](../../src/vendor/illustration/characters/SOURCE.md)。
+工作与讲解由 Aniee 创作，采用 Lottie Simple License FL 9.13.21。此处为接入后均为 2 秒的非线性调速预览；官网原作审阅仍保留 3 秒与 6 秒。完整作者源文件、兼容数据、海报及哈希见 [人物场景来源](../../src/vendor/illustration/characters/SOURCE.md)。
 
-Working and presenting are by Aniee under Lottie Simple License FL 9.13.21. These previews use the integrated 2- and 4-second nonlinear timing. Original review videos remain at 3 and 6 seconds. Original editable JSON, compatible vectors, posters and hashes are recorded in the character source directory.
+Working and presenting are by Aniee under Lottie Simple License FL 9.13.21. These previews use the integrated 2-second nonlinear timing. Original review videos remain at 3 and 6 seconds. Original editable JSON, compatible vectors, posters and hashes are recorded in the character source directory.

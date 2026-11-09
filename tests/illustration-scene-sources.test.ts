@@ -22,6 +22,7 @@ it("preserves the complete published originals and their recorded timing", () =>
     const data = JSON.parse(bytes.toString());
     expect(data.fr).toBe(resource.fps);
     expect(data.op - data.ip).toBe(resource.frames);
+    expect(resource.frames / resource.fps / resource.timeMapping.meanSpeed).toBe(resource.playbackSeconds);
     expect(data.assets.filter((asset: { p?: string }) => asset.p)).toEqual([]);
     expect(expressions(data)).toHaveLength(resource.id === "working" ? 153 : 21);
   }

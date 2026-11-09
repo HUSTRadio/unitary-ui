@@ -11,6 +11,36 @@ import {
 export type ProductScene = "upload" | "analytics" | "security" | "message";
 export const sceneFrames: Record<ProductScene, number> = { upload: 84, analytics: 72, security: 72, message: 72 };
 
+// 先在父层解析界面 token，再在子层绑定材质，避免同名变量循环引用。
+// Resolve interface tokens on the parent before rebinding material colors below.
+const paletteSources = {
+  "--scene-paper": "light-dark(var(--background-100), var(--gray-1000))",
+  "--scene-surface": "light-dark(var(--gray-200), color-mix(in srgb, var(--gray-1000) 88%, var(--background-100)))",
+  "--scene-shade": "light-dark(var(--gray-300), color-mix(in srgb, var(--gray-1000) 75%, var(--background-100)))",
+  "--scene-fold": "light-dark(var(--gray-400), color-mix(in srgb, var(--gray-1000) 65%, var(--background-100)))",
+  "--scene-ink": "light-dark(var(--blue-1000), var(--blue-300))",
+  "--scene-blue": "light-dark(var(--blue-600), var(--blue-900))",
+  "--scene-blue-tint": "light-dark(var(--blue-300), color-mix(in srgb, var(--blue-900) 28%, var(--gray-1000)))",
+  "--scene-highlight": "light-dark(var(--blue-100), color-mix(in srgb, var(--blue-900) 12%, var(--gray-1000)))",
+  "--scene-amber": "light-dark(var(--amber-500), var(--amber-700))",
+  "--scene-red": "light-dark(var(--red-600), var(--red-900))",
+  "--scene-green": "light-dark(var(--green-500), var(--green-900))",
+} as React.CSSProperties;
+
+const materialColors = {
+  "--background-100": "var(--scene-paper)",
+  "--gray-200": "var(--scene-surface)",
+  "--gray-300": "var(--scene-shade)",
+  "--gray-400": "var(--scene-fold)",
+  "--blue-1000": "var(--scene-ink)",
+  "--blue-600": "var(--scene-blue)",
+  "--blue-300": "var(--scene-blue-tint)",
+  "--blue-100": "var(--scene-highlight)",
+  "--amber-500": "var(--scene-amber)",
+  "--red-600": "var(--scene-red)",
+  "--green-500": "var(--scene-green)",
+} as React.CSSProperties;
+
 function progress(frame: number, start: number, end: number) {
   return cubicProgress((frame - start) / (end - start), MOTION_EASINGS["--ease-snap"]);
 }
@@ -88,5 +118,7 @@ const artwork = { upload: UploadArtwork, analytics: AnalyticsArtwork, security: 
  * Illustration owns timing. Each scene owns its drawing order and local coordinates. */
 export function ProductSceneArtwork({ scene, frame }: { scene: ProductScene; frame: number }) {
   const Artwork = artwork[scene];
-  return <Artwork frame={frame} />;
+  return <g style={paletteSources} data-scene-palette="material">
+    <g style={materialColors}><Artwork frame={frame} /></g>
+  </g>;
 }

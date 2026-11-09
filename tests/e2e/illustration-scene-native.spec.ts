@@ -21,10 +21,13 @@ for(const theme of ['light','dark']) for(const width of [390,1440]) test(`native
     const card=demo(page,id); await card.scrollIntoViewIfNeeded();
     await expect(stage(card)).toHaveAttribute('data-state','static');
     await expect(card.locator('img')).toBeVisible();
+    await expect(card.locator('[data-scene-loop]')).not.toBeChecked();
+    await card.locator('[data-scene-loop]').setChecked(true);
     await begin(card); const first=await pixels(card);
     await expect.poll(()=>pixels(card)).not.toBe(first);
     await card.locator('[data-scene-pause]').click(); await expect(stage(card)).toHaveAttribute('data-playing','false');
     const paused=await pixels(card); await page.waitForTimeout(150); expect(await pixels(card)).toBe(paused);
+    await card.locator('[data-scene-loop]').setChecked(false);
     await card.locator('[data-scene-replay]').click();
     await expect(card.getByRole('status')).toHaveText('Completed',{timeout:8_000});
     await expect(stage(card)).toHaveAttribute('data-playing','false');

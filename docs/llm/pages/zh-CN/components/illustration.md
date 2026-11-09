@@ -49,7 +49,7 @@ illustration
 
 ## 受控行为
 
-- IllustrationScene 必填 scene，支持 upload、analytics、security、message、working、presenting，默认暂停且不循环。ref.play/pause/replay 控制播放，onPlay 报告实际状态，onComplete 在单次到达终态时触发一次。产品循环整体淡出复位，人物保留原作循环。工作 2 秒、讲解 4 秒，以周期非线性时间映射加速；playbackRate=0.25 提供慢放。
+- IllustrationScene 必填 scene，支持 upload、analytics、security、message、working、presenting，默认暂停且不循环。ref.play/pause/replay 控制播放，onPlay 报告实际状态，onComplete 在单次到达终态时触发一次。产品循环整体淡出复位，人物保留原作循环。工作与讲解均为 2 秒，以周期非线性时间映射加速；playbackRate=0.25 提供慢放。
 - IllustrationCharacter 默认 action=wave、variant=default、defaultPlay=false、loop=false。action=walk 可选择 variant=man。ref.play/pause/replay 用于继续、暂停和重播，onPlay 报告实际播放状态，onComplete 在单次结束时触发。
 - playbackRate=0.25 提供慢放。行走在开始与结束时整体淡入淡出，循环期间保持连续步态，关闭循环后在当前周期末尾淡出。Illustration 的 shapes 按数组顺序从后向前绘制，frames 按 60fps 编排；ref.triggerMotion/setFrame 控制播放和定位。
 
@@ -59,7 +59,7 @@ illustration
 
 ## 主题行为
 
-- 静态 SVG 使用主题 token，人物动作保留作者配色。HiTu 静态素材使用 MIT 许可，挥手使用 CC BY 4.0，行走、工作和讲解使用 Lottie Simple License；署名和完整条款随包提供。
+- 静态 SVG 使用主题 token，动态产品场景保留材质的明暗关系，深色使用柔和配色，人物动作保留作者配色。HiTu 静态素材使用 MIT 许可，挥手使用 CC BY 4.0，行走、工作和讲解使用 Lottie Simple License；署名和完整条款随包提供。
 
 ## 实时示例
 
@@ -733,7 +733,7 @@ export default function IllustrationSceneReview() {
 
 ### 讲解演示
 
-4 秒
+2 秒
 
 [Aniee](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va) · [Lottie Simple License](https://lottiefiles.com/page/license)
 
@@ -759,7 +759,7 @@ const scenes: { id: IllustrationSceneName; zh: string; en: string; seconds: numb
   { id: "security", zh: "安全检查", en: "Security check", seconds: 1.2 },
   { id: "message", zh: "消息送达", en: "Message delivered", seconds: 1.2 },
   { id: "working", zh: "坐姿工作", en: "Working", seconds: 2 },
-  { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 4 },
+  { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 2 },
 ];
 
 function SceneCard({ scene }: { scene: (typeof scenes)[number] }) {

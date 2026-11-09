@@ -39,11 +39,11 @@ export function UploadIllustration() {
 | `security` | Security check | 1.2 seconds |
 | `message` | Message delivery | 1.2 seconds |
 | `working` | Seated work | 2 seconds |
-| `presenting` | Presenting | 4 seconds |
+| `presenting` | Presenting | 2 seconds |
 
 `scene` is required. Playback defaults to paused and non-looping. Single playback holds the terminal pose and reports `onComplete` once. `loop` repeats complete sequences: product scenes fade and reset as a whole; character scenes retain their authored loops. Pause freezes the current pose. Disabling looping completes the current sequence.
 
-`playbackRate={0.25}` provides slow playback. Changing speed resets the scene and preserves playback intent. `onPlay` reports effective playback after visibility and reduced-motion policy. Server rendering and reduced motion show the initial composition. Square and rectangular containers use centered proportional fitting. Product colors follow the theme; characters retain authored colors. Working and presenting are by Aniee under Lottie Simple License. Their original 3- and 6-second actions play in 2 and 4 seconds, using periodic time mapping with matched endpoint velocity and ±12.5% local speed variation. Posters use the actual first frame.
+`playbackRate={0.25}` provides slow playback. Changing speed resets the scene and preserves playback intent. `onPlay` reports effective playback after visibility and reduced-motion policy. Server rendering and reduced motion show the initial composition. Square and rectangular containers use centered proportional fitting. Product colors follow the theme while preserving material highlights, shadows and outlines, with softer blue and amber in dark mode. Characters retain authored colors. Working and presenting are by Aniee under Lottie Simple License. Their original 3- and 6-second actions play in 2 seconds each, using periodic time mapping with matched endpoint velocity and ±12.5% local speed variation. Posters use the actual first frame.
 
 ## Character motion
 

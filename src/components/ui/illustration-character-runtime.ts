@@ -74,7 +74,8 @@ export async function createCharacter(
     if (native) {
       const { fr, ip, op } = data as { fr: number; ip: number; op: number };
       if (![fr, ip, op].every(Number.isFinite) || fr <= 0 || op <= ip) throw new Error("Invalid native scene timeline");
-      timeline = { fps: fr * 1.5, begin: 0, cycle: 0, cycleEnd: op - ip, cycleDuration: op - ip, end: op - ip };
+      const playbackSeconds = 2;
+      timeline = { fps: (op - ip) / playbackSeconds, begin: 0, cycle: 0, cycleEnd: op - ip, cycleDuration: op - ip, end: op - ip };
     } else timeline = sequence(data, action);
   }
   catch (error) { resources.delete(url); throw error; }

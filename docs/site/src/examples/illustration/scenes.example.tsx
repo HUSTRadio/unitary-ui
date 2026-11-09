@@ -7,7 +7,7 @@ const scenes: { id: IllustrationSceneName; zh: string; en: string; seconds: numb
   { id: "security", zh: "安全检查", en: "Security check", seconds: 1.2 },
   { id: "message", zh: "消息送达", en: "Message delivered", seconds: 1.2 },
   { id: "working", zh: "坐姿工作", en: "Working", seconds: 2 },
-  { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 4 },
+  { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 2 },
 ];
 
 function SceneCard({ scene }: { scene: typeof scenes[number] }) {

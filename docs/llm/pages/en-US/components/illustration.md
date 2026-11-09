@@ -49,7 +49,7 @@ Accepted working and presenting originals by Aniee, retained at original speed, 
 
 ## Controlled behavior
 
-- IllustrationScene requires scene, supporting upload, analytics, security, message, working and presenting. It defaults to paused and non-looping. ref.play/pause/replay controls playback, onPlay reports effective state and onComplete fires once at the terminal pose. Product loops fade and reset as a whole; characters retain their authored loops. Working takes 2 seconds and presenting 4 seconds, with periodic nonlinear time mapping. playbackRate=0.25 provides slow playback.
+- IllustrationScene requires scene, supporting upload, analytics, security, message, working and presenting. It defaults to paused and non-looping. ref.play/pause/replay controls playback, onPlay reports effective state and onComplete fires once at the terminal pose. Product loops fade and reset as a whole; characters retain their authored loops. Working and presenting each take 2 seconds, with periodic nonlinear time mapping. playbackRate=0.25 provides slow playback.
 - IllustrationCharacter defaults to action=wave, variant=default, defaultPlay=false and loop=false. Use variant=man with action=walk. ref.play/pause/replay resumes, pauses or restarts. onPlay reports effective playback and onComplete fires after a single playback finishes.
 - playbackRate=0.25 provides slow playback. Walking fades the whole character at playback boundaries, keeps a continuous gait while looping and fades out at the end of the current cycle when looping is disabled. Illustration paints shapes back to front in array order and uses a 60fps frame timeline. ref.triggerMotion/setFrame controls playback and seeking.
 
@@ -59,7 +59,7 @@ Accepted working and presenting originals by Aniee, retained at original speed, 
 
 ## Theme behavior
 
-- Static SVG artwork uses theme tokens. Character motion retains the authored palette. Static HiTu artwork uses MIT, greeting uses CC BY 4.0 and walking, working and presenting use Lottie Simple License. Attribution and full terms ship with the package.
+- Static SVG artwork uses theme tokens. Animated product scenes retain material highlights and shadows with softer dark-mode colors. Character motion retains the authored palette. Static HiTu artwork uses MIT, greeting uses CC BY 4.0 and walking, working and presenting use Lottie Simple License. Attribution and full terms ship with the package.
 
 ## Live Demo
 
@@ -733,7 +733,7 @@ Paused
 
 ### Presenting
 
-4 seconds
+2 seconds
 
 [Aniee](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va) · [Lottie Simple License](https://lottiefiles.com/page/license)
 
@@ -759,7 +759,7 @@ const scenes: { id: IllustrationSceneName; zh: string; en: string; seconds: numb
   { id: "security", zh: "安全检查", en: "Security check", seconds: 1.2 },
   { id: "message", zh: "消息送达", en: "Message delivered", seconds: 1.2 },
   { id: "working", zh: "坐姿工作", en: "Working", seconds: 2 },
-  { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 4 },
+  { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 2 },
 ];
 
 function SceneCard({ scene }: { scene: (typeof scenes)[number] }) {

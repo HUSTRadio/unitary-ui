@@ -167,7 +167,7 @@ it("plays the additional walking character from its own timeline and resource", 
   expect(complete).toHaveBeenCalledTimes(1);
   expect(canvas.style.opacity).toBe("0");
 });
-it.each([['working', 2, 90], ['presenting', 4, 150]] as const)('plays the complete %s original with smooth nonlinear timing', async (action, seconds, frames) => {
+it.each([['working', 2, 90], ['presenting', 2, 150]] as const)('plays the complete %s original with smooth nonlinear timing', async (action, seconds, frames) => {
   const {player, paint, complete, canvas} = await create(action);
   expect(paint.goToAndStop).toHaveBeenLastCalledWith(0, true);
   player.play(); tick(0);
@@ -183,7 +183,7 @@ it.each([['working', 2, 90], ['presenting', 4, 150]] as const)('plays the comple
   run(30_000, seconds); expect(complete).toHaveBeenCalledTimes(1);
 });
 it.each(['working','presenting'] as const)('keeps %s quarter speed and loop intent independent', async action => {
-  const seconds = action === 'working' ? 2 : 4;
+  const seconds = 2;
   const {player, complete, paint} = await create(action, .25);
   player.loop(true); player.play(); run(0, seconds * 40);
   expect(complete).not.toHaveBeenCalled(); expect(pending.size).toBe(1);

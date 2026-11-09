@@ -29,21 +29,21 @@
       "videos": [
         {
           "mode": "normal",
-          "authoredSeconds": 4,
+          "authoredSeconds": 2,
           "sampleMilliseconds": 16,
-          "capturedFrames": 250
+          "capturedFrames": 125
         },
         {
           "mode": "quarter",
-          "authoredSeconds": 4,
+          "authoredSeconds": 2,
           "sampleMilliseconds": 16,
-          "capturedFrames": 1000
+          "capturedFrames": 500
         },
         {
           "mode": "cycle",
-          "authoredSeconds": 4,
+          "authoredSeconds": 2,
           "sampleMilliseconds": 16,
-          "capturedFrames": 250
+          "capturedFrames": 125
         }
       ]
     }
