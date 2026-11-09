@@ -8,6 +8,7 @@ import { IllustrationLottieView } from "./illustration-lottie-view";
 import workingPoster from "@/vendor/illustration/characters/working/poster.png?inline";
 import presentingPoster from "@/vendor/illustration/characters/presenting/poster.png?inline";
 import readingPoster from "@/vendor/illustration/characters/reading/poster.png?inline";
+import messagePoster from "@/vendor/illustration/characters/message/poster.png?inline";
 import type { NativeSceneName } from "./illustration-character-runtime";
 
 export type IllustrationSceneName = ProductScene | NativeSceneName;
@@ -110,10 +111,11 @@ const posters = {
   working: { url: workingPoster, width: 512, height: 512 },
   presenting: { url: presentingPoster, width: 512, height: 512 },
   reading: { url: readingPoster, width: 512, height: 512 },
+  message: { url: messagePoster, width: 512, height: 512 },
 };
 
 export const IllustrationScene = /* @__PURE__ */ React.forwardRef<IllustrationSceneRef, IllustrationSceneProps>(function IllustrationScene({ scene, ...props }, ref) {
-  if (scene === "working" || scene === "presenting" || scene === "reading") {
+  if (scene === "working" || scene === "presenting" || scene === "reading" || scene === "message") {
     return <IllustrationLottieView {...props} ref={ref} action={scene} poster={posters[scene]} dataSlot="illustration-scene" data-scene={scene} />;
   }
   return <ProductScenePlayer {...props} ref={ref} scene={scene} />;

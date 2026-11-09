@@ -544,4 +544,8 @@ SOFTWARE.
 
 ## Hitu 动态产品场景
 
-云端上传、数据分析、安全检查与消息送达基于 ant-design/HiTu 固定版本 `92119663fb5e551ccab5d0b46532c0a3317e0cc8` 的 MIT 原画。Unitary UI contributors 于 2026 年拆分部件、适配主题并制作时间线及反馈标记。[原稿、哈希及修改记录](src/vendor/hitu/scenes/SOURCE.md)
+云端上传、数据分析与安全检查基于 ant-design/HiTu 固定版本 `92119663fb5e551ccab5d0b46532c0a3317e0cc8` 的 MIT 原画。Unitary UI contributors 于 2026 年拆分部件、适配主题并制作时间线及反馈标记。[原稿、哈希及修改记录](src/vendor/hitu/scenes/SOURCE.md)
+
+## 消息送出 · Abdul Latif
+
+[Mail sent Animation](https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn) 采用 Lottie Simple License FL 9.13.21。完整条款位于本文件的 Lottie Simple License 节及 `src/vendor/illustration/characters/LICENSE.txt`。Unitary UI contributors 于 2026 年提取公开 dotLottie 的矢量 JSON，制作海报与预览，并以 ±15% 单周期非线性调速将完整 6 秒原作调整为 3 秒。来源、可编辑原稿与哈希记录于该资源目录。

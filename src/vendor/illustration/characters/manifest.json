@@ -1,5 +1,4 @@
 {
-  "author": "Aniee",
   "license": "Lottie Simple License FL 9.13.21",
   "licenseUrl": "https://lottiefiles.com/page/license",
   "resources": [
@@ -19,7 +18,8 @@
         "meanSpeed": 1.5,
         "periodicSpeedAmplitude": 0.2,
         "periodsPerCycle": 1
-      }
+      },
+      "author": "Aniee"
     },
     {
       "id": "presenting",
@@ -37,7 +37,8 @@
         "meanSpeed": 3,
         "periodicSpeedAmplitude": 0.4,
         "periodsPerCycle": 2
-      }
+      },
+      "author": "Aniee"
     },
     {
       "id": "reading",
@@ -56,7 +57,28 @@
         "periodsPerCycle": 1
       },
       "animationSha256": "99d9dff26f86f8d0c5d0583c353a373fe5b9b1c970deefa700937795ef7a1a8c",
-      "posterSha256": "b1511f9f00dd25381ce54316f6883df4318ea494a9fde53f12f516151f66faff"
+      "posterSha256": "b1511f9f00dd25381ce54316f6883df4318ea494a9fde53f12f516151f66faff",
+      "author": "Aniee"
+    },
+    {
+      "id": "message",
+      "author": "Abdul Latif",
+      "title": "Mail sent Animation",
+      "source": "https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn",
+      "download": "https://assets-v2.lottiefiles.com/a/071a3610-435f-11ef-9c0f-2f89ea878f70/hmDcdjBpp1.lottie",
+      "archiveSha256": "da91834d7f49724885ebe3b2502541104f631dd14a6528a7cbb3c4196d8865ef",
+      "sha256": "9b36bba71e0efd416ed3a52b67ca42ec5fcf52bba5938ee09fd04c1ff17c4eb7",
+      "fps": 30,
+      "frames": 180,
+      "playbackSeconds": 3,
+      "posterFrame": 0,
+      "timeMapping": {
+        "meanSpeed": 2,
+        "periodicSpeedAmplitude": 0.15,
+        "periodsPerCycle": 1
+      },
+      "animationSha256": "f66e9c93e6238619fd81b9faf62cf60d9ad02a2893bbad4e9ae8702c27c8d46b",
+      "posterSha256": "b12f3ff164cbc5b44149c19a3d7f65c5a353527b94ada51b61b0c8a6ebfcbd27"
     }
   ]
 }

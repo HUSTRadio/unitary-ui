@@ -33,6 +33,17 @@
       "maxChannelDelta": 0,
       "meanChannelDelta": 0,
       "changedPixelFraction": 0
+    },
+    {
+      "id": "message",
+      "fps": 30,
+      "seconds": 6,
+      "sourceSha256": "9b36bba71e0efd416ed3a52b67ca42ec5fcf52bba5938ee09fd04c1ff17c4eb7",
+      "animationSha256": "f66e9c93e6238619fd81b9faf62cf60d9ad02a2893bbad4e9ae8702c27c8d46b",
+      "comparedFrames": 64,
+      "maxChannelDelta": 0,
+      "meanChannelDelta": 0,
+      "changedPixelFraction": 0
     }
   ]
 }

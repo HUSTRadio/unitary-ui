@@ -156,4 +156,9 @@ Twelve static illustrations come from ant-design/HiTu revision `92119663fb5e551c
 
 ## Hitu animated product scenes
 
-Uploading, analytics, security checks and message delivery adapt MIT artwork from ant-design/HiTu revision `92119663fb5e551ccab5d0b46532c0a3317e0cc8`. Unitary UI contributors separated parts, applied theme colors and authored timelines and feedback marks in 2026. [Originals, hashes and modifications](src/vendor/hitu/scenes/SOURCE.md)
+Uploading, analytics and security checks adapt MIT artwork from ant-design/HiTu revision `92119663fb5e551ccab5d0b46532c0a3317e0cc8`. Unitary UI contributors separated parts, applied theme colors and authored timelines and feedback marks in 2026. [Originals, hashes and modifications](src/vendor/hitu/scenes/SOURCE.md)
+
+## Message sent · Abdul Latif
+
+- [Mail sent Animation](https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn) uses Lottie Simple License FL 9.13.21. Complete terms ship in the third-party notices and `src/vendor/illustration/characters/LICENSE.txt`.
+- Unitary UI contributors extracted the original vector JSON from the public dotLottie archive and prepared matching posters, normal-speed, slow and ten-loop previews in 2026. The complete authored character, envelope, paper plane and paint order play in 3 seconds from a 6-second original, with ±15% single-period nonlinear timing. Source archives, playback data, posters and SHA-256 records are retained in `src/vendor/illustration/characters/`.

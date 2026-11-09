@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 
-const scenes = ["upload", "analytics", "security", "message"] as const;
+const scenes = ["upload", "analytics", "security"] as const;
 async function open(page: Page, theme = "light", width = 1440) {
   await page.setViewportSize({ width, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -33,8 +33,6 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1440]) {
       await expect(svg).toHaveAttribute("data-frame", scene === "upload" ? "84" : "72");
       await svg.screenshot({ path: path.join(output, `${scene}-${theme}-${width}-complete.png`) });
     }
-    const parts = await demo.locator('[data-scene-demo="message"] [data-scene-part]').evaluateAll(nodes => nodes.map(node => node.getAttribute("data-scene-part")));
-    expect(parts.slice(0, 3)).toEqual(["envelope-back", "letter", "envelope-front"]);
     const ids = await demo.locator("[id]").evaluateAll(nodes => nodes.map(node => node.id));
     expect(new Set(ids).size).toBe(ids.length);
     const materials = await demo.evaluate(element => {
@@ -49,14 +47,10 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1440]) {
       }
       return {
         cloud: channels('[data-scene-part="cloud-front"] path[fill="var(--gray-200)"]'),
-        paper: channels('[data-scene-part="letter"] [fill="var(--background-100)"]'),
-        ink: channels('[data-scene-part="envelope-back"] [fill="var(--blue-1000)"]'),
         check: channels('[data-scene-demo="security"] [data-scene-part="completion"] path', "stroke"),
       };
     });
     expect(materials.cloud.every(channel => channel > 180)).toBe(true);
-    expect(materials.paper.every(channel => channel > 225)).toBe(true);
-    expect(materials.ink.every(channel => channel < 100)).toBe(true);
     expect(materials.check.every(channel => channel > 225)).toBe(true);
     expect(vectors).toEqual([]);
     expect(errors).toEqual([]);
@@ -99,7 +93,7 @@ test("product scene pause, replay, reduced motion and rectangular fitting", asyn
 
 test("product scene loops fade the entire drawing and stop at a completed pose", async ({ page }) => {
   const demo = await open(page);
-  const card = demo.locator('[data-scene-demo="message"]');
+  const card = demo.locator('[data-scene-demo="analytics"]');
   const svg = card.locator('[data-slot="illustration"]');
   await card.scrollIntoViewIfNeeded();
   await card.locator("[data-scene-loop]").setChecked(true);

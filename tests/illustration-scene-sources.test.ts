@@ -24,7 +24,7 @@ it("preserves the complete published originals and their recorded timing", () =>
     expect(data.op - data.ip).toBe(resource.frames);
     expect(resource.frames / resource.fps / resource.timeMapping.meanSpeed).toBeCloseTo(resource.playbackSeconds, 10);
     expect(data.assets.filter((asset: { p?: string }) => asset.p)).toEqual([]);
-    const expressionCounts: Record<string, number> = { working: 153, presenting: 21, reading: 0 };
+    const expressionCounts: Record<string, number> = { working: 153, presenting: 21, reading: 0, message: 0 };
     expect(expressions(data)).toHaveLength(expressionCounts[resource.id]);
     if ("archiveSha256" in resource) {
       const archive = readFileSync(`src/vendor/illustration/characters/${resource.id}/original.lottie`);
@@ -39,6 +39,17 @@ it("retains the complete vector-only reading original without rewriting its moti
   expect(animation).toEqual(original);
   expect(original.fonts).toBeUndefined();
   expect(original.assets.every((asset: { p?: string; u?: string }) => !asset.p && !asset.u)).toBe(true);
+});
+
+it("preserves Abdul Latif's accepted message vectors, motion and authored layer order", () => {
+  const resource = manifest.resources.find(resource => resource.id === "message")!;
+  expect(resource.author).toBe("Abdul Latif");
+  const original = JSON.parse(readFileSync("src/vendor/illustration/characters/message/original.json", "utf8"));
+  const animation = JSON.parse(readFileSync("src/vendor/illustration/characters/message/message-scene.json", "utf8"));
+  expect(animation).toEqual(original);
+  expect(original.fr).toBe(30);
+  expect(original.op - original.ip).toBe(180);
+  expect(original.fonts).toBeUndefined();
 });
 
 it("keeps the working drawing and motion keys when resolving missing color controllers", () => {

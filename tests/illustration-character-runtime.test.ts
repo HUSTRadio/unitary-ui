@@ -25,7 +25,7 @@ beforeEach(async () => {
   vi.resetModules(); pending = new Map(); next = 0; paints = []; instances = [];
   library.loadAnimation.mockReset().mockImplementation(() => { const result = animation(); paints.push(result); return result; });
   vi.stubGlobal("fetch", vi.fn(async (url: string) => ({ ok: true, json: async () => {
-    const scene = ["working", "presenting", "reading"].find(id => url.includes(`${id}-scene`));
+    const scene = ["working", "presenting", "reading", "message"].find(id => url.includes(`${id}-scene`));
     if (scene) return JSON.parse(readFileSync(`src/vendor/illustration/characters/${scene}/${scene}-scene.json`, "utf8"));
     return url.includes("man-walk") ? JSON.parse(readFileSync("src/vendor/hitu/characters/poritos-walk/man-walk-sequence.json", "utf8")) : json(url.includes("wave") ? "wave" : "walk");
   } })));
@@ -222,10 +222,10 @@ it.each(['working','presenting'] as const)('keeps %s quarter speed and loop inte
   expect(complete).toHaveBeenCalledTimes(1); expect(pending.size).toBe(0);
 });
 
-it("plays reading for its own duration, preserves fractional source frames and finishes ten loops safely", async () => {
-  const source = JSON.parse(readFileSync("src/vendor/illustration/characters/reading/original.json", "utf8"));
+it.each(["reading", "message"] as const)("plays %s for its own duration and finishes ten loops safely", async action => {
+  const source = JSON.parse(readFileSync(`src/vendor/illustration/characters/${action}/original.json`, "utf8"));
   const frames = source.op - source.ip;
-  const { player, paint, complete } = await create("reading");
+  const { player, paint, complete } = await create(action);
   player.play(); tick(0); tick(750);
   expect(paint.goToAndStop.mock.calls.at(-1)![0]).toBeCloseTo(frames * (.25 - .15 / (2 * Math.PI)));
   run(750, 1.3); expect(complete).not.toHaveBeenCalled();
@@ -236,7 +236,7 @@ it("plays reading for its own duration, preserves fractional source frames and f
   player.loop(false); run(40_100, 3.1);
   expect(complete).toHaveBeenCalledTimes(2);
   expect(pending.size).toBe(0);
-  const slow = await create("reading", .25);
+  const slow = await create(action, .25);
   slow.player.play(); run(50_000, 11.9); expect(slow.complete).not.toHaveBeenCalled();
   run(61_900, .2); expect(slow.complete).toHaveBeenCalledTimes(1);
 });
