@@ -104,12 +104,16 @@
 
 ## 人物动画
 
-### 当前挥手与早期 CC 动作研究
+### 当前挥手 · Suhayra Sarwar
+
+[Guy waving](https://lottiefiles.com/free-animation/guy-waving-y3EuqSvqix) 由 **Suhayra Sarwar** 创作，采用 **Lottie Simple License（FL 9.13.21）**。Unitary UI contributors 于 2026 年提取公开 dotLottie 原稿，制作匹配海报并接入本地播放控制。人物原画、配色、交叉腿站姿、关节运动与完整循环均保留原作，按约 29.97fps 播放约 2.14 秒。原始归档、矢量 JSON 和哈希位于 src/vendor/illustration/characters/wave/，许可原文见该父目录 LICENSE.txt 及第三方声明。
+
+### 早期 CC 动作研究档案
 
 - 作品：[*Expressive Character Animation Showcase: Hello, Walk Cycle, Angry & More!*](https://rive.app/marketplace/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/)
 - 作者：**Raihan_DesignPX**。
 - 许可：[Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)，独立于本仓库的 MIT 许可；[完整许可条款](https://creativecommons.org/licenses/by/4.0/legalcode)。
-- 使用范围：`IllustrationCharacter action="wave"` 以本地 `lottie-study/wave-vector.json` 播放已认可的米色人物挥手。上游原始 `expressive-character.riv` 仍以原始 20,532 字节保留在源目录。旧改编行走保留为历史研究，当前行走来源见下节。
+- 使用范围为早期米色人物挥手与行走改编研究。`lottie-study/wave-vector.json`、旧行走与原始 20,532 字节 `expressive-character.riv` 作为研究档案保留原归属。
 - 本地改编：Unitary UI contributors，2026。保留人物比例、曲线原画与配色，改编挥手和身体响应，通过真实矢量绘制操作烘焙为轮廓关键帧，保留裁剪、透明度和绘制顺序，并增加播放控制及静态回退。肩胯、前后腿遮挡、足部接触和连续步态起停改编属于保留的旧行走研究。
 - 配色作用域：`IllustrationCharacter` 保留各动作作者的原配色。此选择仅作用于该动画内容，UI 基础色盘继续使用现有 token。
 - HiTu 静态原画仍独立来自 [ant-design/HiTu](https://github.com/ant-design/HiTu/tree/92119663fb5e551ccab5d0b46532c0a3317e0cc8)，采用 MIT 许可。人物动画的来源记录见 [SOURCE.md](src/vendor/hitu/characters/SOURCE.md)；第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
@@ -132,7 +136,7 @@
 ### 动作源文件与 Lottie 生产资源
 
 - 可编辑 RML / REV、骨骼与约束位于 [expressive-study](src/vendor/hitu/characters/expressive-study/SOURCE.md)，对应 Raihan_DesignPX 的早期改编研究。官方 Rive 导出仍保留原字节及 `watermarked` 状态。
-- [lottie-study](src/vendor/hitu/characters/lottie-study/SOURCE.md) 为 Raihan_DesignPX 作品的格式改编，包含当前挥手、历史行走 JSON 与 dotLottie v2 归档。署名为 **Raihan_DesignPX / Unitary UI contributors，CC BY 4.0**。当前行走使用上节 Haider 原作及其 Simple License，归档继续保留在制作源目录。
+- [lottie-study](src/vendor/hitu/characters/lottie-study/SOURCE.md) 为 Raihan_DesignPX 作品的格式改编，包含早期挥手、行走 JSON 与 dotLottie v2 归档。署名为 **Raihan_DesignPX / Unitary UI contributors，CC BY 4.0**。当前行走使用上节 Haider 原作及其 Simple License，归档继续保留在制作源目录。
 - Raihan 的本地矢量烘焙保留真实轮廓与遮挡。原 Rive 文件继续按原始字节和导出状态存档，当前生产资源通过 Lottie 直接播放矢量动作。
 - 播放运行时 [lottie-web 5.13.0](https://github.com/airbnb/lottie-web) 使用 MIT 许可，完整版权声明随包提供；Rive 2.45.0 仅保留为离线制作开发依赖。[转换审计](docs/audits/lottie-character-conversion-2026-10-28.md) 区分转换一致性和动作自然度，后者仍需要实际观看审阅。
 
@@ -140,7 +144,7 @@
 
 - [Walk Cycle — animatedom](https://rive.app/marketplace/9779-18650-walk-cycle/)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。历史文档研究包含原作挥手、行走、十轮循环的离线录制、慢放和关键姿态图，动作、人物比例与配色均取自原作。该素材保留为历史研究资源，不暗示原作者认可本项目。预览与来源记录见[候选审计](docs/audits/cc-character-candidate-review-2026-10-29.md)。
 - 首批其余七项及追加五项仅作筛选，来源、作者与排除原因列于历史候选审计；没有随包分发其动画或原画。LottieFiles 的免费许可不被当作 CC。
-- 米色人物挥手已获认可，当前行走采用上节 Haider 原作。两组静态回退分别来自对应动作的参考姿态，保持加载、失败和减弱动效画面的匹配。
+- 此节记录历史审阅。当前挥手采用上节 Suhayra Sarwar 原作，各动作的静态回退来自其实际参考帧。
 
 ## 插画扩充
 

@@ -6,7 +6,7 @@ const library = vi.hoisted(() => ({ loadAnimation: vi.fn() }));
 vi.mock("lottie-web/build/player/lottie_light_canvas", () => ({ default: library }));
 const json = (action: string) => JSON.parse(readFileSync(action === "walk"
   ? "src/vendor/hitu/characters/haider-walk/walk-sequence.json"
-  : "src/vendor/hitu/characters/lottie-study/wave-vector.json", "utf8"));
+  : "src/vendor/illustration/characters/wave/wave-scene.json", "utf8"));
 const markedWalk = () => JSON.parse(readFileSync("src/vendor/hitu/characters/lottie-study/walk-vector.json", "utf8"));
 const animation = () => ({ isLoaded: true, goToAndStop: vi.fn(), resize: vi.fn(), destroy: vi.fn(), addEventListener: vi.fn() });
 let pending: Map<number, FrameRequestCallback>, next: number;
@@ -25,7 +25,7 @@ beforeEach(async () => {
   vi.resetModules(); pending = new Map(); next = 0; paints = []; instances = [];
   library.loadAnimation.mockReset().mockImplementation(() => { const result = animation(); paints.push(result); return result; });
   vi.stubGlobal("fetch", vi.fn(async (url: string) => ({ ok: true, json: async () => {
-    const scene = ["reading", "message"].find(id => url.includes(`${id}-scene`));
+    const scene = ["reading", "message", "wave"].find(id => url.includes(`${id}-scene`));
     if (scene) return JSON.parse(readFileSync(`src/vendor/illustration/characters/${scene}/${scene}-scene.json`, "utf8"));
     return url.includes("man-walk") ? JSON.parse(readFileSync("src/vendor/hitu/characters/poritos-walk/man-walk-sequence.json", "utf8")) : json(url.includes("wave") ? "wave" : "walk");
   } })));
@@ -39,16 +39,16 @@ async function create(action: Parameters<typeof createCharacter>[1], rate: 1 | 0
   const player = await createCharacter(canvas, action, rate, complete, signal); instances.push(player);
   return { player, complete, canvas, paint: paints.at(-1)! };
 }
-it.each(["wave", "walk"] as const)("plays %s and completes exactly once at its final marker", async action => {
+it.each(["wave", "walk"] as const)("plays %s and completes exactly once at its final pose", async action => {
   const { player, complete, canvas, paint } = await create(action);
   expect(canvas.width).toBe(512); expect(pending.size).toBe(0);
   expect(library.loadAnimation.mock.calls[0][0]).toMatchObject({ renderer: "canvas", autoplay: false, loop: false });
   player.play(); player.play(); expect(pending.size).toBe(1);
   run(0, 1); expect(complete).not.toHaveBeenCalled();
-  run(1000, 1); expect(complete).toHaveBeenCalledTimes(1); expect(pending.size).toBe(0);
-  expect(paint.goToAndStop).toHaveBeenLastCalledWith(action === "walk" ? 38 : 91, true);
+  run(1000, 1.2); expect(complete).toHaveBeenCalledTimes(1); expect(pending.size).toBe(0);
+  expect(paint.goToAndStop).toHaveBeenLastCalledWith(action === "walk" ? 38 : json("wave").op - .0001, true);
   run(5000, 4); expect(complete).toHaveBeenCalledTimes(1);
-  player.play(); run(10_000, 2); expect(complete).toHaveBeenCalledTimes(2);
+  player.play(); run(10_000, 2.2); expect(complete).toHaveBeenCalledTimes(2);
 });
 it("freezes a paused pose and excludes hidden time on resume", async () => {
   const { player, complete, paint } = await create("walk"); player.play(); run(0, 1); player.pause();
@@ -59,9 +59,9 @@ it("freezes a paused pose and excludes hidden time on resume", async () => {
 });
 it("interpolates fractional frames at quarter speed and completes without changing source data", async () => {
   const { player, complete, paint } = await create("wave", 0.25); player.play(); tick(0); tick(1000 / 60);
-  expect(paint.goToAndStop.mock.calls.at(-1)![0]).toBeCloseTo(.25);
+  expect(paint.goToAndStop.mock.calls.at(-1)![0]).toBeCloseTo(json("wave").fr / 60 * .25);
   run(1000 / 60, 5); expect(complete).not.toHaveBeenCalled();
-  run(5017, 2); expect(complete).toHaveBeenCalledTimes(1);
+  run(5017, 4); expect(complete).toHaveBeenCalledTimes(1);
 });
 it("holds ten native walk cycles and finishes the current cycle when looping is disabled", async () => {
   const { player, complete, paint } = await create("walk"); player.loop(true); player.play(); run(0, 12.5);
@@ -69,6 +69,20 @@ it("holds ten native walk cycles and finishes the current cycle when looping is 
   const last = paint.goToAndStop.mock.calls.at(-1)![0]; expect(last).toBeGreaterThanOrEqual(4); expect(last).toBeLessThan(34);
   player.loop(false); run(12_500, 2); expect(complete).toHaveBeenCalledTimes(1); expect(pending.size).toBe(0);
   expect(paint.goToAndStop).toHaveBeenLastCalledWith(38, true);
+});
+it("keeps the accepted greeting at its original speed across ten complete loops", async () => {
+  const source = json("wave");
+  const seconds = (source.op - source.ip) / source.fr;
+  const { player, complete, canvas, paint } = await create("wave");
+  player.loop(true); player.play(); tick(0); tick(1000);
+  expect(paint.goToAndStop).toHaveBeenLastCalledWith(source.fr, true);
+  run(1000, seconds * 10);
+  expect(complete).not.toHaveBeenCalled();
+  expect(canvas.style.opacity).toBe("1");
+  player.loop(false); run(1000 + seconds * 10 * 1000, seconds + .1);
+  expect(complete).toHaveBeenCalledTimes(1);
+  expect(paint.goToAndStop).toHaveBeenLastCalledWith(source.op - .0001, true);
+  expect(pending.size).toBe(0);
 });
 it("fades the completed canvas as a whole and keeps the native parts opaque", async () => {
   const { player, canvas, complete } = await create("walk");
@@ -83,11 +97,11 @@ it("fades the completed canvas as a whole and keeps the native parts opaque", as
   expect(complete).toHaveBeenCalledTimes(1); expect(canvas.style.opacity).toBe("0");
 });
 it("uses the asset frame rate instead of assuming sixty frames per second", async () => {
-  const data = json("wave"); data.fr = 30;
+  const data = json("walk"); data.fr = 10;
   vi.mocked(fetch).mockResolvedValueOnce({ ok: true, json: async () => data } as Response);
-  const { player, complete, paint } = await create("wave");
+  const { player, complete, paint } = await create("walk");
   player.play(); run(0, 2); expect(complete).not.toHaveBeenCalled();
-  expect(paint.goToAndStop.mock.calls.at(-1)![0]).toBeCloseTo(60);
+  expect(paint.goToAndStop.mock.calls.at(-1)![0]).toBeCloseTo(20);
   run(2000, 2); expect(complete).toHaveBeenCalledTimes(1);
 });
 it("sequences new start, cycle and stop boundaries from the asset markers", async () => {

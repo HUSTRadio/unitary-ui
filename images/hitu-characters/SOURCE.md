@@ -1,6 +1,8 @@
 # Character previews
 
-## Current component capture
+## Archived component capture through 2026-11-07
+
+The current Suhayra greeting previews are in ../illustration-characters/. The files below retain the earlier Raihan greeting and walking captures.
 
 `current-wave-*` records the corrected Raihan_DesignPX greeting under CC BY 4.0,
 with continuous shoulder/elbow/wrist curves and fixed open-palm width.

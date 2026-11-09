@@ -408,7 +408,7 @@ SOFTWARE.
 
 - 来源与固定提交：<https://github.com/ant-design/HiTu/tree/92119663fb5e551ccab5d0b46532c0a3317e0cc8>
 - 依赖形式：内置并适配的 Hitu 图层插值与逐帧引擎，以及箱子、文件和 `IllustrationGreeting`、`IllustrationWorking`、`IllustrationWalking`、`IllustrationCelebrating` 四个人物 SVG 资产。人物固有尺寸均为 512 × 1024；原始路径和固定版本记录见 [`src/vendor/hitu/SOURCE.md`](src/vendor/hitu/SOURCE.md)。
-- 本地修改：React 19 类型、SSR、播放生命周期、可见性和减少动画偏好、token 配色，以及用 React `useId` 隔离人物遮罩引用；上述四个人物资产保留原始几何与内部绘制顺序，人物原画图库固定展示这些完整静态姿态。独立的 `IllustrationCharacter` 使用下述 Raihan_DesignPX 的 CC BY 4.0 挥手与 Haider Irshad 的 Simple License 行走。本项目负责 HiTu 适配版本的维护，上游仍为原型。
+- 本地修改：React 19 类型、SSR、播放生命周期、可见性和减少动画偏好、token 配色，以及用 React `useId` 隔离人物遮罩引用；上述四个人物资产保留原始几何与内部绘制顺序，人物原画图库固定展示这些完整静态姿态。独立的 `IllustrationCharacter` 使用下述 Suhayra Sarwar 的 Simple License 挥手与 Haider Irshad 的 Simple License 行走。本项目负责 HiTu 适配版本的维护，上游仍为原型。
 - OPPO 无国界插画中的人物动作偏好启发了素材选取；上述人物来自该固定提交下 MIT 许可的 HiTu，未采用 OPPO 资产，也不声明为 OPPO 作品。
 - 完整许可和来源记录位于 `src/vendor/hitu/LICENSE` 与 `src/vendor/hitu/SOURCE.md`。以下完整许可随发布包分发。
 
@@ -432,23 +432,27 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Character animation runtimes and references
 
-`@rive-app/canvas-lite` 2.45.0 作为离线制作开发依赖保留，MIT 声明见下文。生产使用本地 Lottie 资源，挥手适用 Raihan_DesignPX 的 CC BY 4.0，行走适用 Haider Irshad 的 Lottie Simple License。 [Rive 源码](https://github.com/rive-app/rive-wasm)
+`@rive-app/canvas-lite` 2.45.0 作为离线制作开发依赖保留，MIT 声明见下文。生产使用本地 Lottie 资源，挥手适用 Suhayra Sarwar 的 Lottie Simple License，行走适用 Haider Irshad 的 Lottie Simple License。 [Rive 源码](https://github.com/rive-app/rive-wasm)
 
-### 随包人物作品：Raihan_DesignPX
+### 当前挥手 · Suhayra Sarwar
+
+[Guy waving](https://lottiefiles.com/free-animation/guy-waving-y3EuqSvqix) 由 **Suhayra Sarwar** 创作，采用 **Lottie Simple License（FL 9.13.21）**。Unitary UI contributors 于 2026 年提取公开 dotLottie 原稿，制作匹配海报并接入本地播放控制。人物原画、配色、交叉腿站姿、关节运动与完整循环均保留原作，按约 29.97fps 播放约 2.14 秒。原始归档、矢量 JSON 和哈希位于 src/vendor/illustration/characters/wave/，许可原文见该父目录 LICENSE.txt 及第三方声明。
+
+### 研究档案人物作品 · Raihan_DesignPX
 
 - 作品：[*Expressive Character Animation Showcase: Hello, Walk Cycle, Angry & More!*](https://rive.app/marketplace/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/)
 - 作者：**Raihan_DesignPX**。
 - 许可：[Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)；[完整许可条款](https://creativecommons.org/licenses/by/4.0/legalcode)。该作品及其静态帧不改以本仓库 MIT 许可分发。
 - 原始下载：<https://public.rive.app/community/runtime-files/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more.riv>。
-- 当前挥手文件为 `lottie-study/wave-vector.json`，以 `IllustrationCharacter action="wave"` 随包本地加载。同目录旧 `walk-vector.json` 保留为历史行走研究。上游原始 `expressive-character.riv` 为 20,532 字节，SHA-256 `e906c409a828030b2b3ff0e64e3c4ef5291ea61fff42ffc21d6510a200527f29`，继续保留在源目录。
-- 使用与改动由 Unitary UI contributors 于 2026 年完成。当前挥手保留 Raihan_DesignPX 的人物比例、曲线原画与配色，改编挥手及身体响应，采样原生矢量轮廓、裁剪、透明度和绘制顺序为 Lottie。腿部遮挡、足部接触及连续步态起停属于保留的历史行走改编，RML / REV 骨骼源继续存档。React 适配播放、暂停、重播、循环、慢放、可见性、减弱动效及静态回退。官方 watermarked Rive 导出保留原样。
+- 早期挥手文件 `lottie-study/wave-vector.json` 与同目录旧 `walk-vector.json` 保留为历史动作研究。上游原始 `expressive-character.riv` 为 20,532 字节，SHA-256 `e906c409a828030b2b3ff0e64e3c4ef5291ea61fff42ffc21d6510a200527f29`，继续保留在源目录。
+- 使用与改动由 Unitary UI contributors 于 2026 年完成。早期挥手改编保留 Raihan_DesignPX 的人物比例、曲线原画与配色，改编挥手及身体响应，采样原生矢量轮廓、裁剪、透明度和绘制顺序为 Lottie。腿部遮挡、足部接触及连续步态起停属于保留的历史行走改编，RML / REV 骨骼源继续存档。React 适配播放、暂停、重播、循环、慢放、可见性、减弱动效及静态回退。官方 watermarked Rive 导出保留原样。
 - 来源细节见 [`src/vendor/hitu/characters/SOURCE.md`](src/vendor/hitu/characters/SOURCE.md) 与 [`CREDITS.md`](CREDITS.md)。
 
 ### 当前行走作品 — Haider Irshad
 
 **Character Walk Using Rubber hose**，作者 **Haider Irshad**，用于 `IllustrationCharacter action="walk"`。原始 `haider-walk/walk-native.json` 为 114,965 字节，SHA-256 `b09c8799dbba60e96555606ea2ccc5745060bad0ef5de0222f8aac4ddd240116`，613×1080、25fps、30 帧，每轮 1.2 秒。[原作页面](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [原始下载](https://assets-v2.lottiefiles.com/a/edb52f00-117c-11ee-b016-5b3af7f51067/azgOPnBgTQ.json)
 
-原始资源、仅添加透明度过渡的 `walk-sequence.json` 及第 4 帧海报 `haider-walk/poster.png` 继续按 **Lottie Simple License（FL 9.13.21）** 分发。该许可允许商用、修改和分发，要求资源及衍生资源保持同条款，并限制收集或汇编素材以复制或开发同类竞争服务。此动画的许可与上文挥手的 CC BY 4.0 及仓库 MIT 分别适用。完整原文如下，也保留于制作源的 `haider-walk/LICENSE.txt`。[官方许可](https://lottiefiles.com/page/license)
+原始资源、仅添加透明度过渡的 `walk-sequence.json` 及第 4 帧海报 `haider-walk/poster.png` 继续按 **Lottie Simple License（FL 9.13.21）** 分发。该许可允许商用、修改和分发，要求资源及衍生资源保持同条款，并限制收集或汇编素材以复制或开发同类竞争服务。此动画的许可与上文历史档案的 CC BY 4.0 及仓库 MIT 分别适用。完整原文如下，也保留于制作源的 `haider-walk/LICENSE.txt`。[官方许可](https://lottiefiles.com/page/license)
 
 本地工作由 Unitary UI contributors 于 2026 年完成，包含居中等比适配、播放控制、静态回退与各 0.16 秒的淡入淡出。原始 JSON 及嵌入的完整原作图层保持不变；循环持续步态，结束淡出，不添加站姿或身体起停。可编辑交付为原始及衍生矢量 JSON，原始 AE 工程尚未取得。[源记录](src/vendor/hitu/characters/haider-walk/SOURCE.md)
 
@@ -466,7 +470,7 @@ FILES ARE PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED
 
 ### 早期制作研究
 
-此前自制 HiTu 动作研究参考了 [Walk Demo — JcToon](https://rive.app/community/files/1708-3378-walk-demo/)、[Mixing Animations — JcToon](https://rive.app/community/files/3470-7902-mixing-animations/) 与 [Character Rig — Bobbeh](https://rive.app/community/files/3061-6472-character-rig/)，均为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。它们作为早期研究参考保留署名。当前生产动作是上文 Raihan_DesignPX 的挥手与 Haider Irshad 的行走。早期 Remix 工程分析与自制预览记录保留在 `docs/audits/hitu-rive-handoff-2026-10-24.md`、`docs/audits/hitu-human-motion-2026-10-24.md` 和 `docs/audits/hitu-motion-refinement-2026-10-25.md`，其历史研究与当前资源的验证分别记录。
+此前自制 HiTu 动作研究参考了 [Walk Demo — JcToon](https://rive.app/community/files/1708-3378-walk-demo/)、[Mixing Animations — JcToon](https://rive.app/community/files/3470-7902-mixing-animations/) 与 [Character Rig — Bobbeh](https://rive.app/community/files/3061-6472-character-rig/)，均为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。它们作为早期研究参考保留署名。当前挥手使用上文 Suhayra Sarwar 原作，行走使用 Haider Irshad 与 Poritos Roy 的人物。早期 Remix 工程分析与自制预览记录保留在 `docs/audits/hitu-rive-handoff-2026-10-24.md`、`docs/audits/hitu-human-motion-2026-10-24.md` 和 `docs/audits/hitu-motion-refinement-2026-10-25.md`，其历史研究与当前资源的验证分别记录。
 
 ```text
 MIT License

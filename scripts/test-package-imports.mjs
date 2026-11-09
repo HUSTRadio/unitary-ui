@@ -19,14 +19,14 @@ const subpathLoader = mode => mode === "module"
   : `require(${JSON.stringify(`${packageName}/`)} + sub)`;
 test("published character vectors and runtime licenses are present", () => {
   const directory = path.dirname(requireFromConsumer.resolve(packageName));
-  for (const [file, dimensions] of [["wave-vector.json", [512, 512, 60]], ["walk-sequence.json", [613, 1080, 25]], ["man-walk-sequence.json", [1000, 1000, 25]], ["reading-scene.json", [800, 800, 29.9700012207031]], ["message-scene.json", [1080, 1080, 30]]]) {
+  for (const [file, dimensions] of [["wave-scene.json", [500, 500, 29.9700012207031]], ["walk-sequence.json", [613, 1080, 25]], ["man-walk-sequence.json", [1000, 1000, 25]], ["reading-scene.json", [800, 800, 29.9700012207031]], ["message-scene.json", [1080, 1080, 30]]]) {
     const animation = JSON.parse(readFileSync(path.join(directory, file), "utf8"));
     assert.deepEqual([animation.w, animation.h, animation.fr], dimensions);
     const layers = animation.layers.concat(animation.assets.flatMap(asset => asset.layers ?? []));
     assert.ok(layers.some(layer => layer.ty === 4 && layer.shapes?.length), "character vectors must be populated");
     assert.ok(animation.assets.every(asset => !asset.p && !asset.u), "vectors must have no external assets");
   }
-  for (const file of ["working-scene.json", "presenting-scene.json"]) assert.equal(existsSync(path.join(directory, file)), false);
+  for (const file of ["working-scene.json", "presenting-scene.json", "wave-vector.json"]) assert.equal(existsSync(path.join(directory, file)), false);
   assert.equal(existsSync(path.join(directory, "expressive-character.riv")), false);
   assert.equal(existsSync(path.join(directory, "rive.wasm")), false);
   for (const file of ["THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.en.md"]) {
@@ -35,10 +35,11 @@ test("published character vectors and runtime licenses are present", () => {
     assert.ok(notice.includes("Copyright (c) 2015 Bodymovin"));
     assert.ok(notice.includes("Raihan_DesignPX") && notice.includes("CC BY 4.0"));
     assert.ok(notice.includes("Haider Irshad") && notice.includes("Aniee") && notice.includes("Lottie Simple License"));
-    assert.ok(notice.includes("Abdul Latif"));
+    assert.ok(notice.includes("Abdul Latif") && notice.includes("Suhayra Sarwar"));
   }
 });
 for (const format of ["CJS", "ESM"]) for (const preset of [
+  { component: "IllustrationCharacter", slot: "illustration-character", props: { action: "wave" } },
   { component: "IllustrationCharacter", slot: "illustration-character", props: { action: "walk", variant: "default" } },
   { component: "IllustrationCharacter", slot: "illustration-character", props: { action: "walk", variant: "man" } },
   { component: "IllustrationScene", slot: "illustration-scene", props: { scene: "reading" } },
@@ -68,7 +69,7 @@ for (const format of ["CJS", "ESM"]) for (const preset of [
     const resources = [];
     const forbidden = [];
     page.on("request", request => {
-      if (/(wave-vector|walk-sequence|reading-scene|message-scene)[^/]*\.json(?:\?|$)/.test(request.url())) resources.push(request.url());
+      if (/(wave-scene|walk-sequence|reading-scene|message-scene)[^/]*\.json(?:\?|$)/.test(request.url())) resources.push(request.url());
       if (/\.wasm|\.riv(?:\?|$)|rive\.app|lottiefiles\.com|unpkg|jsdelivr/.test(request.url())) forbidden.push(request.url());
     });
     await page.goto(server.url);

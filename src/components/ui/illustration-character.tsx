@@ -3,7 +3,7 @@
 import * as React from "react";
 
 // Inline the small fallback so importing the package also works in IIFE/SSR consumers.
-import posterUrl from "@/vendor/hitu/characters/poster.png?inline";
+import posterUrl from "@/vendor/illustration/characters/wave/poster.png?inline";
 import walkPosterUrl from "@/vendor/hitu/characters/haider-walk/poster.png?inline";
 import manPosterUrl from "@/vendor/hitu/characters/poritos-walk/poster.png?inline";
 import { IllustrationLottieView } from "./illustration-lottie-view";
@@ -21,7 +21,7 @@ export interface IllustrationCharacterProps extends Omit<React.HTMLAttributes<HT
   height?: number;
   /** Effective playback, including loading, visibility and motion preferences. */
   onPlay?: (playing: boolean) => void;
-  /** Fires once after a single wave returns to rest or a walk finishes fading out. */
+  /** Fires once after a complete wave cycle or a walk finishes fading out. */
   onComplete?: () => void;
 }
 

@@ -109,12 +109,16 @@ Historical references: [shuding/liquid-glass](https://github.com/shuding/liquid-
 - [NMu11er — HandWaveExample](https://commons.wikimedia.org/wiki/File:HandWaveExample.webm): CC BY-SA 4.0, own work dated 2022-09-29. Observed locally only; not distributed with the package.
 - These sources inform the [actual-human motion review](docs/audits/human-motion-reference-review-2026-10-26.md). Historical study observations and current original-motion acceptance are recorded separately.
 
-### Current wave and earlier CC motion research
+### Current greeting · Suhayra Sarwar
+
+[Guy waving](https://lottiefiles.com/free-animation/guy-waving-y3EuqSvqix) is by **Suhayra Sarwar** under **Lottie Simple License (FL 9.13.21)**. Unitary UI contributors extracted the public dotLottie source, rendered a matching poster and added local playback controls in 2026. The original artwork, palette, crossed-leg stance, joint motion and complete cycle are retained at approximately 29.97fps and 2.14 seconds. The archive, vector JSON and hashes live in src/vendor/illustration/characters/wave/. Full terms are retained in the parent directory LICENSE.txt and third-party notices.
+
+### Earlier CC motion research archive
 
 - Work: [*Expressive Character Animation Showcase: Hello, Walk Cycle, Angry & More!*](https://rive.app/marketplace/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/)
 - Author: **Raihan_DesignPX**.
 - License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), independently of this repository's MIT license; [full legal terms](https://creativecommons.org/licenses/by/4.0/legalcode).
-- Usage includes the accepted beige-shirt wave in `IllustrationCharacter action="wave"`, loaded from local `lottie-study/wave-vector.json`. The original upstream `expressive-character.riv` remains byte-identical at 20,532 bytes in the source archive. The earlier adapted walk remains historical research. The current walk is credited below.
+- Usage covers the earlier beige-shirt greeting and walking studies. The wave-vector.json, earlier walking data and original 20,532-byte expressive-character.riv retain their provenance in the research archive.
 - Local adaptation by Unitary UI contributors, 2026, preserves character proportions, curved artwork and palette, adapting waving and body response. Actual vector drawing operations are baked into contour keyframes with clipping, opacity and paint order, alongside playback controls and static fallback. Shoulder/hip response, leg overlap, foot contact and continuous-gait startup/stopping belong to the retained earlier walking study.
 - Palette scope is the original palette of each action's author within `IllustrationCharacter` content. UI foundation colors continue to use existing tokens.
 - HiTu static illustrations remain independently sourced from [ant-design/HiTu](https://github.com/ant-design/HiTu/tree/92119663fb5e551ccab5d0b46532c0a3317e0cc8) under MIT. See the animation [SOURCE.md](src/vendor/hitu/characters/SOURCE.md) and [THIRD_PARTY_NOTICES.en.md](THIRD_PARTY_NOTICES.en.md) for provenance and license notices.
@@ -130,7 +134,7 @@ Historical references: [shuding/liquid-glass](https://github.com/shuding/liquid-
 ### Motion sources and production Lottie assets
 
 - Editable RML / REV sources, bones and constraints remain in [expressive-study](src/vendor/hitu/characters/expressive-study/SOURCE.md) for the earlier Raihan_DesignPX adaptation study. Official Rive exports retain their original bytes and `watermarked` status.
-- [lottie-study](src/vendor/hitu/characters/lottie-study/SOURCE.md) adapts Raihan_DesignPX's work into the current wave, historical walk JSON and dotLottie v2 archive, credited **Raihan_DesignPX / Unitary UI contributors, CC BY 4.0**. The current walk uses Haider's original and Simple License above. The archive remains with authoring sources.
+- [lottie-study](src/vendor/hitu/characters/lottie-study/SOURCE.md) adapts Raihan_DesignPX's work into the earlier greeting, walking JSON and dotLottie v2 archive, credited **Raihan_DesignPX / Unitary UI contributors, CC BY 4.0**. The current walk uses Haider's original and Simple License above. The archive remains with authoring sources.
 - Raihan's local vector baking retains actual contours and occlusion. Original Rive files retain their bytes and export status in the archive. Current production resources play vector motion directly through Lottie.
 - Production playback uses [lottie-web 5.13.0](https://github.com/airbnb/lottie-web) under MIT, with its full notice shipped in the package. Rive 2.45.0 remains an offline authoring development dependency. The [conversion audit](docs/audits/lottie-character-conversion-2026-10-28.md) distinguishes conversion fidelity from naturalness, which still requires visual review.
 
@@ -138,7 +142,7 @@ Historical references: [shuding/liquid-glass](https://github.com/shuding/liquid-
 
 - [Walk Cycle — animatedom](https://rive.app/marketplace/9779-18650-walk-cycle/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The archived docs research presents offline captures, slow playback and key poses of the author's original wave, walk and ten cycles. The candidate remains a historical research resource. Inclusion does not imply endorsement. Previews and sources are linked from the [candidate audit](docs/audits/cc-character-candidate-review-2026-10-29.md).
 - Seven other initial works and five additional works were screened only. The review and audit list their authors, sources and exclusions; their animations and artwork are not redistributed with the package. LottieFiles’ free license is not treated as CC.
-- The beige-shirt greeting has been accepted and the current walk uses Haider's original above. Each action's static fallback is rendered from its corresponding reference pose for matching loading, failure and reduced-motion states.
+- This section records historical review. The current greeting uses Suhayra Sarwar’s original above, and each action’s fallback uses its actual reference frame.
 
 ## Illustration additions
 

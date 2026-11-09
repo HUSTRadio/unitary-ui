@@ -1,6 +1,6 @@
 // Imported only after a visible character receives a playback request.
 import lottie, { type AnimationConfigWithData, type AnimationItem } from "lottie-web/build/player/lottie_light_canvas";
-import waveUrl from "@/vendor/hitu/characters/lottie-study/wave-vector.json?url&no-inline";
+import waveUrl from "@/vendor/illustration/characters/wave/wave-scene.json?url&no-inline";
 import walkUrl from "@/vendor/hitu/characters/haider-walk/walk-sequence.json?url&no-inline";
 import manUrl from "@/vendor/hitu/characters/poritos-walk/man-walk-sequence.json?url&no-inline";
 import readingUrl from "@/vendor/illustration/characters/reading/reading-scene.json?url&no-inline";
@@ -19,7 +19,7 @@ export interface CharacterController {
 const resources = new Map<string, Promise<unknown>>();
 const nativeScenes = { reading: readingUrl, message: messageUrl };
 export type NativeSceneName = keyof typeof nativeScenes;
-function sequence(data: unknown, action: "wave" | "walk") {
+function sequence(data: unknown) {
   if (!data || typeof data !== "object") throw new Error("Character animation has no timeline");
   const { fr, ip, op, markers } = data as { fr?: number; ip?: number; op?: number; markers?: { cm: string; tm: number; dr: number }[] };
   if (!Number.isFinite(fr) || fr! <= 0 || !Number.isFinite(ip) || !Number.isFinite(op) || !Array.isArray(markers)) {
@@ -32,14 +32,12 @@ function sequence(data: unknown, action: "wave" | "walk") {
     }
     return item;
   };
-  const begin = marker(action === "walk" ? "start" : "wave");
-  const cycle = action === "walk" ? marker("loop") : begin;
+  const begin = marker("start");
+  const cycle = marker("loop");
   const rest = marker("rest");
   const cycleEnd = cycle.tm + cycle.dr;
-  if (action === "walk") {
-    const stop = marker("stop");
-    if (begin.tm + begin.dr !== cycle.tm || cycleEnd !== stop.tm || stop.tm + stop.dr !== rest.tm) throw new Error("Character walk segments are discontinuous");
-  } else if (cycleEnd !== rest.tm) throw new Error("Character wave segments are discontinuous");
+  const stop = marker("stop");
+  if (begin.tm + begin.dr !== cycle.tm || cycleEnd !== stop.tm || stop.tm + stop.dr !== rest.tm) throw new Error("Character walk segments are discontinuous");
   // Markers use composition frames; Lottie adds its rounded in point when
   // rendering a goToAndStop frame. Keep our playhead relative to that origin.
   const origin = Math.round(ip!);
@@ -72,7 +70,7 @@ export async function createCharacter(
   const data = await loadAnimationData(url);
   signal.throwIfAborted();
   let timeline: ReturnType<typeof sequence>;
-  const native = action !== "wave" && action !== "walk";
+  const native = action !== "walk";
   const preset = native ? sceneManifest.resources.find(resource => resource.id === action) : undefined;
   try {
     if (native) {
@@ -80,7 +78,7 @@ export async function createCharacter(
       if (![fr, ip, op].every(Number.isFinite) || fr <= 0 || op <= ip) throw new Error("Invalid native scene timeline");
       if (!preset || !Number.isFinite(preset.playbackSeconds) || preset.playbackSeconds <= 0) throw new Error("Invalid native scene duration");
       timeline = { fps: (op - ip) / preset.playbackSeconds, begin: 0, cycle: 0, cycleEnd: op - ip, cycleDuration: op - ip, end: op - ip };
-    } else timeline = sequence(data, action);
+    } else timeline = sequence(data);
   }
   catch (error) { resources.delete(url); throw error; }
   const view = canvas.ownerDocument.defaultView;
