@@ -5,16 +5,17 @@ const scenes: { id: IllustrationSceneName; zh: string; en: string; seconds: numb
   { id: "upload", zh: "云端上传", en: "Cloud upload", seconds: 1.4 },
   { id: "analytics", zh: "数据分析", en: "Data analysis", seconds: 1.2 },
   { id: "security", zh: "安全检查", en: "Security check", seconds: 1.2 },
-  { id: "message", zh: "消息送达", en: "Message delivered", seconds: 1.2 },
+  { id: "message", zh: "消息送出", en: "Message sent", seconds: 3 },
   { id: "working", zh: "坐姿工作", en: "Working", seconds: 2 },
   { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 2 },
   { id: "reading", zh: "阅读学习", en: "Reading", seconds: 3 },
 ];
 
-const nativeSources: Partial<Record<IllustrationSceneName, string>> = {
-  working: "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz",
-  presenting: "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va",
-  reading: "https://lottiefiles.com/free-animation/reading-book-912aaJXfUf",
+const nativeSources: Partial<Record<IllustrationSceneName, { author: string; url: string }>> = {
+  working: { author: "Aniee", url: "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz" },
+  presenting: { author: "Aniee", url: "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va" },
+  reading: { author: "Aniee", url: "https://lottiefiles.com/free-animation/reading-book-912aaJXfUf" },
+  message: { author: "Abdul Latif", url: "https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn" },
 };
 
 function SceneCard({ scene }: { scene: typeof scenes[number] }) {
@@ -34,8 +35,8 @@ function SceneCard({ scene }: { scene: typeof scenes[number] }) {
     </div>
     <h3 className="mt-3 text-label-14 font-medium">{label}</h3>
     <p className="mt-1 text-label-12 text-muted-foreground">{scene.seconds}{zh ? " 秒" : " seconds"}</p>
-    {native && <p className="mt-1 text-label-12 text-muted-foreground">
-      <a className="underline" href={source} target="_blank" rel="noreferrer">Aniee</a>{" · "}
+    {source && <p className="mt-1 text-label-12 text-muted-foreground">
+      <a className="underline" href={source.url} target="_blank" rel="noreferrer">{source.author}</a>{" · "}
       <a className="underline" href="https://lottiefiles.com/page/license" target="_blank" rel="noreferrer">Lottie Simple License</a>
     </p>}
     <div className="mt-4 flex flex-wrap gap-2">

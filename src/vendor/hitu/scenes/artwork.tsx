@@ -5,11 +5,10 @@ import { IllustrationDocument } from "@/vendor/hitu/library/artwork";
 import {
   AnalyticsPanel, AnalyticsBarOne, AnalyticsBarTwo, AnalyticsBarThree, AnalyticsBarFour,
   CloudRear, CloudFront, CloudAccent, ShieldBody, ShieldInterior,
-  EnvelopeBack, EnvelopeFront, EnvelopeLetter,
 } from "./parts";
 
-export type ProductScene = "upload" | "analytics" | "security" | "message";
-export const sceneFrames: Record<ProductScene, number> = { upload: 84, analytics: 72, security: 72, message: 72 };
+export type ProductScene = "upload" | "analytics" | "security";
+export const sceneFrames: Record<ProductScene, number> = { upload: 84, analytics: 72, security: 72 };
 
 // 先在父层解析界面 token，再在子层绑定材质，避免同名变量循环引用。
 // Resolve interface tokens on the parent before rebinding material colors below.
@@ -102,17 +101,7 @@ function SecurityArtwork({ frame }: { frame: number }) {
   </>;
 }
 
-function MessageArtwork({ frame }: { frame: number }) {
-  const delivery = progress(frame, 8, 46);
-  return <g transform="translate(82 20) scale(.84)">
-    <g data-scene-part="envelope-back"><EnvelopeBack /></g>
-    <g data-scene-part="letter" transform={`translate(0 ${-172 + delivery * 172})`}><EnvelopeLetter /></g>
-    <g data-scene-part="envelope-front"><EnvelopeFront /></g>
-    <CompletionMark amount={progress(frame, 48, 60)} x={880} y={840} />
-  </g>;
-}
-
-const artwork = { upload: UploadArtwork, analytics: AnalyticsArtwork, security: SecurityArtwork, message: MessageArtwork };
+const artwork = { upload: UploadArtwork, analytics: AnalyticsArtwork, security: SecurityArtwork };
 
 /** 每个场景明确维护遮挡与局部坐标，时间推进由 Illustration 负责。
  * Illustration owns timing. Each scene owns its drawing order and local coordinates. */

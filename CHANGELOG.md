@@ -42,6 +42,8 @@
 
 ### Changed
 
+- **消息送出插画**将 `IllustrationScene scene="message"` 替换为 Abdul Latif 的人物与纸飞机原作，完整动作默认播放 3 秒，保留作者配色、原作循环和静态海报。
+
 - **响应式可见性契约**：`SiteNavigation`、`Browser`、`Footer` 的桌面/移动切换改由非分层 `data-uni-responsive` 属性规则承载，不再使用 `hidden` + `md:*` 类名组合，避免消费端 Tailwind 重新生成基础 utility 时反压库内响应式变体。
 - `HituCharacter` 行走采用 **Haider Irshad 的原作侧身双步循环**及 Lottie Simple License，完整保留原作步态，淡入淡出各 0.16 秒，单次 1.52 秒、循环核心 1.2 秒。结束淡出，不添加站姿或身体起停动作。米色挥手使用连续肩、肘、腕曲线，修正瞬时后折和抬手扭腕。
 

@@ -42,6 +42,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Changed
 
+- **Message sent illustration** replaces `IllustrationScene scene="message"` with Abdul Latif’s character and paper-plane original. Its complete action plays in 3 seconds with authored colors, native looping and a matching poster.
+
 - **Responsive visibility contract**: `SiteNavigation`, `Browser`, and `Footer` now switch between desktop and mobile layouts through non-layered `data-uni-responsive` rules instead of `hidden` + `md:*` class pairs, so consumer Tailwind runs cannot override library responsive variants by regenerating base utilities.
 - `HituCharacter` walking uses **Haider Irshad’s original side-view two-step cycle** under Lottie Simple License, preserving the complete gait with 0.16-second opacity fades. Single playback takes 1.52 seconds and the core cycle takes 1.2 seconds. Completion fades out without authored standing or physical startup/stopping poses. The beige-shirt wave uses continuous shoulder/elbow/wrist curves to correct sudden backward folding and wrist twisting.
 

@@ -12,17 +12,24 @@ import readingNormal from "../../assets/illustration-scene-review/reading-normal
 import readingQuarter from "../../assets/illustration-scene-review/reading-quarter.mp4?url";
 import readingLoops from "../../assets/illustration-scene-review/reading-ten-loops.mp4?url";
 import readingPoster from "@/vendor/illustration/characters/reading/poster.png?url";
+import messageNormal from "../../assets/illustration-scene-review/message-normal.mp4?url";
+import messageQuarter from "../../assets/illustration-scene-review/message-quarter.mp4?url";
+import messageLoops from "../../assets/illustration-scene-review/message-ten-loops.mp4?url";
+import messagePoster from "@/vendor/illustration/characters/message/poster.png?url";
 
 const candidates = [
-  { id: "working", zh: "坐姿工作", en: "Working", seconds: 3,
+  { id: "working", author: "Aniee", zh: "坐姿工作", en: "Working", seconds: 3,
     source: "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz",
     poster: workingPoster, videos: [workingNormal, workingQuarter, workingLoops] },
-  { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 6,
+  { id: "presenting", author: "Aniee", zh: "讲解演示", en: "Presenting", seconds: 6,
     source: "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va",
     poster: presentingPoster, videos: [presentingNormal, presentingQuarter, presentingLoops] },
-  { id: "reading", zh: "阅读学习", en: "Reading", seconds: 6.006,
+  { id: "reading", author: "Aniee", zh: "阅读学习", en: "Reading", seconds: 6.006,
     source: "https://lottiefiles.com/free-animation/reading-book-912aaJXfUf",
     poster: readingPoster, videos: [readingNormal, readingQuarter, readingLoops] },
+  { id: "message", author: "Abdul Latif", zh: "消息送出", en: "Message sent", seconds: 6,
+    source: "https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn",
+    poster: messagePoster, videos: [messageNormal, messageQuarter, messageLoops] },
 ];
 
 function Candidate({ candidate }: { candidate: typeof candidates[number] }) {
@@ -35,7 +42,7 @@ function Candidate({ candidate }: { candidate: typeof candidates[number] }) {
       <h3 className="text-label-14 font-medium">{zh ? candidate.zh : candidate.en}</h3>
       <p className="text-copy-14 text-muted-foreground">{zh ? `已接受原作 · ${candidate.seconds} 秒` : `Accepted original · ${candidate.seconds}s`}</p>
       <p className="text-label-12 text-muted-foreground">
-        <a href={candidate.source} target="_blank" rel="noreferrer" className="underline">Aniee</a>{" · "}
+        <a href={candidate.source} target="_blank" rel="noreferrer" className="underline">{candidate.author}</a>{" · "}
         <a href="https://lottiefiles.com/page/license" target="_blank" rel="noreferrer" className="underline">Lottie Simple License</a>
       </p>
       <div className="flex flex-wrap gap-2">

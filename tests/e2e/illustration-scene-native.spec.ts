@@ -17,7 +17,7 @@ async function begin(card: Locator) {
 for(const theme of ['light','dark']) for(const width of [390,1440]) test(`native scenes render and control playback (${theme}, ${width}px)`, async ({page}) => {
   const errors: string[] = []; page.on('pageerror',error=>errors.push(error.message));
   await open(page,theme,width);
-  for(const id of ['working','presenting','reading']) {
+  for(const id of ['working','presenting','reading','message']) {
     const card=demo(page,id); await card.scrollIntoViewIfNeeded();
     await expect(stage(card)).toHaveAttribute('data-state','static');
     await expect(card.locator('img')).toBeVisible();
@@ -55,15 +55,15 @@ test('native scenes isolate playback and follow visibility and live reduced moti
   await presenting.locator('[data-scene-loop]').setChecked(false);
   await expect(presenting.getByRole('status')).toHaveText('Completed',{timeout:8_000});
 });
-test('native loading failure retains a proportional poster and replay recovers',async({page})=>{
-  await page.route('**/working-scene*.json',route=>route.abort()); await open(page);
-  const card=demo(page,'working');await card.scrollIntoViewIfNeeded();await card.locator('[data-scene-play]').click();
+for (const scene of ['working', 'message']) test(`${scene} loading failure retains a proportional poster and replay recovers`,async({page})=>{
+  await page.route(`**/${scene}-scene*.json`,route=>route.abort()); await open(page);
+  const card=demo(page,scene);await card.scrollIntoViewIfNeeded();await card.locator('[data-scene-play]').click();
   await expect(stage(card)).toHaveAttribute('data-state','error'); await expect(card.locator('img')).toBeVisible();
   for(const [width,height] of [[320,180],[180,320]]) {
     await stage(card).evaluate((element,size)=>{element.style.width=`${size[0]}px`;element.style.height=`${size[1]}px`;},[width,height]);
     expect(await card.locator('img').evaluate(element=>getComputedStyle(element).objectFit)).toBe('contain');
     const bounds=await stage(card).boundingBox();expect(bounds?.width).toBe(width);expect(bounds?.height).toBe(height);
   }
-  await page.unroute('**/working-scene*.json');await card.locator('[data-scene-replay]').click();
+  await page.unroute(`**/${scene}-scene*.json`);await card.locator('[data-scene-replay]').click();
   await expect(stage(card)).toHaveAttribute('data-state','ready');await expect(stage(card)).toHaveAttribute('data-playing','true');
 });
