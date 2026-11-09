@@ -7,6 +7,21 @@ import { exampleSourcePlugin } from "./docs/site/build/example-source-plugin.ts"
 // The living styleguide and its shared docs demos use the same source providers.
 export default defineConfig({
   plugins: [exampleSourcePlugin(), react(), tailwindcss()],
+  server: {
+    watch: {
+      // Vite does not use .gitignore for its root watcher. Local audit copies
+      // can contain thousands of files and stall Windows fs.watch setup.
+      ignored: [
+        "**/.scratch/**",
+        "**/.workbuddy/**",
+        "**/.hermes/**",
+        "**/.superpowers/**",
+        "**/.codex/**",
+        "**/.codebuddy/**",
+        "**/.pnpm-store/**",
+      ],
+    },
+  },
   resolve: {
     alias: [
       {
