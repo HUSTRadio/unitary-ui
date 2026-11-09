@@ -148,17 +148,13 @@
 
 **Walking Man Character Animation** 由 **Poritos Roy** 创作，使用 **Lottie Simple License（FL 9.13.21）**，完整条款见 THIRD_PARTY_NOTICES.md，原稿及衍生物继续适用。Unitary UI contributors 于 2026 年加入整体淡入淡出、等比适配、静态回退和播放控制，保留 Poritos 人物原画，并按 Haider Irshad 的日常行走轨迹适配直立姿态、摆臂与交替落脚，补齐关节重叠轮廓。循环为 25fps、1.2 秒，两端整体淡入淡出各 0.16 秒。[人物原作](https://lottiefiles.com/free-animation/walking-man-character-animation-orpHAMNQNB) · [步态参考](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [来源与许可原文](src/vendor/hitu/characters/poritos-walk/SOURCE.md)
 
-## 人物场景 · Aniee
+## 阅读学习 · Aniee
 
-- 阅读原作 [reading book](https://lottiefiles.com/free-animation/reading-book-912aaJXfUf)，约 6.006 秒，约 29.97fps。完整矢量与动作按 Lottie Simple License FL 9.13.21 再分发，默认播放 3 秒，采用 ±15% 的周期非线性调速。Unitary UI contributors 于 2026 年提取公开 dotLottie 中的原始 JSON，制作匹配海报和预览，保留原始归档及哈希。
-
-- 工作原作 [Coding office work](https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz)，3 秒。讲解原作 [Business man explaining](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va)，6 秒。
-- 原始矢量、预览与兼容研究采用 Lottie Simple License FL 9.13.21，完整条款位于第三方声明和 `src/vendor/illustration/characters/LICENSE.txt`。
-- Unitary UI contributors 于 2026 年制作原速、慢放、十轮循环与表达式兼容研究，保留原作者绘制和动作。已接入工作与讲解，默认均为 2 秒，使用首尾速度连续的周期非线性时间映射，工作局部速度变化 ±20%，讲解变化 ±40%。播放器按该时间映射采样原作者的关节与形状关键帧。来源及哈希见 `src/vendor/illustration/characters/SOURCE.md`。
+[reading book](https://lottiefiles.com/free-animation/reading-book-912aaJXfUf) 采用 Lottie Simple License FL 9.13.21。原作为约 29.97fps、6.006 秒，完整动作默认以 ±15% 单周期非线性调速播放 3 秒。Unitary UI contributors 于 2026 年提取公开 dotLottie 的矢量 JSON，制作匹配海报与预览。归档、源码与哈希记录于 src/vendor/illustration/characters/，完整许可位于该目录 LICENSE.txt 及第三方声明。
 
 ## Hitu 动态产品场景
 
-云端上传、数据分析与安全检查基于 ant-design/HiTu 固定版本 `92119663fb5e551ccab5d0b46532c0a3317e0cc8` 的 MIT 原画。Unitary UI contributors 于 2026 年拆分部件、适配主题并制作时间线及反馈标记。[原稿、哈希及修改记录](src/vendor/hitu/scenes/SOURCE.md)
+数据分析与安全检查基于 ant-design/HiTu 固定版本 `92119663fb5e551ccab5d0b46532c0a3317e0cc8` 的 MIT 原画。Unitary UI contributors 于 2026 年拆分部件、适配主题并制作时间线及反馈标记。[原稿、哈希及修改记录](src/vendor/hitu/scenes/SOURCE.md)
 
 ## 消息送出 · Abdul Latif
 

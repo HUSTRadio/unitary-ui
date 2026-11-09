@@ -1,5 +1,6 @@
 import { Illustration, useI18n, type IllustrationShape, type IllustrationShapeSource } from "@hustradio/unitary-ui";
 import { artwork } from "./artwork-data";
+import { DemoShowCode } from "../../components/demo-show-code";
 
 const Ground: IllustrationShapeSource = Object.assign(
   () => <svg viewBox="0 0 512 512" width={512} height={512}><ellipse cx={256} cy={430} rx={84} ry={8} fill="var(--gray-200)" /></svg>,
@@ -41,6 +42,13 @@ export default function IllustrationArtworkExample() {
           <Illustration width={512} height={512} shapes={scene.shapes} aria-label={zh ? scene.zh : scene.en} className="block h-auto w-full" />
           <figcaption className="text-label-14 font-medium">{zh ? scene.zh : scene.en}</figcaption>
           <code className="mt-1 block break-all text-label-12 text-muted-foreground">{scene.name}</code>
+          <div data-illustration-snippet={scene.id} className="-mx-3 -mb-3 mt-3"><DemoShowCode code={`import { ${scene.name} } from "@hustradio/unitary-ui";
+import "@hustradio/unitary-ui/styles.css";
+
+export default function Example() {
+  return <${scene.name} width={240} height={240} role="img" aria-label="${zh ? scene.zh : scene.en}" />;
+}
+`} /></div>
         </figure>)}
       </div>
     </section>)}

@@ -1,11 +1,10 @@
 import * as React from "react";
 import { ChevronRight } from "lucide-react";
-import { CodeBlock as CodeBlockComponent } from "@hustradio/unitary-ui";
-import { useLanguage } from "../i18n/language";
+import { CodeBlock as CodeBlockComponent, useI18n } from "@hustradio/unitary-ui";
 import { demoText } from "../i18n/components-demo";
 
 export function DemoShowCode({ code }: { code: string }) {
-  const { language } = useLanguage();
+  const language = useI18n().locale === "zh-CN" ? "zh-CN" : "en-US";
   const [showCode, setShowCode] = React.useState(false);
   const codeId = React.useId();
   return (

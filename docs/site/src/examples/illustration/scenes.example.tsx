@@ -1,19 +1,15 @@
 import { useRef, useState } from "react";
 import { Button, Checkbox, IllustrationScene, MotionProvider, useI18n, type IllustrationSceneName, type IllustrationSceneRef } from "@hustradio/unitary-ui";
+import { DemoShowCode } from "../../components/demo-show-code";
 
 const scenes: { id: IllustrationSceneName; zh: string; en: string; seconds: number }[] = [
-  { id: "upload", zh: "云端上传", en: "Cloud upload", seconds: 1.4 },
   { id: "analytics", zh: "数据分析", en: "Data analysis", seconds: 1.2 },
   { id: "security", zh: "安全检查", en: "Security check", seconds: 1.2 },
   { id: "message", zh: "消息送出", en: "Message sent", seconds: 3 },
-  { id: "working", zh: "坐姿工作", en: "Working", seconds: 2 },
-  { id: "presenting", zh: "讲解演示", en: "Presenting", seconds: 2 },
   { id: "reading", zh: "阅读学习", en: "Reading", seconds: 3 },
 ];
 
 const nativeSources: Partial<Record<IllustrationSceneName, { author: string; url: string }>> = {
-  working: { author: "Aniee", url: "https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz" },
-  presenting: { author: "Aniee", url: "https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va" },
   reading: { author: "Aniee", url: "https://lottiefiles.com/free-animation/reading-book-912aaJXfUf" },
   message: { author: "Abdul Latif", url: "https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn" },
 };
@@ -28,6 +24,21 @@ function SceneCard({ scene }: { scene: typeof scenes[number] }) {
   const label = zh ? scene.zh : scene.en;
   const source = nativeSources[scene.id];
   const native = source !== undefined;
+  const code = `import { IllustrationScene } from "@hustradio/unitary-ui";
+import "@hustradio/unitary-ui/styles.css";
+
+export default function Example() {
+  return (
+    <IllustrationScene
+      scene="${scene.id}"
+      defaultPlay${loop ? "\n      loop" : ""}${slow ? "\n      playbackRate={0.25}" : ""}
+      width={320}
+      height={240}
+      aria-label="${label}"
+    />
+  );
+}
+`;
   return <div data-scene-demo={scene.id} className="min-w-0 rounded-lg border border-gray-200 bg-background p-4">
     <div className={`mx-auto max-w-xs ${native ? "rounded-md bg-white" : ""}`}>
       <IllustrationScene ref={player} scene={scene.id} loop={loop} playbackRate={slow ? 0.25 : 1} aria-label={label} className="w-full"
@@ -49,6 +60,7 @@ function SceneCard({ scene }: { scene: typeof scenes[number] }) {
       <Checkbox checked={slow} data-scene-slow onChange={() => setSlow(!slow)}>{zh ? "慢放" : "Slow motion"}</Checkbox>
     </div>
     <p role="status" className="mt-2 text-label-12 text-muted-foreground">{playing ? (zh ? "正在播放" : "Playing") : completed ? (zh ? "已完成" : "Completed") : (zh ? "已暂停" : "Paused")}</p>
+    <div data-illustration-snippet={scene.id} className="-mx-4 -mb-4 mt-4"><DemoShowCode code={code} /></div>
   </div>;
 }
 

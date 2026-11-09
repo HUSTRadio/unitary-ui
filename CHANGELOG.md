@@ -6,6 +6,14 @@
 
 ## [Unreleased]
 
+### Removed
+
+- **插画动画预设**移除 `upload`、`working`、`presenting` 及相应动画资源。`IllustrationScene.scene` 现在支持 `analytics`、`security`、`message`、`reading`。
+
+### Changed
+
+- **插画示例**实时示例改用消息送出预设。每张动态与静态插画卡片提供可复制的公共组件标签代码，页面集中展示使用方式。
+
 ### Fixed
 
 - **人物场景节奏**增强非线性速度曲线，坐姿工作采用 ±20% 的单周期调速，讲解采用 ±40% 的双周期调速，单次均为 2 秒。

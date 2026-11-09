@@ -405,7 +405,7 @@ export const BROWSER_INPUT_GROUPS = [
   { specs: names("log-view-follow"), owners: names("log-view") },
   { specs: names("sheet-motion"), owners: names("sheet") },
   {
-    specs: names("illustration-character illustration-character-review illustration-scene-review"),
+    specs: names("illustration-character illustration-character-review"),
     owners: names("illustration"),
     inputs: ["src/components/ui/illustration-character*", "src/vendor/hitu/characters/**", "scripts/hitu/**", "scripts/build-illustration-characters.mjs", "scripts/test-illustration-characters.mjs", "playwright.illustration.config.ts", "docs/site/src/examples/illustration/characters.example.tsx"],
   },

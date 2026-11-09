@@ -2,7 +2,32 @@ import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 
-const scenes = ["upload", "analytics", "security"] as const;
+const scenes = ["analytics", "security"] as const;
+
+for (const theme of ["light", "dark"]) for (const width of [390, 1440]) {
+  test(`every animation has copyable preset code (${theme}, ${width}px)`, async ({ page }) => {
+    await open(page, theme, width);
+    const cards = page.locator('[data-illustration-scenes]').first().locator('[data-scene-demo]')
+      .or(page.locator('[data-illustration-characters]').first().locator('[data-illustration-character-demo]'));
+    await expect(cards).toHaveCount(7);
+    await expect(page.locator('[data-scene-demo="upload"], [data-scene-demo="working"], [data-scene-demo="presenting"]')).toHaveCount(0);
+    await expect(page.locator('[data-demo-card="scenes"], [data-demo-card="characters"]')).toHaveCount(0);
+    for (const card of await cards.all()) {
+      const snippet = card.locator('[data-illustration-snippet]');
+      await snippet.scrollIntoViewIfNeeded();
+      await snippet.locator('button[aria-expanded]').click();
+      const code = await snippet.locator('pre').innerText();
+      expect(code).toContain('from "@hustradio/unitary-ui"');
+      expect(code).toMatch(/<Illustration(?:Scene|Character)/);
+      expect(code).not.toMatch(/<svg|<path|clipPath|BoxSurface|artwork-data/);
+      await snippet.locator('[data-slot="copy-button"]').click();
+      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain('Illustration');
+      const bounds = await card.boundingBox();
+      expect(bounds!.width).toBeLessThanOrEqual(width);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
 async function open(page: Page, theme = "light", width = 1440) {
   await page.setViewportSize({ width, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -30,7 +55,7 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1440]) {
       await svg.screenshot({ path: path.join(output, `${scene}-${theme}-${width}-static.png`) });
       await card.locator("[data-scene-play]").click();
       await expect(card.getByRole("status")).toHaveText("Completed");
-      await expect(svg).toHaveAttribute("data-frame", scene === "upload" ? "84" : "72");
+      await expect(svg).toHaveAttribute("data-frame", "72");
       await svg.screenshot({ path: path.join(output, `${scene}-${theme}-${width}-complete.png`) });
     }
     const ids = await demo.locator("[id]").evaluateAll(nodes => nodes.map(node => node.id));
@@ -46,11 +71,9 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1440]) {
         return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
       }
       return {
-        cloud: channels('[data-scene-part="cloud-front"] path[fill="var(--gray-200)"]'),
         check: channels('[data-scene-demo="security"] [data-scene-part="completion"] path', "stroke"),
       };
     });
-    expect(materials.cloud.every(channel => channel > 180)).toBe(true);
     expect(materials.check.every(channel => channel > 225)).toBe(true);
     expect(vectors).toEqual([]);
     expect(errors).toEqual([]);

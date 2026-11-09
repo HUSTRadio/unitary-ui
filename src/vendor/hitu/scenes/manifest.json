@@ -3,22 +3,6 @@
   "license": "MIT",
   "assets": [
     {
-      "id": "cloud",
-      "source": "packages/hitu-assets/svg/3.通用组件/彩色版/云端.svg",
-      "sha256": "6237b0adf3757485def8bbcabdde10f9d2fa34a8302dcb749bc07c733a709b44",
-      "parts": {
-        "CloudRear": [
-          0
-        ],
-        "CloudFront": [
-          1
-        ],
-        "CloudAccent": [
-          2
-        ]
-      }
-    },
-    {
       "id": "analytics",
       "source": "packages/hitu-assets/svg/3.通用组件/彩色版/柱状图表01.svg",
       "sha256": "d2baba3450bd6c28274aecd9a3ca4dc3246947952ab1495d5cac4e261fd967ab",

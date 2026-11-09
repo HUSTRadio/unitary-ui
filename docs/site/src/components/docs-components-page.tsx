@@ -187,7 +187,7 @@ function renderExtraSections(name: string, language: DocsLanguage, EXAMPLE_REGIS
             description={guide?.examples.find(
               (example) => example.demoKey === record.id && example.showDescriptionInDemo,
             )?.description}
-            code={record.source}
+            code={record.codeDisplay === "per-item" ? undefined : record.source}
             slug={name}
           >
             <Example />
