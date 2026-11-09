@@ -29,7 +29,7 @@ export default function Example() {
 }
 `;
   const source = action === "wave"
-    ? { author: "Raihan_DesignPX", url: "https://rive.app/community/files/8358-16023-expressive-character-animation-showcase-hello-walk-cycle-angry-and-more/", license: "CC BY 4.0", terms: "https://creativecommons.org/licenses/by/4.0/" }
+    ? { author: "Suhayra Sarwar", url: "https://lottiefiles.com/free-animation/guy-waving-y3EuqSvqix", license: "Lottie Simple License", terms: "https://lottiefiles.com/page/license" }
     : { author: man ? "Poritos Roy" : "Haider Irshad", url: man ? "https://lottiefiles.com/free-animation/walking-man-character-animation-orpHAMNQNB" : "https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS", license: "Lottie Simple License", terms: "https://lottiefiles.com/page/license" };
   return <div data-illustration-character-demo={name} className="min-w-0 rounded-lg border border-gray-200 bg-background p-4">
     <div className="mx-auto max-w-xs overflow-hidden rounded-md bg-white">
@@ -38,6 +38,7 @@ export default function Example() {
         aria-label={label} className="w-full" />
     </div>
     <h3 className="mt-3 text-label-14 font-medium">{label}</h3>
+    {action === "wave" && <p className="mt-1 text-label-12 text-muted-foreground">{zh ? "原作完整循环约 2.14 秒" : "Complete original cycle, about 2.14 seconds"}</p>}
     <p className="mt-1 text-label-12 text-muted-foreground">
       <a href={source.url} target="_blank" rel="noreferrer" className="underline">{source.author}</a>
       {man && action === "walk" && <>{" · "}<a href="https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS" target="_blank" rel="noreferrer" className="underline">{zh ? "步态参考 Haider Irshad" : "Gait reference by Haider Irshad"}</a></>}

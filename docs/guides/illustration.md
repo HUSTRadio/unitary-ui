@@ -65,9 +65,11 @@ export function WalkingCharacter() {
 
 | 动作 | 人物 | 单次时长 | 连续步态周期 |
 | --- | --- | --- | --- |
-| `action="wave"` | 默认挥手人物 | 约 1.52 秒 | — |
+| `action="wave"` | 蓝紫外套男士挥手 | 约 2.14 秒 | — |
 | `action="walk"` | 默认行走人物 | 约 1.52 秒 | 1.2 秒 |
 | `action="walk" variant="man"` | Walking Man | 约 1.52 秒 | 1.2 秒 |
+
+挥手来自 Suhayra Sarwar 的 Guy waving，采用 Lottie Simple License。保留原作交叉腿站姿、小幅挥手、配色与完整循环，按原作速度播放。静态图取实际首帧，单次完成后保持末帧的举手姿态。
 
 Walking Man 保留 Poritos Roy 的人物形象，按 Haider Irshad 的日常行走适配直立姿态、摆臂与交替落脚。步态按人物比例调整，人物保持居中。
 
@@ -83,6 +85,6 @@ Walking Man 保留 Poritos Roy 的人物形象，按 Haider Irshad 的日常行�
 
 此次迁移移除旧名称和旧文档路径。`HituPlayer` 改为 `Illustration`，`HituCharacter` 改为 `IllustrationCharacter`，对应 Props、Ref、Shape、Frame 及内置素材均改用 `Illustration` 前缀。组件页路径改为 `/components/illustration`。
 
-静态 HiTu 素材采用 MIT，挥手采用 CC BY 4.0，两种行走、阅读和消息采用 Lottie Simple License。来源、署名、条款和本地适配说明见 [CREDITS](../../CREDITS.md) 与[第三方声明](../../THIRD_PARTY_NOTICES.md)。
+静态 HiTu 素材采用 MIT，挥手、两种行走、阅读和消息采用 Lottie Simple License。来源、署名、条款和本地适配说明见 [CREDITS](../../CREDITS.md) 与[第三方声明](../../THIRD_PARTY_NOTICES.md)。
 
 资源维护可运行 `node scripts/illustration/import-hitu-artwork.mjs --check` 校验静态原稿与生成结果，或运行 `pnpm run illustration:characters:check` 校验人物制作产物。可编辑原稿与来源记录位于 `src/vendor/hitu/`。

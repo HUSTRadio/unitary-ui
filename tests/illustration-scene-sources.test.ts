@@ -13,7 +13,7 @@ function expressions(value: unknown): string[] {
 }
 
 it("preserves the complete published originals and their recorded timing", () => {
-  expect(manifest.resources.map(resource => resource.id)).toEqual(["reading", "message"]);
+  expect(manifest.resources.map(resource => resource.id)).toEqual(["reading", "message", "wave"]);
   for (const resource of manifest.resources) {
     const bytes = readFileSync(`src/vendor/illustration/characters/${resource.id}/original.json`);
     expect(createHash("sha256").update(bytes).digest("hex")).toBe(resource.sha256);
@@ -25,7 +25,7 @@ it("preserves the complete published originals and their recorded timing", () =>
     expect(data.op - data.ip).toBe(resource.frames);
     expect(resource.frames / resource.fps / resource.timeMapping.meanSpeed).toBeCloseTo(resource.playbackSeconds, 10);
     expect(data.assets.filter((asset: { p?: string }) => asset.p)).toEqual([]);
-    const expressionCounts: Record<string, number> = { reading: 0, message: 0 };
+    const expressionCounts: Record<string, number> = { reading: 0, message: 0, wave: 0 };
     expect(expressions(data)).toHaveLength(expressionCounts[resource.id]);
     if ("archiveSha256" in resource) {
       const archive = readFileSync(`src/vendor/illustration/characters/${resource.id}/original.lottie`);
@@ -50,5 +50,16 @@ it("preserves Abdul Latif's accepted message vectors, motion and authored layer 
   expect(animation).toEqual(original);
   expect(original.fr).toBe(30);
   expect(original.op - original.ip).toBe(180);
+  expect(original.fonts).toBeUndefined();
+});
+
+it("preserves the accepted Suhayra greeting without changing its authored motion or speed", () => {
+  const resource = manifest.resources.find(resource => resource.id === "wave")!;
+  expect(resource.author).toBe("Suhayra Sarwar");
+  expect(resource.timeMapping.periodicSpeedAmplitude).toBe(0);
+  expect(resource.timeMapping.meanSpeed).toBe(1);
+  const original = JSON.parse(readFileSync("src/vendor/illustration/characters/wave/original.json", "utf8"));
+  const animation = JSON.parse(readFileSync("src/vendor/illustration/characters/wave/wave-scene.json", "utf8"));
+  expect(animation).toEqual(original);
   expect(original.fonts).toBeUndefined();
 });

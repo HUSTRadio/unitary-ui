@@ -41,6 +41,26 @@
       },
       "animationSha256": "f66e9c93e6238619fd81b9faf62cf60d9ad02a2893bbad4e9ae8702c27c8d46b",
       "posterSha256": "b12f3ff164cbc5b44149c19a3d7f65c5a353527b94ada51b61b0c8a6ebfcbd27"
+    },
+    {
+      "id": "wave",
+      "author": "Suhayra Sarwar",
+      "title": "Guy waving",
+      "source": "https://lottiefiles.com/free-animation/guy-waving-y3EuqSvqix",
+      "download": "https://assets-v2.lottiefiles.com/a/57fe59de-117f-11ee-b575-eb64e6a1ec8a/71muUVvSPY.lottie",
+      "archiveSha256": "ffb270a8d2568774434e8cb4553fce56f14275f3d46e4e46af3600538196098e",
+      "sha256": "90dd80ba5c75a1fe8f64485570bf42771313e4eb43b9b687c639f023050a4a35",
+      "fps": 29.9700012207031,
+      "frames": 64.0000026067734,
+      "playbackSeconds": 2.1354688021354695,
+      "posterFrame": 0,
+      "timeMapping": {
+        "meanSpeed": 1,
+        "periodicSpeedAmplitude": 0,
+        "periodsPerCycle": 1
+      },
+      "animationSha256": "1a47c261a711efde33021c14b6a35d2ed535fa8a3319a2467ac869f9ae92518f",
+      "posterSha256": "0d4208167345e8130d052f3c3e9d3cb7174442ae32e1ce4feff460d4ed55b464"
     }
   ]
 }

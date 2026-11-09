@@ -12,6 +12,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Changed
 
+- Replace the greeting with Suhayra Sarwar’s full-body character in a blue-purple jacket, preserving the complete approximately 2.14-second original cycle, matching poster, attribution and examples.
+
 - **Illustration examples** use the message preset for the live example. Every animated and static illustration card includes a copyable public component-tag example.
 
 ### Fixed

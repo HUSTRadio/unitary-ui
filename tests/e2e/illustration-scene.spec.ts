@@ -43,7 +43,7 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1440]) {
   test(`product scenes render and complete (${theme}, ${width}px)`, async ({ page }) => {
     const errors: string[] = [], vectors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
-    page.on("request", request => { if (/wave-vector|walk-sequence|man-walk/.test(request.url())) vectors.push(request.url()); });
+    page.on("request", request => { if (/wave-scene|walk-sequence|man-walk/.test(request.url())) vectors.push(request.url()); });
     const demo = await open(page, theme, width);
     const output = path.resolve(".scratch/illustration-expansion-2026-11-08/visual");
     mkdirSync(output, { recursive: true });

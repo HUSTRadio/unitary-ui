@@ -155,8 +155,8 @@ for (const walk of ["walk", "walk-man"]) test(`${walk} looping survives ten sequ
   });
   await expect(character(greeting)).toHaveAttribute("data-playing", "true");
   await expect(character(demo)).toHaveAttribute("data-playing", "true");
-  // Ten complete 91/60-second greetings also cover ten 30/25-second walk cycles.
-  await page.waitForTimeout(16_000); await advancing(demo); await advancing(greeting);
+  // Ten complete approximately 2.14-second greetings also cover ten walking cycles.
+  await page.waitForTimeout(23_000); await advancing(demo); await advancing(greeting);
   await expect(greeting.getByRole("status")).toHaveText("Playing");
   await greeting.locator("[data-character-pause]").click();
   await expect(demo.getByRole("status")).toHaveText("Playing");
@@ -180,14 +180,14 @@ for (const walk of ["walk", "walk-man"]) test(`${walk} looping survives ten sequ
 });
 
 for (const theme of ["light", "dark"] as const) for (const width of [390, 1440]) {
-  test(`active wave stops at rest when looping is disabled (${theme}, ${width}px)`, async ({ page }) => {
+  test(`active wave holds its final pose when looping is disabled (${theme}, ${width}px)`, async ({ page }) => {
     const { errors, external } = await open(page, theme, width);
     const demo = card(page, "wave"), image = character(demo);
     const fallback = figureBounds(await image.screenshot());
     await demo.locator("[data-character-loop]").check();
     await begin(demo); await advancing(demo);
     // Cross the authored one-shot duration before disabling the active loop.
-    await page.waitForTimeout(1700);
+    await page.waitForTimeout(2300);
     await expect(demo.getByRole("status")).toHaveText("Playing");
     await advancing(demo);
     await demo.locator("[data-character-loop]").uncheck();
@@ -198,7 +198,7 @@ for (const theme of ["light", "dark"] as const) for (const width of [390, 1440])
     rest.forEach((edge, index) => expect(Math.abs(edge - fallback[index])).toBeLessThanOrEqual(1));
     // Another full sequence must leave both the authored rest and completion UI stable.
     const completed = await pixels(demo);
-    await page.waitForTimeout(1800);
+    await page.waitForTimeout(2300);
     expect(await pixels(demo)).toBe(completed);
     await expect(demo.getByRole("status")).toHaveText("Completed");
     await expect(image).toHaveAttribute("data-playing", "false");
@@ -310,7 +310,7 @@ for (const theme of ["light", "dark"] as const) for (const origin of [60, -24]) 
         a: { a: 0, k: [Number(size) / 2, Number(size) / 2, 0] }, s: { a: 0, k: [100, 100, 100] } },
     })),
   };
-  await page.route(/wave-vector[^/]*\.json(?:\?|$)/, route => route.request().resourceType() === "script" ? route.continue() : route.fulfill({ json: data }));
+  await page.route(/wave-scene[^/]*\.json(?:\?|$)/, route => route.request().resourceType() === "script" ? route.continue() : route.fulfill({ json: data }));
   const { errors } = await open(page, theme);
   const demo = card(page, "wave"); await begin(demo);
   await expect(demo.getByRole("status")).toHaveText("Completed");

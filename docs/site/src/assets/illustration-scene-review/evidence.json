@@ -22,6 +22,17 @@
       "maxChannelDelta": 0,
       "meanChannelDelta": 0,
       "changedPixelFraction": 0
+    },
+    {
+      "id": "wave",
+      "fps": 29.9700012207031,
+      "seconds": 2.1354688021354695,
+      "sourceSha256": "90dd80ba5c75a1fe8f64485570bf42771313e4eb43b9b687c639f023050a4a35",
+      "animationSha256": "1a47c261a711efde33021c14b6a35d2ed535fa8a3319a2467ac869f9ae92518f",
+      "comparedFrames": 64,
+      "maxChannelDelta": 0,
+      "meanChannelDelta": 0,
+      "changedPixelFraction": 0
     }
   ]
 }

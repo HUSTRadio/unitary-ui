@@ -65,9 +65,11 @@ export function WalkingCharacter() {
 
 | Action | Character | Single playback | Walking cycle |
 | --- | --- | --- | --- |
-| `action="wave"` | Default greeting | About 1.52 seconds | — |
+| `action="wave"` | Man in a blue-purple jacket | About 2.14 seconds | — |
 | `action="walk"` | Default walker | About 1.52 seconds | 1.2 seconds |
 | `action="walk" variant="man"` | Walking Man | About 1.52 seconds | 1.2 seconds |
+
+The greeting uses Guy waving by Suhayra Sarwar under Lottie Simple License. It preserves the original crossed-leg stance, restrained hand gesture, palette and complete cycle at the authored speed. Its poster uses the actual first frame, and single playback holds the final raised-hand pose.
 
 Walking Man retains Poritos Roy's character with an upright posture, arm swing and alternating steps adapted from Haider Irshad's casual walk. Motion is fitted to the character's proportions and keeps the character centered.
 
@@ -83,6 +85,6 @@ Every animation card includes a copyable component-tag example. Use Illustration
 
 This breaking migration removes the old exports and documentation path. `HituPlayer` becomes `Illustration`, `HituCharacter` becomes `IllustrationCharacter`, and their Props, Ref, Shape, Frame and built-in asset names use the `Illustration` prefix. The component page moves to `/components/illustration`.
 
-Static HiTu artwork uses MIT, greeting uses CC BY 4.0 and walking, reading and message use Lottie Simple License. Sources, attribution, terms and adaptation details are included in [CREDITS](../../CREDITS.en.md) and [third-party notices](../../THIRD_PARTY_NOTICES.en.md).
+Static HiTu artwork uses MIT, greeting, walking, reading and message use Lottie Simple License. Sources, attribution, terms and adaptation details are included in [CREDITS](../../CREDITS.en.md) and [third-party notices](../../THIRD_PARTY_NOTICES.en.md).
 
 Run `node scripts/illustration/import-hitu-artwork.mjs --check` to verify static originals and generated output, or `pnpm run illustration:characters:check` to verify character authoring outputs. Editable sources and provenance are maintained under `src/vendor/hitu/`.
