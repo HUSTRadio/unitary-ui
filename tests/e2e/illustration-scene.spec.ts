@@ -37,6 +37,27 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1440]) {
     expect(parts.slice(0, 3)).toEqual(["envelope-back", "letter", "envelope-front"]);
     const ids = await demo.locator("[id]").evaluateAll(nodes => nodes.map(node => node.id));
     expect(new Set(ids).size).toBe(ids.length);
+    const materials = await demo.evaluate(element => {
+      function channels(selector: string, property: "fill" | "stroke" = "fill") {
+        const shape = element.querySelector(selector)!;
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1;
+        const context = canvas.getContext("2d")!;
+        context.fillStyle = getComputedStyle(shape)[property];
+        context.fillRect(0, 0, 1, 1);
+        return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      }
+      return {
+        cloud: channels('[data-scene-part="cloud-front"] path[fill="var(--gray-200)"]'),
+        paper: channels('[data-scene-part="letter"] [fill="var(--background-100)"]'),
+        ink: channels('[data-scene-part="envelope-back"] [fill="var(--blue-1000)"]'),
+        check: channels('[data-scene-demo="security"] [data-scene-part="completion"] path', "stroke"),
+      };
+    });
+    expect(materials.cloud.every(channel => channel > 180)).toBe(true);
+    expect(materials.paper.every(channel => channel > 225)).toBe(true);
+    expect(materials.ink.every(channel => channel < 100)).toBe(true);
+    expect(materials.check.every(channel => channel > 225)).toBe(true);
     expect(vectors).toEqual([]);
     expect(errors).toEqual([]);
   });
@@ -52,6 +73,11 @@ test("product scene pause, replay, reduced motion and rectangular fitting", asyn
   await card.locator("[data-scene-pause]").click();
   const frame = await svg.getAttribute("data-frame");
   await page.waitForTimeout(150);
+  await expect(svg).toHaveAttribute("data-frame", frame!);
+  await page.getByRole("radio", { name: "Dark", exact: true }).click();
+  await expect(svg).toHaveAttribute("data-frame", frame!);
+  await expect(svg).toHaveAttribute("data-playing", "false");
+  await page.getByRole("radio", { name: "Light", exact: true }).click();
   await expect(svg).toHaveAttribute("data-frame", frame!);
   await card.locator("[data-scene-replay]").click();
   await expect(card.getByRole("status")).toHaveText("Completed");

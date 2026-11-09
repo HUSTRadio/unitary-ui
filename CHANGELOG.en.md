@@ -6,9 +6,13 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+
+- **Animated illustrations** preserve material highlights and shadows for paper, clouds and check marks in dark mode. The complete presenting action now takes 2 seconds.
+
 ### Added
 
-- **Character illustration scenes** add `working` and `presenting`, retaining Aniee’s complete authored motion with smooth nonlinear timing at 2 and 4 seconds, local lazy loading and matching posters.
+- **Character illustration scenes** add `working` and `presenting`, retaining Aniee’s complete authored motion with smooth nonlinear timing at 2 seconds each, local lazy loading and matching posters.
 
 - **Product illustration scenes `IllustrationScene`** provide cloud upload, analytics, security checks and message delivery with play, pause, replay, looping, slow playback, static server rendering and live reduced motion.
 

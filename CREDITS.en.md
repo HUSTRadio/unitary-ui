@@ -150,7 +150,7 @@ Twelve static illustrations come from ant-design/HiTu revision `92119663fb5e551c
 
 - [Coding office work](https://lottiefiles.com/free-animation/coding-office-work-MOWsw1vdNz), 3 seconds, and [Business man explaining](https://lottiefiles.com/free-animation/business-man-explaining-0O734Qb0va), 6 seconds, by Aniee.
 - Original vectors, previews and compatibility studies use Lottie Simple License FL 9.13.21. Complete terms remain in the third-party notices and `src/vendor/illustration/characters/LICENSE.txt`.
-- Unitary UI contributors prepared normal-speed, slow, ten-loop and expression-compatibility studies in 2026, retaining the authored drawings and motion. Working and presenting are integrated at 2 and 4 seconds with periodic nonlinear time mapping, matched endpoint velocity and ±12.5% local speed variation. Authored motion is retained. Provenance and hashes are recorded in `src/vendor/illustration/characters/SOURCE.md`.
+- Unitary UI contributors prepared normal-speed, slow, ten-loop and expression-compatibility studies in 2026, retaining the authored drawings and motion. Working and presenting are integrated at 2 seconds each with periodic nonlinear time mapping, matched endpoint velocity and ±12.5% local speed variation. Authored motion is retained. Provenance and hashes are recorded in `src/vendor/illustration/characters/SOURCE.md`.
 
 ## Hitu animated product scenes
 
