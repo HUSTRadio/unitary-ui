@@ -16,6 +16,10 @@ export interface CharacterController {
 }
 
 const resources = new Map<string, Promise<unknown>>();
+const sceneTiming = {
+  working: { amplitude: 0.2, periods: 1 },
+  presenting: { amplitude: 0.4, periods: 2 },
+};
 function sequence(data: unknown, action: "wave" | "walk") {
   if (!data || typeof data !== "object") throw new Error("Character animation has no timeline");
   const { fr, ip, op, markers } = data as { fr?: number; ip?: number; op?: number; markers?: { cm: string; tm: number; dr: number }[] };
@@ -87,11 +91,16 @@ export async function createCharacter(
   let frame: number | undefined, previous: number | undefined, position = native ? 0 : timeline.end;
   const end = timeline.end;
   const paint = () => {
-    // 周期时间映射保持首尾速度一致，局部速度在平均速度的 ±12.5% 内变化。
-    // Periodic time mapping joins endpoint velocities and varies speed by ±12.5%.
-    const progress = position / timeline.cycleDuration;
-    const warped = progress + 0.125 / (2 * Math.PI) * (1 - Math.cos(2 * Math.PI * progress));
-    const renderedFrame = native ? Math.min(timeline.end - 0.0001, warped * timeline.cycleDuration) : position;
+    let renderedFrame = position;
+    if (native) {
+      // 工作柔和加减速，讲解在抬臂、收臂时加速。首尾速度和加速度连续。
+      // Work gently accelerates. Presenting speeds up the lift and return, with seamless loop derivatives.
+      const timing = sceneTiming[action];
+      const progress = position / timeline.cycleDuration;
+      const frequency = 2 * Math.PI * timing.periods;
+      const warped = progress - timing.amplitude / frequency * Math.sin(frequency * progress);
+      renderedFrame = Math.min(timeline.end - 0.0001, warped * timeline.cycleDuration);
+    }
     animation?.goToAndStop(renderedFrame, true);
     // Fade the already-composited character. Propagating alpha into Lottie
     // parts exposes overlapping joints and changes the authored paint order.

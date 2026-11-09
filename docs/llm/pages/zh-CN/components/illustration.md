@@ -49,7 +49,7 @@ illustration
 
 ## 受控行为
 
-- IllustrationScene 必填 scene，支持 upload、analytics、security、message、working、presenting，默认暂停且不循环。ref.play/pause/replay 控制播放，onPlay 报告实际状态，onComplete 在单次到达终态时触发一次。产品循环整体淡出复位，人物保留原作循环。工作与讲解均为 2 秒，以周期非线性时间映射加速；playbackRate=0.25 提供慢放。
+- IllustrationScene 必填 scene，支持 upload、analytics、security、message、working、presenting，默认暂停且不循环。ref.play/pause/replay 控制播放，onPlay 报告实际状态，onComplete 在单次到达终态时触发一次。产品循环整体淡出复位，人物保留原作循环。工作与讲解均为 2 秒，工作速度轻柔变化，讲解在抬臂和收臂时稍快、指示阶段稍慢，以周期非线性时间映射编排；playbackRate=0.25 提供慢放。
 - IllustrationCharacter 默认 action=wave、variant=default、defaultPlay=false、loop=false。action=walk 可选择 variant=man。ref.play/pause/replay 用于继续、暂停和重播，onPlay 报告实际播放状态，onComplete 在单次结束时触发。
 - playbackRate=0.25 提供慢放。行走在开始与结束时整体淡入淡出，循环期间保持连续步态，关闭循环后在当前周期末尾淡出。Illustration 的 shapes 按数组顺序从后向前绘制，frames 按 60fps 编排；ref.triggerMotion/setFrame 控制播放和定位。
 

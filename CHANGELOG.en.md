@@ -8,6 +8,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Fixed
 
+- **Character scene pacing** adds stronger nonlinear timing with ±20% single-period modulation for working and ±40% two-period modulation for presenting, each taking 2 seconds.
+
 - **Animated illustrations** preserve material highlights and shadows for paper, clouds and check marks in dark mode. The complete presenting action now takes 2 seconds.
 
 ### Added
