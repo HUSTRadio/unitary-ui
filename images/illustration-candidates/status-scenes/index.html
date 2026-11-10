@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>任务完成与暂无结果候选审阅</title>
+  <style>
+    :root { color-scheme: light; --ink: #171717; --muted: #525252; --line: #dedede; --paper: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; font: 15px/1.65 system-ui,sans-serif; color: var(--ink); background: #fafafa; }
+    main { max-width: 1200px; margin: auto; }
+    h1 { font-size: 28px; line-height: 1.35; margin: 0 0 12px; }
+    h2 { font-size: 22px; margin: 36px 0 16px; }
+    h3 { font-size: 18px; margin: 16px 0 8px; }
+    p { margin: 8px 0; color: var(--muted); }
+    a { color: #1262bb; }
+    section { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+    article { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    video { display: block; width: 100%; aspect-ratio: 1; background: #fff; border-radius: 6px; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    button { padding: 8px 14px; border: 1px solid #bbb; border-radius: 6px; color: var(--ink); background: #fff; cursor: pointer; font: inherit; }
+    button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button:focus-visible { outline: 3px solid #79a6e8; outline-offset: 3px; }
+    .metadata, .links { font-size: 13px; }
+    .play-status:empty { display: none; }
+    .references { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+    figure { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: center; }
+    figure img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+    figcaption { margin-top: 8px; color: var(--muted); }
+    footer { margin-top: 32px; }
+    @media(max-width: 720px) { body { padding: 16px; } section { grid-template-columns: 1fr; } article { padding: 16px; } .references { gap: 8px; } figure { padding: 8px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>任务完成与暂无结果</h1>
+      <p><strong>本轮四项均未采纳，正在继续筛选。</strong></p>
+      <p>两轮共检查 16 项公开原作，以下四项进入动态对照。每项提供完整原作的原速、四分之一速度与十轮循环。请结合现有库的人物参考选择。</p>
+      <p>本页用于选择外形、构图和原作动作。任务完成候选包含清单复位，接入时还需核对完整确认段落与终态。C 含作者原画中的英文提示，D 为物件构图。</p>
+    </header>
+    <h2>任务完成</h2>
+    <section>      <article id="list-boltbite">
+        <video controls playsinline preload="metadata" poster="list-boltbite-poster.png" src="list-boltbite-normal.mp4"></video>
+        <h3>A · 人物与任务清单</h3>
+        <p>全身男士、蓝色服装，人物比例接近现有库。清单逐项打勾后复位，完成状态需要从原作中选取完整打勾段落。</p>
+        <p class="metadata">原作 4.017 秒 · 60 fps · Boltbite</p>
+        <div class="buttons"><button data-id="list-boltbite" data-mode="normal" aria-pressed="true">原速</button> <button data-id="list-boltbite" data-mode="quarter" aria-pressed="false">¼ 速</button> <button data-id="list-boltbite" data-mode="ten-loops" aria-pressed="false">十轮循环</button></div>
+        <p class="links"><a href="https://lottiefiles.com/free-animation/man-with-task-list-Z2XrIU43bQ" target="_blank" rel="noreferrer">作者原作</a> · <a href="list-boltbite-poses.png" target="_blank">关键姿态</a> · <a href="list-boltbite-original.lottie">原始归档</a></p>
+        <p class="metadata">Lottie Simple License · <a href="LICENSE.txt">完整许可</a></p>
+        <p class="play-status" role="status"></p>
+      </article>
+      <article id="checklist-tan">
+        <video controls playsinline preload="metadata" poster="checklist-tan-poster.png" src="checklist-tan-normal.mp4"></video>
+        <h3>B · 人物书写清单</h3>
+        <p>黄色上衣人物持笔操作清单，动作含手臂、身体与腿部响应。原作含一个缩放表达式，接入前需要验证轻量播放器转换。</p>
+        <p class="metadata">原作 8.000 秒 · 30 fps · Tan Tran</p>
+        <div class="buttons"><button data-id="checklist-tan" data-mode="normal" aria-pressed="true">原速</button> <button data-id="checklist-tan" data-mode="quarter" aria-pressed="false">¼ 速</button> <button data-id="checklist-tan" data-mode="ten-loops" aria-pressed="false">十轮循环</button></div>
+        <p class="links"><a href="https://lottiefiles.com/free-animation/checklist-man-Rs34aDcNWI" target="_blank" rel="noreferrer">作者原作</a> · <a href="checklist-tan-poses.png" target="_blank">关键姿态</a> · <a href="checklist-tan-original.lottie">原始归档</a></p>
+        <p class="metadata">Lottie Simple License · <a href="LICENSE.txt">完整许可</a></p>
+        <p class="play-status" role="status"></p>
+      </article></section>
+    <h2>暂无结果</h2>
+    <section>      <article id="no-data-mirza">
+        <video controls playsinline preload="metadata" poster="no-data-mirza-poster.png" src="no-data-mirza-normal.mp4"></video>
+        <h3>C · 人物查看空结果</h3>
+        <p>浅青色上衣、深蓝长裤女士查看手中文档，人物完整且比例普通。原作包含英文提示 Oops! Data Not Found。</p>
+        <p class="metadata">原作 5.339 秒 · 29.97 fps · Mirza Arslan</p>
+        <div class="buttons"><button data-id="no-data-mirza" data-mode="normal" aria-pressed="true">原速</button> <button data-id="no-data-mirza" data-mode="quarter" aria-pressed="false">¼ 速</button> <button data-id="no-data-mirza" data-mode="ten-loops" aria-pressed="false">十轮循环</button></div>
+        <p class="links"><a href="https://lottiefiles.com/free-animation/no-data-found-Cbxb4KCCDA" target="_blank" rel="noreferrer">作者原作</a> · <a href="no-data-mirza-poses.png" target="_blank">关键姿态</a> · <a href="no-data-mirza-original.lottie">原始归档</a></p>
+        <p class="metadata">Lottie Simple License · <a href="LICENSE.txt">完整许可</a></p>
+        <p class="play-status" role="status"></p>
+      </article>
+      <article id="empty-fernando">
+        <video controls playsinline preload="metadata" poster="empty-fernando-poster.png" src="empty-fernando-normal.mp4"></video>
+        <h3>D · 文档与放大镜</h3>
+        <p>文档和放大镜完成查找后出现叉号。构图清楚，线条风格更简洁，作为产品物件场景备选。</p>
+        <p class="metadata">原作 5.267 秒 · 60 fps · Fernando Ron Pedrique</p>
+        <div class="buttons"><button data-id="empty-fernando" data-mode="normal" aria-pressed="true">原速</button> <button data-id="empty-fernando" data-mode="quarter" aria-pressed="false">¼ 速</button> <button data-id="empty-fernando" data-mode="ten-loops" aria-pressed="false">十轮循环</button></div>
+        <p class="links"><a href="https://lottiefiles.com/free-animation/search-PsilkjW4cC" target="_blank" rel="noreferrer">作者原作</a> · <a href="empty-fernando-poses.png" target="_blank">关键姿态</a> · <a href="empty-fernando-original.lottie">原始归档</a></p>
+        <p class="metadata">Lottie Simple License · <a href="LICENSE.txt">完整许可</a></p>
+        <p class="play-status" role="status"></p>
+      </article></section>
+    <footer>
+      <h2>现有库的人物与配色</h2>
+      <div class="references"><figure><img src="reference-reading.png" alt="现有阅读学习插画"><figcaption>阅读学习</figcaption></figure><figure><img src="reference-message.png" alt="现有消息送出插画"><figcaption>消息送出</figcaption></figure><figure><img src="reference-searching.png" alt="现有搜索查找插画"><figcaption>搜索查找</figcaption></figure></div>
+      <p><a href="SOURCE.md">来源与制作说明</a> · <a href="manifest.json">区间、许可与哈希</a></p>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('button[data-mode]').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = document.getElementById(button.dataset.id);
+        const video = card.querySelector('video');
+        card.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        card.querySelector('.play-status').textContent = '';
+        video.src = button.dataset.id + '-' + button.dataset.mode + '.mp4';
+        video.play().catch(() => { card.querySelector('.play-status').textContent = '请点击视频播放按钮继续'; });
+      });
+    });
+    document.querySelectorAll('video').forEach(video => {
+      video.addEventListener('play', () => {
+        document.querySelectorAll('video').forEach(other => { if (other !== video) other.pause(); });
+      });
+    });
+  </script>
+</body>
+</html>

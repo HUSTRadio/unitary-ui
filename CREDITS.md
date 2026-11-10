@@ -172,3 +172,7 @@
 ## 搜索查找 · Abdul Latif
 
 [Seo specialists work on high-quality organic search traffic](https://lottiefiles.com/free-animation/seo-specialists-work-on-high-quality-organic-search-traffic-IEAvBRqlp2) 使用 Lottie Simple License FL 9.13.21，完整条款见 src/vendor/illustration/characters/LICENSE.txt 和第三方声明。Unitary UI contributors 于 2026 年保留原作双人人物、1000×656 画布、配色、绘制顺序和完整 301 帧动作，制作原比例首帧海报并接入本地播放控制。原作为 60fps、约 5.017 秒，默认以 ±15% 单周期非线性调速播放 3 秒。原始归档、可编辑 JSON、播放数据及 SHA-256 见 src/vendor/illustration/characters/manifest.json。
+
+## 任务完成与暂无结果候选审阅
+
+Man with task list 由 Boltbite 创作，Checklist man 由 Tan Tran 创作，No Data Found 由 Mirza Arslan 创作，Search 由 Fernando Ron Pedrique 创作，四项均使用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年制作等比海报、原速、四分之一速度和十轮循环视频，保留完整原作归档、动作、配色与绘制顺序。用户于 2026-11-10 选择继续寻找，四项保留为未采纳的审阅记录。[原作链接、区间、哈希与完整许可](images/illustration-candidates/status-scenes/SOURCE.md)
