@@ -1,5 +1,7 @@
 # 第二轮人物状态候选
 
+两项均未采纳。用户要求继续寻找，人物画风和造型应更接近现有阅读学习与消息送出。[第三轮审阅](../round-3/index.html)
+
 E 为 Yaroslavna Akulina 的 Character animation，作者描述为 Good job。完整 90 帧，30fps，3 秒，人物从站姿抬臂点赞并保持终态。审阅使用完整动作。[作者原作](https://lottiefiles.com/free-animation/character-animation-zkDe21sTU1)
 
 F 为 Basheer Ahemad 的 Thinking。完整 250 帧，25fps，10 秒，包含疑惑、查找与后续灵感。暂无结果拟采用前 125 帧，即 0–5 秒，保留疑惑与查找段落。页面提供完整 10 秒原作及两种关键姿态图，可核对分段。[作者原作](https://lottiefiles.com/free-animation/thinking-O8a7dvcMvR)
@@ -13,6 +15,8 @@ Unitary UI contributors 于 2026 年制作等比海报、所选段落的原速�
 静态海报选用稳定可见的人物姿态，E 为第 0 帧，F 为第 50 帧。F 的原作开头包含入场，单次预览保留该入场，海报用于展示入场后的造型。
 
 ## English
+
+Both candidates were declined. The user requested further research with character styling closer to the accepted reading and message scenes. [Third review](../round-3/index.html)
 
 E is Character animation by Yaroslavna Akulina, described by the author as Good job. Its complete 90 frames at 30fps span three seconds. The character raises an arm from standing, gives a thumbs-up and holds the terminal pose. The review uses the complete action. [Original](https://lottiefiles.com/free-animation/character-animation-zkDe21sTU1)
 

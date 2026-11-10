@@ -179,4 +179,8 @@ Man with task list 由 Boltbite 创作，Checklist man 由 Tan Tran 创作，No 
 
 ## 人物状态第二轮审阅
 
-Character animation（Good job）由 Yaroslavna Akulina 创作，Thinking 由 Basheer Ahemad 创作，两项采用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留原始归档、人物原画和关节动作，制作等比海报、原速与慢放预览，选取 Thinking 前 5 秒的疑惑查找段，并制作整幅画面淡入淡出的循环提案。视觉选择状态记录于资源清单。[原作、分段、哈希与完整许可](images/illustration-candidates/status-scenes/round-2/SOURCE.md)
+Character animation（Good job）由 Yaroslavna Akulina 创作，Thinking 由 Basheer Ahemad 创作，两项采用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留原始归档、人物原画和关节动作，制作等比海报、原速与慢放预览，选取 Thinking 前 5 秒的疑惑查找段，并制作整幅画面淡入淡出的循环提案。两项均未采纳，用户要求后续人物画风更接近现有阅读、消息。[原作、分段、哈希与完整许可](images/illustration-candidates/status-scenes/round-2/SOURCE.md)
+
+## 人物状态第三轮审阅 · Alibaba Groznaya
+
+[high five](https://lottiefiles.com/free-animation/high-five-XsXTujfHuR) 由 Alibaba Groznaya 创作，采用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留完整约 5.005 秒的双人办公与击掌动作，制作等比海报、原速、四分之一速度和十轮循环预览。原档中的 3 个 PNG 部件按原始字节嵌入审阅 JSON，动作、配色与绘制顺序保持原作。用户查看后选择继续寻找，G 保留为未采纳的研究记录。[原作归档、区间、哈希与完整许可](images/illustration-candidates/status-scenes/round-3/SOURCE.md)

@@ -1,0 +1,48 @@
+{
+  "reviewedOn": "2026-11-10",
+  "status": "declined",
+  "styleCriterion": "Match the accepted reading and message characters, as requested by the user.",
+  "emptyResult": {
+    "status": "researching",
+    "candidate": null
+  },
+  "resources": [
+    {
+      "id": "highfive-alibaba",
+      "category": "completed",
+      "source": "https://lottiefiles.com/free-animation/high-five-XsXTujfHuR",
+      "author": "Alibaba Groznaya",
+      "title": "Free high five Animation by Alibaba | LottieFiles",
+      "download": "https://assets-v2.lottiefiles.com/a/435f8444-1189-11ee-91bd-1b8e3210ced8/hZpuvaiZpl.lottie",
+      "license": "Lottie Simple License FL 9.13.21",
+      "licenseUrl": "https://lottiefiles.com/page/license",
+      "archiveSha256": "14e2b3d62fac735ab92115f96bfbfd4d242db5faf574e4f0e631584ca1151520",
+      "archiveBytes": 18086,
+      "jsonBytes": 107648,
+      "jsonSha256": "712b9522dbb73dd4d14e3e85afd34b8540fbe9a48cd5cc091276e6506eac80af",
+      "width": 528,
+      "height": 400,
+      "fps": 29.9700012207031,
+      "inPoint": 0,
+      "outPoint": 150.000006109625,
+      "seconds": 5.005005005005001,
+      "bitmapAssets": 3,
+      "textLayers": 0,
+      "externalFonts": [],
+      "expressions": 0,
+      "expressionTypes": [],
+      "name": "G · 双人击掌确认",
+      "note": "两位办公人物在协作后击掌，采用平涂、少面部细节和自然服装轮廓。人物画风更接近现有阅读与消息。原档含 3 个静态 PNG 部件，预览保留这些原始部件。",
+      "status": "declined",
+      "selection": "declined",
+      "posterFrame": 0,
+      "selectedInPoint": 0,
+      "selectedOutPoint": 150.000006109625,
+      "previewChanges": [
+        "proportional 512px canvas",
+        "lossless embedded source PNG assets"
+      ]
+    }
+  ],
+  "decision": "The user requested further research after reviewing G."
+}
