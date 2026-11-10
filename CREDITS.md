@@ -176,3 +176,7 @@
 ## 任务完成与暂无结果候选审阅
 
 Man with task list 由 Boltbite 创作，Checklist man 由 Tan Tran 创作，No Data Found 由 Mirza Arslan 创作，Search 由 Fernando Ron Pedrique 创作，四项均使用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年制作等比海报、原速、四分之一速度和十轮循环视频，保留完整原作归档、动作、配色与绘制顺序。用户于 2026-11-10 选择继续寻找，四项保留为未采纳的审阅记录。[原作链接、区间、哈希与完整许可](images/illustration-candidates/status-scenes/SOURCE.md)
+
+## 人物状态第二轮审阅
+
+Character animation（Good job）由 Yaroslavna Akulina 创作，Thinking 由 Basheer Ahemad 创作，两项采用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留原始归档、人物原画和关节动作，制作等比海报、原速与慢放预览，选取 Thinking 前 5 秒的疑惑查找段，并制作整幅画面淡入淡出的循环提案。视觉选择状态记录于资源清单。[原作、分段、哈希与完整许可](images/illustration-candidates/status-scenes/round-2/SOURCE.md)

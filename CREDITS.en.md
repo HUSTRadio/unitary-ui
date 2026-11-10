@@ -174,3 +174,7 @@ Analytics and security checks adapt MIT artwork from ant-design/HiTu revision `9
 ## Completion and empty-result candidate review
 
 Man with task list is by Boltbite, Checklist man by Tan Tran, No Data Found by Mirza Arslan and Search by Fernando Ron Pedrique, all under Lottie Simple License FL 9.13.21. Unitary UI contributors rendered proportional posters, original-speed, quarter-speed and ten-loop videos in 2026, retaining complete source archives, motion, palette and draw order. On 2026-11-10 the user requested further research. All four remain declined review references. [Original links, ranges, hashes and full license](images/illustration-candidates/status-scenes/SOURCE.md)
+
+## Second character-state review
+
+Character animation (Good job) is by Yaroslavna Akulina and Thinking by Basheer Ahemad, both under Lottie Simple License FL 9.13.21. Unitary UI contributors retained the original archives, artwork and joint motion in 2026, prepared proportional posters and original-speed/slow previews, selected Thinking's first five seconds of uncertainty and searching, and prepared whole-image fade proposals for repeating. The resource manifest records visual-selection status. [Originals, segments, hashes and complete license](images/illustration-candidates/status-scenes/round-2/SOURCE.md)

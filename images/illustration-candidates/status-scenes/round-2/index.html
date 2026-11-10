@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第二轮人物状态候选</title>
+  <style>
+    :root { color-scheme: light; --ink: #171717; --muted: #525252; --line: #dedede; --paper: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; font: 15px/1.65 system-ui,sans-serif; color: var(--ink); background: #fafafa; }
+    main { max-width: 1200px; margin: auto; }
+    h1 { font-size: 28px; line-height: 1.35; margin: 0 0 12px; }
+    h2 { font-size: 22px; margin: 36px 0 16px; }
+    h3 { font-size: 18px; margin: 16px 0 8px; }
+    p { margin: 8px 0; color: var(--muted); }
+    a { color: #1262bb; }
+    section { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+    article { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    video { display: block; width: 100%; aspect-ratio: 1; background: #fff; border-radius: 6px; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    button { padding: 8px 14px; border: 1px solid #bbb; border-radius: 6px; color: var(--ink); background: #fff; cursor: pointer; font: inherit; }
+    button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button:focus-visible { outline: 3px solid #79a6e8; outline-offset: 3px; }
+    .metadata, .links { font-size: 13px; }
+    .play-status:empty { display: none; }
+    .references { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+    figure { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: center; }
+    figure img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+    figcaption { margin-top: 8px; color: var(--muted); }
+    footer { margin-top: 32px; }
+    @media(max-width: 720px) { body { padding: 16px; } section { grid-template-columns: 1fr; } article { padding: 16px; } .references { gap: 8px; } figure { padding: 8px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>第二轮人物状态候选</h1>
+    <p>本轮保留两项人物动作进入动态审阅。E 用于完成确认，F 用于空结果的疑惑查找。</p>
+    <p>单次视频保留对应原作段落。循环提案在完整画面合成后增加 0.15 秒淡出与 0.15 秒淡入，并保持起止姿态。</p>
+    <p>F 的完整原作含后续灵感反馈，拟用前 5 秒保留疑惑与查找。可用“完整原作”核对分段。</p>
+    <p><a href="../index.html">上一轮审阅记录</a></p>
+  </header>
+  <section>    <article id="character-yaroslavna">
+      <video controls playsinline preload="metadata" src="character-yaroslavna-normal.mp4" poster="character-yaroslavna-poster.png"></video>
+      <h3>E · 全身人物点赞</h3>
+      <p>手臂、手指、表情和身体共同响应，单次结束保持点赞。完整原作 3 秒。</p>
+      <p class="metadata">Yaroslavna Akulina · 原作 3.000 秒 · 拟用 3 秒 · 循环每轮 3.3 秒</p>
+      <div class="buttons"><button data-id="character-yaroslavna" data-mode="normal" aria-pressed="true">原速</button> <button data-id="character-yaroslavna" data-mode="quarter" aria-pressed="false">¼ 速</button> <button data-id="character-yaroslavna" data-mode="ten-loops" aria-pressed="false">循环提案 ×10</button></div>
+      <p class="links"><a href="https://lottiefiles.com/free-animation/character-animation-zkDe21sTU1" target="_blank" rel="noreferrer">作者原作</a> · <a href="character-yaroslavna-poses.png" target="_blank">拟用姿态</a> · <a href="character-yaroslavna-source-poses.png" target="_blank">完整原作姿态</a></p>
+      <p class="metadata"><a href="character-yaroslavna-original.lottie">原始归档</a> · Lottie Simple License · <a href="LICENSE.txt">完整条款</a></p>
+      <p class="play-status" role="status"></p>
+    </article>
+    <article id="thinking-basheer">
+      <video controls playsinline preload="metadata" src="thinking-basheer-normal.mp4" poster="thinking-basheer-poster.png"></video>
+      <h3>F · 人物思考查找</h3>
+      <p>橙衣人物托腮思考，保留原作前 5 秒的疑惑与查找段。完整原作后半段出现灵感灯泡，可通过“完整原作”核对。</p>
+      <p class="metadata">Basheer Ahemad · 原作 10.000 秒 · 拟用 5 秒 · 循环每轮 5.3 秒</p>
+      <div class="buttons"><button data-id="thinking-basheer" data-mode="normal" aria-pressed="true">拟用片段</button> <button data-id="thinking-basheer" data-mode="quarter" aria-pressed="false">¼ 速</button> <button data-id="thinking-basheer" data-mode="ten-loops" aria-pressed="false">循环提案 ×10</button> <button data-id="thinking-basheer" data-mode="full-original" aria-pressed="false">完整原作</button></div>
+      <p class="links"><a href="https://lottiefiles.com/free-animation/thinking-O8a7dvcMvR" target="_blank" rel="noreferrer">作者原作</a> · <a href="thinking-basheer-poses.png" target="_blank">拟用姿态</a> · <a href="thinking-basheer-source-poses.png" target="_blank">完整原作姿态</a></p>
+      <p class="metadata"><a href="thinking-basheer-original.lottie">原始归档</a> · Lottie Simple License · <a href="LICENSE.txt">完整条款</a></p>
+      <p class="play-status" role="status"></p>
+    </article></section>
+  <footer>
+    <h2>现有库的人物与配色</h2>
+    <div class="references">
+      <figure><img src="reference-wave.png" alt="现有挥手人物"><figcaption>挥手问候</figcaption></figure>
+      <figure><img src="../reference-reading.png" alt="现有阅读学习人物"><figcaption>阅读学习</figcaption></figure>
+      <figure><img src="../reference-message.png" alt="现有消息送出人物"><figcaption>消息送出</figcaption></figure>
+    </div>
+    <p><a href="SOURCE.md">来源与制作说明</a> · <a href="manifest.json">动作区间与哈希</a></p>
+  </footer>
+</main>
+<script>
+    document.querySelectorAll('button[data-mode]').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = document.getElementById(button.dataset.id);
+        const video = card.querySelector('video');
+        card.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        card.querySelector('.play-status').textContent = '';
+        video.src = button.dataset.id + '-' + button.dataset.mode + '.mp4';
+        video.play().catch(() => { card.querySelector('.play-status').textContent = '请点击视频播放按钮继续'; });
+      });
+    });
+    document.querySelectorAll('video').forEach(video => {
+      video.addEventListener('play', () => {
+        document.querySelectorAll('video').forEach(other => { if (other !== video) other.pause(); });
+      });
+    });
+  </script>
+</body>
+</html>
