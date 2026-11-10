@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第四轮人物状态审阅</title>
+  <style>
+    :root { color-scheme: light; --ink: #171717; --muted: #525252; --line: #dedede; --paper: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; font: 15px/1.65 system-ui,sans-serif; color: var(--ink); background: #fafafa; }
+    main { max-width: 1200px; margin: auto; }
+    h1 { font-size: 28px; line-height: 1.35; margin: 0 0 12px; }
+    h2 { font-size: 22px; margin: 36px 0 16px; }
+    h3 { font-size: 18px; margin: 16px 0 8px; }
+    p { margin: 8px 0; color: var(--muted); }
+    a { color: #1262bb; }
+    section { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+    article { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    video { display: block; width: 100%; aspect-ratio: 1; background: #fff; border-radius: 6px; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    button { padding: 8px 14px; border: 1px solid #bbb; border-radius: 6px; color: var(--ink); background: #fff; cursor: pointer; font: inherit; }
+    button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button:focus-visible { outline: 3px solid #79a6e8; outline-offset: 3px; }
+    .metadata, .links { font-size: 13px; }
+    .play-status:empty { display: none; }
+    .references { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    figure { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: center; }
+    figure img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+    figcaption { margin-top: 8px; color: var(--muted); }
+    footer { margin-top: 32px; }
+    @media(max-width: 720px) { body { padding: 16px; } section { grid-template-columns: 1fr; } article { padding: 16px; } .references { gap: 8px; } figure { padding: 8px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>第四轮人物状态审阅</h1>
+      <p><strong>H 未采纳，继续寻找。反馈重点为巨型清单／屈膝构图及动作观感。</strong></p>
+      <p>本轮按现有阅读、消息人物的画风筛选，优先平涂、简洁面部与普通成人比例。</p>
+      <p>H 是红衣人物逐项完成清单，采用简洁面部、普通成人比例与平涂配色。完整原作 6 秒，末尾清单复位。请判断外形、原作动作和构图是否适合「任务完成」。</p>
+      <p>暂无结果仍在寻找。前三轮七项均未采纳，记录保留在<a href="../index.html">第一轮</a>、<a href="../round-2/index.html">第二轮</a>和<a href="../round-3/index.html">第三轮</a>。</p>
+    </header>
+    <section>
+      <article id="plan-imam">
+        <video controls playsinline preload="metadata" src="plan-imam-normal.mp4" poster="plan-imam-poster.png"></video>
+        <h2>H · 人物逐项完成清单</h2>
+        <p>红衣人物以手臂、躯干与屈膝配合逐项勾选。原作最后清除勾选并重新开始，当前预览完整保留此复位。</p>
+        <p class="metadata">Md. Imam Hossain · 完整原作 6 秒 · 30 fps · 未采纳</p>
+        <div class="buttons">
+          <button data-id="plan-imam" data-mode="normal" aria-pressed="true">原速</button>
+          <button data-id="plan-imam" data-mode="quarter" aria-pressed="false">¼ 速</button>
+          <button data-id="plan-imam" data-mode="ten-loops" aria-pressed="false">十轮循环</button>
+        </div>
+        <p class="links"><a href="https://lottiefiles.com/free-animation/business-plan-zHvKR0xWyF" target="_blank" rel="noreferrer">作者原作</a> · <a href="plan-imam-poses.png" target="_blank">关键姿态</a> · <a href="plan-imam-original.lottie">原始归档</a></p>
+        <p class="metadata">完整动作保留。纯矢量，无位图、表达式、文字图层和外部字体。<a href="LICENSE.txt">Lottie Simple License</a></p>
+        <p class="play-status" role="status"></p>
+      </article>
+      <article>
+        <h2>现有库的人物参考</h2>
+        <p>直接对照已接受的阅读和消息人物。</p>
+        <div class="references">
+          <figure><img src="reference-reading.png" alt="现有阅读学习人物"><figcaption>阅读学习 · Aniee</figcaption></figure>
+          <figure><img src="reference-message.png" alt="现有消息送出人物"><figcaption>消息送出 · Abdul Latif</figcaption></figure>
+        </div>
+      </article>
+    </section>
+    <footer><p><a href="SOURCE.md">来源与制作说明</a> · <a href="manifest.json">许可、区间与哈希</a></p></footer>
+  </main>
+  <script>
+    document.querySelectorAll('button[data-mode]').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = document.getElementById(button.dataset.id);
+        const video = card.querySelector('video');
+        card.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        card.querySelector('.play-status').textContent = '';
+        video.src = button.dataset.id + '-' + button.dataset.mode + '.mp4';
+        video.play().catch(() => { card.querySelector('.play-status').textContent = '请点击视频播放按钮继续'; });
+      });
+    });
+    document.querySelectorAll('video').forEach(video => {
+      video.addEventListener('play', () => {
+        document.querySelectorAll('video').forEach(other => { if (other !== video) other.pause(); });
+      });
+    });
+  </script>
+</body>
+</html>
