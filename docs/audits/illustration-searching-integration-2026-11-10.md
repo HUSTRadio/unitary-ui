@@ -47,3 +47,9 @@ Normal, quarter-speed, ten-loop and pose previews use the production timing. Ful
 The installed tarball passes 22 ESM/CJS, SSR, lazy-resource and packaging checks. All three independently copied templates pass installation, types, build and browser acceptance. Frozen offline installation uses the existing lockfile with `--trust-lockfile`; online supply-chain revalidation is explicitly excluded. Its separate normal-path retry installs all packages but hangs before exit and times out after 600 seconds. This unresolved tail is not reported as passed.
 
 The tarball totals 27,387,634 bytes, up 405,621 bytes (1.50%). Local frame intervals have a 16.6ms median and 18.1ms P95; cold readiness was observed at 98ms including polling. These are observations rather than benchmark guarantees. The broad automatic planner is replaced with focused equivalents for the actual contracts; no whole-repository success is claimed. Corpus generation and the read-only determinism check pass for all 260 pages. All three production videos play to completion at 3/12/30 seconds (180/720/1800 decoded frames). The previous local preview process had exited; its restored service also plays the new example to completion and includes the standalone code.
+
+## 在线验证补记 / Online verification follow-up
+
+同日后续验证已补齐普通在线路径，三个独立模板的安装、类型、构建与浏览器检查均通过，脚本退出 0。先前限时重试存在字符串 timeout 参数问题，已在诊断调用中纠正。详细原因、默认参数复查和范围见后续记录。[在线消费者验证](illustration-online-consumers-2026-11-10.md)
+
+Later verification on the same date completed the normal online path for all three isolated templates, including installation, types, builds and browser checks, with script exit 0. The previous bounded diagnostic had passed its timeout as a string and the invocation is now corrected. The follow-up records the cause, default-options recheck and scope. [Online consumer verification](illustration-online-consumers-2026-11-10.md)
