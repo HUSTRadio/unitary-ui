@@ -1,5 +1,5 @@
 {
-  "status": "awaiting-visual-selection",
+  "status": "declined",
   "resources": [
     {
       "id": "character-yaroslavna",
@@ -32,7 +32,7 @@
       "selectedInPoint": 0,
       "selectedOutPoint": 90,
       "loopFadeSeconds": 0.15,
-      "selection": "pending",
+      "selection": "declined",
       "posterFrame": 0
     },
     {
@@ -67,8 +67,9 @@
       "selectedInPoint": 0,
       "selectedOutPoint": 125,
       "loopFadeSeconds": 0.15,
-      "selection": "pending",
+      "selection": "declined",
       "posterFrame": 50
     }
-  ]
+  ],
+  "decision": "User requested further research and clarified that style and character design should be closer to the accepted reading and message scenes."
 }

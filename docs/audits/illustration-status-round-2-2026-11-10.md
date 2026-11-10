@@ -1,5 +1,9 @@
 # 第二轮人物状态审阅 / Second character-state review
 
+两项均未采纳。用户进一步说明，主要问题为画风与人物造型，希望更贴近现有阅读学习和消息送出。后续以这两项已接受人物为风格参照。[第三轮审阅](../../images/illustration-candidates/status-scenes/round-3/index.html)
+
+Both candidates were declined. The user clarified that character styling should be closer to the accepted reading and message illustrations. These two accepted scenes guide the next round. [Third review](../../images/illustration-candidates/status-scenes/round-3/index.html)
+
 首轮四项均获继续寻找的反馈后，本轮将人物自身动作和较少道具作为筛选方向。继续检查两批各八项公开原作，并沿 CV 改编版的署名追溯一项最初原作，合计 17 项。视觉选择状态记录于随附资源清单。
 
 ## 来源与分段
