@@ -24,6 +24,8 @@
 
 ### Added
 
+- **搜索查找插画**增加 `IllustrationScene scene="searching"`，使用已审阅的 Abdul Latif 双人搜索原作，完整动作以 ±15% 单周期调速播放 3 秒，提供独立标签示例、匹配海报和本地按需加载。
+
 - **阅读学习插画**增加 `IllustrationScene scene="reading"`，接入 Aniee 的完整矢量原作，单次 3 秒，提供慢放、循环、匹配海报和本地按需加载。
 
 - **人物插画场景**增加 `working` 与 `presenting`，保留 Aniee 的完整原作动作，通过平滑非线性时间映射均加速至 2 秒，复用本地按需加载及静态回退。

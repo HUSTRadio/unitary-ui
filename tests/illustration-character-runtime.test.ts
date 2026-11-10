@@ -25,7 +25,7 @@ beforeEach(async () => {
   vi.resetModules(); pending = new Map(); next = 0; paints = []; instances = [];
   library.loadAnimation.mockReset().mockImplementation(() => { const result = animation(); paints.push(result); return result; });
   vi.stubGlobal("fetch", vi.fn(async (url: string) => ({ ok: true, json: async () => {
-    const scene = ["reading", "message", "wave"].find(id => url.includes(`${id}-scene`));
+    const scene = ["reading", "message", "wave", "searching"].find(id => url.includes(`${id}-scene`));
     if (scene) return JSON.parse(readFileSync(`src/vendor/illustration/characters/${scene}/${scene}-scene.json`, "utf8"));
     return url.includes("man-walk") ? JSON.parse(readFileSync("src/vendor/hitu/characters/poritos-walk/man-walk-sequence.json", "utf8")) : json(url.includes("wave") ? "wave" : "walk");
   } })));
@@ -181,7 +181,7 @@ it("plays the additional walking character from its own timeline and resource", 
   expect(complete).toHaveBeenCalledTimes(1);
   expect(canvas.style.opacity).toBe("0");
 });
-it.each(["reading", "message"] as const)("plays %s for its own duration and finishes ten loops safely", async action => {
+it.each(["reading", "message", "searching"] as const)("plays %s for its own duration and finishes ten loops safely", async action => {
   const source = JSON.parse(readFileSync(`src/vendor/illustration/characters/${action}/original.json`, "utf8"));
   const frames = source.op - source.ip;
   const { player, paint, complete } = await create(action);

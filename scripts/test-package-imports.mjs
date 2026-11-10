@@ -19,7 +19,7 @@ const subpathLoader = mode => mode === "module"
   : `require(${JSON.stringify(`${packageName}/`)} + sub)`;
 test("published character vectors and runtime licenses are present", () => {
   const directory = path.dirname(requireFromConsumer.resolve(packageName));
-  for (const [file, dimensions] of [["wave-scene.json", [500, 500, 29.9700012207031]], ["walk-sequence.json", [613, 1080, 25]], ["man-walk-sequence.json", [1000, 1000, 25]], ["reading-scene.json", [800, 800, 29.9700012207031]], ["message-scene.json", [1080, 1080, 30]]]) {
+  for (const [file, dimensions] of [["wave-scene.json", [500, 500, 29.9700012207031]], ["walk-sequence.json", [613, 1080, 25]], ["man-walk-sequence.json", [1000, 1000, 25]], ["reading-scene.json", [800, 800, 29.9700012207031]], ["message-scene.json", [1080, 1080, 30]], ["searching-scene.json", [1000, 656, 60]]]) {
     const animation = JSON.parse(readFileSync(path.join(directory, file), "utf8"));
     assert.deepEqual([animation.w, animation.h, animation.fr], dimensions);
     const layers = animation.layers.concat(animation.assets.flatMap(asset => asset.layers ?? []));
@@ -44,6 +44,7 @@ for (const format of ["CJS", "ESM"]) for (const preset of [
   { component: "IllustrationCharacter", slot: "illustration-character", props: { action: "walk", variant: "man" } },
   { component: "IllustrationScene", slot: "illustration-scene", props: { scene: "reading" } },
   { component: "IllustrationScene", slot: "illustration-scene", props: { scene: "message" } },
+  { component: "IllustrationScene", slot: "illustration-scene", props: { scene: "searching" } },
 ]) test(`a browser bundling the ${format} ${JSON.stringify(preset.props)} entry registers grammars and loads local vectors lazily`, async () => {
   const { build } = await import("vite");
   const { chromium } = await import("@playwright/test");
@@ -69,7 +70,7 @@ for (const format of ["CJS", "ESM"]) for (const preset of [
     const resources = [];
     const forbidden = [];
     page.on("request", request => {
-      if (/(wave-scene|walk-sequence|reading-scene|message-scene)[^/]*\.json(?:\?|$)/.test(request.url())) resources.push(request.url());
+      if (/(wave-scene|walk-sequence|reading-scene|message-scene|searching-scene)[^/]*\.json(?:\?|$)/.test(request.url())) resources.push(request.url());
       if (/\.wasm|\.riv(?:\?|$)|rive\.app|lottiefiles\.com|unpkg|jsdelivr/.test(request.url())) forbidden.push(request.url());
     });
     await page.goto(server.url);
@@ -140,11 +141,11 @@ function consume(mode) {
     assert.ok(api.Illustration, 'Illustration is available from the package root');
     assert.ok(api.IllustrationCharacter, 'IllustrationCharacter is available from the package root');
     assert.ok(api.IllustrationScene, 'IllustrationScene is available from the package root');
-    for (const scene of ['analytics', 'security', 'message', 'reading']) {
+    for (const scene of ['analytics', 'security', 'message', 'reading', 'searching']) {
       const artwork = render(h(api.IllustrationScene, {scene, width: 320, height: 180, 'aria-label': scene}));
       assert.match(artwork, /data-slot="illustration-scene"/);
       assert.match(artwork, /data-playing="false"/);
-      assert.match(artwork, scene === 'reading' || scene === 'message' ? /<img/ : /<path/);
+      assert.match(artwork, scene === 'reading' || scene === 'message' || scene === 'searching' ? /<img/ : /<path/);
       assert.match(artwork, /height:180px/);
     }
     for (const action of ['wave', 'walk']) {

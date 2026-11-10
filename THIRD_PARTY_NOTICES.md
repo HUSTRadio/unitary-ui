@@ -549,3 +549,7 @@ SOFTWARE.
 ## 消息送出 · Abdul Latif
 
 [Mail sent Animation](https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn) 采用 Lottie Simple License FL 9.13.21。完整条款位于本文件的 Lottie Simple License 节及 `src/vendor/illustration/characters/LICENSE.txt`。Unitary UI contributors 于 2026 年提取公开 dotLottie 的矢量 JSON，制作海报与预览，并以 ±15% 单周期非线性调速将完整 6 秒原作调整为 3 秒。来源、可编辑原稿与哈希记录于该资源目录。
+
+## 搜索查找 · Abdul Latif
+
+[Seo specialists work on high-quality organic search traffic](https://lottiefiles.com/free-animation/seo-specialists-work-on-high-quality-organic-search-traffic-IEAvBRqlp2) 使用 Lottie Simple License FL 9.13.21，完整条款见 src/vendor/illustration/characters/LICENSE.txt 和第三方声明。Unitary UI contributors 于 2026 年保留原作双人人物、1000×656 画布、配色、绘制顺序和完整 301 帧动作，制作原比例首帧海报并接入本地播放控制。原作为 60fps、约 5.017 秒，默认以 ±15% 单周期非线性调速播放 3 秒。原始归档、可编辑 JSON、播放数据及 SHA-256 见 src/vendor/illustration/characters/manifest.json。

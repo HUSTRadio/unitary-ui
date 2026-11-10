@@ -24,6 +24,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Added
 
+- **Searching illustration** adds `IllustrationScene scene="searching"` with the reviewed two-person original by Abdul Latif, complete motion in 3 seconds with ±15% single-period timing, an individual component-tag example, matching poster and local lazy loading.
+
 - **Reading illustration** adds `IllustrationScene scene="reading"` with Aniee’s complete vector original, 3-second playback, slow motion, looping, a matching poster and local lazy loading.
 
 - **Character illustration scenes** add `working` and `presenting`, retaining Aniee’s complete authored motion with smooth nonlinear timing at 2 seconds each, local lazy loading and matching posters.

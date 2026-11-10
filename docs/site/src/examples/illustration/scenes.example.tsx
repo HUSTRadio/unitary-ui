@@ -7,11 +7,13 @@ const scenes: { id: IllustrationSceneName; zh: string; en: string; seconds: numb
   { id: "security", zh: "安全检查", en: "Security check", seconds: 1.2 },
   { id: "message", zh: "消息送出", en: "Message sent", seconds: 3 },
   { id: "reading", zh: "阅读学习", en: "Reading", seconds: 3 },
+  { id: "searching", zh: "搜索查找", en: "Searching", seconds: 3 },
 ];
 
 const nativeSources: Partial<Record<IllustrationSceneName, { author: string; url: string }>> = {
   reading: { author: "Aniee", url: "https://lottiefiles.com/free-animation/reading-book-912aaJXfUf" },
   message: { author: "Abdul Latif", url: "https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn" },
+  searching: { author: "Abdul Latif", url: "https://lottiefiles.com/free-animation/seo-specialists-work-on-high-quality-organic-search-traffic-IEAvBRqlp2" },
 };
 
 function SceneCard({ scene }: { scene: typeof scenes[number] }) {
