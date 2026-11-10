@@ -5,6 +5,7 @@ import walkUrl from "@/vendor/hitu/characters/haider-walk/walk-sequence.json?url
 import manUrl from "@/vendor/hitu/characters/poritos-walk/man-walk-sequence.json?url&no-inline";
 import readingUrl from "@/vendor/illustration/characters/reading/reading-scene.json?url&no-inline";
 import messageUrl from "@/vendor/illustration/characters/message/message-scene.json?url&no-inline";
+import searchingUrl from "@/vendor/illustration/characters/searching/searching-scene.json?url&no-inline";
 import sceneManifest from "@/vendor/illustration/characters/manifest.json";
 
 export interface CharacterController {
@@ -17,7 +18,7 @@ export interface CharacterController {
 }
 
 const resources = new Map<string, Promise<unknown>>();
-const nativeScenes = { reading: readingUrl, message: messageUrl };
+const nativeScenes = { reading: readingUrl, message: messageUrl, searching: searchingUrl };
 export type NativeSceneName = keyof typeof nativeScenes;
 function sequence(data: unknown) {
   if (!data || typeof data !== "object") throw new Error("Character animation has no timeline");

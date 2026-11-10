@@ -9,7 +9,7 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1440]) {
     await open(page, theme, width);
     const cards = page.locator('[data-illustration-scenes]').first().locator('[data-scene-demo]')
       .or(page.locator('[data-illustration-characters]').first().locator('[data-illustration-character-demo]'));
-    await expect(cards).toHaveCount(7);
+    await expect(cards).toHaveCount(8);
     await expect(page.locator('[data-scene-demo="upload"], [data-scene-demo="working"], [data-scene-demo="presenting"]')).toHaveCount(0);
     await expect(page.locator('[data-demo-card="scenes"], [data-demo-card="characters"]')).toHaveCount(0);
     for (const card of await cards.all()) {

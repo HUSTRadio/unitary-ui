@@ -61,6 +61,28 @@
       },
       "animationSha256": "1a47c261a711efde33021c14b6a35d2ed535fa8a3319a2467ac869f9ae92518f",
       "posterSha256": "0d4208167345e8130d052f3c3e9d3cb7174442ae32e1ce4feff460d4ed55b464"
+    },
+    {
+      "id": "searching",
+      "author": "Abdul Latif",
+      "title": "Seo specialists work on high-quality organic search traffic",
+      "source": "https://lottiefiles.com/free-animation/seo-specialists-work-on-high-quality-organic-search-traffic-IEAvBRqlp2",
+      "download": "https://assets-v2.lottiefiles.com/a/f2c6b87a-1180-11ee-a423-4fe5c6a7640e/OW5kLDuTF9.lottie",
+      "archiveSha256": "9703b4d6dc9f34078a2f52861d622721fb7f8d9512b062767294486878f2ffc8",
+      "sha256": "e7eb6cd5cd143d0d9e5f4647452b0b5fffffb7da5a2747f57dc7d6de854f8813",
+      "fps": 60,
+      "frames": 301,
+      "playbackSeconds": 3,
+      "posterFrame": 0,
+      "timeMapping": {
+        "meanSpeed": 1.6722222222222223,
+        "periodicSpeedAmplitude": 0.15,
+        "periodsPerCycle": 1
+      },
+      "animationSha256": "bd39b87269e4caa5ec174ac82f3b0e28b987843925f327f832f42183971a7146",
+      "posterSha256": "4f60fc41ff5276af5c92fda92e291c629f352e2f8c346e02af5a262e1f12e04d",
+      "posterWidth": 1000,
+      "posterHeight": 656
     }
   ]
 }

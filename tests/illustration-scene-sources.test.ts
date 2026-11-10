@@ -13,7 +13,7 @@ function expressions(value: unknown): string[] {
 }
 
 it("preserves the complete published originals and their recorded timing", () => {
-  expect(manifest.resources.map(resource => resource.id)).toEqual(["reading", "message", "wave"]);
+  expect(manifest.resources.map(resource => resource.id)).toEqual(["reading", "message", "wave", "searching"]);
   for (const resource of manifest.resources) {
     const bytes = readFileSync(`src/vendor/illustration/characters/${resource.id}/original.json`);
     expect(createHash("sha256").update(bytes).digest("hex")).toBe(resource.sha256);
@@ -25,7 +25,7 @@ it("preserves the complete published originals and their recorded timing", () =>
     expect(data.op - data.ip).toBe(resource.frames);
     expect(resource.frames / resource.fps / resource.timeMapping.meanSpeed).toBeCloseTo(resource.playbackSeconds, 10);
     expect(data.assets.filter((asset: { p?: string }) => asset.p)).toEqual([]);
-    const expressionCounts: Record<string, number> = { reading: 0, message: 0, wave: 0 };
+    const expressionCounts: Record<string, number> = { reading: 0, message: 0, wave: 0, searching: 0 };
     expect(expressions(data)).toHaveLength(expressionCounts[resource.id]);
     if ("archiveSha256" in resource) {
       const archive = readFileSync(`src/vendor/illustration/characters/${resource.id}/original.lottie`);
@@ -62,4 +62,17 @@ it("preserves the accepted Suhayra greeting without changing its authored motion
   const animation = JSON.parse(readFileSync("src/vendor/illustration/characters/wave/wave-scene.json", "utf8"));
   expect(animation).toEqual(original);
   expect(original.fonts).toBeUndefined();
+});
+
+it("retains the accepted two-person searching original and its complete native interval", () => {
+  const resource = manifest.resources.find(resource => resource.id === "searching")!;
+  const original = JSON.parse(readFileSync("src/vendor/illustration/characters/searching/original.json", "utf8"));
+  const animation = JSON.parse(readFileSync("src/vendor/illustration/characters/searching/searching-scene.json", "utf8"));
+  expect(resource.author).toBe("Abdul Latif");
+  expect(animation).toEqual(original);
+  expect([original.w, original.h, original.fr, original.ip, original.op]).toEqual([1000, 656, 60, 0, 301]);
+  expect(resource.playbackSeconds).toBe(3);
+  expect(resource.timeMapping.periodicSpeedAmplitude).toBe(0.15);
+  expect(original.fonts).toBeUndefined();
+  expect(original.assets.every((asset: { p?: string; u?: string }) => !asset.p && !asset.u)).toBe(true);
 });

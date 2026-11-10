@@ -33,6 +33,9 @@ try {
     const baked = JSON.parse(bakedBytes);
     await page.evaluate(async ({ original, baked }) => {
       window.players?.forEach(player => player.destroy());
+      for (const canvas of document.querySelectorAll("canvas")) {
+        if (canvas.width !== 512 || canvas.height !== 512) { canvas.width = 512; canvas.height = 512; }
+      }
       window.players = [original, baked].map((data, index) => {
         const context = document.querySelector(index ? "#baked" : "#original").getContext("2d");
         return (index ? window.lottie : window.originalLottie).loadAnimation({ renderer: "canvas", autoplay: false, loop: false,
@@ -75,10 +78,15 @@ try {
         savedDifference = true;
       }
     }
-    const poster = await page.evaluate(frame => {
+    const poster = await page.evaluate(({ frame, width, height }) => {
+      const canvas = document.querySelector("#baked");
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width; canvas.height = height;
+        window.players[1].resize();
+      }
       window.players[1].goToAndStop(frame, true);
-      return document.querySelector("#baked").toDataURL();
-    }, resource.posterFrame);
+      return canvas.toDataURL();
+    }, { frame: resource.posterFrame, width: resource.posterWidth ?? 512, height: resource.posterHeight ?? 512 });
     const posterBytes = Buffer.from(poster.split(",")[1], "base64");
     if (check) assert.ok(PNG.sync.read(fs.readFileSync(path.join(folder, "poster.png"))).data.equals(PNG.sync.read(posterBytes).data), `${resource.id}: poster needs rebuilding`);
     else fs.writeFileSync(path.join(folder, "poster.png"), posterBytes);

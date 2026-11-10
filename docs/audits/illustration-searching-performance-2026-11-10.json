@@ -1,0 +1,24 @@
+{
+  "browser": "151.0.7922.34",
+  "viewport": [
+    1440,
+    900
+  ],
+  "sampleMilliseconds": 3200,
+  "environment": "Localhost, headless Chromium, real clock, one playing instance, cold context. Cold-ready time includes automation polling. These are observations, not benchmark guarantees.",
+  "records": [
+    {
+      "scene": "searching",
+      "coldReadyMs": 98,
+      "intervals": 190,
+      "medianMs": 16.6,
+      "p95Ms": 18.1,
+      "resources": [
+        {
+          "file": "searching-scene-DlOBHUc4.json",
+          "bytes": 351399
+        }
+      ]
+    }
+  ]
+}

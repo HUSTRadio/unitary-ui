@@ -33,6 +33,17 @@
       "maxChannelDelta": 0,
       "meanChannelDelta": 0,
       "changedPixelFraction": 0
+    },
+    {
+      "id": "searching",
+      "fps": 60,
+      "seconds": 5.016666666666667,
+      "sourceSha256": "e7eb6cd5cd143d0d9e5f4647452b0b5fffffb7da5a2747f57dc7d6de854f8813",
+      "animationSha256": "bd39b87269e4caa5ec174ac82f3b0e28b987843925f327f832f42183971a7146",
+      "comparedFrames": 64,
+      "maxChannelDelta": 0,
+      "meanChannelDelta": 0,
+      "changedPixelFraction": 0
     }
   ]
 }

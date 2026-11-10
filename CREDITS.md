@@ -168,3 +168,7 @@
 ## 搜索查找候选审阅 · Abdul Latif
 
 [Seo specialists work on high-quality organic search traffic](https://lottiefiles.com/free-animation/seo-specialists-work-on-high-quality-organic-search-traffic-IEAvBRqlp2) 与 [Search files with magnifying glass](https://lottiefiles.com/free-animation/search-files-with-magnifying-glass-fXUyEczlBc) 均由 Abdul Latif 创作，适用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留完整原作并制作等比海报、关键姿态、原速、慢放和十轮循环视频，未改动作、配色或绘制顺序。用户选择前者进入后续接入，后者仅为未采用的研究对照。[审阅资源、出处与完整许可](images/illustration-candidates/searching/SOURCE.md)
+
+## 搜索查找 · Abdul Latif
+
+[Seo specialists work on high-quality organic search traffic](https://lottiefiles.com/free-animation/seo-specialists-work-on-high-quality-organic-search-traffic-IEAvBRqlp2) 使用 Lottie Simple License FL 9.13.21，完整条款见 src/vendor/illustration/characters/LICENSE.txt 和第三方声明。Unitary UI contributors 于 2026 年保留原作双人人物、1000×656 画布、配色、绘制顺序和完整 301 帧动作，制作原比例首帧海报并接入本地播放控制。原作为 60fps、约 5.017 秒，默认以 ±15% 单周期非线性调速播放 3 秒。原始归档、可编辑 JSON、播放数据及 SHA-256 见 src/vendor/illustration/characters/manifest.json。

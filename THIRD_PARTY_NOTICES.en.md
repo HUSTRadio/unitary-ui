@@ -549,3 +549,7 @@ Analytics and security checks adapt MIT artwork from ant-design/HiTu revision `9
 ## Message sent · Abdul Latif
 
 [Mail sent Animation](https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn) uses Lottie Simple License FL 9.13.21. Complete terms appear in this file’s Lottie Simple License section and `src/vendor/illustration/characters/LICENSE.txt`. Unitary UI contributors extracted the vector JSON from the public dotLottie archive and prepared posters and previews in 2026. The complete 6-second action plays in 3 seconds with ±15% single-period nonlinear timing. Provenance, editable source and hashes are retained in that resource directory.
+
+## Searching · Abdul Latif
+
+[Seo specialists work on high-quality organic search traffic](https://lottiefiles.com/free-animation/seo-specialists-work-on-high-quality-organic-search-traffic-IEAvBRqlp2) uses Lottie Simple License FL 9.13.21. Full terms are in src/vendor/illustration/characters/LICENSE.txt and the third-party notices. Unitary UI contributors retained the two characters, 1000×656 canvas, palette, paint order and complete 301-frame motion in 2026, prepared a native-aspect first-frame poster and added local playback controls. The 60fps original takes approximately 5.017 seconds and plays in 3 seconds with ±15% single-period nonlinear timing. Original archives, editable JSON, playback data and SHA-256 records are in src/vendor/illustration/characters/manifest.json.
