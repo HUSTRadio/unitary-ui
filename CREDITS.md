@@ -184,3 +184,7 @@ Character animation（Good job）由 Yaroslavna Akulina 创作，Thinking 由 Ba
 ## 人物状态第三轮审阅 · Alibaba Groznaya
 
 [high five](https://lottiefiles.com/free-animation/high-five-XsXTujfHuR) 由 Alibaba Groznaya 创作，采用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留完整约 5.005 秒的双人办公与击掌动作，制作等比海报、原速、四分之一速度和十轮循环预览。原档中的 3 个 PNG 部件按原始字节嵌入审阅 JSON，动作、配色与绘制顺序保持原作。用户查看后选择继续寻找，G 保留为未采纳的研究记录。[原作归档、区间、哈希与完整许可](images/illustration-candidates/status-scenes/round-3/SOURCE.md)
+
+## 人物状态第四轮审阅 · Md. Imam Hossain
+
+[Business plan](https://lottiefiles.com/free-animation/business-plan-zHvKR0xWyF) 由 Md. Imam Hossain 创作，采用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留完整 6 秒原作，制作等比海报、关键姿态、原速、四分之一速度和十轮循环预览。人物、清单勾选、末尾复位、配色和绘制顺序保留原作。用户未采纳，主要问题为巨型清单／屈膝构图及动作观感。[原档、区间、哈希与完整许可](images/illustration-candidates/status-scenes/round-4/SOURCE.md)

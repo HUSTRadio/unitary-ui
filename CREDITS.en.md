@@ -182,3 +182,7 @@ Character animation (Good job) is by Yaroslavna Akulina and Thinking by Basheer 
 ## Third character-state review · Alibaba Groznaya
 
 [high five](https://lottiefiles.com/free-animation/high-five-XsXTujfHuR) is by Alibaba Groznaya under Lottie Simple License FL 9.13.21. In 2026, Unitary UI contributors preserved the complete approximately 5.005-second office and high-five action and prepared proportional posters, original-speed, quarter-speed and ten-loop previews. Three source PNG components are embedded byte-for-byte in the review JSON. Motion, palette and draw order retain the original data. The user requested further research. G remains a declined review reference. [Original archive, ranges, hashes and full license](images/illustration-candidates/status-scenes/round-3/SOURCE.md)
+
+## Fourth character-state review · Md. Imam Hossain
+
+[Business plan](https://lottiefiles.com/free-animation/business-plan-zHvKR0xWyF) is by Md. Imam Hossain under Lottie Simple License FL 9.13.21. In 2026, Unitary UI contributors retained the complete six-second original and prepared proportional posters, poses, original-speed, quarter-speed and ten-loop previews. Character motion, checklist ticks, the final reset, palette and draw order retain the source data. The user declined the giant checklist/crouched composition and motion quality. [Archive, ranges, hashes and full license](images/illustration-candidates/status-scenes/round-4/SOURCE.md)

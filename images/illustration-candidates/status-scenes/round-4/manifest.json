@@ -1,0 +1,47 @@
+{
+  "reviewedOn": "2026-11-10",
+  "status": "declined",
+  "styleCriterion": "Match the accepted reading and message characters, as requested by the user.",
+  "emptyResult": {
+    "status": "researching",
+    "candidate": null
+  },
+  "resources": [
+    {
+      "id": "plan-imam",
+      "category": "completed",
+      "source": "https://lottiefiles.com/free-animation/business-plan-zHvKR0xWyF",
+      "author": "Md. Imam Hossain",
+      "title": "Free Business plan Animation by Md. Imam Hossain | LottieFiles",
+      "download": "https://assets-v2.lottiefiles.com/a/bed10a2a-117b-11ee-a433-3b881884990b/IxlwxIzFfY.lottie",
+      "license": "Lottie Simple License FL 9.13.21",
+      "licenseUrl": "https://lottiefiles.com/page/license",
+      "archiveSha256": "a4f4e939f5a93c674e6c150ccf90eb45e17dfa4b2ebabdfeeef4eb995a0566ad",
+      "archiveBytes": 12405,
+      "jsonBytes": 92819,
+      "jsonSha256": "269205b64d1be8a2adb3d0085d35a23d16805cf17da645874bb03ad04bf190f2",
+      "width": 1200,
+      "height": 1200,
+      "fps": 30,
+      "inPoint": 0,
+      "outPoint": 180,
+      "seconds": 6,
+      "bitmapAssets": 0,
+      "textLayers": 0,
+      "externalFonts": [],
+      "expressions": 0,
+      "expressionTypes": [],
+      "name": "H · 人物逐项完成清单",
+      "note": "红衣人物逐项确认清单，完整原作 6 秒，保留最后复位。",
+      "status": "declined",
+      "selection": "declined",
+      "posterFrame": 0,
+      "selectedInPoint": 0,
+      "selectedOutPoint": 180,
+      "previewChanges": [
+        "proportional 512px canvas"
+      ]
+    }
+  ],
+  "decision": "The user declined the giant checklist/crouched composition and motion quality."
+}
