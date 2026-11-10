@@ -188,3 +188,7 @@ Character animation（Good job）由 Yaroslavna Akulina 创作，Thinking 由 Ba
 ## 人物状态第四轮审阅 · Md. Imam Hossain
 
 [Business plan](https://lottiefiles.com/free-animation/business-plan-zHvKR0xWyF) 由 Md. Imam Hossain 创作，采用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留完整 6 秒原作，制作等比海报、关键姿态、原速、四分之一速度和十轮循环预览。人物、清单勾选、末尾复位、配色和绘制顺序保留原作。用户未采纳，主要问题为巨型清单／屈膝构图及动作观感。[原档、区间、哈希与完整许可](images/illustration-candidates/status-scenes/round-4/SOURCE.md)
+
+## 第六轮思考人物审阅 · Restful Designs 与 Kazi Habiba
+
+Question mark with lady 由 Restful Designs 创作，Boy thinking 由 Kazi Habiba 创作，两项采用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年制作完整原作的等比海报、姿态图、原速、四分之一速度和十轮循环视频，保留人物、动作、配色与绘制顺序。另用现有构建方法将原作三个表达式采样成数值时间线，作为轻量运行时接入研究；仍有稀疏边缘像素差异。用户未采纳两项，并要求后续画风参考 OPPO ColorOS 13 无国界插画。[原作、作者链接、采样记录及完整许可](images/illustration-candidates/status-scenes/round-6/SOURCE.md)
