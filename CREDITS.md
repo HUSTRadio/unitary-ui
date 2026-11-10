@@ -164,3 +164,7 @@
 
 - [Mail sent Animation](https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn) 采用 Lottie Simple License FL 9.13.21，完整条款位于第三方声明和 `src/vendor/illustration/characters/LICENSE.txt`。
 - Unitary UI contributors 于 2026 年提取公开 dotLottie 的原始矢量 JSON，制作实际海报与原速、慢放、十轮循环预览。人物、信封、纸飞机及遮挡采用完整原作，默认从 6 秒调整为 3 秒，使用 ±15% 单周期非线性时间映射。原始归档、播放数据、海报和 SHA-256 记录于 `src/vendor/illustration/characters/`。
+
+## 搜索查找候选审阅 · Abdul Latif
+
+[Seo specialists work on high-quality organic search traffic](https://lottiefiles.com/free-animation/seo-specialists-work-on-high-quality-organic-search-traffic-IEAvBRqlp2) 与 [Search files with magnifying glass](https://lottiefiles.com/free-animation/search-files-with-magnifying-glass-fXUyEczlBc) 均由 Abdul Latif 创作，适用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留完整原作并制作等比海报、关键姿态、原速、慢放和十轮循环视频，未改动作、配色或绘制顺序。用户选择前者进入后续接入，后者仅为未采用的研究对照。[审阅资源、出处与完整许可](images/illustration-candidates/searching/SOURCE.md)
