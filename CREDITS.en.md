@@ -186,3 +186,7 @@ Character animation (Good job) is by Yaroslavna Akulina and Thinking by Basheer 
 ## Fourth character-state review · Md. Imam Hossain
 
 [Business plan](https://lottiefiles.com/free-animation/business-plan-zHvKR0xWyF) is by Md. Imam Hossain under Lottie Simple License FL 9.13.21. In 2026, Unitary UI contributors retained the complete six-second original and prepared proportional posters, poses, original-speed, quarter-speed and ten-loop previews. Character motion, checklist ticks, the final reset, palette and draw order retain the source data. The user declined the giant checklist/crouched composition and motion quality. [Archive, ranges, hashes and full license](images/illustration-candidates/status-scenes/round-4/SOURCE.md)
+
+## Sixth thinking-character review · Restful Designs and Kazi Habiba
+
+Question mark with lady is by Restful Designs and Boy thinking is by Kazi Habiba, both under Lottie Simple License FL 9.13.21. In 2026, Unitary UI contributors prepared proportional posters, poses, original-speed, quarter-speed and ten-loop videos using the complete originals, retaining character artwork, motion, palette and draw order. The existing build method also sampled three source expressions into numeric timelines for a lightweight-runtime study. Sparse edge-pixel differences remain. The user declined both and identified OPPO ColorOS 13 borderless illustrations as the visual reference. [Originals, author links, sampling records and full license](images/illustration-candidates/status-scenes/round-6/SOURCE.md)
