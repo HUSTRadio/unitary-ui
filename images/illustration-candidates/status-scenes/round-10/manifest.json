@@ -25,7 +25,7 @@
       "textLayers": 0,
       "externalFonts": [],
       "expressions": 0,
-      "selection": "pending",
+      "selection": "declined",
       "reason": "成人全身、较小头部、平涂衣服及紫色皮肤。原作前半段分部件入场，后半段举镜并出现问号；完整重复有入场复位。",
       "name": "P · 持镜查找人物",
       "range": {
@@ -41,5 +41,10 @@
       },
       "loopProposal": "complete-original-repeat"
     }
-  ]
+  ],
+  "reviewState": "declined",
+  "userFeedback": {
+    "date": "2026-11-11",
+    "selection": "continue-searching"
+  }
 }
