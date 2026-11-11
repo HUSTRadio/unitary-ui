@@ -25,7 +25,7 @@
       "textLayers": 0,
       "externalFonts": [],
       "expressions": 0,
-      "selection": "revision-requested",
+      "selection": "palette-review",
       "reason": "成人全身、橙色衬衫与深色长裤，头部及手臂小幅响应。原作表达选择方向，作为暂无结果备选仍需语义选择。",
       "name": "Q · 寻找方向人物",
       "range": {
@@ -42,9 +42,42 @@
       "loopProposal": "complete-original-repeat"
     }
   ],
-  "reviewState": "color-revision-requested",
+  "reviewState": "palette-review-pending",
   "userFeedback": {
     "date": "2026-11-11",
     "message": "颜色浅了点"
-  }
+  },
+  "paletteComparison": {
+    "modifiedBy": "Unitary UI contributors",
+    "colors": 17,
+    "paintProperties": 60,
+    "changes": "palette-adjustment.json",
+    "proof": "palette-comparison.json"
+  },
+  "variants": [
+    {
+      "id": "choosing-boltbite-deeper",
+      "name": "加深配色",
+      "json": "choosing-boltbite-deeper.json",
+      "poster": "choosing-boltbite-deeper-poster.png",
+      "jsonSha256": "3fb92e852cfa7452edcc8c1634ae005093dadffed8df0fc885327209003e6ff3",
+      "previewSeconds": {
+        "normal": 4.016667,
+        "quarter": 16.066667,
+        "ten-loops": 40.166667
+      }
+    },
+    {
+      "id": "choosing-boltbite",
+      "name": "原作配色",
+      "json": "choosing-boltbite-original.json",
+      "poster": "choosing-boltbite-poster.png",
+      "jsonSha256": "88b54741d87423933e78b6ea7af31f840e6c6dea8ae02cfaf8926aa910c823c4",
+      "previewSeconds": {
+        "normal": 4.016667,
+        "quarter": 16.066667,
+        "ten-loops": 40.166667
+      }
+    }
+  ]
 }

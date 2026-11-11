@@ -28,7 +28,7 @@
       "textLayers": 0,
       "externalFonts": [],
       "expressions": 0,
-      "selection": "revision-requested",
+      "selection": "palette-review",
       "reason": "成人全身、橙色衬衫与深色长裤，头部及手臂小幅响应。原作表达选择方向，作为暂无结果备选仍需语义选择。"
     },
     {
@@ -221,9 +221,16 @@
     "inventory": "shrug-profile-pages.json"
   },
   "scope": "八份新原作均核对结构及多姿态画面。Q 另制作完整原速、四分之一速度及十轮动态对照，外形、动作与用途待用户选择。",
-  "reviewState": "color-revision-requested",
+  "reviewState": "palette-review-pending",
   "userFeedback": {
     "date": "2026-11-11",
     "message": "颜色浅了点"
+  },
+  "paletteRevision": {
+    "request": "颜色浅了点",
+    "modifiedBy": "Unitary UI contributors",
+    "colors": 17,
+    "paintProperties": 60,
+    "comparison": "palette-comparison.json"
   }
 }
