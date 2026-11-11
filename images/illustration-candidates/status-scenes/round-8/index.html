@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>疑惑人物原作审阅</title>
+  <style>
+    :root { color-scheme: light; --ink: #171717; --muted: #525252; --line: #dedede; --paper: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; font: 15px/1.65 system-ui,sans-serif; color: var(--ink); background: #fafafa; }
+    main { max-width: 1200px; margin: auto; }
+    h1 { font-size: 28px; line-height: 1.35; margin: 0 0 12px; }
+    h2 { font-size: 22px; margin: 36px 0 16px; }
+    h3 { font-size: 18px; margin: 16px 0 8px; }
+    p { margin: 8px 0; color: var(--muted); }
+    a { color: #1262bb; }
+    section { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+    article { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    video { display: block; width: 100%; aspect-ratio: 1; background: #fff; border-radius: 6px; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    button { padding: 8px 14px; border: 1px solid #bbb; border-radius: 6px; color: var(--ink); background: #fff; cursor: pointer; font: inherit; }
+    button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button:focus-visible { outline: 3px solid #79a6e8; outline-offset: 3px; }
+    .metadata, .links { font-size: 13px; }
+    .play-status:empty { display: none; }
+    .references { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    figure { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: center; }
+    figure img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+    figcaption { margin-top: 8px; color: var(--muted); }
+    footer { margin-top: 32px; }
+    @media(max-width: 720px) { body { padding: 16px; } section { grid-template-columns: 1fr; } article { padding: 16px; } .references { gap: 8px; } figure { padding: 8px; } }
+
+    section { display: block; max-width: 720px; margin: 24px auto; }
+    [hidden] { display: none !important; }
+    .poster { display: block; position: relative; width: 100%; padding: 0; border: 0; background: #fff; }
+    .poster img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 6px; }
+    .poster span { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); padding: 8px 14px; border-radius: 6px; background: var(--ink); color: #fff; white-space: nowrap; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    td, th { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    td:first-child { width: 36%; }
+    details { margin: 32px 0; }
+    summary { cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body><main>
+  <header>
+    <h1>疑惑人物原作审阅</h1>
+    <p>沿 ColorOS 13 的人物比例、简化五官和平涂服装方向继续查找。<a href="https://www.oppo.com/uk/coloros13/" target="_blank" rel="noreferrer">官方画风参考</a></p>
+    <p>本轮检查八项新原作，复查一项持奖杯人物。M 未采纳，继续查找任务完成和暂无结果原作。</p>
+    <p><a href="../round-7/index.html">上一轮未采纳记录</a> · <a href="../index.html">全部审阅记录</a></p>
+  </header>
+  <section><article id="thoughtful-konstaner">
+    <button class="poster" aria-label="播放紫衣思索人物原作"><img src="thoughtful-konstaner-poster.png" alt=""><span>播放原作</span></button>
+    <video hidden controls playsinline preload="none" src="thoughtful-konstaner-normal.mp4" poster="thoughtful-konstaner-poster.png"></video>
+    <h2>M · 紫衣思索人物</h2>
+    <p>紫色外套、条纹内搭和黑色长裤。以托腮、眨眼与小幅摆手表达疑惑，原作为膝上构图。</p>
+    <p class="metadata">konstaner · 完整原作约 3.967 秒 · 60 fps · Lottie Simple License</p>
+    <div class="buttons">
+      <button data-id="thoughtful-konstaner" data-mode="normal" aria-pressed="true">原速</button>
+      <button data-id="thoughtful-konstaner" data-mode="quarter" aria-pressed="false">¼ 速</button>
+      <button data-id="thoughtful-konstaner" data-mode="ten-loops" aria-pressed="false">十轮循环</button>
+    </div>
+    <p class="links"><a href="https://lottiefiles.com/free-animation/thoughtful-guy-9GOFXKE517" target="_blank" rel="noreferrer">作者原作</a> · <a href="thoughtful-konstaner-poses.png" target="_blank">关键姿态</a> · <a href="thoughtful-konstaner-original.lottie">原始归档</a> · <a href="LICENSE.txt">完整许可</a></p>
+    <p class="play-status" role="status"></p>
+  </article></section>
+  <footer>
+    <h2>现有人物参照</h2>
+    <div class="references">
+      <figure><img src="reference-reading.png" alt="现有阅读学习人物"><figcaption>阅读学习 · Aniee</figcaption></figure>
+      <figure><img src="reference-message.png" alt="现有消息送出人物"><figcaption>消息送出 · Abdul Latif</figcaption></figure>
+    </div>
+    <details><summary>本轮其他来源与筛选结果</summary><div class="table-scroll"><table>
+      <thead><tr><th>来源与作者</th><th>筛选结果</th></tr></thead>
+      <tbody><tr><td><a href="https://lottiefiles.com/free-animation/404-illustration-cEPhRS6Ziq" target="_blank" rel="noreferrer">404 Illustration</a><br>krsn</td><td>404 数字与抽象图形，含十五个位图部件。</td></tr>
+<tr><td><a href="https://lottiefiles.com/free-animation/order-completed-lottie-animation-D7KuwPijpK" target="_blank" rel="noreferrer">Order Completed Lottie Animation</a><br>SM Rony</td><td>订单确认界面与英文提示，缺少人物。</td></tr>
+<tr><td><a href="https://lottiefiles.com/free-animation/shrug-DBamR2z6Rc" target="_blank" rel="noreferrer">Shrug</a><br>James Maloney</td><td>大头表情符号式人物，头身与服装表达偏离参考。</td></tr>
+<tr><td><a href="https://lottiefiles.com/free-animation/successful-mwG688TvUP" target="_blank" rel="noreferrer">Successful</a><br>Musa Adanur</td><td>头像分裂图形与骷髅效果，动作语义及造型不符。</td></tr>
+<tr><td><a href="https://lottiefiles.com/free-animation/business-target-achievement-F7999I2pT0" target="_blank" rel="noreferrer">Business Target Achievement</a><br>Ridho xs</td><td>靶心、图表和奖杯构图占主导，人物接近小头像。</td></tr>
+<tr><td><a href="https://lottiefiles.com/free-animation/thinking-man-LjuZLygnsu" target="_blank" rel="noreferrer">Thinking Man</a><br>Eddie Okumu</td><td>半身人物与大面积创意图标构图，画面以图标出现和消失为主。</td></tr>
+<tr><td><a href="https://lottiefiles.com/free-animation/analytical-thinking-illustration-VG6JPaMxag" target="_blank" rel="noreferrer">Analytical Thinking Illustration</a><br>Ridho xs</td><td>巨型头部剪影与放大镜为主，人物细小，偏向分析语义。</td></tr>
+<tr><td><a href="https://lottiefiles.com/free-animation/successful-businessman-with-trophy-g0ztnmQ98O" target="_blank" rel="noreferrer">Successful Businessman with Trophy</a><br>Abdul Latif</td><td>复查完整十二秒原作，前段较长静止，跳起后有数秒腾空保持，动作观感不合本轮要求。</td></tr></tbody>
+    </table></div></details>
+    <p><a href="SOURCE.md">来源与制作说明</a> · <a href="manifest.json">区间与许可</a> · <a href="research.json">完整筛选记录</a> · <a href="renderer-comparison.json">播放兼容性记录</a></p>
+  </footer>
+</main><script>
+  document.querySelectorAll('button[data-mode]').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = document.getElementById(button.dataset.id);
+      const video = card.querySelector('video');
+      video.hidden = false;
+      card.querySelector('.poster').hidden = true;
+      card.querySelectorAll('button[data-mode]').forEach(item => {
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+      card.querySelector('.play-status').textContent = '';
+      video.src = button.dataset.id + '-' + button.dataset.mode + '.mp4';
+      video.play().catch(() => {
+        card.querySelector('.play-status').textContent = '请点击视频播放按钮继续';
+      });
+    });
+  });
+  document.querySelectorAll('video').forEach(video => {
+    video.addEventListener('play', () => {
+      document.querySelectorAll('video').forEach(other => {
+        if (other !== video) other.pause();
+      });
+    });
+  });
+
+  document.querySelectorAll('.poster').forEach(button => {
+    button.addEventListener('click', () => {
+      button.closest('article').querySelector('[data-mode="normal"]').click();
+    });
+  });
+</script></body>
+</html>

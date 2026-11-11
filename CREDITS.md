@@ -196,3 +196,7 @@ Question mark with lady 由 Restful Designs 创作，Boy thinking 由 Kazi Habib
 ## 第七轮完整人物审阅 · Brian Karungani 与 Gergely Bakos
 
 Success 由 Brian Karungani 创作，Waiting 由 Gergely Bakos 创作，两项公开页面标注 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留原始 dotLottie 与 JSON 字节，制作等比海报、姿态图、原速、四分之一速度和十轮循环预览。人物、关节动作、配色与绘制顺序沿用原作。用户于 2026-11-11 选择继续寻找，两项保留为未采纳记录。Waiting 的等待语义与四个循环表达式、Success 的末尾复位均在来源说明中记录。画风检索参考 OPPO ColorOS 13 官方插画图组。[原作、完整许可与制作说明](images/illustration-candidates/status-scenes/round-7/SOURCE.md)
+
+## 第八轮疑惑人物审阅 · konstaner
+
+Thoughtful guy 由 konstaner 创作，公开页面标注 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留原始 dotLottie 与 JSON 字节，制作膝上原构图的等比海报、姿态图、原速、四分之一速度和十轮循环视频。人物、动作、配色与绘制顺序沿用完整原作，用户于 2026-11-11 选择继续寻找，本项保留为未采纳研究记录。64 帧完整／轻量播放器实际渲染对照的变化像素为零。[作者原作、完整许可与制作说明](images/illustration-candidates/status-scenes/round-8/SOURCE.md)

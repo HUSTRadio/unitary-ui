@@ -1,0 +1,42 @@
+{
+  "reviewedOn": "2026-11-11",
+  "reviewState": "declined",
+  "resources": [
+    {
+      "id": "thoughtful-konstaner",
+      "category": "empty",
+      "source": "https://lottiefiles.com/free-animation/thoughtful-guy-9GOFXKE517",
+      "author": "konstaner",
+      "title": "Free Thoughtful guy Animation by konstaner | LottieFiles",
+      "download": "https://assets-v2.lottiefiles.com/a/4b6c292a-1176-11ee-ad79-6716382e6991/iWTcLIrQ4y.lottie",
+      "license": "Lottie Simple License FL 9.13.21",
+      "licenseUrl": "https://lottiefiles.com/page/license",
+      "archiveSha256": "8415672fb5ba201be281df1aae806bfff9d65732452a8591c3f41d6df5e510e0",
+      "archiveBytes": 7883,
+      "jsonBytes": 54547,
+      "jsonSha256": "b1c23090636dfdfeb3c803024c4ec91ba9ee156865ecea00e24f90280d2f537e",
+      "width": 820,
+      "height": 1476,
+      "fps": 60,
+      "inPoint": 0,
+      "outPoint": 238,
+      "seconds": 3.966666666666667,
+      "bitmapAssets": 0,
+      "textLayers": 0,
+      "externalFonts": [],
+      "expressions": 0,
+      "expressionTypes": [],
+      "name": "M · 紫衣思索人物",
+      "selection": "declined",
+      "posterFrame": 0,
+      "composition": "knee-up",
+      "previewFps": 60,
+      "previewSeconds": {
+        "normal": 3.966666666666667,
+        "quarter": 15.866666666666667,
+        "tenLoops": 39.66666666666667
+      },
+      "observation": "成人比例、紫色外套与黑色长裤。托腮、眨眼及轻微摆手表达疑惑，原作为膝上构图。"
+    }
+  ]
+}
