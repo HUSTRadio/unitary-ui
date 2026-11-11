@@ -1,0 +1,21 @@
+{
+  "renderer": "lottie-web 5.13.0",
+  "sourceSha256": "b1c23090636dfdfeb3c803024c4ec91ba9ee156865ecea00e24f90280d2f537e",
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "fit": "xMidYMid meet"
+  },
+  "comparison": "Complete original JSON rendered by full and canvas-light players, with light/dark compositing.",
+  "results": [
+    {
+      "id": "thoughtful-konstaner",
+      "frames": 64,
+      "maxDelta": 0,
+      "changedPixels": 0,
+      "maxCompositedDelta": 0,
+      "compositedChangedPixels": 0,
+      "worstFrame": 0
+    }
+  ]
+}
