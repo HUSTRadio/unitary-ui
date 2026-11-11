@@ -3,77 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>寻找方向人物原作对照</title>
+  <title>寻找方向人物配色对照</title>
   <style>
-    :root { color-scheme: light; --ink: #171717; --muted: #525252; --line: #dedede; --paper: #fff; }
+    :root { color-scheme: light; --ink: #171717; --muted: #525252; --line: #dedede; }
     * { box-sizing: border-box; }
     body { margin: 0; padding: 32px; font: 15px/1.65 system-ui,sans-serif; color: var(--ink); background: #fafafa; }
     main { max-width: 1200px; margin: auto; }
-    h1 { font-size: 28px; line-height: 1.35; margin: 0 0 12px; }
-    h2 { font-size: 22px; margin: 36px 0 16px; }
-    h3 { font-size: 18px; margin: 16px 0 8px; }
+    h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.35; }
+    h2 { margin: 0 0 16px; font-size: 21px; }
     p { margin: 8px 0; color: var(--muted); }
     a { color: #1262bb; }
-    section { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-    article { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    section, .references { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: 24px 0; }
+    article, figure { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
     video { display: block; width: 100%; aspect-ratio: 1; background: #fff; border-radius: 6px; }
     .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
     button { padding: 8px 14px; border: 1px solid #bbb; border-radius: 6px; color: var(--ink); background: #fff; cursor: pointer; font: inherit; }
     button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
     button:focus-visible { outline: 3px solid #79a6e8; outline-offset: 3px; }
-    .metadata, .links { font-size: 13px; }
+    [hidden] { display: none !important; }
+    .poster { display: block; width: 100%; padding: 0; border: 0; background: #fff; }
+    .poster img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+    .poster span { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 6px; background: var(--ink); color: #fff; }
+    .links { font-size: 13px; }
     .play-status:empty { display: none; }
-    .references { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
-    figure { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: center; }
+    footer { margin-top: 36px; }
+    figure { margin: 0; text-align: center; }
     figure img { width: 100%; aspect-ratio: 1; object-fit: contain; }
     figcaption { margin-top: 8px; color: var(--muted); }
-    footer { margin-top: 32px; }
-    @media(max-width: 720px) { body { padding: 16px; } section { grid-template-columns: 1fr; } article { padding: 16px; } .references { gap: 8px; } figure { padding: 8px; } }
-
-    section { display: block; max-width: 720px; margin: 24px auto; }
-    [hidden] { display: none !important; }
-    .poster { display: block; position: relative; width: 100%; padding: 0; border: 0; background: #fff; }
-    .poster img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 6px; }
-    .poster span { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 6px; background: var(--ink); color: #fff; white-space: nowrap; }
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
-    td, th { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-    td:first-child { width: 36%; }
-    details { margin: 32px 0; }
-    summary { cursor: pointer; font-weight: 600; }
+    @media (max-width: 720px) {
+      body { padding: 16px; }
+      section { grid-template-columns: 1fr; }
+      article, figure { padding: 16px; }
+      .references { gap: 8px; }
+    }
   </style>
 </head>
 <body><main>
   <header>
-    <h1>寻找方向人物原作对照</h1>
-    <p><strong>用户反馈原版颜色偏浅，加深配色对照正在准备。</strong></p>
-    <p>Q 为橙色衬衫、深色长裤的成人全身人物，原作完整约 4.017 秒。</p>
-    <p>原作表达方向选择，作为“暂无结果”备选需要结合语义判断。头部与手臂为小幅动作，路牌与问号显现、淡出。</p>
-    <p>“任务完成”本轮继续保留素材空缺。</p>
-    <p><a href="../round-11/index.html">同作者目录复核</a> · <a href="../index.html">全部审阅记录</a> · <a href="https://www.oppo.com/uk/coloros13/" target="_blank" rel="noreferrer">ColorOS 13 画风参考</a></p>
+    <h1>寻找方向人物配色对照</h1>
+    <p>人物、路牌和背景加深一档。两版均提供原速、¼ 速和十轮循环。</p>
+    <p>Q · Boltbite · 完整原作约 4.017 秒 · Lottie Simple License</p>
+    <p>原作表达方向选择，作为“暂无结果”候选；“任务完成”继续保留素材空缺。</p>
+    <p><a href="../index.html">全部审阅记录</a> · <a href="https://lottiefiles.com/free-animation/choosing-a-path-LLdYTJwO5p" target="_blank" rel="noreferrer">作者原作</a> · <a href="LICENSE.txt">完整许可</a></p>
   </header>
-  <section><article id="choosing-boltbite">
-    <button class="poster" aria-label="播放寻找方向人物"><img src="choosing-boltbite-poster.png" alt="橙色衬衫人物站在路牌旁扶头思考"><span>播放预览</span></button>
-    <video hidden controls playsinline preload="none" src="choosing-boltbite-normal.mp4" poster="choosing-boltbite-poster.png"></video>
-    <h2>Q · 寻找方向人物</h2>
-    <p>Boltbite · 完整原作约 4.017 秒 · 60fps · Lottie Simple License</p>
-    <p>保留全身人物、路牌、问号及作者原作动作。十轮完整重复原作，路牌的入场与淡出也一并保留。</p>
-    <div class="buttons">
-      <button data-id="choosing-boltbite" data-mode="normal" aria-pressed="true">原速</button>
-      <button data-id="choosing-boltbite" data-mode="quarter" aria-pressed="false">¼ 速</button>
-      <button data-id="choosing-boltbite" data-mode="ten-loops" aria-pressed="false">十轮循环</button>
-    </div>
-    <p class="links"><a href="https://lottiefiles.com/free-animation/choosing-a-path-LLdYTJwO5p" target="_blank" rel="noreferrer">作者原作</a> · <a href="choosing-boltbite-poses.png" target="_blank">关键姿态</a> · <a href="choosing-boltbite-original.lottie">原始归档</a> · <a href="LICENSE.txt">完整许可</a></p>
-    <p class="play-status" role="status"></p>
-  </article></section>
+  <section>
+    <article id="choosing-boltbite-deeper">
+      <h2>加深配色</h2>
+      <button class="poster" aria-label="播放加深配色"><img src="choosing-boltbite-deeper-poster.png" alt="橙色衬衫人物站在路牌旁扶头思考"><span>播放预览</span></button>
+      <video hidden controls playsinline preload="none" src="choosing-boltbite-deeper-normal.mp4" poster="choosing-boltbite-deeper-poster.png"></video>
+      <div class="buttons">
+        <button data-id="choosing-boltbite-deeper" data-mode="normal" aria-pressed="true">原速</button>
+        <button data-id="choosing-boltbite-deeper" data-mode="quarter" aria-pressed="false">¼ 速</button>
+        <button data-id="choosing-boltbite-deeper" data-mode="ten-loops" aria-pressed="false">十轮循环</button>
+      </div>
+      <p class="links"><a href="choosing-boltbite-deeper.json">矢量源</a> · <a href="choosing-boltbite-deeper-poses.png" target="_blank">关键姿态</a></p>
+      <p class="play-status" role="status"></p>
+    </article>
+    <article id="choosing-boltbite">
+      <h2>原作配色</h2>
+      <button class="poster" aria-label="播放原作配色"><img src="choosing-boltbite-poster.png" alt="橙色衬衫人物站在路牌旁扶头思考"><span>播放预览</span></button>
+      <video hidden controls playsinline preload="none" src="choosing-boltbite-normal.mp4" poster="choosing-boltbite-poster.png"></video>
+      <div class="buttons">
+        <button data-id="choosing-boltbite" data-mode="normal" aria-pressed="true">原速</button>
+        <button data-id="choosing-boltbite" data-mode="quarter" aria-pressed="false">¼ 速</button>
+        <button data-id="choosing-boltbite" data-mode="ten-loops" aria-pressed="false">十轮循环</button>
+      </div>
+      <p class="links"><a href="choosing-boltbite-original.json">矢量源</a> · <a href="choosing-boltbite-poses.png" target="_blank">关键姿态</a></p>
+      <p class="play-status" role="status"></p>
+    </article>
+  </section>
   <footer>
     <h2>现有人物参照</h2>
     <div class="references">
       <figure><img src="reference-reading.png" alt="现有阅读学习人物"><figcaption>阅读学习 · Aniee</figcaption></figure>
       <figure><img src="reference-message.png" alt="现有消息送出人物"><figcaption>消息送出 · Abdul Latif</figcaption></figure>
     </div>
-
-    <p><a href="SOURCE.md">来源与制作说明</a> · <a href="manifest.json">区间与许可</a> · <a href="research.json">完整筛选记录</a> · <a href="renderer-comparison.json">播放兼容性记录</a></p>
+    <p><a href="SOURCE.md">来源与修改说明</a> · <a href="manifest.json">区间与许可</a> · <a href="palette-adjustment.json">配色修改记录</a> · <a href="palette-comparison.json">渲染核对</a> · <a href="research.json">筛选记录</a></p>
   </footer>
 </main><script>
   document.querySelectorAll('button[data-mode]').forEach(button => {
@@ -99,7 +104,6 @@
       });
     });
   });
-
   document.querySelectorAll('.poster').forEach(button => {
     button.addEventListener('click', () => {
       button.closest('article').querySelector('[data-mode="normal"]').click();
