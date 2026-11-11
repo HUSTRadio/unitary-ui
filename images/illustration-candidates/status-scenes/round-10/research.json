@@ -112,7 +112,7 @@
       "textLayers": 0,
       "externalFonts": [],
       "expressions": 0,
-      "selection": "pending",
+      "selection": "declined",
       "reason": "成人全身、较小头部、平涂衣服及紫色皮肤。原作前半段分部件入场，后半段举镜并出现问号；完整重复有入场复位。"
     },
     {
@@ -251,5 +251,10 @@
       "result": "图像检索显示机器人系列，仅作目录发现，未检查源工程。"
     }
   ],
-  "scope": "八份原作均检查结构及多姿态画面，P 另制作完整动态对照。其余七项在外形、语义或原档帧率筛选阶段排除。"
+  "scope": "八份原作均检查结构及多姿态画面，P 另制作完整动态对照。其余七项在外形、语义或原档帧率筛选阶段排除。",
+  "reviewState": "declined",
+  "userFeedback": {
+    "date": "2026-11-11",
+    "selection": "continue-searching"
+  }
 }
