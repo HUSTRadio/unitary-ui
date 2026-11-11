@@ -208,3 +208,7 @@ Task Assigning 由 Vectors Market 发布，No data Found 由 Tharanga Dilshan �
 ## 第十轮持镜人物审阅 · Antox
 
 Empty State 由 Antox 创作，公开页面标注 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留原始归档／JSON 字节，制作完整四秒原作的等比海报、姿态图、原速、四分之一速度及十轮预览。海报取第 180 帧，人物、配色、关节动作与绘制顺序沿用原作；十轮重复包含部件入场的完整段落。用户于 2026-11-11 选择继续寻找，P 保留为未采纳记录，任务完成继续保留空缺。[作者、完整许可与筛选说明](images/illustration-candidates/status-scenes/round-10/SOURCE.md)
+
+## 第十二轮寻找方向人物审阅 · Boltbite
+
+Choosing a path 由 Boltbite 创作，公开页面标注 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留完整原始归档／JSON 字节，制作等比海报、姿态图、原速、¼ 速及十轮预览。海报取第 120 帧，完整原作约 4.0167 秒，人物原画、动作、配色和绘制顺序沿用源文件。原作表达方向选择，作为暂无结果备选，用户于 2026-11-11 反馈颜色偏浅，配色加深对照正在制作。[作者、完整许可与来源说明](images/illustration-candidates/status-scenes/round-12/SOURCE.md)

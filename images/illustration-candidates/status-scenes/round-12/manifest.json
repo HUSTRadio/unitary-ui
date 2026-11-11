@@ -1,0 +1,50 @@
+{
+  "reviewedOn": "2026-11-11",
+  "completionSelection": "open",
+  "resources": [
+    {
+      "id": "choosing-boltbite",
+      "category": "empty",
+      "source": "https://lottiefiles.com/free-animation/choosing-a-path-LLdYTJwO5p",
+      "author": "Boltbite",
+      "title": "Free Choosing a path Animation by Boltbite | LottieFiles",
+      "download": "https://assets-v2.lottiefiles.com/a/cab44bd2-116b-11ee-9878-2bd31718ced0/8DCif4hldr.lottie",
+      "license": "Lottie Simple License FL 9.13.21",
+      "licenseUrl": "https://lottiefiles.com/page/license",
+      "archiveSha256": "214379037f025e1499be6ec0a1c1d88990cd49c4d02b5e3bd57c1fe1465e7f07",
+      "archiveBytes": 10229,
+      "jsonBytes": 69676,
+      "jsonSha256": "88b54741d87423933e78b6ea7af31f840e6c6dea8ae02cfaf8926aa910c823c4",
+      "width": 512,
+      "height": 512,
+      "fps": 60,
+      "inPoint": 0,
+      "outPoint": 241,
+      "seconds": 4.016666666666667,
+      "bitmapAssets": 0,
+      "textLayers": 0,
+      "externalFonts": [],
+      "expressions": 0,
+      "selection": "revision-requested",
+      "reason": "成人全身、橙色衬衫与深色长裤，头部及手臂小幅响应。原作表达选择方向，作为暂无结果备选仍需语义选择。",
+      "name": "Q · 寻找方向人物",
+      "range": {
+        "start": 0,
+        "end": 241
+      },
+      "posterFrame": 120,
+      "previewFps": 60,
+      "previewSeconds": {
+        "normal": 4.016667,
+        "quarter": 16.066667,
+        "ten-loops": 40.166667
+      },
+      "loopProposal": "complete-original-repeat"
+    }
+  ],
+  "reviewState": "color-revision-requested",
+  "userFeedback": {
+    "date": "2026-11-11",
+    "message": "颜色浅了点"
+  }
+}

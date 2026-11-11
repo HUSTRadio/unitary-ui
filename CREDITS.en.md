@@ -206,3 +206,7 @@ Task Assigning is published by Vectors Market and No data Found by Tharanga Dils
 ## Tenth magnifier-character review · Antox
 
 Empty State is by Antox under Lottie Simple License FL 9.13.21. In 2026, Unitary UI contributors retained raw archive/JSON bytes and prepared proportional posters, poses, original-speed, quarter-speed and ten-loop previews of the complete four-second original. The poster uses frame 180. Artwork, palette, joint motion and draw order retain the original. Each loop includes its part-by-part entrance. The user declined P on 2026-11-11 and requested further research. Completion research remains open. [Creator, full license and screening notes](images/illustration-candidates/status-scenes/round-10/SOURCE.md)
+
+## Twelfth direction-choice character review · Boltbite
+
+Choosing a path is by Boltbite under Lottie Simple License FL 9.13.21. In 2026, Unitary UI contributors retained complete raw archive/JSON bytes and prepared proportional posters, poses, original-speed, quarter-speed and ten-loop previews. The poster uses frame 120 and the complete original lasts approximately 4.0167 seconds. Artwork, motion, palette and draw order retain the source. The original expresses choosing a direction. The user requested deeper colors on 2026-11-11, with a palette comparison in preparation. [Creator, full license and source notes](images/illustration-candidates/status-scenes/round-12/SOURCE.md)
