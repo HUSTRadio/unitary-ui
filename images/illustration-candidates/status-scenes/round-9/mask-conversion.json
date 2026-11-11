@@ -1,0 +1,14 @@
+[
+  {
+    "layer": 3,
+    "name": "Shape Layer 6",
+    "before": {
+      "mode": "s",
+      "inv": false
+    },
+    "after": {
+      "mode": "a",
+      "inv": true
+    }
+  }
+]

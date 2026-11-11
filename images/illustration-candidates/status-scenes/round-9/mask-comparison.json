@@ -1,0 +1,20 @@
+{
+  "frames": 64,
+  "metrics": {
+    "originalSvgVsConvertedSvg": {
+      "changedPixels": 1373916,
+      "maxDelta": 255
+    },
+    "fullCanvasVsLightCanvas": {
+      "changedPixels": 0,
+      "maxDelta": 0
+    },
+    "originalSvgVsLightCanvas": {
+      "changedPixels": 122053,
+      "maxDelta": 110
+    }
+  },
+  "adaptedDataRenderer": "canvas",
+  "svgReference": "data-tharanga-original.json",
+  "observation": "Canvas 适配数据在完整与轻量 Canvas 播放器中一致。原始 SVG 与适配 Canvas 有边缘栅格化差异。SVG 编辑与回看使用原始 JSON。"
+}
