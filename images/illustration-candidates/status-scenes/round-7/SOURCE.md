@@ -12,7 +12,7 @@ Unitary UI contributors 于 2026 年制作 512 × 512 居中等比海报、八�
 
 本轮共检查七项新 Lottie 原作，并复查两项 Lukius Jonathan 原作。Humaaans 官方页面提供 Pablo Stanley 的 CC0 静态混搭插画，可作为后续画风检索线索。视觉相似性为本次观察，OPPO 的具体素材来源尚待来源证据。[其余来源及筛选理由](research.json) · [Humaaans 官方页面](https://humaaans.com/)
 
-现有阅读与消息海报供画风对照，作者分别为 Aniee 与 Abdul Latif，完整署名见仓库 CREDITS。两项候选当前为待选择状态，接入工作在选中后进行。[阅读原作](https://lottiefiles.com/free-animation/reading-book-912aaJXfUf) · [消息原作](https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn)
+现有阅读与消息海报供画风对照，作者分别为 Aniee 与 Abdul Latif，完整署名见仓库 CREDITS。用户于 2026-11-11 选择继续寻找，K、L 均保留为未采纳的研究记录。[阅读原作](https://lottiefiles.com/free-animation/reading-book-912aaJXfUf) · [消息原作](https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn)
 
 ## English
 
@@ -22,4 +22,4 @@ K is Success by Brian Karungani, spanning 252 frames at 60fps, 4.2 seconds. Two 
 
 Both public pages specify Lottie Simple License FL 9.13.21. Both contain zero bitmap assets, text layers and external fonts. Complete archives and extracted JSON retain their original bytes. In 2026, Unitary UI contributors prepared proportional 512 × 512 transparent posters, poses and complete-original videos using the full expression player. K uses poster frame 60 and L uses frame 0. Original-speed, quarter-speed and ten-loop durations are 4.2/16.8/42 seconds and 2/8/20 seconds. Source motion, joint paths, palette and draw order are preserved. [Full license](LICENSE.txt) · [Manifest](manifest.json)
 
-Seven new Lottie originals and two previously inspected Lukius Jonathan sources were reviewed. Humaaans by Pablo Stanley supplies CC0 static mix-and-match illustrations, offering a visually similar search direction. This similarity is an observation. OPPO asset provenance requires source evidence. Accepted reading/message posters remain attributed to Aniee and Abdul Latif. Both candidates await user selection. [Research](research.json) · [Humaaans](https://humaaans.com/)
+Seven new Lottie originals and two previously inspected Lukius Jonathan sources were reviewed. Humaaans by Pablo Stanley supplies CC0 static mix-and-match illustrations, offering a visually similar search direction. This similarity is an observation. OPPO asset provenance requires source evidence. Accepted reading/message posters remain attributed to Aniee and Abdul Latif. The user requested further research on 2026-11-11. Both candidates remain declined review records. [Research](research.json) · [Humaaans](https://humaaans.com/)

@@ -194,7 +194,7 @@
       "externalFonts": [],
       "expressions": 0,
       "expressionTypes": [],
-      "selection": "pending",
+      "selection": "declined",
       "reason": "完整人物、平涂服装与小头身方向较接近参考。举臂集中在前段，后段保持庆祝姿态并出现气球。"
     },
     {
@@ -223,7 +223,7 @@
       "expressionTypes": [
         "var $bm_rt;\n$bm_rt = loopOut('pingpong');"
       ],
-      "selection": "pending",
+      "selection": "declined",
       "reason": "完整坐姿人物，头部、眼神与脚部有克制响应。原作语义为等待，应用于暂无结果仍需视觉与语义选择。"
     }
   ],
@@ -238,5 +238,6 @@
       "author": "Lukius Jonathan",
       "reason": "再次查看八姿态图。人物保持迈步定格，信号符号与地面动画为主，偏向网络异常语义。"
     }
-  ]
+  ],
+  "userFeedback": "用户于 2026-11-11 选择继续寻找，K、L 均未采纳。"
 }

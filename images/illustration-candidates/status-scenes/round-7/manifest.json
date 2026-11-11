@@ -1,7 +1,7 @@
 {
   "reviewedOn": "2026-11-11",
   "visualReference": "https://www.oppo.com/uk/coloros13/",
-  "reviewState": "pending",
+  "reviewState": "declined",
   "resources": [
     {
       "id": "success-brian",
@@ -29,7 +29,7 @@
       "expressionTypes": [],
       "name": "K · 双人庆祝",
       "note": "两位全身人物举臂庆祝，伴随彩纸与气球。完整原作 4.2 秒。",
-      "selection": "pending",
+      "selection": "declined",
       "posterFrame": 60,
       "previewFps": 60,
       "previewSeconds": {
@@ -67,7 +67,7 @@
       ],
       "name": "L · 坐姿等待",
       "note": "女士抱着笔记本等待，配合眼神、头部与脚部的小幅响应。完整原作 2 秒。",
-      "selection": "pending",
+      "selection": "declined",
       "posterFrame": 0,
       "previewFps": 60,
       "previewSeconds": {
