@@ -192,3 +192,7 @@ Character animation（Good job）由 Yaroslavna Akulina 创作，Thinking 由 Ba
 ## 第六轮思考人物审阅 · Restful Designs 与 Kazi Habiba
 
 Question mark with lady 由 Restful Designs 创作，Boy thinking 由 Kazi Habiba 创作，两项采用 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年制作完整原作的等比海报、姿态图、原速、四分之一速度和十轮循环视频，保留人物、动作、配色与绘制顺序。另用现有构建方法将原作三个表达式采样成数值时间线，作为轻量运行时接入研究；仍有稀疏边缘像素差异。用户未采纳两项，并要求后续画风参考 OPPO ColorOS 13 无国界插画。[原作、作者链接、采样记录及完整许可](images/illustration-candidates/status-scenes/round-6/SOURCE.md)
+
+## 第七轮完整人物审阅 · Brian Karungani 与 Gergely Bakos
+
+Success 由 Brian Karungani 创作，Waiting 由 Gergely Bakos 创作，两项公开页面标注 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留原始 dotLottie 与 JSON 字节，制作等比海报、姿态图、原速、四分之一速度和十轮循环预览。人物、关节动作、配色与绘制顺序沿用原作。两项待用户选择，Waiting 的等待语义与四个循环表达式、Success 的末尾复位均在来源说明中记录。画风检索参考 OPPO ColorOS 13 官方插画图组。[原作、完整许可与制作说明](images/illustration-candidates/status-scenes/round-7/SOURCE.md)

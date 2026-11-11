@@ -1,0 +1,81 @@
+{
+  "reviewedOn": "2026-11-11",
+  "visualReference": "https://www.oppo.com/uk/coloros13/",
+  "reviewState": "pending",
+  "resources": [
+    {
+      "id": "success-brian",
+      "category": "completed",
+      "source": "https://lottiefiles.com/free-animation/success-7gLxEqeK76",
+      "author": "Brian Karungani",
+      "title": "Free Success Animation by Brian | LottieFiles",
+      "download": "https://assets-v2.lottiefiles.com/a/9507dd00-ec30-11ee-9c55-7bd55c5a8d2b/Kw3ffpRVlC.lottie",
+      "license": "Lottie Simple License FL 9.13.21",
+      "licenseUrl": "https://lottiefiles.com/page/license",
+      "archiveSha256": "3a24a69df6fe4f8bb6d276cfc79b7a66399cfcaad8ba9d38f54869fdb164e9b1",
+      "archiveBytes": 21880,
+      "jsonBytes": 146651,
+      "jsonSha256": "2f2481139fa68cfca232ec3d48a0b356c932d61cb3dffb5859323d6f8feeff2b",
+      "width": 500,
+      "height": 525,
+      "fps": 60,
+      "inPoint": 0,
+      "outPoint": 252,
+      "seconds": 4.2,
+      "bitmapAssets": 0,
+      "textLayers": 0,
+      "externalFonts": [],
+      "expressions": 0,
+      "expressionTypes": [],
+      "name": "K · 双人庆祝",
+      "note": "两位全身人物举臂庆祝，伴随彩纸与气球。完整原作 4.2 秒。",
+      "selection": "pending",
+      "posterFrame": 60,
+      "previewFps": 60,
+      "previewSeconds": {
+        "normal": 4.2,
+        "quarter": 16.8,
+        "tenLoops": 42
+      },
+      "observation": "完整人物、平涂服装与小头身方向较接近参考。举臂集中在前段，后段保持庆祝姿态并出现气球。"
+    },
+    {
+      "id": "waiting-gergely",
+      "category": "empty",
+      "source": "https://lottiefiles.com/free-animation/waiting-DzvmhsADd3",
+      "author": "Gergely Bakos",
+      "title": "Free Waiting Animation by Gergely Bakos | LottieFiles",
+      "download": "https://assets-v2.lottiefiles.com/a/8b33d602-116c-11ee-b1ef-3fa99f1de0bc/I67AiyidJX.lottie",
+      "license": "Lottie Simple License FL 9.13.21",
+      "licenseUrl": "https://lottiefiles.com/page/license",
+      "archiveSha256": "c594bcfb59ea71a33c761da0668a6a475edffacf55d3bd74b355e090d283660b",
+      "archiveBytes": 9871,
+      "jsonBytes": 94012,
+      "jsonSha256": "80ecc8a36131d515f2569c67b0011b56462760a7b3b92af98c2996a167dab34c",
+      "width": 500,
+      "height": 500,
+      "fps": 24,
+      "inPoint": 0,
+      "outPoint": 48,
+      "seconds": 2,
+      "bitmapAssets": 0,
+      "textLayers": 0,
+      "externalFonts": [],
+      "expressions": 4,
+      "expressionTypes": [
+        "var $bm_rt;\n$bm_rt = loopOut('pingpong');"
+      ],
+      "name": "L · 坐姿等待",
+      "note": "女士抱着笔记本等待，配合眼神、头部与脚部的小幅响应。完整原作 2 秒。",
+      "selection": "pending",
+      "posterFrame": 0,
+      "previewFps": 60,
+      "previewSeconds": {
+        "normal": 2,
+        "quarter": 8,
+        "tenLoops": 20
+      },
+      "observation": "完整坐姿人物，头部、眼神与脚部有克制响应。原作语义为等待，应用于暂无结果仍需视觉与语义选择。"
+    }
+  ]
+}

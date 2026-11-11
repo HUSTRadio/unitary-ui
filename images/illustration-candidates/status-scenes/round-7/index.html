@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>完整人物动作对照</title>
+  <style>
+    :root { color-scheme: light; --ink: #171717; --muted: #525252; --line: #dedede; --paper: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; font: 15px/1.65 system-ui,sans-serif; color: var(--ink); background: #fafafa; }
+    main { max-width: 1200px; margin: auto; }
+    h1 { font-size: 28px; line-height: 1.35; margin: 0 0 12px; }
+    h2 { font-size: 22px; margin: 36px 0 16px; }
+    h3 { font-size: 18px; margin: 16px 0 8px; }
+    p { margin: 8px 0; color: var(--muted); }
+    a { color: #1262bb; }
+    section { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+    article { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    video { display: block; width: 100%; aspect-ratio: 1; background: #fff; border-radius: 6px; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    button { padding: 8px 14px; border: 1px solid #bbb; border-radius: 6px; color: var(--ink); background: #fff; cursor: pointer; font: inherit; }
+    button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button:focus-visible { outline: 3px solid #79a6e8; outline-offset: 3px; }
+    .metadata, .links { font-size: 13px; }
+    .play-status:empty { display: none; }
+    .references { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    figure { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: center; }
+    figure img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+    figcaption { margin-top: 8px; color: var(--muted); }
+    footer { margin-top: 32px; }
+    @media(max-width: 720px) { body { padding: 16px; } section { grid-template-columns: 1fr; } article { padding: 16px; } .references { gap: 8px; } figure { padding: 8px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>完整人物动作对照</h1>
+    <p>本轮按完整成人姿态、小头身、简化五官和平涂服装查找原作。<a href="https://www.oppo.com/uk/coloros13/" target="_blank" rel="noreferrer">ColorOS 13 官方画风参考</a></p>
+    <p>K 用于任务完成，前段举臂庆祝，后段气球和彩纸运动。L 的原作含义是坐姿等待，作为暂无结果备选需要结合语义判断。</p>
+    <p>以下视频展示完整作者原作。K 的末尾复位与 L 的四个循环表达式在来源说明中记录。<a href="../index.html">全部审阅记录</a></p>
+  </header>
+  <section><article id="success-brian">
+  <video controls playsinline preload="metadata" src="success-brian-normal.mp4" poster="success-brian-poster.png"></video>
+  <h2>K · 双人庆祝</h2>
+  <p>两位全身人物举臂庆祝，伴随彩纸与气球。完整原作 4.2 秒。</p>
+  <p>完整人物、平涂服装与小头身方向较接近参考。举臂集中在前段，后段保持庆祝姿态并出现气球。</p>
+  <p class="metadata">Brian Karungani · 4.2 秒 · 60 fps</p>
+  <div class="buttons">
+    <button data-id="success-brian" data-mode="normal" aria-pressed="true">原速</button>
+    <button data-id="success-brian" data-mode="quarter" aria-pressed="false">¼ 速</button>
+    <button data-id="success-brian" data-mode="ten-loops" aria-pressed="false">十轮循环</button>
+  </div>
+  <p class="links"><a href="https://lottiefiles.com/free-animation/success-7gLxEqeK76" target="_blank" rel="noreferrer">作者原作</a> · <a href="success-brian-poses.png" target="_blank">关键姿态</a> · <a href="success-brian-original.lottie">原始归档</a></p>
+  <p class="metadata">Lottie Simple License · <a href="LICENSE.txt">完整许可</a></p>
+  <p class="play-status" role="status"></p>
+</article>
+<article id="waiting-gergely">
+  <video controls playsinline preload="metadata" src="waiting-gergely-normal.mp4" poster="waiting-gergely-poster.png"></video>
+  <h2>L · 坐姿等待</h2>
+  <p>女士抱着笔记本等待，配合眼神、头部与脚部的小幅响应。完整原作 2 秒。</p>
+  <p>完整坐姿人物，头部、眼神与脚部有克制响应。原作语义为等待，应用于暂无结果仍需视觉与语义选择。</p>
+  <p class="metadata">Gergely Bakos · 2 秒 · 24 fps</p>
+  <div class="buttons">
+    <button data-id="waiting-gergely" data-mode="normal" aria-pressed="true">原速</button>
+    <button data-id="waiting-gergely" data-mode="quarter" aria-pressed="false">¼ 速</button>
+    <button data-id="waiting-gergely" data-mode="ten-loops" aria-pressed="false">十轮循环</button>
+  </div>
+  <p class="links"><a href="https://lottiefiles.com/free-animation/waiting-DzvmhsADd3" target="_blank" rel="noreferrer">作者原作</a> · <a href="waiting-gergely-poses.png" target="_blank">关键姿态</a> · <a href="waiting-gergely-original.lottie">原始归档</a></p>
+  <p class="metadata">Lottie Simple License · <a href="LICENSE.txt">完整许可</a></p>
+  <p class="play-status" role="status"></p>
+</article></section>
+  <footer>
+    <h2>现有人物参照</h2>
+    <div class="references">
+      <figure><img src="reference-reading.png" alt="现有阅读学习人物"><figcaption>阅读学习 · Aniee</figcaption></figure>
+      <figure><img src="reference-message.png" alt="现有消息送出人物"><figcaption>消息送出 · Abdul Latif</figcaption></figure>
+    </div>
+    <p><a href="SOURCE.md">来源与制作说明</a> · <a href="manifest.json">区间与许可</a> · <a href="research.json">筛选记录</a></p>
+  </footer>
+</main>
+<script>
+  document.querySelectorAll('button[data-mode]').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = document.getElementById(button.dataset.id);
+      const video = card.querySelector('video');
+      card.querySelectorAll('button').forEach(item => {
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+      card.querySelector('.play-status').textContent = '';
+      video.src = button.dataset.id + '-' + button.dataset.mode + '.mp4';
+      video.play().catch(() => {
+        card.querySelector('.play-status').textContent = '请点击视频播放按钮继续';
+      });
+    });
+  });
+  document.querySelectorAll('video').forEach(video => {
+    video.addEventListener('play', () => {
+      document.querySelectorAll('video').forEach(other => {
+        if (other !== video) other.pause();
+      });
+    });
+  });
+</script>
+</body>
+</html>
