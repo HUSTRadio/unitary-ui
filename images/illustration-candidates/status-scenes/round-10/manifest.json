@@ -1,0 +1,45 @@
+{
+  "reviewedOn": "2026-11-11",
+  "completionSelection": "open",
+  "resources": [
+    {
+      "id": "empty-antox",
+      "category": "empty",
+      "source": "https://lottiefiles.com/free-animation/empty-state-e00NWK4Goj",
+      "author": "Antox",
+      "title": "Free Empty State Animation by Antox | LottieFiles",
+      "download": "https://assets-v2.lottiefiles.com/a/1931eab8-1175-11ee-82d0-972c4ee92130/KTzuImPGts.lottie",
+      "license": "Lottie Simple License FL 9.13.21",
+      "licenseUrl": "https://lottiefiles.com/page/license",
+      "archiveSha256": "62deae8fba0e69fcb8afee00d9ab5dc5a9aab04824af35c7d5354826cdcc0d48",
+      "archiveBytes": 16467,
+      "jsonBytes": 75434,
+      "jsonSha256": "44deb80a61ee352e4dfe882e52e3ce65e9914a3289f66af3f860c9b2c005664d",
+      "width": 1000,
+      "height": 1500,
+      "fps": 60,
+      "inPoint": 0,
+      "outPoint": 240,
+      "seconds": 4,
+      "bitmapAssets": 0,
+      "textLayers": 0,
+      "externalFonts": [],
+      "expressions": 0,
+      "selection": "pending",
+      "reason": "成人全身、较小头部、平涂衣服及紫色皮肤。原作前半段分部件入场，后半段举镜并出现问号；完整重复有入场复位。",
+      "name": "P · 持镜查找人物",
+      "range": {
+        "start": 0,
+        "end": 240
+      },
+      "posterFrame": 180,
+      "previewFps": 60,
+      "previewSeconds": {
+        "normal": 4,
+        "quarter": 16,
+        "ten-loops": 40
+      },
+      "loopProposal": "complete-original-repeat"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>全身持镜人物原作对照</title>
+  <style>
+    :root { color-scheme: light; --ink: #171717; --muted: #525252; --line: #dedede; --paper: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; font: 15px/1.65 system-ui,sans-serif; color: var(--ink); background: #fafafa; }
+    main { max-width: 1200px; margin: auto; }
+    h1 { font-size: 28px; line-height: 1.35; margin: 0 0 12px; }
+    h2 { font-size: 22px; margin: 36px 0 16px; }
+    h3 { font-size: 18px; margin: 16px 0 8px; }
+    p { margin: 8px 0; color: var(--muted); }
+    a { color: #1262bb; }
+    section { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+    article { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    video { display: block; width: 100%; aspect-ratio: 1; background: #fff; border-radius: 6px; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    button { padding: 8px 14px; border: 1px solid #bbb; border-radius: 6px; color: var(--ink); background: #fff; cursor: pointer; font: inherit; }
+    button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button:focus-visible { outline: 3px solid #79a6e8; outline-offset: 3px; }
+    .metadata, .links { font-size: 13px; }
+    .play-status:empty { display: none; }
+    .references { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    figure { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: center; }
+    figure img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+    figcaption { margin-top: 8px; color: var(--muted); }
+    footer { margin-top: 32px; }
+    @media(max-width: 720px) { body { padding: 16px; } section { grid-template-columns: 1fr; } article { padding: 16px; } .references { gap: 8px; } figure { padding: 8px; } }
+
+    section { display: block; max-width: 720px; margin: 24px auto; }
+    [hidden] { display: none !important; }
+    .poster { display: block; position: relative; width: 100%; padding: 0; border: 0; background: #fff; }
+    .poster img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 6px; }
+    .poster span { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 6px; background: var(--ink); color: #fff; white-space: nowrap; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    td, th { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    td:first-child { width: 36%; }
+    details { margin: 32px 0; }
+    summary { cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body><main>
+  <header>
+    <h1>全身持镜人物原作对照</h1>
+    <p>P 是紫色皮肤、青色上衣与黄色短裙的全身人物，举镜查找并出现问号。本轮仅推荐这一项进入外形与动作选择。</p>
+    <p>完整原作 4 秒，前半段分部件入场，后半段为手部与表情响应。十轮重复完整入场，循环存在复位。</p>
+    <p>“任务完成”本轮继续保留素材空缺。</p>
+    <p><a href="../round-9/index.html">上一轮未采纳记录</a> · <a href="../index.html">全部审阅记录</a> · <a href="https://www.oppo.com/uk/coloros13/" target="_blank" rel="noreferrer">ColorOS 13 画风参考</a></p>
+  </header>
+  <section><article id="empty-antox">
+    <button class="poster" aria-label="播放持镜查找人物"><img src="empty-antox-poster.png" alt="紫色皮肤的全身人物举放大镜"><span>播放预览</span></button>
+    <video hidden controls playsinline preload="none" src="empty-antox-normal.mp4" poster="empty-antox-poster.png"></video>
+    <h2>P · 持镜查找人物</h2>
+    <p>Antox · 完整原作 4 秒 · 60fps · Lottie Simple License</p>
+    <p>头部较小、全身平涂构图。保留作者原画、部件入场、举镜与问号反馈。</p>
+    <div class="buttons">
+      <button data-id="empty-antox" data-mode="normal" aria-pressed="true">原速</button>
+      <button data-id="empty-antox" data-mode="quarter" aria-pressed="false">¼ 速</button>
+      <button data-id="empty-antox" data-mode="ten-loops" aria-pressed="false">十轮循环</button>
+    </div>
+    <p class="links"><a href="https://lottiefiles.com/free-animation/empty-state-e00NWK4Goj" target="_blank" rel="noreferrer">作者原作</a> · <a href="empty-antox-poses.png" target="_blank">关键姿态</a> · <a href="empty-antox-original.lottie">原始归档</a> · <a href="LICENSE.txt">完整许可</a></p>
+    <p class="play-status" role="status"></p>
+  </article></section>
+  <footer>
+    <h2>现有人物参照</h2>
+    <div class="references">
+      <figure><img src="reference-reading.png" alt="现有阅读学习人物"><figcaption>阅读学习 · Aniee</figcaption></figure>
+      <figure><img src="reference-message.png" alt="现有消息送出人物"><figcaption>消息送出 · Abdul Latif</figcaption></figure>
+    </div>
+
+    <p><a href="SOURCE.md">来源与制作说明</a> · <a href="manifest.json">区间与许可</a> · <a href="research.json">完整筛选记录</a> · <a href="renderer-comparison.json">播放兼容性记录</a></p>
+  </footer>
+</main><script>
+  document.querySelectorAll('button[data-mode]').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = document.getElementById(button.dataset.id);
+      const video = card.querySelector('video');
+      video.hidden = false;
+      card.querySelector('.poster').hidden = true;
+      card.querySelectorAll('button[data-mode]').forEach(item => {
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+      card.querySelector('.play-status').textContent = '';
+      video.src = button.dataset.id + '-' + button.dataset.mode + '.mp4';
+      video.play().catch(() => {
+        card.querySelector('.play-status').textContent = '请点击视频播放按钮继续';
+      });
+    });
+  });
+  document.querySelectorAll('video').forEach(video => {
+    video.addEventListener('play', () => {
+      document.querySelectorAll('video').forEach(other => {
+        if (other !== video) other.pause();
+      });
+    });
+  });
+
+  document.querySelectorAll('.poster').forEach(button => {
+    button.addEventListener('click', () => {
+      button.closest('article').querySelector('[data-mode="normal"]').click();
+    });
+  });
+</script></body>
+</html>
