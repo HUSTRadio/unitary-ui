@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- Add `IllustrationScene scene="empty"` with Boltbite’s original motion, the approved deeper palette, a matching poster and component example.
+
 ### Removed
 
 - **Illustration animation presets** remove `upload`, `working`, `presenting` and their animation assets. `IllustrationScene.scene` now supports `analytics`, `security`, `message` and `reading`.

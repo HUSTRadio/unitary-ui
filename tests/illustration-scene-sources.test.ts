@@ -13,7 +13,7 @@ function expressions(value: unknown): string[] {
 }
 
 it("preserves the complete published originals and their recorded timing", () => {
-  expect(manifest.resources.map(resource => resource.id)).toEqual(["reading", "message", "wave", "searching"]);
+  expect(manifest.resources.map(resource => resource.id)).toEqual(["reading", "message", "wave", "searching", "empty"]);
   for (const resource of manifest.resources) {
     const bytes = readFileSync(`src/vendor/illustration/characters/${resource.id}/original.json`);
     expect(createHash("sha256").update(bytes).digest("hex")).toBe(resource.sha256);
@@ -25,7 +25,7 @@ it("preserves the complete published originals and their recorded timing", () =>
     expect(data.op - data.ip).toBe(resource.frames);
     expect(resource.frames / resource.fps / resource.timeMapping.meanSpeed).toBeCloseTo(resource.playbackSeconds, 10);
     expect(data.assets.filter((asset: { p?: string }) => asset.p)).toEqual([]);
-    const expressionCounts: Record<string, number> = { reading: 0, message: 0, wave: 0, searching: 0 };
+    const expressionCounts: Record<string, number> = { reading: 0, message: 0, wave: 0, searching: 0, empty: 0 };
     expect(expressions(data)).toHaveLength(expressionCounts[resource.id]);
     if ("archiveSha256" in resource) {
       const archive = readFileSync(`src/vendor/illustration/characters/${resource.id}/original.lottie`);
@@ -75,4 +75,20 @@ it("retains the accepted two-person searching original and its complete native i
   expect(resource.timeMapping.periodicSpeedAmplitude).toBe(0.15);
   expect(original.fonts).toBeUndefined();
   expect(original.assets.every((asset: { p?: string; u?: string }) => !asset.p && !asset.u)).toBe(true);
+});
+
+it("reproduces the approved deeper palette while preserving all authored motion", () => {
+  const folder = "src/vendor/illustration/characters/empty";
+  const original = JSON.parse(readFileSync(`${folder}/original.json`, "utf8"));
+  const animation = JSON.parse(readFileSync(`${folder}/empty-scene.json`, "utf8"));
+  const adjustment = JSON.parse(readFileSync(`${folder}/palette-adjustment.json`, "utf8"));
+  expect(adjustment.changes).toHaveLength(60);
+  for (const change of adjustment.changes) {
+    expect(change.path.slice(-2)).toEqual(["c", "k"]);
+    let property = animation;
+    for (const key of change.path.slice(0, -1)) property = property[key];
+    expect(property[change.path.at(-1)]).toEqual(change.after);
+    property[change.path.at(-1)] = change.before;
+  }
+  expect(animation).toEqual(original);
 });

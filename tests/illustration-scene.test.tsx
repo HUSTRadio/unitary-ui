@@ -44,7 +44,7 @@ function advance(milliseconds: number) {
 function frame() { return Number(container.querySelector('[data-slot="illustration"]')!.getAttribute("data-frame")); }
 
 it("publishes the curated scene identifiers", () => {
-  expectTypeOf<IllustrationSceneProps["scene"]>().toEqualTypeOf<"analytics" | "security" | "message" | "reading" | "searching">();
+  expectTypeOf<IllustrationSceneProps["scene"]>().toEqualTypeOf<"analytics" | "security" | "message" | "reading" | "searching" | "empty">();
 });
 
 beforeEach(() => {
@@ -143,7 +143,7 @@ it("replays safely inside a completion callback", () => {
   expect(complete).toHaveBeenCalledTimes(1);
   expect(frame()).toBe(0);
 });
-it.each(['reading','message','searching'] as const)('server renders the %s matching poster with proportional sizing', scene => {
+it.each(['reading','message','searching','empty'] as const)('server renders the %s matching poster with proportional sizing', scene => {
   const html = renderToString(<IllustrationScene scene={scene} width={320} height={180} defaultPlay aria-label={scene} />);
   expect(html).toContain('data-slot="illustration-scene"');
   expect(html).toContain('data-playing="false"');

@@ -553,3 +553,7 @@ SOFTWARE.
 ## 搜索查找 · Abdul Latif
 
 [Seo specialists work on high-quality organic search traffic](https://lottiefiles.com/free-animation/seo-specialists-work-on-high-quality-organic-search-traffic-IEAvBRqlp2) 使用 Lottie Simple License FL 9.13.21，完整条款见 src/vendor/illustration/characters/LICENSE.txt 和第三方声明。Unitary UI contributors 于 2026 年保留原作双人人物、1000×656 画布、配色、绘制顺序和完整 301 帧动作，制作原比例首帧海报并接入本地播放控制。原作为 60fps、约 5.017 秒，默认以 ±15% 单周期非线性调速播放 3 秒。原始归档、可编辑 JSON、播放数据及 SHA-256 见 src/vendor/illustration/characters/manifest.json。
+
+## 寻找方向 · Boltbite
+
+`IllustrationScene scene="empty"` 使用已批准的加深配色。Boltbite 原画及完整 241 帧动作适用 Lottie Simple License FL 9.13.21。Unitary UI contributors 加深 17 色，生成与动画首帧一致的生产海报。可编辑原稿、配色修改及哈希见 `src/vendor/illustration/characters/`。[原作来源](https://lottiefiles.com/free-animation/choosing-a-path-LLdYTJwO5p)
