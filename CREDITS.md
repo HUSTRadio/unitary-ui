@@ -212,3 +212,7 @@ Empty State 由 Antox 创作，公开页面标注 Lottie Simple License FL 9.13.
 ## 第十二轮寻找方向人物审阅 · Boltbite
 
 Choosing a path 由 Boltbite 创作，公开页面标注 Lottie Simple License FL 9.13.21。Unitary UI contributors 于 2026 年保留完整原始归档／JSON 字节，制作等比海报、姿态图、原速、¼ 速及十轮预览。海报取第 120 帧，完整原作约 4.0167 秒，人物原画、动作、配色和绘制顺序沿用源文件。原作表达方向选择，作为暂无结果备选，用户于 2026-11-11 反馈颜色偏浅，现提供由 Unitary UI contributors 调整的加深配色版，共调整 17 色、60 个填色属性，原作与调整后矢量源和预览均可查阅。[作者、完整许可与来源说明](images/illustration-candidates/status-scenes/round-12/SOURCE.md)
+
+用户已批准 Choosing a path 的加深配色版，现用于 `IllustrationScene scene="empty"`。Boltbite 原作适用 Lottie Simple License FL 9.13.21，Unitary UI contributors 调整 17 色并制作海报，保留完整动作与绘制顺序。
+
+The approved deeper Choosing a path variant is used by `IllustrationScene scene="empty"`. Original artwork and motion by Boltbite under Lottie Simple License FL 9.13.21. Unitary UI contributors adjusted 17 colors and generated the matching poster, preserving the complete motion and paint order.

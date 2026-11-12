@@ -19,7 +19,7 @@ const subpathLoader = mode => mode === "module"
   : `require(${JSON.stringify(`${packageName}/`)} + sub)`;
 test("published character vectors and runtime licenses are present", () => {
   const directory = path.dirname(requireFromConsumer.resolve(packageName));
-  for (const [file, dimensions] of [["wave-scene.json", [500, 500, 29.9700012207031]], ["walk-sequence.json", [613, 1080, 25]], ["man-walk-sequence.json", [1000, 1000, 25]], ["reading-scene.json", [800, 800, 29.9700012207031]], ["message-scene.json", [1080, 1080, 30]], ["searching-scene.json", [1000, 656, 60]]]) {
+  for (const [file, dimensions] of [["wave-scene.json", [500, 500, 29.9700012207031]], ["walk-sequence.json", [613, 1080, 25]], ["man-walk-sequence.json", [1000, 1000, 25]], ["reading-scene.json", [800, 800, 29.9700012207031]], ["message-scene.json", [1080, 1080, 30]], ["searching-scene.json", [1000, 656, 60]], ["empty-scene.json", [512, 512, 60]]]) {
     const animation = JSON.parse(readFileSync(path.join(directory, file), "utf8"));
     assert.deepEqual([animation.w, animation.h, animation.fr], dimensions);
     const layers = animation.layers.concat(animation.assets.flatMap(asset => asset.layers ?? []));
@@ -70,7 +70,7 @@ for (const format of ["CJS", "ESM"]) for (const preset of [
     const resources = [];
     const forbidden = [];
     page.on("request", request => {
-      if (/(wave-scene|walk-sequence|reading-scene|message-scene|searching-scene)[^/]*\.json(?:\?|$)/.test(request.url())) resources.push(request.url());
+      if (/(wave-scene|walk-sequence|reading-scene|message-scene|searching-scene|empty-scene)[^/]*\.json(?:\?|$)/.test(request.url())) resources.push(request.url());
       if (/\.wasm|\.riv(?:\?|$)|rive\.app|lottiefiles\.com|unpkg|jsdelivr/.test(request.url())) forbidden.push(request.url());
     });
     await page.goto(server.url);

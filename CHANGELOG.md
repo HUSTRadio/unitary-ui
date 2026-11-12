@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- 新增 `IllustrationScene scene="empty"` 暂无结果人物，采用 Boltbite 原作与已批准的加深配色，提供匹配海报和组件示例。
+
 ### Removed
 
 - **插画动画预设**移除 `upload`、`working`、`presenting` 及相应动画资源。`IllustrationScene.scene` 现在支持 `analytics`、`security`、`message`、`reading`。

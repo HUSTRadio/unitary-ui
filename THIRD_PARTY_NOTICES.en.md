@@ -553,3 +553,7 @@ Analytics and security checks adapt MIT artwork from ant-design/HiTu revision `9
 ## Searching · Abdul Latif
 
 [Seo specialists work on high-quality organic search traffic](https://lottiefiles.com/free-animation/seo-specialists-work-on-high-quality-organic-search-traffic-IEAvBRqlp2) uses Lottie Simple License FL 9.13.21. Full terms are in src/vendor/illustration/characters/LICENSE.txt and the third-party notices. Unitary UI contributors retained the two characters, 1000×656 canvas, palette, paint order and complete 301-frame motion in 2026, prepared a native-aspect first-frame poster and added local playback controls. The 60fps original takes approximately 5.017 seconds and plays in 3 seconds with ±15% single-period nonlinear timing. Original archives, editable JSON, playback data and SHA-256 records are in src/vendor/illustration/characters/manifest.json.
+
+## Choosing a path · Boltbite
+
+The approved deeper palette is used by `IllustrationScene scene="empty"`. Original artwork and complete 241-frame motion by Boltbite under Lottie Simple License FL 9.13.21. Unitary UI contributors deepened 17 colors and generated a matching frame-zero production poster. Editable source, palette changes and hashes are in `src/vendor/illustration/characters/`. [Original source](https://lottiefiles.com/free-animation/choosing-a-path-LLdYTJwO5p)

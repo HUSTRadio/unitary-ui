@@ -19,7 +19,7 @@ async function begin(card: Locator) {
 for(const theme of ['light','dark']) for(const width of [390,1440]) test(`native scenes render and control playback (${theme}, ${width}px)`, async ({page}) => {
   const errors: string[] = []; page.on('pageerror',error=>errors.push(error.message));
   await open(page,theme,width);
-  for(const id of ['reading','message','searching']) {
+  for(const id of ['reading','message','searching','empty']) {
     const card=demo(page,id); await card.scrollIntoViewIfNeeded();
     await expect(stage(card)).toHaveAttribute('data-state','static');
     await expect(card.locator('img')).toBeVisible();
@@ -41,7 +41,7 @@ for(const theme of ['light','dark']) for(const width of [390,1440]) test(`native
   }
   expect(errors).toEqual([]);
 });
-for (const active of ['message', 'searching']) test(`native ${active} isolates playback and follows visibility and live reduced motion`,async({page})=>{
+for (const active of ['message', 'searching', 'empty']) test(`native ${active} isolates playback and follows visibility and live reduced motion`,async({page})=>{
   await open(page); const reading=demo(page,'reading'), message=demo(page,active);
   await reading.locator('[data-scene-loop]').setChecked(true); await begin(reading);
   await message.locator('[data-scene-loop]').setChecked(true); await begin(message);
@@ -57,8 +57,8 @@ for (const active of ['message', 'searching']) test(`native ${active} isolates p
   await message.locator('[data-scene-loop]').setChecked(false);
   await expect(message.getByRole('status')).toHaveText('Completed',{timeout:8_000});
 });
-for (const scene of ['reading', 'message', 'searching']) test(`${scene} loading failure retains a proportional poster and replay recovers`,async({page})=>{
-  await page.route(`**/${scene}-scene*.json`,route=>route.abort()); await open(page);
+for (const scene of ['reading', 'message', 'searching', 'empty']) test(`${scene} loading failure retains a proportional poster and replay recovers`,async({page})=>{
+  await page.route(`**/${scene}-scene*.json*`,route => route.request().resourceType() === "fetch" ? route.abort() : route.continue()); await open(page);
   const card=demo(page,scene);await card.scrollIntoViewIfNeeded();await card.locator('[data-scene-play]').click();
   await expect(stage(card)).toHaveAttribute('data-state','error'); await expect(card.locator('img')).toBeVisible();
   for(const [width,height] of [[320,180],[180,320]]) {
@@ -66,7 +66,7 @@ for (const scene of ['reading', 'message', 'searching']) test(`${scene} loading 
     expect(await card.locator('img').evaluate(element=>getComputedStyle(element).objectFit)).toBe('contain');
     const bounds=await stage(card).boundingBox();expect(bounds?.width).toBe(width);expect(bounds?.height).toBe(height);
   }
-  await page.unroute(`**/${scene}-scene*.json`);await card.locator('[data-scene-replay]').click();
+  await page.unroute(`**/${scene}-scene*.json*`);await card.locator('[data-scene-replay]').click();
   await expect(stage(card)).toHaveAttribute('data-state','ready');await expect(stage(card)).toHaveAttribute('data-playing','true');
 });
 
@@ -99,10 +99,10 @@ for (const theme of ['light', 'dark']) test(`searching poster matches its native
   }
 });
 
-test('searching retains ten complete cycles and stops when looping is disabled', async ({ page }) => {
-  await open(page); const card = demo(page, 'searching'); await card.scrollIntoViewIfNeeded();
+for (const scene of ['searching', 'empty']) test(`${scene} retains ten complete cycles and stops when looping is disabled`, async ({ page }) => {
+  await open(page); const card = demo(page, scene); await card.scrollIntoViewIfNeeded();
   await card.locator('[data-scene-loop]').setChecked(true); await begin(card);
-  await page.waitForTimeout(30_200); await expect(stage(card)).toHaveAttribute('data-playing', 'true');
+  await page.waitForTimeout(scene === 'empty' ? 40_400 : 30_200); await expect(stage(card)).toHaveAttribute('data-playing', 'true');
   const first = await pixels(card); await expect.poll(() => pixels(card)).not.toBe(first);
   await card.locator('[data-scene-loop]').setChecked(false); await expect(card.getByRole('status')).toHaveText('Completed');
   const final = await pixels(card); await page.waitForTimeout(100); expect(await pixels(card)).toBe(final);

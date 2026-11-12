@@ -108,6 +108,16 @@ for (const resource of manifest.resources) {
   const prepared = prepare(original);
   const { colors, cycles } = prepared;
   const data = cycles ? await bakeExpressions(prepared.data) : prepared.data;
+  if (resource.id === "empty") {
+    const adjustment = JSON.parse(fs.readFileSync(path.join(folder, "palette-adjustment.json"), "utf8"));
+    for (const change of adjustment.changes) {
+      let property = data;
+      for (const key of change.path.slice(0, -1)) property = property[key];
+      const key = change.path.at(-1);
+      assert.deepEqual(property[key], change.before);
+      property[key] = change.after;
+    }
+  }
   const output = JSON.stringify(data) + "\n";
   const file = path.join(folder, `${resource.id}-scene.json`);
   if (check) assert.ok(fs.readFileSync(file, "utf8") === output, `${resource.id}: generated scene data differs`);

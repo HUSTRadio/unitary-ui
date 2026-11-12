@@ -83,6 +83,26 @@
       "posterSha256": "4f60fc41ff5276af5c92fda92e291c629f352e2f8c346e02af5a262e1f12e04d",
       "posterWidth": 1000,
       "posterHeight": 656
+    },
+    {
+      "id": "empty",
+      "author": "Boltbite",
+      "title": "Choosing a path",
+      "source": "https://lottiefiles.com/free-animation/choosing-a-path-LLdYTJwO5p",
+      "download": "https://assets-v2.lottiefiles.com/a/cab44bd2-116b-11ee-9878-2bd31718ced0/8DCif4hldr.lottie",
+      "archiveSha256": "214379037f025e1499be6ec0a1c1d88990cd49c4d02b5e3bd57c1fe1465e7f07",
+      "sha256": "88b54741d87423933e78b6ea7af31f840e6c6dea8ae02cfaf8926aa910c823c4",
+      "fps": 60,
+      "frames": 241,
+      "playbackSeconds": 4.016666666666667,
+      "posterFrame": 0,
+      "timeMapping": {
+        "meanSpeed": 1,
+        "periodicSpeedAmplitude": 0,
+        "periodsPerCycle": 1
+      },
+      "animationSha256": "3fb92e852cfa7452edcc8c1634ae005093dadffed8df0fc885327209003e6ff3",
+      "posterSha256": "0fd1c0f919d30f986f9ae1879693fd637e844cb7306bfb6bb4fb42e97723cb5b"
     }
   ]
 }
