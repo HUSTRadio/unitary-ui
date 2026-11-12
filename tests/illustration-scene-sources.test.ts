@@ -34,6 +34,25 @@ it("preserves the complete published originals and their recorded timing", () =>
   }
 });
 
+it("ships a distinct dark resource and poster for every built-in animated character", () => {
+  const resources = [
+    ["src/vendor/illustration/characters/wave/wave-scene.json", "src/vendor/illustration/characters/wave/wave-scene.dark.json", "src/vendor/illustration/characters/wave/poster.png", "src/vendor/illustration/characters/wave/poster.dark.png"],
+    ["src/vendor/illustration/characters/reading/reading-scene.json", "src/vendor/illustration/characters/reading/reading-scene.dark.json", "src/vendor/illustration/characters/reading/poster.png", "src/vendor/illustration/characters/reading/poster.dark.png"],
+    ["src/vendor/illustration/characters/message/message-scene.json", "src/vendor/illustration/characters/message/message-scene.dark.json", "src/vendor/illustration/characters/message/poster.png", "src/vendor/illustration/characters/message/poster.dark.png"],
+    ["src/vendor/illustration/characters/searching/searching-scene.json", "src/vendor/illustration/characters/searching/searching-scene.dark.json", "src/vendor/illustration/characters/searching/poster.png", "src/vendor/illustration/characters/searching/poster.dark.png"],
+    ["src/vendor/illustration/characters/empty/empty-scene.json", "src/vendor/illustration/characters/empty/empty-scene.dark.json", "src/vendor/illustration/characters/empty/poster.png", "src/vendor/illustration/characters/empty/poster.dark.png"],
+    ["src/vendor/hitu/characters/haider-walk/walk-sequence.json", "src/vendor/hitu/characters/haider-walk/walk-sequence.dark.json", "src/vendor/hitu/characters/haider-walk/poster.png", "src/vendor/hitu/characters/haider-walk/poster.dark.png"],
+    ["src/vendor/hitu/characters/poritos-walk/man-walk-sequence.json", "src/vendor/hitu/characters/poritos-walk/man-walk-sequence.dark.json", "src/vendor/hitu/characters/poritos-walk/poster.png", "src/vendor/hitu/characters/poritos-walk/poster.dark.png"],
+  ] as const;
+  for (const [lightJson, darkJson, lightPoster, darkPoster] of resources) {
+    const light = readFileSync(lightJson);
+    const dark = readFileSync(darkJson);
+    expect(createHash("sha256").update(light).digest("hex")).not.toBe(createHash("sha256").update(dark).digest("hex"));
+    expect(readFileSync(lightPoster).length).toBeGreaterThan(0);
+    expect(readFileSync(darkPoster).length).toBeGreaterThan(0);
+  }
+});
+
 it("retains the complete vector-only reading original without rewriting its motion", () => {
   const original = JSON.parse(readFileSync("src/vendor/illustration/characters/reading/original.json", "utf8"));
   const animation = JSON.parse(readFileSync("src/vendor/illustration/characters/reading/reading-scene.json", "utf8"));
@@ -71,7 +90,7 @@ it("retains the accepted two-person searching original and its complete native i
   expect(resource.author).toBe("Abdul Latif");
   expect(animation).toEqual(original);
   expect([original.w, original.h, original.fr, original.ip, original.op]).toEqual([1000, 656, 60, 0, 301]);
-  expect(resource.playbackSeconds).toBe(3);
+  expect(resource.playbackSeconds).toBe(4);
   expect(resource.timeMapping.periodicSpeedAmplitude).toBe(0.15);
   expect(original.fonts).toBeUndefined();
   expect(original.assets.every((asset: { p?: string; u?: string }) => !asset.p && !asset.u)).toBe(true);

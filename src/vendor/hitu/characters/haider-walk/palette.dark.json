@@ -1,0 +1,42 @@
+{
+  "base": "walk-sequence.json",
+  "variant": "walk-scene.dark.json",
+  "palette": [
+    {
+      "from": "#1a1a1aff",
+      "to": "#1a1a1aff"
+    },
+    {
+      "from": "#d26665ff",
+      "to": "#d26665ff"
+    },
+    {
+      "from": "#f3a396ff",
+      "to": "#f3a396ff"
+    },
+    {
+      "from": "#007ddcff",
+      "to": "#007ddcff"
+    },
+    {
+      "from": "#005f99ff",
+      "to": "#005f99ff"
+    },
+    {
+      "from": "#289de5ff",
+      "to": "#289de5ff"
+    },
+    {
+      "from": "#0a232fff",
+      "to": "#0a232fff"
+    },
+    {
+      "from": "#ffffffff",
+      "to": "#ffffffff"
+    },
+    {
+      "from": "#061a24ff",
+      "to": "#061a24ff"
+    }
+  ]
+}

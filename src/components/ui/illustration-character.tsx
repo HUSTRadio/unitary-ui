@@ -4,8 +4,11 @@ import * as React from "react";
 
 // Inline the small fallback so importing the package also works in IIFE/SSR consumers.
 import posterUrl from "@/vendor/illustration/characters/wave/poster.png?inline";
+import darkPosterUrl from "@/vendor/illustration/characters/wave/poster.dark.png?inline";
 import walkPosterUrl from "@/vendor/hitu/characters/haider-walk/poster.png?inline";
+import walkDarkPosterUrl from "@/vendor/hitu/characters/haider-walk/poster.dark.png?inline";
 import manPosterUrl from "@/vendor/hitu/characters/poritos-walk/poster.png?inline";
+import manDarkPosterUrl from "@/vendor/hitu/characters/poritos-walk/poster.dark.png?inline";
 import { IllustrationLottieView } from "./illustration-lottie-view";
 
 export interface IllustrationCharacterProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "onPlay"> {
@@ -32,9 +35,9 @@ export interface IllustrationCharacterRef {
 }
 
 const posters = {
-  wave: { url: posterUrl, width: 512, height: 512 },
-  walk: { url: walkPosterUrl, width: 613, height: 1080 },
-  man: { url: manPosterUrl, width: 1000, height: 1000 },
+  wave: { url: posterUrl, darkUrl: darkPosterUrl, width: 512, height: 512 },
+  walk: { url: walkPosterUrl, darkUrl: walkDarkPosterUrl, width: 613, height: 1080 },
+  man: { url: manPosterUrl, darkUrl: manDarkPosterUrl, width: 1000, height: 1000 },
 };
 
 export const IllustrationCharacter = /* @__PURE__ */ React.forwardRef<IllustrationCharacterRef, IllustrationCharacterProps>(function IllustrationCharacter({ action = "wave", variant = "default", ...props }, ref) {

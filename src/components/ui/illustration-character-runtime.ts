@@ -1,13 +1,21 @@
 // Imported only after a visible character receives a playback request.
 import lottie, { type AnimationConfigWithData, type AnimationItem } from "lottie-web/build/player/lottie_light_canvas";
 import waveUrl from "@/vendor/illustration/characters/wave/wave-scene.json?url&no-inline";
+import waveDarkUrl from "@/vendor/illustration/characters/wave/wave-scene.dark.json?url&no-inline";
 import walkUrl from "@/vendor/hitu/characters/haider-walk/walk-sequence.json?url&no-inline";
+import walkDarkUrl from "@/vendor/hitu/characters/haider-walk/walk-sequence.dark.json?url&no-inline";
 import manUrl from "@/vendor/hitu/characters/poritos-walk/man-walk-sequence.json?url&no-inline";
+import manDarkUrl from "@/vendor/hitu/characters/poritos-walk/man-walk-sequence.dark.json?url&no-inline";
 import readingUrl from "@/vendor/illustration/characters/reading/reading-scene.json?url&no-inline";
+import readingDarkUrl from "@/vendor/illustration/characters/reading/reading-scene.dark.json?url&no-inline";
 import messageUrl from "@/vendor/illustration/characters/message/message-scene.json?url&no-inline";
+import messageDarkUrl from "@/vendor/illustration/characters/message/message-scene.dark.json?url&no-inline";
 import searchingUrl from "@/vendor/illustration/characters/searching/searching-scene.json?url&no-inline";
+import searchingDarkUrl from "@/vendor/illustration/characters/searching/searching-scene.dark.json?url&no-inline";
 import emptyUrl from "@/vendor/illustration/characters/empty/empty-scene.json?url&no-inline";
+import emptyDarkUrl from "@/vendor/illustration/characters/empty/empty-scene.dark.json?url&no-inline";
 import sceneManifest from "@/vendor/illustration/characters/manifest.json";
+import characterManifest from "@/vendor/hitu/characters/manifest.json";
 
 export interface CharacterController {
   play(): void;
@@ -15,11 +23,20 @@ export interface CharacterController {
   loop(value: boolean): void;
   colors(values: Readonly<Record<string, string>>): void;
   resize(): void;
+  progress(): number;
+  seek(value: number): void;
   dispose(): void;
+}
+
+export type IllustrationAnimationSource = string | Record<string, unknown>;
+export interface IllustrationAnimationOptions {
+  source: IllustrationAnimationSource;
+  durationSeconds: number;
 }
 
 const resources = new Map<string, Promise<unknown>>();
 const nativeScenes = { reading: readingUrl, message: messageUrl, searching: searchingUrl, empty: emptyUrl };
+const darkScenes = { reading: readingDarkUrl, message: messageDarkUrl, searching: searchingDarkUrl, empty: emptyDarkUrl };
 export type NativeSceneName = keyof typeof nativeScenes;
 function sequence(data: unknown) {
   if (!data || typeof data !== "object") throw new Error("Character animation has no timeline");
@@ -45,14 +62,15 @@ function sequence(data: unknown) {
   const origin = Math.round(ip!);
   return { fps: fr!, begin: begin.tm - origin, cycle: cycle.tm - origin, cycleEnd: cycleEnd - origin, cycleDuration: cycle.dr, end: rest.tm - origin };
 }
-function loadAnimationData(url: string) {
-  let pending = resources.get(url);
+function loadAnimationData(source: IllustrationAnimationSource) {
+  if (typeof source !== "string") return Promise.resolve(structuredClone(source));
+  let pending = resources.get(source);
   if (!pending) {
-    pending = fetch(url).then(response => {
+    pending = fetch(source).then(response => {
       if (!response.ok) throw new Error("Character animation: " + response.status);
       return response.json();
-    }).catch(error => { resources.delete(url); throw error; });
-    resources.set(url, pending);
+    }).catch(error => { resources.delete(source); throw error; });
+    resources.set(source, pending);
   }
   return pending;
 }
@@ -65,30 +83,46 @@ export async function createCharacter(
   complete: () => void,
   signal: AbortSignal,
   variant: "default" | "man" = "default",
+  custom?: IllustrationAnimationOptions,
+  theme: "light" | "dark" = "light",
+  initialProgress = 0,
 ): Promise<CharacterController> {
   signal.throwIfAborted();
   const urls = { wave: waveUrl, walk: walkUrl, man: manUrl, ...nativeScenes };
-  const url = urls[action === "walk" && variant === "man" ? "man" : action];
-  const data = await loadAnimationData(url);
+  const darkUrls = { wave: waveDarkUrl, walk: walkDarkUrl, man: manDarkUrl, ...darkScenes };
+  const key = action === "walk" && variant === "man" ? "man" : action;
+  const url = custom?.source ?? (theme === "dark" ? darkUrls[key] : urls[key]);
+  const loaded = await loadAnimationData(url);
+  const data = loaded;
   signal.throwIfAborted();
   let timeline: ReturnType<typeof sequence>;
-  const native = action !== "walk";
+  const native = !custom && action !== "walk";
   const preset = native ? sceneManifest.resources.find(resource => resource.id === action) : undefined;
   try {
-    if (native) {
+    if (custom) {
+      const { fr, ip, op } = data as { fr?: number; ip?: number; op?: number };
+      if (![fr, ip, op].every(Number.isFinite) || fr! <= 0 || op! <= ip!) throw new Error("Invalid illustration animation timeline");
+      if (!Number.isFinite(custom.durationSeconds) || custom.durationSeconds <= 0) throw new Error("Invalid illustration animation duration");
+      timeline = { fps: (op! - ip!) / custom.durationSeconds, begin: 0, cycle: 0, cycleEnd: op! - ip!, cycleDuration: op! - ip!, end: op! - ip! };
+    } else if (native) {
       const { fr, ip, op } = data as { fr: number; ip: number; op: number };
       if (![fr, ip, op].every(Number.isFinite) || fr <= 0 || op <= ip) throw new Error("Invalid native scene timeline");
       if (!preset || !Number.isFinite(preset.playbackSeconds) || preset.playbackSeconds <= 0) throw new Error("Invalid native scene duration");
       timeline = { fps: (op - ip) / preset.playbackSeconds, begin: 0, cycle: 0, cycleEnd: op - ip, cycleDuration: op - ip, end: op - ip };
-    } else timeline = sequence(data);
+    } else {
+      timeline = sequence(data);
+      const duration = characterManifest.actions[action === "walk" ? "walk" : "wave"].duration;
+      if (!Number.isFinite(duration) || duration <= 0) throw new Error("Invalid character duration");
+      timeline = { ...timeline, fps: (timeline.end - timeline.begin) / duration };
+    }
   }
-  catch (error) { resources.delete(url); throw error; }
+  catch (error) { if (typeof url === "string") resources.delete(url); throw error; }
   const view = canvas.ownerDocument.defaultView;
   const context = canvas.getContext("2d");
   if (!view || !context) throw new Error("Character canvas is unavailable");
   let animation: AnimationItem | undefined;
-  let disposed = false, playing = false, started = false, looping = false, stopping = false;
-  let frame: number | undefined, previous: number | undefined, position = native ? 0 : timeline.end;
+  let disposed = false, playing = false, started = initialProgress > 0 && initialProgress < 1, looping = false, stopping = false;
+  let frame: number | undefined, previous: number | undefined, position = Math.max(0, Math.min(1, initialProgress)) * timeline.end;
   const end = timeline.end;
   const paint = () => {
     let renderedFrame = position;
@@ -175,6 +209,8 @@ export async function createCharacter(
     loop(value) { looping = value; },
     colors() { /* Attributed artwork retains its authored palette. */ },
     resize,
+    progress() { return end <= 0 ? 0 : Math.max(0, Math.min(1, position / end)); },
+    seek(value) { position = Math.max(timeline.begin, Math.min(end, value * end)); paint(); },
     dispose,
   };
 }

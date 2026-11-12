@@ -1,0 +1,186 @@
+{
+  "base": "searching-scene.json",
+  "variant": "searching-scene.dark.json",
+  "palette": [
+    {
+      "from": "#3e2344ff",
+      "to": "#3e2344ff"
+    },
+    {
+      "from": "#e57e55ff",
+      "to": "#e57e55ff"
+    },
+    {
+      "from": "#ffffffff",
+      "to": "#ffffffff"
+    },
+    {
+      "from": "#ffb072ff",
+      "to": "#ffb072ff"
+    },
+    {
+      "from": "#94d5dbff",
+      "to": "#94d5dbff"
+    },
+    {
+      "from": "#1b809bff",
+      "to": "#1b809bff"
+    },
+    {
+      "from": "#24a7bcff",
+      "to": "#24a7bcff"
+    },
+    {
+      "from": "#1d9ab7ff",
+      "to": "#1d9ab7ff"
+    },
+    {
+      "from": "#71bf9dff",
+      "to": "#71bf9dff"
+    },
+    {
+      "from": "#00a39bff",
+      "to": "#00a39bff"
+    },
+    {
+      "from": "#02b1c9ff",
+      "to": "#02b1c9ff"
+    },
+    {
+      "from": "#9d68aaff",
+      "to": "#9d68aaff"
+    },
+    {
+      "from": "#91579bff",
+      "to": "#91579bff"
+    },
+    {
+      "from": "#73a5a8ff",
+      "to": "#73a5a8ff"
+    },
+    {
+      "from": "#2fb3c1ff",
+      "to": "#2fb3c1ff"
+    },
+    {
+      "from": "#015e95ff",
+      "to": "#015e95ff"
+    },
+    {
+      "from": "#efefefff",
+      "to": "#efefefff"
+    },
+    {
+      "from": "#f4b998ff",
+      "to": "#f4b998ff"
+    },
+    {
+      "from": "#0273a5ff",
+      "to": "#0273a5ff"
+    },
+    {
+      "from": "#f29b5fff",
+      "to": "#f29b5fff"
+    },
+    {
+      "from": "#e4bce8ff",
+      "to": "#e4bce8ff"
+    },
+    {
+      "from": "#01305eff",
+      "to": "#01305eff"
+    },
+    {
+      "from": "#552f5eff",
+      "to": "#552f5eff"
+    },
+    {
+      "from": "#014466ff",
+      "to": "#014466ff"
+    },
+    {
+      "from": "#1799c6ff",
+      "to": "#1799c6ff"
+    },
+    {
+      "from": "#1285b2ff",
+      "to": "#1285b2ff"
+    },
+    {
+      "from": "#ffbe57ff",
+      "to": "#ffbe57ff"
+    },
+    {
+      "from": "#117a93ff",
+      "to": "#117a93ff"
+    },
+    {
+      "from": "#000000ff",
+      "to": "#000000ff"
+    },
+    {
+      "from": "#cc321dff",
+      "to": "#cc321dff"
+    },
+    {
+      "from": "#dd4026ff",
+      "to": "#dd4026ff"
+    },
+    {
+      "from": "#9e1b0dff",
+      "to": "#9e1b0dff"
+    },
+    {
+      "from": "#ffd25aff",
+      "to": "#ffd25aff"
+    },
+    {
+      "from": "#f99441ff",
+      "to": "#f99441ff"
+    },
+    {
+      "from": "#e2e2e2ff",
+      "to": "#e2e2e2ff"
+    },
+    {
+      "from": "#a1abadff",
+      "to": "#a1abadff"
+    },
+    {
+      "from": "#38bfc6ff",
+      "to": "#38bfc6ff"
+    },
+    {
+      "from": "#45ceceff",
+      "to": "#45ceceff"
+    },
+    {
+      "from": "#6ae5e1ff",
+      "to": "#6ae5e1ff"
+    },
+    {
+      "from": "#26a7bcff",
+      "to": "#26a7bcff"
+    },
+    {
+      "from": "#02b9b4ff",
+      "to": "#02b9b4ff"
+    },
+    {
+      "from": "#025289ff",
+      "to": "#025289ff"
+    },
+    {
+      "from": "#c8e9f0ff",
+      "to": "#c8e9f0ff"
+    },
+    {
+      "from": "#a4d6c0ff",
+      "to": "#a4d6c0ff"
+    },
+    {
+      "from": "#3c8460ff",
+      "to": "#3c8460ff"
+    }
+  ]
+}
