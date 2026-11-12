@@ -6,9 +6,13 @@ import { ProductSceneArtwork, sceneFrames, type ProductScene } from "@/vendor/hi
 import { Illustration, type IllustrationRef, type IllustrationShape } from "./illustration";
 import { IllustrationLottieView } from "./illustration-lottie-view";
 import readingPoster from "@/vendor/illustration/characters/reading/poster.png?inline";
+import readingDarkPoster from "@/vendor/illustration/characters/reading/poster.dark.png?inline";
 import messagePoster from "@/vendor/illustration/characters/message/poster.png?inline";
+import messageDarkPoster from "@/vendor/illustration/characters/message/poster.dark.png?inline";
 import searchingPoster from "@/vendor/illustration/characters/searching/poster.png?inline";
+import searchingDarkPoster from "@/vendor/illustration/characters/searching/poster.dark.png?inline";
 import emptyPoster from "@/vendor/illustration/characters/empty/poster.png?inline";
+import emptyDarkPoster from "@/vendor/illustration/characters/empty/poster.dark.png?inline";
 import type { NativeSceneName } from "./illustration-character-runtime";
 
 export type IllustrationSceneName = ProductScene | NativeSceneName;
@@ -108,10 +112,10 @@ const ProductScenePlayer = /* @__PURE__ */ React.forwardRef<IllustrationSceneRef
 });
 
 const posters = {
-  empty: { url: emptyPoster, width: 512, height: 512 },
-  reading: { url: readingPoster, width: 512, height: 512 },
-  message: { url: messagePoster, width: 512, height: 512 },
-  searching: { url: searchingPoster, width: 1000, height: 656 },
+  empty: { url: emptyPoster, darkUrl: emptyDarkPoster, width: 512, height: 512 },
+  reading: { url: readingPoster, darkUrl: readingDarkPoster, width: 512, height: 512 },
+  message: { url: messagePoster, darkUrl: messageDarkPoster, width: 512, height: 512 },
+  searching: { url: searchingPoster, darkUrl: searchingDarkPoster, width: 1000, height: 656 },
 };
 
 export const IllustrationScene = /* @__PURE__ */ React.forwardRef<IllustrationSceneRef, IllustrationSceneProps>(function IllustrationScene({ scene, ...props }, ref) {

@@ -1,0 +1,46 @@
+{
+  "base": "wave-scene.json",
+  "variant": "wave-scene.dark.json",
+  "palette": [
+    {
+      "from": "#5661aeff",
+      "to": "#5661aeff"
+    },
+    {
+      "from": "#93523eff",
+      "to": "#93523eff"
+    },
+    {
+      "from": "#bc775cff",
+      "to": "#bc775cff"
+    },
+    {
+      "from": "#080b09ff",
+      "to": "#080b09ff"
+    },
+    {
+      "from": "#493212ff",
+      "to": "#493212ff"
+    },
+    {
+      "from": "#465393ff",
+      "to": "#465393ff"
+    },
+    {
+      "from": "#ffffffff",
+      "to": "#ffffffff"
+    },
+    {
+      "from": "#1f2d49ff",
+      "to": "#1f2d49ff"
+    },
+    {
+      "from": "#0d1b33ff",
+      "to": "#0d1b33ff"
+    },
+    {
+      "from": "#1c85e8ff",
+      "to": "#1c85e8ff"
+    }
+  ]
+}

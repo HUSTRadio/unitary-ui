@@ -11,10 +11,10 @@
       "sha256": "b163536f94311e1421b23a4fb3e0d9e1c1724e422cad45be931da035bf913e3f",
       "fps": 29.9700012207031,
       "frames": 180.00000733155,
-      "playbackSeconds": 3,
+      "playbackSeconds": 4,
       "posterFrame": 0,
       "timeMapping": {
-        "meanSpeed": 2.0020020020020004,
+        "meanSpeed": 1.5015015015015003,
         "periodicSpeedAmplitude": 0.15,
         "periodsPerCycle": 1
       },
@@ -32,10 +32,10 @@
       "sha256": "9b36bba71e0efd416ed3a52b67ca42ec5fcf52bba5938ee09fd04c1ff17c4eb7",
       "fps": 30,
       "frames": 180,
-      "playbackSeconds": 3,
+      "playbackSeconds": 4,
       "posterFrame": 0,
       "timeMapping": {
-        "meanSpeed": 2,
+        "meanSpeed": 1.5,
         "periodicSpeedAmplitude": 0.15,
         "periodsPerCycle": 1
       },
@@ -72,10 +72,10 @@
       "sha256": "e7eb6cd5cd143d0d9e5f4647452b0b5fffffb7da5a2747f57dc7d6de854f8813",
       "fps": 60,
       "frames": 301,
-      "playbackSeconds": 3,
+      "playbackSeconds": 4,
       "posterFrame": 0,
       "timeMapping": {
-        "meanSpeed": 1.6722222222222223,
+        "meanSpeed": 1.2541666666666667,
         "periodicSpeedAmplitude": 0.15,
         "periodsPerCycle": 1
       },

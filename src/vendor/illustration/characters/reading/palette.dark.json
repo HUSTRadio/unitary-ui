@@ -1,0 +1,58 @@
+{
+  "base": "reading-scene.json",
+  "variant": "reading-scene.dark.json",
+  "palette": [
+    {
+      "from": "#091558ff",
+      "to": "#091558ff"
+    },
+    {
+      "from": "#ff7976ff",
+      "to": "#ff7976ff"
+    },
+    {
+      "from": "#ecedf2ff",
+      "to": "#ecedf2ff"
+    },
+    {
+      "from": "#dbdbddff",
+      "to": "#dbdbddff"
+    },
+    {
+      "from": "#ffb701ff",
+      "to": "#ffb701ff"
+    },
+    {
+      "from": "#323f8bff",
+      "to": "#323f8bff"
+    },
+    {
+      "from": "#cae2f5ff",
+      "to": "#cae2f5ff"
+    },
+    {
+      "from": "#ffffffff",
+      "to": "#ffffffff"
+    },
+    {
+      "from": "#979799ff",
+      "to": "#979799ff"
+    },
+    {
+      "from": "#f35757ff",
+      "to": "#f35757ff"
+    },
+    {
+      "from": "#29346dff",
+      "to": "#29346dff"
+    },
+    {
+      "from": "#c48d01ff",
+      "to": "#c48d01ff"
+    },
+    {
+      "from": "#e3a301ff",
+      "to": "#e3a301ff"
+    }
+  ]
+}

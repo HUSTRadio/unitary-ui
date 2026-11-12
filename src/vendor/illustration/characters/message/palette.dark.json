@@ -1,0 +1,54 @@
+{
+  "base": "message-scene.json",
+  "variant": "message-scene.dark.json",
+  "palette": [
+    {
+      "from": "#e4897bff",
+      "to": "#e4897bff"
+    },
+    {
+      "from": "#000000ff",
+      "to": "#000000ff"
+    },
+    {
+      "from": "#407bffff",
+      "to": "#407bffff"
+    },
+    {
+      "from": "#263238ff",
+      "to": "#263238ff"
+    },
+    {
+      "from": "#de5753ff",
+      "to": "#de5753ff"
+    },
+    {
+      "from": "#ffffffff",
+      "to": "#ffffffff"
+    },
+    {
+      "from": "#ce6f64ff",
+      "to": "#ce6f64ff"
+    },
+    {
+      "from": "#f5f5f5ff",
+      "to": "#f5f5f5ff"
+    },
+    {
+      "from": "#2d56b3ff",
+      "to": "#2d56b3ff"
+    },
+    {
+      "from": "#9fbdffff",
+      "to": "#9fbdffff"
+    },
+    {
+      "from": "#e0e0e0ff",
+      "to": "#e0e0e0ff"
+    },
+    {
+      "from": "#f0f0f0ff",
+      "to": "#f0f0f0ff"
+    }
+  ]
+}

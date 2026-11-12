@@ -10,6 +10,8 @@ export { I18nProvider, useI18n } from "./i18n";
 export { MotionProvider, motion, AnimatePresence, useMotionTransition } from "./motion";
 export type { MotionProviderProps, MotionTier } from "./motion";
 export { Illustration } from "@/components/ui/illustration";
+export { IllustrationAnimation } from "@/components/ui/illustration-animation";
+export type { IllustrationAnimationProps, IllustrationAnimationRef, IllustrationAnimationPoster, IllustrationAnimationSource } from "@/components/ui/illustration-animation";
 export type { IllustrationProps, IllustrationRef, IllustrationShape, IllustrationFrame, IllustrationShapeSource } from "@/components/ui/illustration";
 export { IllustrationCharacter } from "@/components/ui/illustration-character";
 export type { IllustrationCharacterProps, IllustrationCharacterRef } from "@/components/ui/illustration-character";

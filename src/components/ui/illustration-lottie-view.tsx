@@ -8,7 +8,7 @@ import type { CharacterController, NativeSceneName } from "./illustration-charac
 export interface LottieViewProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "onPlay"> {
   /** Local vector action with shared playback and fallback lifecycle. */
   action?: "wave" | "walk" | NativeSceneName;
-  poster: { url: string; width: number; height: number };
+  poster: { url: string; darkUrl?: string; width: number; height: number };
   dataSlot?: "illustration-character" | "illustration-scene";
   /** The additional side-view walking character is available for action="walk". */
   variant?: "default" | "man";
@@ -48,7 +48,9 @@ export const IllustrationLottieView = /* @__PURE__ */ React.forwardRef<LottieVie
   const [visible, setVisible] = React.useState(false);
   const [pageVisible, setPageVisible] = React.useState(false);
   const [activated, setActivated] = React.useState(false);
+  const [theme, setTheme] = React.useState<"light" | "dark">("light");
   const [revision, restart] = React.useReducer(value => value + 1, 0);
+  const progress = React.useRef(0);
   const [scene, setScene] = React.useState<{ key: string; status: "static" | "loading" | "ready" | "error" }>({ key: sceneName, status: "static" });
   const reduced = useMotionReduced();
   const loopRef = React.useRef(loop);
@@ -58,7 +60,6 @@ export const IllustrationLottieView = /* @__PURE__ */ React.forwardRef<LottieVie
   const status = scene.key === sceneName ? scene.status : activated ? "loading" : "static";
   const effective = requested && allowed && status === "ready";
   const rate = playbackRate === 0.25 ? 0.25 : 1;
-
   const setRequest = React.useCallback((value: boolean) => {
     request.current = value;
     setRequested(value);
@@ -73,6 +74,13 @@ export const IllustrationLottieView = /* @__PURE__ */ React.forwardRef<LottieVie
     const element = root.current, doc = element?.ownerDocument, view = doc?.defaultView;
     if (!element || !doc || !view) return;
     let active = true;
+    const syncTheme = () => {
+      const value = element.closest<HTMLElement>("[data-theme]")?.dataset.theme;
+      setTheme(value === "dark" || (value !== "light" && Boolean(view.matchMedia?.("(prefers-color-scheme: dark)").matches)) ? "dark" : "light");
+    };
+    syncTheme();
+    const themeObserver = view.MutationObserver ? new view.MutationObserver(syncTheme) : undefined;
+    themeObserver?.observe(element.closest<HTMLElement>("[data-theme]") ?? doc.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const visibility = () => { if (active) setPageVisible(!doc.hidden); };
     visibility();
     doc.addEventListener("visibilitychange", visibility);
@@ -81,7 +89,7 @@ export const IllustrationLottieView = /* @__PURE__ */ React.forwardRef<LottieVie
       if (active && entry) setVisible(entry.isIntersecting);
     }) : undefined;
     if (observer) observer.observe(element); else setVisible(true);
-    return () => { active = false; observer?.disconnect(); doc.removeEventListener("visibilitychange", visibility); };
+    return () => { active = false; observer?.disconnect(); themeObserver?.disconnect(); doc.removeEventListener("visibilitychange", visibility); };
   }, []);
 
   React.useEffect(() => {
@@ -102,6 +110,9 @@ export const IllustrationLottieView = /* @__PURE__ */ React.forwardRef<LottieVie
       },
       abort.signal,
       variantName,
+      undefined,
+      theme,
+      progress.current,
     )).then(created => {
       if (abort.signal.aborted) { created.dispose(); return; }
       instance = created;
@@ -110,11 +121,12 @@ export const IllustrationLottieView = /* @__PURE__ */ React.forwardRef<LottieVie
       setScene({ key: sceneName, status: "ready" });
     }).catch(() => { if (!abort.signal.aborted) setScene({ key: sceneName, status: "error" }); });
     return () => {
+      progress.current = instance?.progress() ?? progress.current;
       abort.abort();
       instance?.dispose();
       if (controller.current === instance) controller.current = null;
     };
-  }, [activated, reduced, actionName, variantName, sceneName, rate, revision, setRequest]);
+  }, [activated, reduced, actionName, variantName, sceneName, rate, theme, revision, setRequest]);
 
   React.useEffect(() => {
     const instance = controller.current;
@@ -146,7 +158,7 @@ export const IllustrationLottieView = /* @__PURE__ */ React.forwardRef<LottieVie
     data-playing={effective} data-playback-rate={rate}
     style={{ position: "relative", aspectRatio: "1", maxWidth: "100%", ...(width === undefined ? {} : { width }), ...(height === undefined ? {} : { height }), ...style }}
   >
-    <img aria-hidden="true" alt="" src={poster.url} width={poster.width} height={poster.height}
+    <img aria-hidden="true" alt="" src={theme === "dark" && poster.darkUrl ? poster.darkUrl : poster.url} width={poster.width} height={poster.height}
       style={{ position: "absolute", inset: 0, display: "block", width: "100%", height: "100%", objectFit: "contain", objectPosition: "center", visibility: status === "ready" && !reduced ? "hidden" : "visible" }}
       />
     <canvas ref={canvas} aria-hidden="true" width="512" height="512"

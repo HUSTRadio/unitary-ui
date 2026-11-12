@@ -38,13 +38,13 @@ inventing behavior to match stale prose.
 - Do not fabricate props, defaults, events, accessibility behavior, or demo identifiers.
 - Never commit credentials, tokens, private keys, local paths, or machine-specific configuration.
 - Do not commit generated scratch output or local agent state (`.scratch/`, `.workbuddy/`).
-- **Commit every finished task; never let work accumulate.** As soon as a task's verification has fresh
-  evidence, stage only that task's paths and create one Conventional commit
-  (`<type>(<scope>): <summary>`) with a short body listing what changed and how it was verified. One
-  commit per PR-sized task is expected; a working tree holding days of finished work is a defect.
-  Include generated artifacts that the task's contract owns (for example `docs/llm/pages`) in the same
-  commit, and exclude unrelated dirty paths rather than sweeping them in.
-- Pushing is a separate, explicitly requested action. Commit locally by default; push only when the
+- **Commit every finished task; never let work accumulate.** When a PR-sized task is complete and its
+  verification has fresh evidence, automatically stage only that task's paths and immediately create
+  one Angular-convention Conventional Commit (`<type>(<scope>): <summary>`), optionally with a body
+  listing what changed and how it was verified. Do not wait for a user reminder or accumulate finished
+  changes. Include generated artifacts that the task's contract owns (for example `docs/llm/pages`) in
+  the same commit, and exclude unrelated dirty paths rather than sweeping them in.
+- Pushing is a separate, explicitly requested action. Commit locally by default; never push unless the
   user asks for it.
 
 ### Commit cadence

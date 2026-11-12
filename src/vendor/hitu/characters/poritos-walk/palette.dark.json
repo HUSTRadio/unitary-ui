@@ -1,0 +1,38 @@
+{
+  "base": "man-walk-sequence.json",
+  "variant": "man-scene.dark.json",
+  "palette": [
+    {
+      "from": "#ff9a8fff",
+      "to": "#ff9a8fff"
+    },
+    {
+      "from": "#1829ffff",
+      "to": "#1829ffff"
+    },
+    {
+      "from": "#00007bff",
+      "to": "#00007bff"
+    },
+    {
+      "from": "#e6766dff",
+      "to": "#e6766dff"
+    },
+    {
+      "from": "#53272bff",
+      "to": "#53272bff"
+    },
+    {
+      "from": "#aa7665ff",
+      "to": "#aa7665ff"
+    },
+    {
+      "from": "#ff9b90ff",
+      "to": "#ff9b90ff"
+    },
+    {
+      "from": "#9eb8ffff",
+      "to": "#9eb8ffff"
+    }
+  ]
+}
