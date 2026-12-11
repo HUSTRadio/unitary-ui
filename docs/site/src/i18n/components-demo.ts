@@ -75,6 +75,7 @@ export const DEMO_COPY: Record<DocsLanguage, Record<string, string>> = {
     "Scroll tracking": "活动项滚动跟随",
     Artwork: "插画集",
     Characters: "人物动画",
+    Scenes: "动态场景",
     Candidates: "CC 原作候选审阅",
     Sizes: "尺寸",
     Variants: "变体",

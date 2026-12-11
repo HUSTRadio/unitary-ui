@@ -5,12 +5,12 @@
   "actions": {
     "wave": {
       "artboard": "Wave",
-      "duration": 4,
+      "duration": 1.4,
       "cycle": 1.4
     },
     "walk": {
       "artboard": "Walk",
-      "duration": 4,
+      "duration": 1.4,
       "cycle": 1
     }
   },

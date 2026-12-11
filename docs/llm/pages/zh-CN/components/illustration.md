@@ -392,7 +392,7 @@ export default function Example() {
 
 ### 挥手问候
 
-原作完整循环约 2.14 秒
+单次播放 4 秒
 
 [Suhayra Sarwar](https://lottiefiles.com/free-animation/guy-waving-y3EuqSvqix) · [Lottie Simple License](https://lottiefiles.com/page/license)
 
@@ -421,6 +421,8 @@ export default function Example() {
 
 ### 日常行走
 
+单次播放 4 秒
+
 [Haider Irshad](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [Lottie Simple License](https://lottiefiles.com/page/license)
 
 循环慢放
@@ -448,6 +450,8 @@ export default function Example() {
 
 ### 侧身行走
 
+单次播放 4 秒
+
 [Poritos Roy](https://lottiefiles.com/free-animation/walking-man-character-animation-orpHAMNQNB) · [步态参考 Haider Irshad](https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS) · [Lottie Simple License](https://lottiefiles.com/page/license)
 
 循环慢放
@@ -472,7 +476,7 @@ export default function Example() {
 }
 ```
 
-## Scenes
+## 动态场景
 
 ### 数据分析
 
@@ -528,7 +532,7 @@ export default function Example() {
 
 ### 消息送出
 
-3 秒
+4 秒
 
 [Abdul Latif](https://lottiefiles.com/free-animation/mail-sent-animation-se6gk2i7vn) · [Lottie Simple License](https://lottiefiles.com/page/license)
 
@@ -551,7 +555,7 @@ export default function Example() {
 
 ### 阅读学习
 
-3 秒
+4 秒
 
 [Aniee](https://lottiefiles.com/free-animation/reading-book-912aaJXfUf) · [Lottie Simple License](https://lottiefiles.com/page/license)
 
@@ -597,7 +601,7 @@ export default function Example() {
 
 ### 搜索查找
 
-3 秒
+4 秒
 
 [Abdul Latif](https://lottiefiles.com/free-animation/seo-specialists-work-on-high-quality-organic-search-traffic-IEAvBRqlp2) · [Lottie Simple License](https://lottiefiles.com/page/license)
 

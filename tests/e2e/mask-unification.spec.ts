@@ -228,8 +228,8 @@ for (const texture of ["acrylic", "glass"] as const) {
       (el as HTMLElement).style.setProperty("--material-texture-mask-backdrop-opacity", "35%");
     });
     for (const mask of [fixture.sheet, fixture.lifecycle]) {
-      expect(Math.abs((await backgroundRGBA(mask))[3] - 255 * .35),
-        "Existing opacity alias overrides still apply to both families").toBeLessThanOrEqual(1);
+      await expect.poll(async () => Math.abs((await backgroundRGBA(mask))[3] - 255 * .35),
+        { message: "Existing opacity alias overrides still apply to both families" }).toBeLessThanOrEqual(1);
     }
     await page.locator("html").evaluate(el => {
       (el as HTMLElement).style.removeProperty("--material-texture-mask-backdrop-opacity");

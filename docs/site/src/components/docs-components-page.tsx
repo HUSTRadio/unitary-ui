@@ -141,12 +141,14 @@ function Section({
   description,
   children,
   code,
+  codeDisplay,
   slug,
 }: {
   title: string;
   description?: string;
   children: React.ReactNode;
   code?: string;
+  codeDisplay?: "per-item";
   slug?: string;
 }) {
   const { language } = useLanguage();
@@ -155,7 +157,7 @@ function Section({
       <DocsSectionTitle>{demoSectionTitle(language, title)}</DocsSectionTitle>
       {description ? <DocsParagraph>{description}</DocsParagraph> : null}
       <DocsBlock>
-        {code ? (
+        {code && codeDisplay !== "per-item" ? (
           <TableDemoCard id={title} code={code} slug={slug}>
             {children}
           </TableDemoCard>
@@ -187,7 +189,8 @@ function renderExtraSections(name: string, language: DocsLanguage, EXAMPLE_REGIS
             description={guide?.examples.find(
               (example) => example.demoKey === record.id && example.showDescriptionInDemo,
             )?.description}
-            code={record.codeDisplay === "per-item" ? undefined : record.source}
+            code={record.source}
+            codeDisplay={record.codeDisplay}
             slug={name}
           >
             <Example />

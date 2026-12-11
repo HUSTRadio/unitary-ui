@@ -764,6 +764,19 @@
       "reason": "client indicators: dom, event, hook"
     },
     {
+      "file": "src/components/ui/illustration-animation.tsx",
+      "classification": "client",
+      "indicators": [
+        "hook:useCallback",
+        "hook:useEffect",
+        "hook:useImperativeHandle",
+        "hook:useMotionReduced",
+        "hook:useRef",
+        "hook:useState"
+      ],
+      "reason": "Custom animation playback and theme observers require a client boundary"
+    },
+    {
       "file": "src/components/ui/illustration-character-runtime.ts",
       "classification": "server-pure",
       "indicators": [],
@@ -771,6 +784,14 @@
     },
     {
       "file": "src/components/ui/illustration-character.tsx",
+      "classification": "client",
+      "indicators": [
+        "react:forwardRef"
+      ],
+      "reason": "Character forwards a playback ref across a client boundary"
+    },
+    {
+      "file": "src/components/ui/illustration-lottie-view.tsx",
       "classification": "client",
       "indicators": [
         "hook:useCallback",
@@ -781,7 +802,22 @@
         "hook:useRef",
         "hook:useState"
       ],
-      "reason": "Character playback hooks require a client boundary"
+      "reason": "Lottie playback hooks and observers require a client boundary"
+    },
+    {
+      "file": "src/components/ui/illustration-scene.tsx",
+      "classification": "client",
+      "indicators": [
+        "event:onFrame",
+        "event:onPlay",
+        "hook:useCallback",
+        "hook:useEffect",
+        "hook:useImperativeHandle",
+        "hook:useMotionReduced",
+        "hook:useRef",
+        "hook:useState"
+      ],
+      "reason": "Scene playback hooks and event handlers require a client boundary"
     },
     {
       "file": "src/components/ui/illustration.tsx",

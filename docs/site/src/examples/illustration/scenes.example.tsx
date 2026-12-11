@@ -5,10 +5,10 @@ import { DemoShowCode } from "../../components/demo-show-code";
 const scenes: { id: IllustrationSceneName; zh: string; en: string; seconds: number }[] = [
   { id: "analytics", zh: "数据分析", en: "Data analysis", seconds: 1.2 },
   { id: "security", zh: "安全检查", en: "Security check", seconds: 1.2 },
-  { id: "message", zh: "消息送出", en: "Message sent", seconds: 3 },
-  { id: "reading", zh: "阅读学习", en: "Reading", seconds: 3 },
+  { id: "message", zh: "消息送出", en: "Message sent", seconds: 4 },
+  { id: "reading", zh: "阅读学习", en: "Reading", seconds: 4 },
   { id: "empty", zh: "暂无结果", en: "No results", seconds: 4.017 },
-  { id: "searching", zh: "搜索查找", en: "Searching", seconds: 3 },
+  { id: "searching", zh: "搜索查找", en: "Searching", seconds: 4 },
 ];
 
 const nativeSources: Partial<Record<IllustrationSceneName, { author: string; url: string }>> = {

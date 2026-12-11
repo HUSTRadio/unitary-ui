@@ -114,9 +114,9 @@ describe("Motion and Hitu documentation contracts", () => {
     it(`gives every animation its own ready-to-use public tag in ${language}`, async () => {
       await render(<><IllustrationScenesExample /><IllustrationCharactersExample /></>, language);
       expect([...container.querySelectorAll("[data-scene-demo]")].map(node => node.getAttribute("data-scene-demo")))
-        .toEqual(["analytics", "security", "message", "reading", "searching"]);
+        .toEqual(["analytics", "security", "message", "reading", "empty", "searching"]);
       const snippets = [...container.querySelectorAll("[data-illustration-snippet]")];
-      expect(snippets).toHaveLength(8);
+      expect(snippets).toHaveLength(9);
       for (const snippet of snippets) {
         await act(async () => (snippet.querySelector("button[aria-expanded]") as HTMLButtonElement).click());
         const code = snippet.querySelector("pre")?.textContent ?? "";

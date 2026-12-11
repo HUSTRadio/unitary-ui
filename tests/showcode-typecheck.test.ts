@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { expect, test } from "vitest";
 
-import { EXAMPLE_SOURCE } from "../docs/site/src/examples/registry";
+import { EXAMPLE_RECORDS } from "../docs/site/src/examples/registry";
 import { writeTypecheckFixtures } from "./audit/showcode-audit-lib";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
@@ -14,7 +14,17 @@ test(
   "typecheck all show code fixtures",
   { timeout: 360000 },
   async () => {
-    const { fileCount, tsconfigPath } = await writeTypecheckFixtures(repoRoot, EXAMPLE_SOURCE, outDir);
+    const standalone: Record<string, Record<string, string>> = {};
+    const galleryInputs = new Set<string>();
+    for (const { slug, id, source, codeDisplay } of EXAMPLE_RECORDS) {
+      if (codeDisplay === "per-item") {
+        // Galleries render individual snippets and can import nearby docs helpers.
+        galleryInputs.add(path.join(repoRoot, "docs/site/src/examples", slug, "*.example.tsx"));
+      } else {
+        (standalone[slug] ??= {})[id] = source;
+      }
+    }
+    const { fileCount, tsconfigPath } = await writeTypecheckFixtures(repoRoot, standalone, outDir, [...galleryInputs]);
     console.log(`fixtures: ${fileCount} 个 → ${outDir}`);
 
     let stdout = "";

@@ -50,7 +50,7 @@ export const IllustrationLottieView = /* @__PURE__ */ React.forwardRef<LottieVie
   const [activated, setActivated] = React.useState(false);
   const [theme, setTheme] = React.useState<"light" | "dark">("light");
   const [revision, restart] = React.useReducer(value => value + 1, 0);
-  const progress = React.useRef(0);
+  const resume = React.useRef<{ scene: string; rate: number; revision: number; progress: number } | undefined>(undefined);
   const [scene, setScene] = React.useState<{ key: string; status: "static" | "loading" | "ready" | "error" }>({ key: sceneName, status: "static" });
   const reduced = useMotionReduced();
   const loopRef = React.useRef(loop);
@@ -100,6 +100,9 @@ export const IllustrationLottieView = /* @__PURE__ */ React.forwardRef<LottieVie
     if (!activated || reduced || !canvas.current) { setScene({ key: sceneName, status: "static" }); return; }
     const abort = new AbortController();
     let instance: CharacterController | undefined;
+    const saved = resume.current;
+    const initialProgress = saved?.scene === sceneName && saved.rate === rate && saved.revision === revision
+      ? saved.progress : undefined;
     setScene({ key: sceneName, status: "loading" });
     import("./illustration-character-runtime").then(module => module.createCharacter(
       canvas.current!, actionName, rate,
@@ -112,7 +115,7 @@ export const IllustrationLottieView = /* @__PURE__ */ React.forwardRef<LottieVie
       variantName,
       undefined,
       theme,
-      progress.current,
+      initialProgress,
     )).then(created => {
       if (abort.signal.aborted) { created.dispose(); return; }
       instance = created;
@@ -121,7 +124,7 @@ export const IllustrationLottieView = /* @__PURE__ */ React.forwardRef<LottieVie
       setScene({ key: sceneName, status: "ready" });
     }).catch(() => { if (!abort.signal.aborted) setScene({ key: sceneName, status: "error" }); });
     return () => {
-      progress.current = instance?.progress() ?? progress.current;
+      if (instance) resume.current = { scene: sceneName, rate, revision, progress: instance.progress() };
       abort.abort();
       instance?.dispose();
       if (controller.current === instance) controller.current = null;
