@@ -88,17 +88,13 @@ describe("README 示例截图生成合同", () => {
     expect(generator).toContain("taskkill.status === 128");
   });
 
-  it("README 顶部提供简洁语言入口与唯一 LLM 入口", () => {
+  it("双语 README 提供语言入口且不包含代理指令", () => {
     const zh = read("README.md");
     const en = read("README.en.md");
-    const instruction =
-      "To LLM Agents: see [AGENTS.md](./AGENTS.md) for llm-specified documentation.";
-
     expect(zh.split("\n").slice(0, 8)).toContain("[English](./README.en.md)");
     expect(en.split("\n").slice(0, 8)).toContain("[简体中文](./README.md)");
-    expect(zh.split("\n").slice(0, 8)).toContain(instruction);
-    expect(en.split("\n").slice(0, 8)).toContain(instruction);
-    expect(zh).not.toContain("## LLM / AI agent usage");
-    expect(en).not.toContain("## LLM / AI agent usage");
+    for (const readme of [zh, en]) {
+      expect(readme).not.toMatch(/To LLM Agents|## LLM \/ AI agent usage/);
+    }
   });
 });

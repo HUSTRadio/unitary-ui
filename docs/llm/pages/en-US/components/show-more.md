@@ -36,7 +36,7 @@ Shows the fully expanded effect after clicking; the trigger swaps to "Show Less"
 
 ### No border variant
 
-Demonstrates the clean borderless style, suitable for seamlessly blending into page layouts.
+Remove the border so the content sits directly in the page layout.
 
 ## Accessibility
 

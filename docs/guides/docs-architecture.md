@@ -2,7 +2,9 @@
 
 [English](./docs-architecture.en.md)
 
-docs 保留在主仓库，通过私有工作区 `@hustradio/unitary-ui-docs` 消费库的公开 API。组件实现和 token 仍以 `src/` 为准；用户文档以 `docs/site/` 为准，`docs/llm/` 只保存真实页面生成的输出。
+要修改页面，请先看[文档站入口](../site/README.md)。这份指南介绍文档站如何在本地读取库源码，以及如何用实际安装的包验证同一站点。
+
+`@hustradio/unitary-ui-docs` 是仓库中的私有工作区，通过公开 API 使用库。组件与 token 在 `src/`，读者看到的文档在 `docs/site/`，Markdown 导出在 `docs/llm/`。
 
 | 路径 | 职责 |
 | --- | --- |
@@ -15,13 +17,19 @@ docs 保留在主仓库，通过私有工作区 `@hustradio/unitary-ui-docs` 消
 | `src/styles` | 库样式和 token 的唯一维护来源 |
 | `public` | 共享媒体资源的唯一维护来源 |
 
-文档运行时代码、类型和可复制示例只从 `@hustradio/unitary-ui` 导入库符号，不使用 `@/`、包内私有路径或相对路径访问根目录 `src/`。站点内模块使用相对路径。公共 API 缺口先核对已存在的公开类型；仅在独立用途成立时新增公开导出，不把内部实现全部开放给 docs。
+## 导入组件和样式
+
+文档里的代码、类型和可复制示例统一从 `@hustradio/unitary-ui` 导入库符号。引用站点自己的模块时用相对路径。需要新 API 时，先查已有的公开类型，再看该 API 是否也适用于其他消费方。
 
 文档 CSS 引入 `@hustradio/unitary-ui/styles.css`，再用 `@hustradio/unitary-ui/tailwind-reference.css` 引用库的主题和工具类定义，只扫描自己的源码。参考文件及其配色依赖在构建时直接复制自 canonical CSS；不维护第二份 token。根 styleguide 单独扫描共享 docs 示例。站点几何常量留在 docs CSS 中。
 
-本地默认使用源码映射，保留同一次组件修改与文档修改的即时反馈。`docs/site/tsconfig.source.json` 负责源码类型检查；`docs/site/tsconfig.json` 独立检查已安装包，不继承仓库路径映射。包模式关闭所有源码 alias。
+## 本地预览和包模式
 
-源码模式的普通样式入口已提供完整主题定义，reference 映射为空文件，避免重复引用同一 canonical CSS 而丢失运行时变量。包模式使用已发布的真实 reference 文件。
+本地默认从源码读取库，组件和文档修改都能即时预览。`docs/site/tsconfig.source.json` 检查源码模式。`docs/site/tsconfig.json` 在包模式下检查已安装的类型声明，此时关闭源码映射。
+
+源码模式的样式入口已提供完整主题，reference 映射到空文件，以免重复引用同一份 CSS 而丢失运行时变量。包模式读取随包发布的 reference 文件。
+
+## 检查静态站点和发布包
 
 ```sh
 pnpm run build:docs

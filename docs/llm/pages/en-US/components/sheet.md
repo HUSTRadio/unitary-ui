@@ -48,7 +48,7 @@ Variants showing the sheet sliding from the left or the right, matching the trig
 
 ## Theme behavior
 
-- The panel's background, borders, and shadows are fully customizable and integrate seamlessly with dark-theme systems.
+- You can customize the panel background, borders, and shadows, including in dark mode.
 
 ## Live Demo
 

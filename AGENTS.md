@@ -6,6 +6,11 @@ This file is the portable entry point for automated contributors working in Unit
 Keep changes focused, verifiable, and consistent with the repository's existing contracts.
 Do not treat generated documentation as the source of truth.
 
+Keep instructions for AI agents in this file and its versioned tasks and policies under `.agents/`.
+Write README files, application guides, contributor documentation, and maintenance records for the
+people who need them. The generated files in `docs/llm/pages/` are a separate machine-readable copy
+of the docs site.
+
 ## Sources of truth
 
 Use these locations in this order:
@@ -75,6 +80,11 @@ diffs, commit messages, generated files, or source files. See `.agents/README.md
 prompt discovery must remain possible by reading these repository paths alone.
 
 ## Documentation workflow
+
+For every human-facing documentation change, apply the reader walkthrough in
+`.agents/policies/documentation.md`. Use Humanizer-zh for Chinese prose when it is available.
+The same walkthrough is built into `pnpm run llm -- docs-update --manual` and the push task.
+Document scope and editing permissions still come from the active task.
 
 Component documentation is structured data rendered by the Geist docs application.
 For component-facing changes, check all of the following:

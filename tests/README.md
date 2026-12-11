@@ -1,39 +1,32 @@
-# tests/ 双层测试职责契约
+# 测试指南
 
-本目录测试分两层，新增测试前先判断该归属哪层。
+在仓库根目录运行测试。改动集中在一个组件时，先运行对应测试文件。下面以 Button 为例。
 
-## 分层
-
-| 层 | 位置 | 职责 | 禁止事项 |
-|----|------|------|----------|
-| Vitest 单元/契约 | `tests/*.test.{ts,tsx}`、`tests/audit/` | 纯函数、token 契约、组件 jsdom 行为、源码字符串契约（经 `tests/helpers/docs-page-source.ts` 统一读盘） | 断言真实浏览器几何（jsdom 推不出布局） |
-| Playwright 浏览器审计 | `tests/e2e/docs-layout.spec.ts` | root overflow（`rootScrollWidth > clientWidth + 1`）、sticky 几何（≤1px）、触控目标 ≥44px、Grid computed style、双主题、浮层层级 | 用"任意 token 都返回值"的 mock 替代 token-sensitive computed 断言 |
-
-判断口诀：**能靠 import 数据对象或 jsdom 验证的进 Vitest；必须真实浏览器几何/主题的进 e2e。**
-
-## 运行命令
-
-```bash
-pnpm exec vitest run            # 全量单元/契约层
-pnpm run test:docs-layout       # Playwright 审计（独立驱动，勿混入 vitest）
+```sh
+pnpm run test -- tests/button-api.test.ts
 ```
 
-- vitest.config.ts 已排除 `tests/e2e/**`（Playwright 的 `test()` 与 vitest 不兼容）。
-- Playwright config 使用 **端口 5211 + strictPort**，webServer 由 Playwright 自行启动回收；
-  不要手动占用 5200（那是集成仓库 dev server 的常用端口，历史上曾串扰导致审计红灯）。
+## 选测试工具
 
-## 证据产物
+- **Vitest** 适合纯函数、设计变量、公开 API 和可用 jsdom 验证的组件行为。测试放在 `tests/*.test.{ts,tsx}`。图像审计和台账测试在 `tests/audit/`。需要读取组件文档页源码时，复用 `tests/helpers/docs-page-source.ts`。
+- **Playwright** 适合实际浏览器中才能观察到的行为，例如滚动边界、浮层位置、触控目标和不同主题的计算样式。浏览器测试放在 `tests/e2e/`。添加布局断言时，读取真实元素的几何和样式。
 
-Playwright 审计的 JSON/截图落在 `.scratch/`（git 忽略）：`docs-layout-audit.json` 汇总 +
-`.scratch/playwright-results/` 失败上下文。owner 修复必须引用 JSON 中命中的证据，
-禁止全局 `overflow-x-hidden` 掩盖真实 owner。
+## 跑全量或浏览器检查
 
-## 已知约定 / 禁令
+要运行完整单测，先用 Python 3.12 安装图像审计依赖。
 
-1. `tests/hamburger-menu.test.tsx` 存在预存 CRLF-only 行尾噪声：**不得编辑、暂存或提交**
-   该文件的内容改动；与 `hamburger-menu-modes.test.tsx` 的用例域重叠待噪声修复后单独处理。
-2. 源码契约测试读 `docs-components-page.tsx` 一律 import `tests/helpers/docs-page-source.ts`
-   的单例，不要各自 readFileSync（7000+ 行文件重复读盘且正则易漂移）。
-3. 非 vitest 的审计脚本放 `scripts/`，不放 `tests/`（避免误收集隐患）。
-4. audit ledger 相关套件按 schema/provenance/consumers 三分文件，共享 fixture 在
-   `tests/audit/fixtures/ledger-fixture.ts`。
+```sh
+python -m pip install --requirement tests/audit/requirements.txt
+pnpm run test
+```
+
+要检查文档站布局和交互，先安装浏览器，再运行检查。Playwright 会自行启动端口 5211 上的文档站并在结束后关闭它。
+
+```sh
+pnpm exec playwright install chromium firefox webkit
+pnpm run test:docs-layout
+```
+
+布局汇总在 `.scratch/docs-layout-audit.json`，失败的截图和 trace 在 `.scratch/playwright-results/`。出现横向溢出时，可从报告中的页面、视口和元素入手定位原因。
+
+如果一次修改涉及多个文件，可按[贡献指南](../docs/guides/contributing.md#改组件或样式)预览并运行本次改动的验证计划。

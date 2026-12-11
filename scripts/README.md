@@ -1,4 +1,18 @@
-# Script concurrency / 脚本并发
+# Repository scripts / 仓库脚本
+
+Start with the command for the output you need.
+
+先按要检查的内容选命令。
+
+| Task / 用途 | Where to start / 入口 |
+| --- | --- |
+| Check a change / 验证此次改动 | [Verification / 任务验证](#task-completion--任务收尾) |
+| Rebuild the Markdown export / 更新 Markdown 导出 | [LLM corpus / LLM 语料](#llm-语料--llm-corpus) |
+| Update example screenshots / 更新示例截图 | [README screenshots / README 截图](#readme-截图--readme-screenshots) |
+| Verify motion across browser engines / 跨引擎动效检查 | [Motion browsers / 动画跨浏览器回归](#motion-browsers--动画跨浏览器回归) |
+| Diagnose glass rendering performance / 排查 Glass 渲染性能 | [Glass performance / Glass 性能](#glass-performance-audit--glass-性能定向测量) |
+
+## Script concurrency / 脚本并发
 
 Package commands acquire a per-checkout cross-process lock before running. A second
 invocation waits and prints a waiting message, then executes normally with its own
@@ -107,16 +121,13 @@ pnpm run verify -- --base HEAD~1
 pnpm run verify -- --full
 ```
 
-`verify` considers staged, unstaged and untracked files relative to HEAD; `--base` adds committed
-changes since the merge-base with that ref. All current changes are included. A clean checkout
-reports no pending changes; use the task's starting ref or `--full` for already-committed work.
-`--dry-run` shows selected checks, skipped contracts and fallback reasons without running checks or
-writing reports. Discovery may populate ordinary ignored tool caches.
+`verify` includes all staged, unstaged, and untracked changes relative to HEAD by default.
+To check only the files for this task, pass one `--path` per file. To check committed changes, use
+`--base` with the starting ref. Use `--dry-run` to see which checks the plan selects and why it
+broadens scope. It runs no checks and writes no reports, though test discovery can update ignored
+tool caches.
 
-`verify` 汇总相对 HEAD 的已暂存、未暂存和未跟踪改动；`--base` 还包含与指定 ref 的
-merge-base 以来的已提交改动。已有改动也会纳入范围。干净工作区会报告无待验证改动；
-已提交任务应指定起始 ref 或使用 `--full`。`--dry-run` 展示选择及回退原因，不执行检查、
-不写报告；测试发现可能写入工具正常使用的忽略缓存。
+`verify` 默认覆盖相对 HEAD 的所有改动，包括已暂存、未暂存和未跟踪文件。只查本次改动时，为每个文件传一个 `--path`。检查已提交的改动时，用 `--base` 指定起始 ref。先用 `--dry-run` 查看计划和扩大范围的原因。此模式不会运行检查或写报告，测试发现仍可能更新工具缓存。
 
 | Input / 改动                                              | Checks / 检查                                                                                                                           |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |

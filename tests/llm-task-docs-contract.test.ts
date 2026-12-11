@@ -42,22 +42,22 @@ describe("LLM task documentation contract", () => {
     expect(agents).toContain("Read the `promptFragments` array in order");
   });
 
-  it("documents the same static discovery procedure and fragment order in both task READMEs", () => {
-    const zh = read(".agents/README.md");
-    const en = read(".agents/README.en.md");
-    expectLiteralDiscovery(zh);
-    expectLiteralDiscovery(en);
-    expect(zh).toContain("无需运行 `vp run`");
-    expect(en).toContain("No `vp run` command is required");
-    expect(zh).toContain("运行时上下文");
-    expect(en).toContain("runtime context");
+  it("gives maintainers both command modes and points agents to AGENTS.md", () => {
+    for (const relativePath of [".agents/README.md", ".agents/README.en.md"]) {
+      const readme = read(relativePath);
+      expect(readme, relativePath).toContain("../AGENTS.md");
+      expect(readme, relativePath).toContain("pnpm run llm -- docs-update --dry-run");
+      expect(readme, relativePath).toContain("pnpm run llm -- docs-update --manual");
+      for (const fragmentPath of fragmentPaths) {
+        expect(readme, relativePath).not.toContain(fragmentPath);
+      }
+    }
   });
 
   it("keeps human-facing READMEs concise while linking the task package from corpus documentation", () => {
     for (const relativePath of ["README.md", "README.en.md"]) {
       const readme = read(relativePath);
-      expect(readme, relativePath).toContain("AGENTS.md");
-      expect(readme, relativePath).not.toContain(".agents/README");
+      expect(readme, relativePath).not.toMatch(/AGENTS\.md|\.agents\/README/);
     }
 
     for (const relativePath of ["docs/llm/README.md", "docs/llm/README.en.md"]) {

@@ -76,7 +76,7 @@ export const GUIDES_09_ZH: Record<string, ComponentGuide> = {
       status: "covered",
       content: [
         "Modal 的背景遮罩色、内容区域的背景以及按钮颜色均遵循主题变量，自动适配浅色和深色模式。",
-        "自定义配色可以与设计系统的 Token 变量配合，保持一致的品牌视觉。",
+        "通过主题 token 为 Modal 应用自定义配色。",
       ],
     },
   },
@@ -424,7 +424,7 @@ export const GUIDES_09_EN: Record<string, ComponentGuide> = {
       status: "covered",
       content: [
         "Modal's backdrop overlay color, content background, and button colors all follow theme tokens, automatically adapting for light and dark modes.",
-        "Custom color schemes integrate seamlessly with design system token variables for consistent brand visuals.",
+        "Use theme tokens to apply a custom color scheme to the Modal.",
       ],
     },
   },

@@ -206,12 +206,12 @@ export const GUIDES_03_ZH: Record<string, ComponentGuide> = {
     summary:
       "按标题展开或收起补充内容，如常见问题和高级设置。",
     whenToUse: [
-      "可选的、高级的或重复出现的内容——常见问题解答、高级设置、请求负载预览——大多数用户在首次访问时会跳过这些内容。",
-      "需要在同一个页面中容纳大量信息，但又不想一开始就淹没主要内容，可以使用 Collapse 进行按需展开。",
+      "收起读者可以按需查看的内容，例如常见问题、高级设置和请求负载预览。",
+      "页面内容较多时，可以先展示主文，把补充说明放进可展开的区域。",
     ],
     whenNotToUse: [
-      "当内容对每个用户都至关重要时；应使用页面章节和普通标题，把核心内容折叠起来等于隐藏了页面的主旨。",
-      "不要在封闭的 Collapse 内部放置主要的危险操作；用户需要两次点击才能到达警告信息，降低了安全性。",
+      "把每位读者都需要的信息直接放在页面上，用章节标题帮助定位。",
+      "让主要的破坏性操作和警告保持可见，免得读者先展开才能找到它们。",
     ],
     examples: [
       {
@@ -603,12 +603,12 @@ export const GUIDES_03_EN: Record<string, ComponentGuide> = {
     summary:
       "Expand or collapse supporting content, such as FAQs and advanced settings, under a heading.",
     whenToUse: [
-      "Optional, advanced, or repetitive content that most users skip on most visits: FAQs, advanced settings, request payload previews.",
-      "When you need to accommodate large amounts of information on one page without burying the main content under the weight of exposition.",
+      "Collapse optional content such as FAQs, advanced settings, and request payload previews.",
+      "On a long page, show the main content first and let readers expand supporting details as needed.",
     ],
     whenNotToUse: [
-      "When content is critical for every user; use page sections with regular headings instead. Collapsing essential content hides what the page is about.",
-      "Don't put primary destructive actions inside a closed Collapse; the user has to click twice to reach the warning, reducing safety.",
+      "Keep information everyone needs visible on the page. Use headings to help readers find it.",
+      "Keep primary destructive actions and their warnings visible so readers can find them without opening a section.",
     ],
     examples: [
       {

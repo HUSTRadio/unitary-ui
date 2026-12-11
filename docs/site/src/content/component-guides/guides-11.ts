@@ -246,7 +246,7 @@ export const GUIDES_11_ZH: Record<string, ComponentGuide> = {
     },
     themeBehavior: {
       status: "covered",
-      content: ["面板的背景色、边框和阴影均可自定义，并且能与应用的暗色主题配合。"],
+      content: ["可以自定义面板的背景色、边框和阴影，包括深色主题下的样式。"],
     },
   },
 };
@@ -527,7 +527,7 @@ export const GUIDES_11_EN: Record<string, ComponentGuide> = {
     themeBehavior: {
       status: "covered",
       content: [
-        "The panel's background, borders, and shadows are fully customizable and integrate seamlessly with dark-theme systems.",
+        "You can customize the panel background, borders, and shadows, including in dark mode.",
       ],
     },
   },

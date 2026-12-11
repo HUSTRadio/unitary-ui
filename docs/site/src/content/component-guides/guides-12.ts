@@ -34,7 +34,7 @@ export const GUIDES_12_ZH: Record<string, ComponentGuide> = {
         id: "no-border",
         kind: "variant",
         title: "无边框变体",
-        description: "展示去掉边框装饰的简洁样式，适用于需要融入页面的场景。",
+        description: "去掉边框，让内容延续页面布局。",
         demoKey: "No border",
       },
     ],
@@ -378,7 +378,7 @@ export const GUIDES_12_EN: Record<string, ComponentGuide> = {
         kind: "variant",
         title: "No border variant",
         description:
-          "Demonstrates the clean borderless style, suitable for seamlessly blending into page layouts.",
+          "Remove the border so the content sits directly in the page layout.",
         demoKey: "No border",
       },
     ],

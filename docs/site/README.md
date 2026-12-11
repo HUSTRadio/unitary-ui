@@ -1,29 +1,22 @@
-# Unitary 文档站（docs/site）
+# Unitary UI 文档站
 
-文档站的 Vite 根是 `docs/`：入口 `docs/index.html`，配置 `docs/vite.config.ts`，应用源码集中在
-`docs/site/`。文档站直接复用仓库中的组件（`src/components/ui/*`）、样式（`src/styles/index.css`）
-和工具（`src/lib/*`），通过 `@` 别名引用 `src/`，通过 CSS `@source` 扫描组件类名。
+[English](./README.en.md)
 
-## 命令（在仓库根目录执行）
+在仓库根目录安装依赖后，运行下面的命令。打开终端显示的地址，在导航中选择组件、基础样式或「API → 集成指南」。
 
-```bash
-# 启动开发服务器
-vp dev docs
-
-# 生产构建
-vp build docs
-
-# 独立类型检查（使用 docs/site/tsconfig.json）
-cd docs/site && npx tsc --noEmit
+```sh
+pnpm --filter @hustradio/unitary-ui-docs dev
 ```
 
-## 结构说明
+## 修改页面
 
-- `../index.html`：文档站入口，挂载 `/site/src/main.tsx`，并复制根 `index.html` 的首帧防闪烁脚本
-  （主题偏好键与 `src/lib/theme.tsx` 保持一致）
-- `../vite.config.ts`：`@` alias → 根 `src/`；`publicDir` → 根 `public/`（共享 HarmonyOS Sans SC woff2 等静态资源）
-- `src/index.css`：直接 `@import "../../../src/styles/index.css"`，复用根样式中自托管的
-  OPPO Sans、HarmonyOS Sans 与 JetBrains Maple Mono 分级 `@font-face`；随后通过
-  `@source "../../../src/components"` 让 Tailwind v4 扫描根仓库元件类名
-- `src/main.tsx`：`ThemeProvider`（来自根 `src/lib/theme.tsx`）+ `HashRouter` 挂载
-- `tsconfig.json`：extends 根 `tsconfig.app.json`，独立 `include: ["src"]`，`@/*` 指向根 `src/*`
+| 要改的内容 | 文件位置（相对于本目录） |
+| --- | --- |
+| 组件用法和中英文说明 | `src/content/component-guides/` |
+| 属性表和路由信息 | `src/data/` |
+| 可运行、可复制的示例 | `src/examples/` |
+| 独立页面和站点布局 | `src/pages/`、`src/components/` |
+
+站点和示例从 `@hustradio/unitary-ui` 导入组件。本地开发会把公开导入映射到仓库源码，因此可以在同一个页面上即时预览库组件和文档的修改。
+
+在仓库根目录运行 `pnpm run typecheck:docs` 检查类型，或运行 `pnpm run build:docs` 构建静态站点。[贡献指南](../guides/contributing.md#改文档或示例)说明如何同步生成语料。[代码结构](../guides/docs-architecture.md)介绍样式、资源和包模式的工作方式。

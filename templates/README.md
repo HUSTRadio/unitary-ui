@@ -2,7 +2,7 @@
 
 [English](./README.en.md)
 
-这些独立 React + Vite + TypeScript + Tailwind 项目是本库的**动态消费者**：始终使用当前公开 API 与推荐用法，组件用法变化时同步更新模板。`workspace:*` 指向仓库内当前库，不绑定发布版本；仓库 lockfile 仍保证工具与外部依赖可复现。
+选一个模板查看完整页面，或复制它的目录作为新项目的起点。三个模板都使用 React、Vite、TypeScript 和 Tailwind。
 
 | 模板                     | 场景                                              | 源码开发端口 |
 | ------------------------ | ------------------------------------------------- | ------------ |
@@ -11,6 +11,15 @@
 | [docs](./docs)           | Markdown 文档：导航、搜索、目录、代码复制、前后页 | 5223         |
 
 三个模板均默认中文，提供英文、浅色、深色和系统主题。业务数据与操作是本地演示，不连接后端；刷新会重置业务状态。语言与主题偏好可保留。
+
+## 复制到其他项目
+
+1. 复制所选模板目录，跳过 `node_modules`、`dist` 和缓存。
+2. 在新目录的 `package.json` 中将 `@hustradio/unitary-ui` 的 `workspace:*` 改为 `beta`，跟随公开 beta 分发标签。
+3. 在新目录运行 `pnpm install`，生成自己的 lockfile，然后运行 `pnpm dev` 或 `pnpm build`。
+4. 可删除 `vite.source.config.ts`、`tsconfig.source.json`、`source-reference.css` 与带 `:source` 的脚本；独立模式不使用这些文件。
+
+模板目录就是完整的复制单位，无需搬运仓库 `src`、文档站或其他模板。仓库中的新用法可能先于 npm 发布更新；复制后使用未发布 API 时，需等待相应发布，或在自己的 workspace 中消费当前库。分发标签在重新安装／更新依赖时解析，已生成的 lockfile 不会自动升级。
 
 ## 在仓库内运行
 
@@ -23,7 +32,7 @@ pnpm --filter @hustradio/unitary-template-dashboard dev:source
 pnpm --filter @hustradio/unitary-template-docs dev:source
 ```
 
-每条开发命令分别启动一个应用。源码模式通过构建配置将公共包导入映射到当前源码，组件修改即时更新；应用代码仍使用 `@hustradio/unitary-ui` 公共入口。
+每条开发命令分别启动一个应用。模板通过 `workspace:*` 使用仓库内的库版本，工具和外部依赖由仓库锁文件固定。应用代码从 `@hustradio/unitary-ui` 导入组件，源码模式会即时预览库的修改。
 
 普通包模式消费实际构建产物，不使用源码别名：
 
@@ -36,15 +45,6 @@ pnpm --filter @hustradio/unitary-template-homepage typecheck
 ```
 
 将命令中的 `homepage` 换成另外两个模板即可。普通开发和预览端口由 Vite 分配。
-
-## 复制到其他项目
-
-1. 复制所选模板目录，跳过 `node_modules`、`dist` 和缓存。
-2. 在新目录的 `package.json` 中将 `@hustradio/unitary-ui` 的 `workspace:*` 改为 `beta`，跟随公开 beta 分发标签。
-3. 在新目录运行 `pnpm install`，生成自己的 lockfile，然后运行 `pnpm dev` 或 `pnpm build`。
-4. 可删除 `vite.source.config.ts`、`tsconfig.source.json`、`source-reference.css` 与带 `:source` 的脚本；独立模式不使用这些文件。
-
-模板目录就是完整的复制单位，无需搬运仓库 `src`、文档站或其他模板。仓库中的新用法可能先于 npm 发布更新；复制后使用未发布 API 时，需等待相应发布，或在自己的 workspace 中消费当前库。分发标签在重新安装／更新依赖时解析，已生成的 lockfile不会自动升级。
 
 ## 修改内容
 

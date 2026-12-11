@@ -1,33 +1,18 @@
-# Unitary UI LLM Reference Corpus
+# Markdown export of the docs site
 
-[Simplified Chinese primary](README.md)
+[简体中文](./README.md)
 
-This directory contains Chinese and English Markdown generated from the documentation site for AI assistants and retrieval systems.
+Use this export to search the docs, read Markdown locally, or feed a retrieval tool. Chinese pages are in `pages/zh-CN/` and English pages in `pages/en-US/`. The [index](./index.json) lists each page's path, title, category, and SHA-256 checksum in site route order.
 
-## Entry point and sources of truth
+## Correct or regenerate a page
 
-- Machine-readable entry point: [`index.json`](index.json)
-- Chinese pages: `pages/zh-CN/**`
-- English pages: `pages/en-US/**`
-- Canonical routes: `docs/site/src/data/docs-routes.ts`
-- Canonical component source: `src/components/ui/**`
-- Versioned LLM task packages and prompt paths: [`../../.agents/README.en.md`](../../.agents/README.en.md)
+If an exported page is wrong, use the route table at `docs/site/src/data/docs-routes.ts` to find the page in the [docs site source](../site/README.en.md). For component usage, check the implementation in `src/components/ui/`, the exported types, and the live examples. Fix the source, then run these commands from the repository root.
 
-`index.json` lists both locales’ file paths, titles, categories, and SHA-256 checksums in route order. To correct an error, update the component, route, API data, example, or guide first, then regenerate.
-
-## Generate and verify
-
-```bash
-vp run docs:llm:generate
-vp run docs:llm:check
+```sh
+pnpm run docs:llm:generate
+pnpm run docs:llm:check
 ```
 
-`docs:llm:generate` starts its own preview server, generates Markdown from page HTML, and replaces the output files when complete. `docs:llm:check` generates a temporary copy and compares it byte by byte with the repository files. Differences produce a non-zero exit code; the check does not modify files.
+The generator starts its own preview, converts the rendered HTML to Markdown, and replaces the exported files. The check creates a temporary copy and compares it byte for byte with the tracked files. It exits with a nonzero status if it finds a difference. See the [contributor guide](../guides/contributing.en.md#edit-docs-or-examples) for first-time browser setup.
 
-## Usage boundaries
-
-1. Read `index.json` first.
-2. Load only pages relevant to the current task.
-3. Verify real exports, TypeScript props, and demo source.
-4. Do not infer APIs, states, or behavior that the page does not document.
-5. Do not edit `pages/**` or `index.json` by hand.
+See the [documentation maintenance commands](../../.agents/README.en.md) if you work on the automated checks.

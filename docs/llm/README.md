@@ -1,33 +1,18 @@
-# Unitary UI LLM 参考语料
+# 文档站 Markdown 导出
 
-[English alternative](README.en.md)
+[English](./README.en.md)
 
-本目录保存从文档站生成的中英文 Markdown，供 AI 助手和检索系统读取。
+如果需要全文检索文档、在本地查阅 Markdown 或为工具提供检索内容，可以使用这里的导出文件。中文在 `pages/zh-CN/`，英文在 `pages/en-US/`。[索引](./index.json)按站点路由列出每个页面的路径、标题、分类和 SHA-256 校验值。
 
-## 入口与事实源
+## 修正或重新生成页面
 
-- 机器可读入口：[`index.json`](index.json)
-- 中文页面：`pages/zh-CN/**`
-- 英文页面：`pages/en-US/**`
-- 路由定义：`docs/site/src/data/docs-routes.ts`
-- 组件实现：`src/components/ui/**`
-- 版本化 LLM 任务包与提示词路径：[`../../.agents/README.md`](../../.agents/README.md)
+发现导出的页面有误时，先用路由表 `docs/site/src/data/docs-routes.ts` 找到[文档站源码](../site/README.md)中的页面。涉及组件用法时，查 `src/components/ui/` 中的实现、导出类型和实际示例。修好对应源码后，在仓库根目录运行下面两条命令。
 
-`index.json` 按路由顺序列出两种语言的文件路径、标题、类别和 SHA-256 校验值。发现错误时，先修正组件、路由、API 数据、示例或指南，再重新生成。
-
-## 生成与校验
-
-```bash
-vp run docs:llm:generate
-vp run docs:llm:check
+```sh
+pnpm run docs:llm:generate
+pnpm run docs:llm:check
 ```
 
-`docs:llm:generate` 启动独立预览服务，从页面 HTML 生成 Markdown，完成后替换生成文件。`docs:llm:check` 临时生成同一份内容，与仓库文件逐字节比较；发现差异时返回非零退出码，不修改文件。
+生成命令启动独立预览，把渲染后的 HTML 转为 Markdown，然后替换导出文件。检查命令生成一份临时副本，逐字节对照仓库文件，有差异便返回非零退出码。首次运行的浏览器依赖见[贡献指南](../guides/contributing.md#改文档或示例)。
 
-## 使用边界
-
-1. 先读取 `index.json`。
-2. 只加载当前任务对应的页面。
-3. 用组件导出、TypeScript 属性类型和示例源码核对具体用法。
-4. 不推断页面未记录的 API、状态或行为。
-5. 不手改 `pages/**` 或 `index.json`。
+维护自动检查流程时，见[文档维护命令](../../.agents/README.md)。

@@ -14,13 +14,13 @@ Expand or collapse supporting content, such as FAQs and advanced settings, under
 
 ## When to use
 
-- Optional, advanced, or repetitive content that most users skip on most visits: FAQs, advanced settings, request payload previews.
-- When you need to accommodate large amounts of information on one page without burying the main content under the weight of exposition.
+- Collapse optional content such as FAQs, advanced settings, and request payload previews.
+- On a long page, show the main content first and let readers expand supporting details as needed.
 
 ## When not to use
 
-- When content is critical for every user; use page sections with regular headings instead. Collapsing essential content hides what the page is about.
-- Don't put primary destructive actions inside a closed Collapse; the user has to click twice to reach the warning, reducing safety.
+- Keep information everyone needs visible on the page. Use headings to help readers find it.
+- Keep primary destructive actions and their warnings visible so readers can find them without opening a section.
 
 ## Examples
 

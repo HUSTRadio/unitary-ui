@@ -2,7 +2,9 @@
 
 [简体中文](./docs-architecture.md)
 
-Documentation stays in the main repository. The private `@hustradio/unitary-ui-docs` workspace consumes the library's public API. `src/` owns component behavior and tokens; `docs/site/` owns user documentation. `docs/llm/` contains outputs generated from rendered pages.
+To edit a page, start with the [docs site guide](../site/README.en.md). This page explains how the docs site loads the library locally and how to verify the same site with an installed package.
+
+The private `@hustradio/unitary-ui-docs` workspace uses the public library API. Component behavior and tokens live in `src/`, docs pages live in `docs/site/`, and the Markdown export lives in `docs/llm/`.
 
 | Path | Responsibility |
 | --- | --- |
@@ -15,13 +17,19 @@ Documentation stays in the main repository. The private `@hustradio/unitary-ui-d
 | `src/styles` | Single maintained source of library styles and tokens |
 | `public` | Single maintained source of shared media |
 
-Documentation runtime code, types, and copyable examples import library symbols from `@hustradio/unitary-ui`. They do not use `@/`, private package paths, or relative paths into the root `src/`. Site modules use relative imports. Check existing public types before adding exports; expose a missing utility only when it has an independent public purpose.
+## Import components and styles
+
+Documentation code, types, and copyable examples import library symbols from `@hustradio/unitary-ui`. Use relative imports for the site's own modules. If the docs need an API, look for an existing public type before adding an export and check whether it would serve other consumers.
 
 Documentation CSS imports `@hustradio/unitary-ui/styles.css`, references theme and utility definitions through `@hustradio/unitary-ui/tailwind-reference.css`, and scans its own source. The build copies the reference and palette directly from canonical CSS; tokens are not maintained twice. The root living styleguide scans the shared docs examples separately. Docs shell geometry stays in docs CSS.
 
-Local development resolves the public package contract to source so component and documentation edits remain immediate. `docs/site/tsconfig.source.json` checks source mode; standalone `docs/site/tsconfig.json` checks installed declarations without repository path mappings. Package mode disables source aliases.
+## Preview from source or an installed package
 
-In source mode, the normal stylesheet already provides the complete theme. The reference maps to an empty file to avoid referencing that same canonical CSS twice and suppressing runtime variables. Package mode uses the actual published reference file.
+In local development, the site loads the library from source so you can preview component and documentation edits immediately. `docs/site/tsconfig.source.json` checks source mode. In package mode, `docs/site/tsconfig.json` checks installed declarations with source aliases disabled.
+
+In source mode, the normal stylesheet already provides the complete theme. The reference maps to an empty file to avoid loading the same CSS twice and suppressing runtime variables. Package mode reads the reference file shipped with the package.
+
+## Check the static build and published package
 
 ```sh
 pnpm run build:docs

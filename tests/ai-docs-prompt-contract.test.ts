@@ -70,6 +70,22 @@ describe("AI documentation update prompt contract", () => {
     expect(prompt).toContain("Do not change component runtime behavior");
   });
 
+  it("applies the fixed reader walkthrough in both manual and push runs", () => {
+    const task = resolveTask(root, "docs-update");
+    for (const mode of ["manual", "push"]) {
+      const prompt = renderTaskPrompt(root, task, { mode }).text;
+      const workflow = prompt.indexOf("## Reader walkthrough");
+      expect(workflow).toBeGreaterThan(
+        prompt.indexOf("<!-- llm-fragment:.agents/policies/documentation.md -->"),
+      );
+      expect(workflow).toBeLessThan(
+        prompt.indexOf("<!-- llm-fragment:.agents/tasks/docs-update/prompt.md -->"),
+      );
+      expect(prompt).toContain("Apply the Reader walkthrough in the documentation policy");
+      expect(prompt).toContain("In push mode, limit editing to pages affected by the push");
+    }
+  });
+
   it("forbids credentials, commits, and pushes", () => {
     const prompt = assembledPrompt();
     expect(prompt).toContain("Do not read or expose credentials");

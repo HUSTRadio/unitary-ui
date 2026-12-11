@@ -4,11 +4,11 @@
 
 # Integrations
 
-Adopt the library in a Next.js App Router project, Vite, or any React 19 app: style entry, font boundary, Server/Client Component boundaries, error boundaries, plus Tailwind v4 coexistence and the measured size reality of subpath entries.
+Start by importing the stylesheet at your React 19 app's entry point. With the Next.js App Router, check where components handle events and state. If your app already uses Tailwind v4, see the import order and override examples below.
 
 ## Style entry
 
-Import @hustradio/unitary-ui/styles.css once in the application root layout. It is the compiled runtime stylesheet with fonts and material variables. Components inject no styles; without this import they render unstyled. Fonts ship with the package and the CSS references them relatively, so bundlers collect them through normal asset rules.
+Import @hustradio/unitary-ui/styles.css once in your Vite app entry point or in app/layout.tsx for Next.js. Components rely on this stylesheet for their appearance and material variables. Fonts ship with the package, and the CSS uses relative paths so your bundler can pick them up.
 
 ```tsx
 // app/layout.tsx — Server Component
@@ -31,9 +31,9 @@ So do not redeclare @font-face for these families, and do not deploy dist/fonts 
 
 ## Server and Client Component boundaries
 
-The published root entry is declared as a Client Component boundary ("use client"), so any component can be imported from the package root inside a Server Component and rendered directly: it becomes a client reference that still produces server HTML, then hydrates for interaction. Purely presentational components follow the same path. The four published subpaths (charts/motion/device/code) are client boundaries as well, so none renders purely on the server; module-level server-pure entries are not published yet, and this page does not describe unreleased entries.
+A Server Component can import and render components from the package root. For example, render Badge in app/page.tsx. The root and all four subpaths (charts, motion, device, and code) declare "use client". Even presentational components follow this path: the server produces the initial HTML, and the browser hydrates it.
 
-Wrap stateful, event-driven, or browser-dependent compositions in your own "use client" module. Do not pass event callbacks to library components from a Server Component or create refs there; that is React's boundary rule, independent of this library.
+Put state, event callbacks, refs, and browser APIs in your own "use client" component. The app/page.tsx example renders Badge and ClientPanel. ClientPanel owns the click counter.
 
 ```tsx
 // app/page.tsx — Server Component（无 "use client"）

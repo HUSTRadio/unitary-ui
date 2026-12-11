@@ -92,16 +92,16 @@ export function IntegrationsPage({ language }: { language: DocsLanguage }) {
     <DocsPageTitle>{zh ? "集成指南" : "Integrations"}</DocsPageTitle>
     <DocsPageLead>
       {zh
-        ? "在 Next.js App Router、Vite 或其他 React 19 应用中接入本库：样式入口、字体边界、Server/Client Component 边界、错误边界，以及 Tailwind v4 共存与子路径入口的真实体积现状。"
-        : "Adopt the library in a Next.js App Router project, Vite, or any React 19 app: style entry, font boundary, Server/Client Component boundaries, error boundaries, plus Tailwind v4 coexistence and the measured size reality of subpath entries."}
+        ? "接入 React 19 应用时，先在应用入口导入样式。使用 Next.js App Router 时，再确认组件在哪一侧接收事件和状态。如果项目已有 Tailwind v4，可继续查看样式导入顺序和覆盖示例。"
+        : "Start by importing the stylesheet at your React 19 app's entry point. With the Next.js App Router, check where components handle events and state. If your app already uses Tailwind v4, see the import order and override examples below."}
     </DocsPageLead>
 
     <DocsSection id="styles">
       <DocsSectionTitle>{zh ? "样式入口" : "Style entry"}</DocsSectionTitle>
       <DocsParagraph>
         {zh
-          ? "在应用根布局导入一次 @hustradio/unitary-ui/styles.css（已编译的运行样式，含字体与材质变量）。组件本身不注入样式；缺少该导入时组件会以无样式状态渲染。字体文件随包发布，CSS 通过相对路径引用，打包器会按常规规则收集。"
-          : "Import @hustradio/unitary-ui/styles.css once in the application root layout. It is the compiled runtime stylesheet with fonts and material variables. Components inject no styles; without this import they render unstyled. Fonts ship with the package and the CSS references them relatively, so bundlers collect them through normal asset rules."}
+          ? "在 Vite 应用入口或 Next.js 的 app/layout.tsx 导入一次 @hustradio/unitary-ui/styles.css。组件依靠这份样式表取得外观和材质变量。字体文件随包发布，打包器会沿 CSS 中的相对路径收集它们。"
+          : "Import @hustradio/unitary-ui/styles.css once in your Vite app entry point or in app/layout.tsx for Next.js. Components rely on this stylesheet for their appearance and material variables. Fonts ship with the package, and the CSS uses relative paths so your bundler can pick them up."}
       </DocsParagraph>
       <CodeBlock language="tsx">{layoutExample}</CodeBlock>
     </DocsSection>
@@ -124,13 +124,13 @@ export function IntegrationsPage({ language }: { language: DocsLanguage }) {
       <DocsSectionTitle>{zh ? "Server 与 Client Component 边界" : "Server and Client Component boundaries"}</DocsSectionTitle>
       <DocsParagraph>
         {zh
-          ? "当前发布产物的根入口整体声明为 Client Component 边界（\"use client\"）。因此任何组件都可以从包根在 Server Component 中导入并直接渲染：它会被当作 client 引用处理，服务端完成首屏 HTML，浏览器接管后交互正常。纯展示组件同样经此路径使用。已发布的四个子路径（charts/motion/device/code）同样是 client 边界，都不提供 Server-Only 直渲染；按模块划分的 server-pure 粒度入口尚未发布，本页不描述未发布的入口。"
-          : "The published root entry is declared as a Client Component boundary (\"use client\"), so any component can be imported from the package root inside a Server Component and rendered directly: it becomes a client reference that still produces server HTML, then hydrates for interaction. Purely presentational components follow the same path. The four published subpaths (charts/motion/device/code) are client boundaries as well, so none renders purely on the server; module-level server-pure entries are not published yet, and this page does not describe unreleased entries."}
+          ? "Server Component 可以直接从包根导入并渲染组件，例如在 app/page.tsx 中渲染 Badge。包根与 charts、motion、device、code 四个子入口都声明了 \"use client\"。纯展示组件也走这条路径，由服务端生成首屏 HTML，再由浏览器接管。"
+          : "A Server Component can import and render components from the package root. For example, render Badge in app/page.tsx. The root and all four subpaths (charts, motion, device, and code) declare \"use client\". Even presentational components follow this path: the server produces the initial HTML, and the browser hydrates it."}
       </DocsParagraph>
       <DocsParagraph>
         {zh
-          ? "需要 state、事件处理或浏览器 API 的封装组件必须自己声明 \"use client\"。不要在 Server Component 中给库组件传事件回调或创建 ref——那是 React 的边界规则，与本库无关。"
-          : "Wrap stateful, event-driven, or browser-dependent compositions in your own \"use client\" module. Do not pass event callbacks to library components from a Server Component or create refs there; that is React's boundary rule, independent of this library."}
+          ? "用到状态、事件回调、ref 或浏览器 API 时，把相关逻辑移到你自己的 \"use client\" 组件中。下面的 app/page.tsx 渲染 Badge 和 ClientPanel，点击计数留在 ClientPanel。"
+          : "Put state, event callbacks, refs, and browser APIs in your own \"use client\" component. The app/page.tsx example renders Badge and ClientPanel. ClientPanel owns the click counter."}
       </DocsParagraph>
       <CodeBlock language="tsx">{serverPageExample}</CodeBlock>
       <CodeBlock language="tsx">{clientPanelExample}</CodeBlock>

@@ -4,11 +4,11 @@
 
 # 集成指南
 
-在 Next.js App Router、Vite 或其他 React 19 应用中接入本库：样式入口、字体边界、Server/Client Component 边界、错误边界，以及 Tailwind v4 共存与子路径入口的真实体积现状。
+接入 React 19 应用时，先在应用入口导入样式。使用 Next.js App Router 时，再确认组件在哪一侧接收事件和状态。如果项目已有 Tailwind v4，可继续查看样式导入顺序和覆盖示例。
 
 ## 样式入口
 
-在应用根布局导入一次 @hustradio/unitary-ui/styles.css（已编译的运行样式，含字体与材质变量）。组件本身不注入样式；缺少该导入时组件会以无样式状态渲染。字体文件随包发布，CSS 通过相对路径引用，打包器会按常规规则收集。
+在 Vite 应用入口或 Next.js 的 app/layout.tsx 导入一次 @hustradio/unitary-ui/styles.css。组件依靠这份样式表取得外观和材质变量。字体文件随包发布，打包器会沿 CSS 中的相对路径收集它们。
 
 ```tsx
 // app/layout.tsx — Server Component
@@ -31,9 +31,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ## Server 与 Client Component 边界
 
-当前发布产物的根入口整体声明为 Client Component 边界（"use client"）。因此任何组件都可以从包根在 Server Component 中导入并直接渲染：它会被当作 client 引用处理，服务端完成首屏 HTML，浏览器接管后交互正常。纯展示组件同样经此路径使用。已发布的四个子路径（charts/motion/device/code）同样是 client 边界，都不提供 Server-Only 直渲染；按模块划分的 server-pure 粒度入口尚未发布，本页不描述未发布的入口。
+Server Component 可以直接从包根导入并渲染组件，例如在 app/page.tsx 中渲染 Badge。包根与 charts、motion、device、code 四个子入口都声明了 "use client"。纯展示组件也走这条路径，由服务端生成首屏 HTML，再由浏览器接管。
 
-需要 state、事件处理或浏览器 API 的封装组件必须自己声明 "use client"。不要在 Server Component 中给库组件传事件回调或创建 ref——那是 React 的边界规则，与本库无关。
+用到状态、事件回调、ref 或浏览器 API 时，把相关逻辑移到你自己的 "use client" 组件中。下面的 app/page.tsx 渲染 Badge 和 ClientPanel，点击计数留在 ClientPanel。
 
 ```tsx
 // app/page.tsx — Server Component（无 "use client"）

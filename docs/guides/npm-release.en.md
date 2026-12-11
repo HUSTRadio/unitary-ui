@@ -2,6 +2,8 @@
 
 [简体中文](./npm-release.md)
 
+For a routine release, complete [local validation](#local-preparation-and-acceptance), then follow the steps for a [beta](#publish-the-beta-without-a-release) or a [stable release](#create-a-formal-release). If a run fails, start with [recovery](#recovery). For the first publication, also set up the npm account and GitHub environment.
+
 `@hustradio/unitary-ui@0.1.0-beta.1` was published and verified on 2026-10-12 from commit `ad3c19ec8edc78a757a3ecde085f4f1cb062f9a0`. `beta` points to beta.1; `latest` still points to beta.0. Install using `@beta` or the exact version. This version was published by manually dispatching `publish.yml` on `master`, without publishing a GitHub Release. Future stable versions still publish under `latest` through formal Releases. Drafts, prerelease Releases and tag pushes do not publish automatically. [beta.1 provenance](https://registry.npmjs.org/-/npm/v1/attestations/@hustradio%2funitary-ui@0.1.0-beta.1)
 
 ## Configure the first publication
@@ -17,7 +19,7 @@ npm requires the package to exist before configuring its trusted publisher. The 
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium firefox webkit
 python -m pip install --requirement tests/audit/requirements.txt
 pnpm run test:package
 pnpm run verify -- --dry-run --full
@@ -81,7 +83,7 @@ To recover only the docs artifact, restore the original `npm-package` and `npm-p
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium firefox webkit
 pnpm run build:docs:registry -- --receipt .scratch/npm-release/published.json
 ```
 
@@ -89,7 +91,7 @@ If recovery requires tooling repaired after publication, retain a clean checkout
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium firefox webkit
 pnpm run build:docs:registry -- --release-root ../unitary-ui-release
 ```
 

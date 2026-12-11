@@ -2,7 +2,7 @@
 
 [简体中文](./README.md)
 
-These independent React + Vite + TypeScript + Tailwind applications are **dynamic consumers** of this library. They follow its current public API and recommended usage, and are updated alongside component usage changes. `workspace:*` selects the current workspace library rather than a published release; the repository lockfile still makes external dependencies and tools reproducible.
+Choose a template to explore a complete page, or copy its directory to start a new project. Each template uses React, Vite, TypeScript, and Tailwind.
 
 | Template                 | Scenario                                                             | Source development port |
 | ------------------------ | -------------------------------------------------------------------- | ----------------------- |
@@ -11,6 +11,15 @@ These independent React + Vite + TypeScript + Tailwind applications are **dynami
 | [docs](./docs)           | Markdown docs: navigation, search, outline, code copying, pagination | 5223                    |
 
 All templates default to Chinese and include English, light, dark, and system themes. Business data and actions are local demonstrations without a backend. Reloading resets business state; language and theme preferences can persist.
+
+## Copy into another project
+
+1. Copy the selected template directory, excluding `node_modules`, `dist`, and caches.
+2. Change the `@hustradio/unitary-ui` dependency in its `package.json` from `workspace:*` to `beta` to follow the public beta distribution tag.
+3. Run `pnpm install` in the new directory to create its own lockfile, followed by `pnpm dev` or `pnpm build`.
+4. Optionally remove `vite.source.config.ts`, `tsconfig.source.json`, `source-reference.css`, and scripts ending in `:source`. Standalone mode does not use them.
+
+The template directory is the complete copy unit. It needs no repository `src`, documentation application, or other template. Repository usage can advance ahead of npm releases; copying unpublished API usage requires the corresponding release or consuming the current library in your own workspace. Distribution tags resolve when dependencies are installed or updated; an existing lockfile does not upgrade automatically.
 
 ## Run inside this repository
 
@@ -23,7 +32,7 @@ pnpm --filter @hustradio/unitary-template-dashboard dev:source
 pnpm --filter @hustradio/unitary-template-docs dev:source
 ```
 
-Each development command starts one application. Source mode maps public package imports to the current repository implementation for live updates. Application code continues to use the public `@hustradio/unitary-ui` entry point.
+Each development command starts one application. Templates use `workspace:*` for the local library, and the repository lockfile pins tools and external dependencies. Apps import from the public `@hustradio/unitary-ui` entry point. Source mode previews library edits live.
 
 Normal package mode uses actual build artifacts without source aliases:
 
@@ -36,15 +45,6 @@ pnpm --filter @hustradio/unitary-template-homepage typecheck
 ```
 
 Replace `homepage` with either other template. Vite assigns normal development and preview ports.
-
-## Copy into another project
-
-1. Copy the selected template directory, excluding `node_modules`, `dist`, and caches.
-2. Change the `@hustradio/unitary-ui` dependency in its `package.json` from `workspace:*` to `beta` to follow the public beta distribution tag.
-3. Run `pnpm install` in the new directory to create its own lockfile, followed by `pnpm dev` or `pnpm build`.
-4. Optionally remove `vite.source.config.ts`, `tsconfig.source.json`, `source-reference.css`, and scripts ending in `:source`. Standalone mode does not use them.
-
-The template directory is the complete copy unit. It needs no repository `src`, documentation application, or other template. Repository usage can advance ahead of npm releases; copying unpublished API usage requires the corresponding release or consuming the current library in your own workspace. Distribution tags resolve when dependencies are installed or updated; an existing lockfile does not upgrade automatically.
 
 ## Customize content
 

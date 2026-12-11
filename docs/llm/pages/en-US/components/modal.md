@@ -62,7 +62,7 @@ Demonstrates disabling the primary action button within a Modal, typically used 
 ## Theme behavior
 
 - Modal's backdrop overlay color, content background, and button colors all follow theme tokens, automatically adapting for light and dark modes.
-- Custom color schemes integrate seamlessly with design system token variables for consistent brand visuals.
+- Use theme tokens to apply a custom color scheme to the Modal.
 
 ## Live Demo
 

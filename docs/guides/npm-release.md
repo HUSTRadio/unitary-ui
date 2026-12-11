@@ -2,6 +2,8 @@
 
 [English](./npm-release.en.md)
 
+准备例行发版时，先完成[本地验收](#本地准备与验收)，再选择[发布 beta](#无需-release-发布-beta)或[发布正式版](#创建正式-release)。如果发布中断，从[失败恢复](#失败恢复)查找对应阶段。首次发布前还需要配置 npm 账户和 GitHub Environment。
+
 `@hustradio/unitary-ui@0.1.0-beta.1` 已于 2026-10-12 发布并核验，来源提交为 `ad3c19ec8edc78a757a3ecde085f4f1cb062f9a0`。`beta` 指向 beta.1，`latest` 仍指向 beta.0；请使用 `@beta` 或精确版本安装。该版本通过从 `master` 手动触发 `publish.yml` 发布，没有发布 GitHub Release。未来正式版本仍由正式 Release 的 `published` 事件发布到 `latest`；草稿、预发布 Release 和 tag 推送不会自动发布。[beta.1 provenance](https://registry.npmjs.org/-/npm/v1/attestations/@hustradio%2funitary-ui@0.1.0-beta.1)
 
 ## 首发前配置
@@ -17,7 +19,7 @@ npm 仅允许为已经存在的包配置 trusted publisher，因此首版使用�
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium firefox webkit
 python -m pip install --requirement tests/audit/requirements.txt
 pnpm run test:package
 pnpm run verify -- --dry-run --full
@@ -83,7 +85,7 @@ Actions 产物 `unitary-docs-<version>-<sha>` 包含可部署的静态文件和 
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium firefox webkit
 pnpm run build:docs:registry -- --receipt .scratch/npm-release/published.json
 ```
 
@@ -91,7 +93,7 @@ pnpm run build:docs:registry -- --receipt .scratch/npm-release/published.json
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium firefox webkit
 pnpm run build:docs:registry -- --release-root ../unitary-ui-release
 ```
 
