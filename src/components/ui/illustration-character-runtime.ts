@@ -15,7 +15,6 @@ import searchingDarkUrl from "@/vendor/illustration/characters/searching/searchi
 import emptyUrl from "@/vendor/illustration/characters/empty/empty-scene.json?url&no-inline";
 import emptyDarkUrl from "@/vendor/illustration/characters/empty/empty-scene.dark.json?url&no-inline";
 import sceneManifest from "@/vendor/illustration/characters/manifest.json";
-import characterManifest from "@/vendor/hitu/characters/manifest.json";
 
 export interface CharacterController {
   play(): void;
@@ -35,6 +34,7 @@ export interface IllustrationAnimationOptions {
 }
 
 const resources = new Map<string, Promise<unknown>>();
+const characterPlaybackSeconds = 4;
 const nativeScenes = { reading: readingUrl, message: messageUrl, searching: searchingUrl, empty: emptyUrl };
 const darkScenes = { reading: readingDarkUrl, message: messageDarkUrl, searching: searchingDarkUrl, empty: emptyDarkUrl };
 export type NativeSceneName = keyof typeof nativeScenes;
@@ -85,15 +85,14 @@ export async function createCharacter(
   variant: "default" | "man" = "default",
   custom?: IllustrationAnimationOptions,
   theme: "light" | "dark" = "light",
-  initialProgress = 0,
+  initialProgress?: number,
 ): Promise<CharacterController> {
   signal.throwIfAborted();
   const urls = { wave: waveUrl, walk: walkUrl, man: manUrl, ...nativeScenes };
   const darkUrls = { wave: waveDarkUrl, walk: walkDarkUrl, man: manDarkUrl, ...darkScenes };
   const key = action === "walk" && variant === "man" ? "man" : action;
   const url = custom?.source ?? (theme === "dark" ? darkUrls[key] : urls[key]);
-  const loaded = await loadAnimationData(url);
-  const data = loaded;
+  const data = await loadAnimationData(url);
   signal.throwIfAborted();
   let timeline: ReturnType<typeof sequence>;
   const native = !custom && action !== "walk";
@@ -108,12 +107,11 @@ export async function createCharacter(
       const { fr, ip, op } = data as { fr: number; ip: number; op: number };
       if (![fr, ip, op].every(Number.isFinite) || fr <= 0 || op <= ip) throw new Error("Invalid native scene timeline");
       if (!preset || !Number.isFinite(preset.playbackSeconds) || preset.playbackSeconds <= 0) throw new Error("Invalid native scene duration");
-      timeline = { fps: (op - ip) / preset.playbackSeconds, begin: 0, cycle: 0, cycleEnd: op - ip, cycleDuration: op - ip, end: op - ip };
+      const duration = action === "wave" ? characterPlaybackSeconds : preset.playbackSeconds;
+      timeline = { fps: (op - ip) / duration, begin: 0, cycle: 0, cycleEnd: op - ip, cycleDuration: op - ip, end: op - ip };
     } else {
       timeline = sequence(data);
-      const duration = characterManifest.actions[action === "walk" ? "walk" : "wave"].duration;
-      if (!Number.isFinite(duration) || duration <= 0) throw new Error("Invalid character duration");
-      timeline = { ...timeline, fps: (timeline.end - timeline.begin) / duration };
+      timeline.fps = (timeline.end - timeline.begin) / characterPlaybackSeconds;
     }
   }
   catch (error) { if (typeof url === "string") resources.delete(url); throw error; }
@@ -121,9 +119,12 @@ export async function createCharacter(
   const context = canvas.getContext("2d");
   if (!view || !context) throw new Error("Character canvas is unavailable");
   let animation: AnimationItem | undefined;
-  let disposed = false, playing = false, started = initialProgress > 0 && initialProgress < 1, looping = false, stopping = false;
-  let frame: number | undefined, previous: number | undefined, position = Math.max(0, Math.min(1, initialProgress)) * timeline.end;
   const end = timeline.end;
+  const initial = initialProgress ?? (action === "walk" ? 1 : 0);
+  let disposed = false, playing = false, started = initial > 0 && initial < 1, looping = false;
+  let position = Math.max(timeline.begin, Math.min(end, initial * end));
+  let stopping = started && position >= timeline.cycleEnd;
+  let frame: number | undefined, previous: number | undefined;
   const paint = () => {
     let renderedFrame = position;
     if (preset) {

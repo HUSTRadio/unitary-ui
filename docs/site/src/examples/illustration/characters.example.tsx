@@ -38,7 +38,7 @@ export default function Example() {
         aria-label={label} className="w-full" />
     </div>
     <h3 className="mt-3 text-label-14 font-medium">{label}</h3>
-    {action === "wave" && <p className="mt-1 text-label-12 text-muted-foreground">{zh ? "原作完整循环约 2.14 秒" : "Complete original cycle, about 2.14 seconds"}</p>}
+    <p className="mt-1 text-label-12 text-muted-foreground">{zh ? "单次播放 4 秒" : "4 seconds per playback"}</p>
     <p className="mt-1 text-label-12 text-muted-foreground">
       <a href={source.url} target="_blank" rel="noreferrer" className="underline">{source.author}</a>
       {man && action === "walk" && <>{" · "}<a href="https://lottiefiles.com/free-animation/character-walk-using-rubber-hose-P0LT5IHPjS" target="_blank" rel="noreferrer" className="underline">{zh ? "步态参考 Haider Irshad" : "Gait reference by Haider Irshad"}</a></>}

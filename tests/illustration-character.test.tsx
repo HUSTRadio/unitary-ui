@@ -16,7 +16,7 @@ let hidden: boolean, reduced: boolean;
 let observers: Observer[], listeners: Set<() => void>;
 let instances: ReturnType<typeof controller>[];
 function controller(complete: () => void, signal: AbortSignal) {
-  return { play: vi.fn(), pause: vi.fn(), loop: vi.fn(), colors: vi.fn(), resize: vi.fn(), dispose: vi.fn(), complete, signal };
+  return { play: vi.fn(), pause: vi.fn(), loop: vi.fn(), colors: vi.fn(), resize: vi.fn(), progress: vi.fn(() => 0), seek: vi.fn(), dispose: vi.fn(), complete, signal };
 }
 class Observer {
   target?: Element;
@@ -111,14 +111,28 @@ it("applies loop and token changes without recreating the scene; replay cancels 
   const onComplete = vi.fn();
   await mount({ defaultPlay: true, onComplete }); await visible(true);
   const first = instances[0];
+  first.progress.mockReturnValue(0.4);
   await mount({ defaultPlay: true, loop: true, onComplete });
   expect(first.loop).toHaveBeenLastCalledWith(true); expect(instances).toHaveLength(1);
   await act(async () => first.complete()); expect(onComplete).not.toHaveBeenCalled();
   await invoke("replay"); expect(first.signal.aborted).toBe(true); expect(first.dispose).toHaveBeenCalled();
   expect(instances).toHaveLength(2);
+  expect(runtime.createCharacter.mock.calls.at(-1)?.[8]).toBeUndefined();
   await act(async () => first.complete()); expect(onComplete).not.toHaveBeenCalled();
   await mount({ action: "walk", playbackRate: 0.25 });
   expect(runtime.createCharacter.mock.calls.at(-1)?.slice(1, 3)).toEqual(["walk", 0.25]);
+});
+
+it("retains the current pose across a theme switch but restarts when the speed changes", async () => {
+  await act(async () => container.setAttribute("data-theme", "light"));
+  await mount({ defaultPlay: true }); await visible(true);
+  instances[0].progress.mockReturnValue(0.4);
+  await act(async () => container.setAttribute("data-theme", "dark"));
+  expect(instances[0].signal.aborted).toBe(true);
+  expect(runtime.createCharacter.mock.calls.at(-1)?.slice(7)).toEqual(["dark", 0.4]);
+  instances[1].progress.mockReturnValue(0.5);
+  await mount({ defaultPlay: true, playbackRate: 0.25 });
+  expect(runtime.createCharacter.mock.calls.at(-1)?.slice(7)).toEqual(["dark", undefined]);
 });
 
 it("shows rest during live reduced motion and disposes on unmount", async () => {

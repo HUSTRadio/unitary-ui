@@ -419,6 +419,7 @@ export async function writeTypecheckFixtures(
   repoRoot: string,
   demoCode: Record<string, Record<string, string>>,
   outDir: string,
+  additionalInputs: readonly string[] = [],
 ): Promise<{ fileCount: number; tsconfigPath: string }> {
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });
@@ -453,7 +454,7 @@ export async function writeTypecheckFixtures(
           paths: { "@/*": ["src/*"], "@hustradio/unitary-ui": ["src/lib/index.ts"] },
           types: ["react", "react-dom", "vite/client"],
         },
-        include: ["./*.tsx", path.join(repoRoot, "src/types/**/*.d.ts")],
+        include: ["./*.tsx", path.join(repoRoot, "src/types/**/*.d.ts"), ...additionalInputs],
       },
       null,
       2,

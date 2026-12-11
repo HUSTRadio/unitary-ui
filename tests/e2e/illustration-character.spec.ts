@@ -34,15 +34,19 @@ async function begin(demo: Locator) {
 }
 async function advancing(demo: Locator) { const first = await pixels(demo); await expect.poll(() => pixels(demo)).not.toBe(first); }
 
-function figureBounds(bytes: Buffer) {
+function figureBounds(bytes: Buffer, includeNeutral: boolean) {
   const png = PNG.sync.read(bytes);
   let left = png.width, top = png.height, right = -1, bottom = -1;
-  for (let y = 0; y < png.height; y++) for (let x = 0; x < png.width; x++) {
+  const background = 4 * Math.floor(png.width / 2);
+  // Compare dark artwork and greetings against the preview surface to retain
+  // neutral details. For light walking, chroma excludes the ground shadow.
+  for (let y = 8; y < png.height - 8; y++) for (let x = 8; x < png.width - 8; x++) {
     const i = (y * png.width + x) * 4;
-    // Include both the warm greeting and blue walking artwork, while excluding
-    // neutral canvas and UI colors from the proportional-fit measurement.
-    const channels = [png.data[i], png.data[i + 1], png.data[i + 2]];
-    if (png.data[i + 3] > 0 && Math.max(...channels) - Math.min(...channels) > 20) {
+    const [red, green, blue] = png.data.subarray(i, i + 3);
+    const contrast = includeNeutral
+      ? Math.max(Math.abs(red - png.data[background]), Math.abs(green - png.data[background + 1]), Math.abs(blue - png.data[background + 2]))
+      : Math.max(red, green, blue) - Math.min(red, green, blue);
+    if (contrast > 20) {
       left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
     }
   }
@@ -50,17 +54,24 @@ function figureBounds(bytes: Buffer) {
   return [left, top, right, bottom];
 }
 
+function expectMatchingBounds(animated: number[], poster: number[]) {
+  const difference = Math.max(...animated.map((edge, index) => Math.abs(edge - poster[index])));
+  expect(difference, `Animated bounds ${animated}, poster bounds ${poster}`).toBeLessThanOrEqual(1);
+}
+
 for (const theme of ["light", "dark"] as const) for (const action of ["wave", "walk", "walk-man"]) test(`fallback matches its reference in square and rectangular frames (${theme}, ${action})`, async ({ page }) => {
   if (action !== "wave") {
     // Freeze the real artwork at the poster phase so this test compares fitting,
     // independently of the continuous walk's intentional transparent completion.
-    const data = JSON.parse(readFileSync(action === "walk-man" ? "src/vendor/hitu/characters/poritos-walk/man-walk-sequence.json" : "src/vendor/hitu/characters/haider-walk/walk-sequence.json", "utf8"));
+    const sequence = action === "walk-man" ? "poritos-walk/man-walk-sequence" : "haider-walk/walk-sequence";
+    const data = JSON.parse(readFileSync(`src/vendor/hitu/characters/${sequence}${theme === "dark" ? ".dark" : ""}.json`, "utf8"));
     data.layers[0].tm = { a: 0, k: data.markers.find((marker: { cm: string }) => marker.cm === "poster").tm / data.fr };
     data.layers[0].ks.o = { a: 0, k: 100 };
     await page.route(/walk-sequence[^/]*\.json(?:\?|$)/, route => route.request().resourceType() === "script" ? route.continue() : route.fulfill({ json: data }));
   }
   const { errors } = await open(page, theme);
   const demo = card(page, action), image = character(demo);
+  const includeNeutral = theme === "dark" || action === "wave";
   await demo.scrollIntoViewIfNeeded();
   for (const [width, height] of [[320, 320], [400, 240], [240, 400]]) {
     await image.evaluate((node, size) => { Object.assign((node as HTMLElement).style, { width: `${size[0]}px`, height: `${size[1]}px` }); }, [width, height]);
@@ -73,11 +84,11 @@ for (const theme of ["light", "dark"] as const) for (const action of ["wave", "w
       await demo.locator("canvas").evaluate(canvas => { canvas.style.opacity = "1"; });
     } else await expect(demo.getByRole("status")).toHaveText("Completed");
     await page.waitForTimeout(80);
-    const animated = figureBounds(await image.screenshot());
+    const animated = figureBounds(await image.screenshot(), includeNeutral);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(image).toHaveAttribute("data-state", "static");
-    const fallback = figureBounds(await image.screenshot());
-    animated.forEach((edge, index) => expect(Math.abs(edge - fallback[index])).toBeLessThanOrEqual(1));
+    const fallback = figureBounds(await image.screenshot(), includeNeutral);
+    expectMatchingBounds(animated, fallback);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await expect(image).toHaveAttribute("data-state", "ready");
   }
@@ -141,7 +152,7 @@ for (const theme of ["light", "dark"] as const) for (const width of [390, 1440])
   });
 }
 
-for (const walk of ["walk", "walk-man"]) test(`${walk} looping survives ten sequences, respects visibility, and preserves the original palette across themes`, async ({ page }) => {
+for (const walk of ["walk", "walk-man"]) test(`${walk} looping survives ten sequences, respects visibility, and switches palette at the same pose`, async ({ page }) => {
   const { errors } = await open(page);
   // Keep both independently playing instances visible in the stacked demo.
   await page.setViewportSize({ width: 1440, height: 1600 });
@@ -155,8 +166,8 @@ for (const walk of ["walk", "walk-man"]) test(`${walk} looping survives ten sequ
   });
   await expect(character(greeting)).toHaveAttribute("data-playing", "true");
   await expect(character(demo)).toHaveAttribute("data-playing", "true");
-  // Ten complete approximately 2.14-second greetings also cover ten walking cycles.
-  await page.waitForTimeout(23_000); await advancing(demo); await advancing(greeting);
+  // Ten complete four-second greetings also cover ten walking cycles.
+  await page.waitForTimeout(41_000); await advancing(demo); await advancing(greeting);
   await expect(greeting.getByRole("status")).toHaveText("Playing");
   await greeting.locator("[data-character-pause]").click();
   await expect(demo.getByRole("status")).toHaveText("Playing");
@@ -166,8 +177,11 @@ for (const walk of ["walk", "walk-man"]) test(`${walk} looping survives ten sequ
   await expect(character(demo)).toHaveAttribute("data-playing", "true");
   await demo.locator("[data-character-pause]").click(); await page.waitForTimeout(80);
   const before = await pixels(demo), pose = await silhouette(demo);
+  const darkResource = page.waitForResponse(response => /walk-sequence\.dark[^/]*\.json(?:\?|$)/.test(response.url()) && response.request().resourceType() === "fetch");
   await page.getByRole("radio", { name: "Dark", exact: true }).click();
-  expect(await pixels(demo)).toBe(before);
+  await darkResource;
+  await expect(character(demo)).toHaveAttribute("data-state", "ready");
+  expect(await pixels(demo)).not.toBe(before);
   expect(await silhouette(demo)).toBe(pose);
   await expect(character(demo)).toHaveAttribute("data-playing", "false");
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -183,22 +197,22 @@ for (const theme of ["light", "dark"] as const) for (const width of [390, 1440])
   test(`active wave holds its final pose when looping is disabled (${theme}, ${width}px)`, async ({ page }) => {
     const { errors, external } = await open(page, theme, width);
     const demo = card(page, "wave"), image = character(demo);
-    const fallback = figureBounds(await image.screenshot());
+    const fallback = figureBounds(await image.screenshot(), true);
     await demo.locator("[data-character-loop]").check();
     await begin(demo); await advancing(demo);
-    // Cross the authored one-shot duration before disabling the active loop.
-    await page.waitForTimeout(2300);
+    // Cross the four-second playback duration before disabling the active loop.
+    await page.waitForTimeout(4200);
     await expect(demo.getByRole("status")).toHaveText("Playing");
     await advancing(demo);
     await demo.locator("[data-character-loop]").uncheck();
     await expect(demo.getByRole("status")).toHaveText("Completed", { timeout: 6000 });
     await expect(image).toHaveAttribute("data-playing", "false");
     await expect(image.locator("canvas")).toBeVisible();
-    const rest = figureBounds(await image.screenshot());
-    rest.forEach((edge, index) => expect(Math.abs(edge - fallback[index])).toBeLessThanOrEqual(1));
+    const rest = figureBounds(await image.screenshot(), true);
+    expectMatchingBounds(rest, fallback);
     // Another full sequence must leave both the authored rest and completion UI stable.
     const completed = await pixels(demo);
-    await page.waitForTimeout(2300);
+    await page.waitForTimeout(4200);
     expect(await pixels(demo)).toBe(completed);
     await expect(demo.getByRole("status")).toHaveText("Completed");
     await expect(image).toHaveAttribute("data-playing", "false");
@@ -271,8 +285,8 @@ test("quarter speed completes in one pass and loading failure retains the static
   await wave.locator("[data-character-pause]").click();
   await page.waitForTimeout(1000);
   await wave.locator("[data-character-play]").click();
-  await expect(wave.getByRole("status")).toHaveText("Completed", { timeout: 14_000 });
-  expect(Date.now() - start).toBeGreaterThan(6800);
+  await expect(wave.getByRole("status")).toHaveText("Completed", { timeout: 20_000 });
+  expect(Date.now() - start).toBeGreaterThanOrEqual(16_000);
   await page.reload();
   await page.route(/walk-sequence[^/]*\.json(?:\?|$)/, route => route.abort());
   const broken = card(page, "walk"); await broken.scrollIntoViewIfNeeded();
@@ -289,9 +303,8 @@ test("the adapted walking man completes a daily gait at quarter speed", async ({
   await demo.locator("[data-character-slow]").check();
   await begin(demo);
   const start = Date.now();
-  await expect(demo.getByRole("status")).toHaveText("Completed", { timeout: 10_000 });
-  expect(Date.now() - start).toBeGreaterThan(5500);
-  expect(Date.now() - start).toBeLessThan(8500);
+  await expect(demo.getByRole("status")).toHaveText("Completed", { timeout: 20_000 });
+  expect(Date.now() - start).toBeGreaterThan(15_500);
   await expect(character(demo)).toHaveAttribute("data-playing", "false");
   await expect(character(demo).locator("canvas")).toHaveCSS("opacity", "0");
   expect(errors).toEqual([]);

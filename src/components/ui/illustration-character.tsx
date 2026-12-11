@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 
 // Inline the small fallback so importing the package also works in IIFE/SSR consumers.
 import posterUrl from "@/vendor/illustration/characters/wave/poster.png?inline";
@@ -11,7 +11,7 @@ import manPosterUrl from "@/vendor/hitu/characters/poritos-walk/poster.png?inlin
 import manDarkPosterUrl from "@/vendor/hitu/characters/poritos-walk/poster.dark.png?inline";
 import { IllustrationLottieView } from "./illustration-lottie-view";
 
-export interface IllustrationCharacterProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "onPlay"> {
+export interface IllustrationCharacterProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "onPlay"> {
   /** Attributed character greeting or walking, played as local Lottie vectors. */
   action?: "wave" | "walk";
   /** The additional side-view walking character is available for action="walk". */
@@ -40,7 +40,7 @@ const posters = {
   man: { url: manPosterUrl, darkUrl: manDarkPosterUrl, width: 1000, height: 1000 },
 };
 
-export const IllustrationCharacter = /* @__PURE__ */ React.forwardRef<IllustrationCharacterRef, IllustrationCharacterProps>(function IllustrationCharacter({ action = "wave", variant = "default", ...props }, ref) {
+export const IllustrationCharacter = /* @__PURE__ */ forwardRef<IllustrationCharacterRef, IllustrationCharacterProps>(function IllustrationCharacter({ action = "wave", variant = "default", ...props }, ref) {
   const actionName = action === "walk" ? "walk" : "wave";
   const variantName = actionName === "walk" && variant === "man" ? "man" : "default";
   const key = variantName === "man" ? "man" : actionName;

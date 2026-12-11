@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { packageIntegrity, validateInstalledPackage, validatePackageFiles } from "./lib/package-artifact.mjs";
@@ -20,6 +21,11 @@ try {
   const packed = JSON.parse(await runConsumerCommand(pnpm[0], [...pnpm.slice(1), "--config.ignore-scripts=true", "pack", "--json", "--out", tarball], root));
   const files = validatePackageFiles(packed.files, manifest);
   const versionOf = name => JSON.parse(readFileSync(path.join(root, "node_modules", name, "package.json"), "utf8")).version;
+  const requireFromReactTypes = createRequire(realpathSync(path.join(root, "node_modules/@types/react/package.json")));
+  const cssTypesVersion = requireFromReactTypes("csstype/package.json").version;
+  // Use the locked React CSS types for strict consumer checking. csstype 3.2.4
+  // added pathLength, which collides with Motion's own SVG path declaration.
+  writeFileSync(path.join(consumer, "pnpm-workspace.yaml"), `overrides:\n  csstype: ${cssTypesVersion}\n`);
   writeFileSync(path.join(consumer, "package.json"), JSON.stringify({
     private: true, type: "module", dependencies: {
       [manifest.name]: `file:${tarball.replaceAll("\\", "/")}`,
@@ -28,7 +34,7 @@ try {
     },
   }, null, 2));
   console.log("Installing the tarball into an independent consumer...");
-  await runConsumerCommand(pnpm[0], [...pnpm.slice(1), "install", "--ignore-workspace", "--ignore-scripts", "--prefer-offline", "--config.manage-package-manager-versions=false"], consumer);
+  await runConsumerCommand(pnpm[0], [...pnpm.slice(1), "install", "--ignore-scripts", "--prefer-offline", "--config.manage-package-manager-versions=false"], consumer);
   const installed = path.join(consumer, "node_modules", manifest.name);
   validateInstalledPackage(installed, readdirSync(path.join(root, "public/fonts")));
   writeFileSync(path.join(consumer, "consumer.tsx"), `
