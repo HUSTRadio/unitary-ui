@@ -105,7 +105,7 @@ pnpm run test:package
 开发辅助工作台使用独立 npm 包 `@leonhardthust/frontend-vibeshell`。先运行 `pnpm dev`，
 再在另一个终端运行 `pnpm dev:dev-shell --backend codex`；详见[工作台接入指南](./docs/guides/dev-shell.md)。
 
-## 持续集成
+## CI
 
 [`CI`](./.github/workflows/ci.yml) 在 `master` 推送、所有 PR 和手动运行时触发，三个并行任务分别执行静态检查与完整单测、应用构建与包契约检查、文档构建与 LLM 语料一致性检查。任务使用 Ubuntu 24.04、Node.js 24 和 `package.json` 声明的 pnpm 版本，以 `pnpm install --frozen-lockfile` 安装依赖。
 
