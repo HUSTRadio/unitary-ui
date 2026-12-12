@@ -37,11 +37,16 @@ describe("AI documentation update prompt contract", () => {
     expect(prompt).toContain(
       "Use the changelog as a fast freshness signal, never as sufficient proof",
     );
-    expect(prompt).toContain(
-      "the runner executes every deterministic generation and validation command itself after your turn",
-    );
+    expect(prompt).toContain("the runner executes the deterministic checks after your turn");
     expect(prompt).toContain("Never run repository tooling");
     expect(prompt).toContain("A changelog entry never overrides a failing deterministic check");
+  });
+
+  it("limits the supplied push context to refs and path lists", () => {
+    const prompt = assembledPrompt();
+    expect(prompt).toContain("supplied refs, changed paths and impact paths");
+    expect(prompt).toContain("Use the local repository to check the corresponding changes");
+    expect(prompt).toContain("The runner does not include commit messages or a diff");
   });
 
   it("limits the agent to bilingual documentation without inventing APIs or changing runtime behavior", () => {
@@ -66,7 +71,9 @@ describe("AI documentation update prompt contract", () => {
 
     const prompt = assembledPrompt();
     expect(prompt).toContain("living demo pages in `src/App.tsx` and `src/examples/**`");
-    expect(prompt).toContain("the runner regenerates and validates `images/styleguide`");
+    expect(prompt).toContain("Leave `images/styleguide` and `docs/llm` to the generators");
+    expect(prompt).toContain("The runner checks the existing screenshots and corpus");
+    expect(prompt).toContain("the maintainer regenerates and rechecks them before committing");
     expect(prompt).toContain("Do not change component runtime behavior");
   });
 

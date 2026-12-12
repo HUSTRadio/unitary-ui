@@ -106,6 +106,10 @@ describe("fresh verification evidence", () => {
       const dependencies = services([file]);
       dependencies.files.push(file);
       dependencies.run.mockImplementation(async (_root, command, _args, environment) => {
+        if (command.includes("playwright")) {
+          expect(environment).toHaveProperty("UNITARY_TEMPLATE_ARTIFACTS", undefined);
+          expect(environment).toHaveProperty("UNITARY_TEMPLATE_PREVIEW_URLS", undefined);
+        }
         if (command.includes("playwright") && scenario !== "absent") {
           writeFileSync((environment as Record<string, string>).PLAYWRIGHT_JSON_OUTPUT_FILE, JSON.stringify({
             config: { rootDir: path.join(root, "tests/e2e/templates") },
@@ -132,6 +136,7 @@ describe("fresh verification evidence", () => {
       dependencies.files.push("tests/e2e/new.spec.ts");
       dependencies.run.mockImplementation(async (_root, command, _args, environment) => {
         if (command.includes("playwright")) {
+          expect(environment).toHaveProperty("UNITARY_DOCS_ARTIFACT", undefined);
           const output = (environment as Record<string, string>).PLAYWRIGHT_JSON_OUTPUT_FILE;
           writeFileSync(
             output,

@@ -5,7 +5,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parseDocument } from "yaml";
 import { cleanLibraryOutput } from "../scripts/clean-library-output.mjs";
-import { packageIntegrity, validateInstalledPackage, validatePackageFiles } from "../scripts/lib/package-artifact.mjs";
+import { characterAsset, packageIntegrity, stageNextCandidate, validateInstalledPackage, validatePackageFiles } from "../scripts/lib/package-artifact.mjs";
 import { PUBLICATION_WAIT_MS, readPackument, validateArtifact, validateBeta, validateProvenance, validatePublished, validateRelease, waitForPublishedVersion } from "../scripts/lib/npm-release.mjs";
 
 const manifest = { ...JSON.parse(readFileSync("package.json", "utf8")), version: "0.1.0" };
@@ -62,6 +62,35 @@ describe("npm release validation", () => {
     expect(() => validateArtifact(summary, bytes, manifest)).not.toThrow();
     expect(() => validateArtifact(summary, Buffer.from("changed bytes"), manifest)).toThrow();
     expect(() => validateArtifact({ ...summary, filename: "../../secret" }, bytes, manifest)).toThrow();
+  });
+  it("identifies lazy character requests by the shipped asset names across bundlers", () => {
+    for (const file of ["wave-scene.json", "wave-scene.dark-4ARc3c_2.json", "wave-scene.1234abcd.json"]) {
+      expect(characterAsset(`/assets/${file}`)).toBe("wave-scene");
+    }
+    expect(characterAsset("/walk-sequence.dark.json")).toBe("walk-sequence");
+    expect(characterAsset("/man-walk-sequence.json")).toBe("man-walk-sequence");
+    for (const file of ["wave-vector.json", "wave-scene.js", "manifest.json"]) {
+      expect(characterAsset(`/assets/${file}`)).toBeUndefined();
+    }
+  });
+
+  it("installs a verified copy of the candidate in the Next fixture and rejects changed bytes", () => {
+    const root = fixture();
+    const filename = `hustradio-unitary-ui-${manifest.version}.tgz`;
+    const candidate = path.join(root, filename);
+    const consumer = path.join(root, "consumer");
+    mkdirSync(consumer);
+    const bytes = Buffer.from("candidate");
+    writeFileSync(candidate, bytes);
+    const args = [candidate, packageIntegrity(bytes)];
+    expect(stageNextCandidate(consumer, filename, [])).toBeUndefined();
+    expect(() => stageNextCandidate(consumer, filename, [candidate])).toThrow();
+    expect(() => stageNextCandidate(consumer, "different.tgz", args)).toThrow();
+    const staged = stageNextCandidate(consumer, filename, args);
+    expect(staged).toEqual(path.join(consumer, filename));
+    writeFileSync(candidate, "different bytes, same version");
+    expect(() => stageNextCandidate(consumer, filename, args)).toThrow(/integrity/);
+    expect(readFileSync(staged!)).toEqual(bytes);
   });
   it("waits through first-package scanning without repeating publication", async () => {
     let elapsed = 0;
@@ -270,6 +299,17 @@ describe("publishing workflow gates", () => {
     expect(workflow.jobs.package.needs).toEqual(["guard", "ci", "browsers"]);
     expect(workflow.jobs.package["timeout-minutes"]).toBe(90);
     expect(workflow.jobs.package.steps.filter(step => step.run === "pnpm run test:package")).toHaveLength(1);
+    for (const [id, command] of [
+      ["package", "pnpm run test:package"],
+      ["docs-static", "pnpm run build:docs:registry -- --receipt .scratch/npm-release/published.json"],
+    ]) {
+      const commands = workflow.jobs[id].steps.map(step => step.run);
+      const install = commands.indexOf("pnpm install --frozen-lockfile");
+      const browsers = commands.indexOf("pnpm exec playwright install --with-deps chromium firefox webkit");
+      expect(install, id).toBeGreaterThanOrEqual(0);
+      expect(browsers, id).toBeGreaterThan(install);
+      expect(commands.indexOf(command), id).toBeGreaterThan(browsers);
+    }
     const job = workflow.jobs.publish;
     expect(job["runs-on"]).toBe("ubuntu-24.04");
     expect(job["timeout-minutes"] * 60_000).toBeGreaterThan(PUBLICATION_WAIT_MS + 5 * 60_000);

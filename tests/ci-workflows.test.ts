@@ -171,7 +171,7 @@ describe("GitHub Actions CI contracts", () => {
     const packageJson = JSON.parse(readFileSync("package.json", "utf8"));
     expect(packageJson.devEngines.packageManager).toMatchObject({
       name: "pnpm",
-      version: "11.20.0",
+      version: "12.29.0",
     });
     for (const config of [workflow("ci"), workflow("e2e-nightly")]) {
       for (const job of Object.values(config.jobs)) {

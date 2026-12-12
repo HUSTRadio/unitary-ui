@@ -10,7 +10,7 @@ import { chromium } from "@playwright/test";
 import { pnpmCommand, runConsumerCommand } from "./lib/docs-package-consumer.mjs";
 import { startDocsPreview } from "./lib/docs-preview.mjs";
 import { rootBundleFixtures, rootBundleSource } from "./lib/root-bundle-fixtures.mjs";
-import { validateInstalledPackage } from "./lib/package-artifact.mjs";
+import { characterAsset, validateInstalledPackage } from "./lib/package-artifact.mjs";
 
 export function compareRootBundles(results, before) {
   for (const result of results) {
@@ -91,11 +91,11 @@ export async function auditRootBundles({ artifact, output, baseline }) {
         await page.waitForFunction(() => Number.parseFloat(document.documentElement.style.getPropertyValue("--font-metric-cjk-ratio")) > 0);
         const fontMetricCjkRatio = await page.evaluate(() => Number.parseFloat(document.documentElement.style.getPropertyValue("--font-metric-cjk-ratio")));
         const firstPaintRequests = [...requested];
-        assert.equal(requested.filter(url => /(?:wave-vector|walk-sequence).*\.json/.test(url)).length, 0);
+        assert.equal(requested.filter(characterAsset).length, 0);
         if (fixture.id === "illustration-character") {
           await page.getByRole("button", { name: "Play", exact: true }).click();
           await page.locator('[data-slot="illustration-character"][data-state="ready"]').waitFor();
-          assert.equal(requested.filter(url => /wave-vector.*\.json/.test(url)).length, 1);
+          assert.deepEqual(requested.map(characterAsset).filter(Boolean), ["wave-scene"]);
         }
         assert.deepEqual(errors, [], `${fixture.id} page errors`);
         assert.deepEqual(failures, [], `${fixture.id} failed requests`);

@@ -15,6 +15,7 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 import { pnpmCommand, runConsumerCommand } from "./lib/docs-package-consumer.mjs";
+import { characterAsset, stageNextCandidate } from "./lib/package-artifact.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const manifest = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
@@ -84,16 +85,18 @@ let server;
 let browser;
 try {
   const filename = `hustradio-unitary-ui-${manifest.version}.tgz`;
-  const tarball = path.join(output, filename);
-  console.log("Packing the library artifact...");
-  await runConsumerCommand(
-    pnpm[0],
-    [...pnpm.slice(1), "--config.ignore-scripts=true", "pack", "--json", "--out", tarball],
-    root,
-  );
-
   console.log(`Staging the fixture in ${consumer}...`);
   cpSync(fixture, consumer, { recursive: true });
+  let tarball = stageNextCandidate(consumer, filename, process.argv.slice(2));
+  if (!tarball) {
+    tarball = path.join(output, filename);
+    console.log("Packing the library artifact...");
+    await runConsumerCommand(
+      pnpm[0],
+      [...pnpm.slice(1), "--config.ignore-scripts=true", "pack", "--json", "--out", tarball],
+      root,
+    );
+  }
   writeFileSync(
     path.join(consumer, "package.json"),
     `${JSON.stringify(
@@ -195,7 +198,8 @@ try {
   page.on("pageerror", (error) => problems.push(`pageerror: ${error.message}`));
   const characterResources = [];
   page.on("request", request => {
-    if (/(?:wave-vector|walk-sequence)[^/]*\.json(?:\?|$)/.test(request.url())) characterResources.push(request.url());
+    const url = new URL(request.url());
+    if (characterAsset(url.pathname)) characterResources.push(url);
   });
   await page.goto(base, { waitUntil: "networkidle" });
   const count = page.getByTestId("next-client-count");
@@ -225,7 +229,8 @@ try {
   assert.notEqual(await character.locator("canvas").evaluate(canvas => canvas.toDataURL()), firstFrame);
   await page.getByTestId("next-character-pause").click();
   assert.equal(characterResources.length, 1);
-  assert.ok(characterResources.every(url => new URL(url).origin === base));
+  assert.equal(characterAsset(characterResources[0].pathname), "wave-scene");
+  assert.equal(characterResources[0].origin, base);
   assert.deepEqual(problems.filter(problem => problem.startsWith("pageerror:")), []);
   console.log("Character SSR fallback and local, lazy animation assertions passed.");
 

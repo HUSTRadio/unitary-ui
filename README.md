@@ -56,7 +56,7 @@ export function App() {
 
 ## 开发
 
-本地开发使用 Node.js 24 和 pnpm 11.20.0（版本见 [package.json](./package.json)）。克隆仓库后，在根目录安装依赖。
+本地开发使用 Node.js 24 和 pnpm 12.29.0（版本见 [package.json](./package.json)）。克隆仓库后，在根目录安装依赖。
 
 ```bash
 pnpm install --frozen-lockfile

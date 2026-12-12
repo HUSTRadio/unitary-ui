@@ -248,10 +248,14 @@ export async function createVerificationPlan(root, options, services = {}) {
     ],
     {
       UNITARY_VERIFY_ROUTES: routes.length ? JSON.stringify(routes) : undefined,
+      UNITARY_DOCS_ARTIFACT: undefined,
       PW_REUSE_SERVER: undefined,
     },
   );
-  add(scope.templates, "test:templates", "Complete template viewport/theme/language coverage", ["--max-failures=1", "--reporter=list,json"], { UNITARY_TEMPLATE_ARTIFACTS: undefined });
+  add(scope.templates, "test:templates", "Complete template viewport/theme/language coverage", ["--max-failures=1", "--reporter=list,json"], {
+    UNITARY_TEMPLATE_ARTIFACTS: undefined,
+    UNITARY_TEMPLATE_PREVIEW_URLS: undefined,
+  });
   add(scope.website, "test:website", "Complete website viewport/theme/language and interaction coverage", ["--max-failures=1", "--reporter=list,json"]);
   return {
     context,

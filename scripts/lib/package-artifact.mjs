@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 export const PACKAGE_NAME = "@hustradio/unitary-ui";
@@ -10,8 +10,27 @@ const requiredDocuments = ["LICENSE", "LICENSE.zh-CN.md", "OFL-1.1.txt",
   "CREDITS.md", "CREDITS.en.md", "CHANGELOG.md", "CHANGELOG.en.md",
   "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.en.md", "README.md", "README.en.md"];
 
+// 识别原始文件名以及 Vite、Next.js 添加的内容哈希。
+// Match the original files and their Vite and Next.js content hashes.
+export function characterAsset(pathname) {
+  return /\/(wave-scene|(?:man-)?walk-sequence)(?:[.-][\w-]+)*\.json$/.exec(pathname)?.[1];
+}
+
 export function packageIntegrity(buffer) {
   return `sha512-${createHash("sha512").update(buffer).digest("base64")}`;
+}
+
+/** Next 使用已校验的候选包副本。The Next fixture installs a private copy of the verified bytes. */
+export function stageNextCandidate(consumer, filename, args) {
+  if (args.length === 0) return undefined;
+  assert.equal(args.length, 2, "Pass the candidate tarball and its integrity together");
+  const [candidate, integrity] = args;
+  assert.equal(path.basename(candidate), filename, "Unexpected Next candidate filename");
+  const bytes = readFileSync(candidate);
+  assert.equal(packageIntegrity(bytes), integrity, "Next candidate integrity changed");
+  const destination = path.join(consumer, filename);
+  writeFileSync(destination, bytes, { flag: "wx" });
+  return destination;
 }
 
 /** Bind reusable release artifacts to their manifest before following an artifact path. */

@@ -201,6 +201,7 @@ describe("generic LLM task runner", () => {
       "--skip-git-repo-check",
       "--color",
       "never",
+      "--ephemeral",
       "--model",
       model,
       "-c",
@@ -229,6 +230,7 @@ describe("generic LLM task runner", () => {
       "--skip-git-repo-check",
       "--color",
       "never",
+      "--ephemeral",
       "--model",
       agent.model,
       "-c",
@@ -259,6 +261,7 @@ describe("generic LLM task runner", () => {
       "--skip-git-repo-check",
       "--color",
       "never",
+      "--ephemeral",
       "--model",
       model,
       "-c",
@@ -283,6 +286,7 @@ describe("generic LLM task runner", () => {
       "--skip-git-repo-check",
       "--color",
       "never",
+      "--ephemeral",
       "--model",
       model,
       "PROMPT",
@@ -314,6 +318,23 @@ describe("generic LLM task runner", () => {
     expect(result.status).toBe(2);
     expect(result.changedPaths).toEqual(["docs/new.md"]);
     expect(after).toBe(before);
+  });
+
+  it.each([
+    ["docs-corpus", "docs:llm:generate", "docs:llm:check"],
+    ["styleguide-screenshots", "docs:readme:screenshots", "docs:readme:screenshots:check"],
+  ])("fails closed with manual recovery for %s", async (id, generate, check) => {
+    const runner = await loadRunner();
+    await expect(runner.runTask({
+      repoRoot: makeRepo(),
+      resolvedTask: { ...fakeTask(), validators: [id] },
+      runnerConfig: fakeConfig(),
+      runtimeContext: { mode: "manual" },
+      testMode: true,
+      testEnvironment: { FAKE_AGENT_TOUCH: "docs/new.md" },
+      testValidationExit: 1,
+      writeRunRecord: false,
+    })).rejects.toThrow(new RegExp(`pnpm run ${check}.*pnpm run ${generate}.*pnpm run ${check}`, "s"));
   });
 
   it("rejects writes outside the task allowlist", async () => {
@@ -402,6 +423,7 @@ describe("generic LLM task runner", () => {
       "--skip-git-repo-check",
       "--color",
       "never",
+      "--ephemeral",
       "--model",
       model,
       "-c",
@@ -414,6 +436,7 @@ describe("generic LLM task runner", () => {
       "--skip-git-repo-check",
       "--color",
       "never",
+      "--ephemeral",
       "--model",
       model,
       "-c",

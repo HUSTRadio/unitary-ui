@@ -489,6 +489,8 @@ describe("verification selection", () => {
     ).toEqual([]);
     expect(selectBrowserSpecs([], files.filter(file => !disabledFiles.has(file)), []).missing).toEqual([]);
     expect(INDIRECT_INPUT_GROUPS.every(({ inputs }) => inputs.length > 0)).toBe(true);
+    const known = new Set(files);
+    expect(INDIRECT_INPUT_GROUPS.flatMap(({ tests }) => tests).filter(test => !known.has(test))).toEqual([]);
     expect(indirectTests(["scripts/run-locked-script.mjs"], files)).toContain(
       "tests/package-script-lock.test.ts",
     );

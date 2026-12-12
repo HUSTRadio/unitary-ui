@@ -56,7 +56,7 @@ To start with a complete page, copy a [product homepage, project dashboard, or M
 
 ## Development
 
-Use Node.js 24 and pnpm 11.20.0 (see [package.json](./package.json)). Clone the repository and install the dependencies from its root.
+Use Node.js 24 and pnpm 12.29.0 (see [package.json](./package.json)). Clone the repository and install the dependencies from its root.
 
 ```bash
 pnpm install --frozen-lockfile

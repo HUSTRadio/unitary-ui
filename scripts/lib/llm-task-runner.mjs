@@ -223,7 +223,7 @@ function assertProductionAgentTemplate(config) {
  *   stdin 读取，与 PROMPT_STDIN_THRESHOLD 机制天然兼容
  */
 function buildCodexArgs(agent, prompt, promptVia) {
-  const args = ["exec", "--sandbox", "workspace-write", "--skip-git-repo-check", "--color", "never"];
+  const args = ["exec", "--sandbox", "workspace-write", "--skip-git-repo-check", "--color", "never", "--ephemeral"];
   if (agent.provider) {
     args.push("-c", `model_provider="${agent.provider}"`);
     if (agent.baseUrl && agent.apiKeyEnv) {
@@ -391,30 +391,32 @@ async function runAgent({ repoRoot, runnerConfig, prompt, testMode, testEnvironm
   }
 }
 
-function runValidators(repoRoot, validatorIds, options = {}) {
-  if (options.testMode) {
-    if (Number(options.testValidationExit ?? 0) !== 0) {
-      throw new Error(
-        `deterministic validation failed with test status ${options.testValidationExit}`,
-      );
-    }
-    return validatorIds.map((id) => ({ id, status: 0 }));
+function validationFailure(id, status, command) {
+  const check = `pnpm ${command.slice(1).join(" ")}`;
+  const steps = [
+    `deterministic validation failed for ${id} (status ${status ?? "error"})`,
+    `先用 git status --short 查看改动，再单独运行 ${check} 定位原因。`,
+  ];
+  const generate = {
+    "docs-corpus": "docs:llm:generate",
+    "styleguide-screenshots": "docs:readme:screenshots",
+  }[id];
+  if (generate) {
+    steps.push(`仅在确认生成物与源码不一致后，执行 pnpm run ${generate}，再执行 ${check}`);
   }
+  steps.push("修复后审查并提交相关改动，再从干净的工作区重试。");
+  return new Error(steps.join("\n"));
+}
 
+function runValidators(repoRoot, validatorIds, options = {}) {
   const results = [];
   for (const validatorId of validatorIds) {
     for (const command of VALIDATORS[validatorId]) {
       const [executable, ...args] = command;
-      const result = spawnSync(executable, args, {
-        cwd: repoRoot,
-        encoding: "utf8",
-        env: process.env,
-      });
-      if (result.status !== 0) {
-        throw new Error(
-          `deterministic validator ${validatorId} failed with status ${result.status ?? "error"}`,
-        );
-      }
+      const status = options.testMode
+        ? Number(options.testValidationExit ?? 0)
+        : spawnSync(executable, args, { cwd: repoRoot, encoding: "utf8", env: process.env }).status;
+      if (status !== 0) throw validationFailure(validatorId, status, command);
     }
     results.push({ id: validatorId, status: 0 });
   }

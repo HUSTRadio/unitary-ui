@@ -10,10 +10,17 @@ import {
   CONSUMER_TARBALL, DOCS_PUBLIC_ASSETS, assertDocsRegistryReleaseUnchanged, createDocsConsumerLock, docsApplicationLock,
   docsConsumerInstallOptions, parseDocsRegistryArgs, readDocsRegistryRelease,
   docsDependencyTreeDigest, docsSourceDigest, fetchDocsRegistryArtifact,
-  runConsumerCommand, stageDocsApplication, validateDocsRegistryReceipt,
+  pnpmCommand, runConsumerCommand, stageDocsApplication, validateDocsRegistryReceipt,
 } from "../scripts/lib/docs-package-consumer.mjs";
 import { withPackageLock } from "../scripts/lib/package-script-lock.mjs";
 import { PACKAGE_NAME, packageIntegrity, readValidatedPackageArtifact } from "../scripts/lib/package-artifact.mjs";
+
+it("runs native pnpm directly and passes only JavaScript entry points to Node", () => {
+  for (const file of ["pnpm.native", "pnpm.exe", "pnpm"]) {
+    expect(pnpmCommand({ npm_execpath: file })).toEqual([file]);
+  }
+  expect(pnpmCommand({ npm_execpath: "pnpm.cjs" })).toEqual([process.execPath, "pnpm.cjs"]);
+});
 
 const directories: string[] = [];
 /**

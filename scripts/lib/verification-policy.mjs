@@ -72,7 +72,7 @@ export const INDIRECT_INPUT_GROUPS = [
     inputs: ["templates/**", "scripts/*template*", "scripts/lib/templates.mjs", "package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml", "playwright*config*", ".github/workflows/**", "AGENTS.md", "README*.md"],
   },
   {
-    tests: unitFiles("docs-public-imports.test.ts docs-preview.test.ts docs-package-consumer.test.ts docs-package-boundary.test.ts library-build-boundary.test.ts"),
+    tests: unitFiles("docs-public-imports.test.ts docs-preview.test.ts docs-package-consumer.test.ts library-build-boundary.test.ts"),
     inputs: ["docs/**", "src/**", "scripts/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "*config*", ".github/workflows/**"],
   },
   {
@@ -109,8 +109,7 @@ export const INDIRECT_INPUT_GROUPS = [
       unitFiles(`ai-docs-pre-push.test.ts ai-docs-prompt-contract.test.ts llm-task-contract.test.ts
       llm-task-runner.test.ts llm-task-docs-contract.test.ts pre-push-context.test.ts
       pre-push-orchestrator.test.ts pre-push-classifier.test.ts package-script-lock.test.ts
-      verification-context.test.ts verification-policy.test.ts verification-runner.test.ts verification-discovery.test.ts
-      verify-cli-contract.test.ts`),
+      verification-context.test.ts verification-policy.test.ts verification-runner.test.ts verification-discovery.test.ts`),
     inputs: [
       "scripts/**",
       ".agents/**",
@@ -186,6 +185,7 @@ export const INDIRECT_INPUT_GROUPS = [
       "index.html", "docs/index.html", "website/index.html", "templates/*/index.html",
     ],
   },
+  { tests: unitFiles("docs-showcode.test.ts"), inputs: ["public/**"] },
   {
     tests:
       unitFiles(`component-api-registry.test.ts component-i18n-source.test.ts docs-api-category.test.ts

@@ -171,12 +171,13 @@ export function docsSourceDigest(directory) {
   return hash(JSON.stringify(entries));
 }
 
-export function pnpmCommand() {
-  const executable = process.env.npm_execpath;
-  if (executable) return executable.endsWith(".exe") ? [executable] : [process.execPath, executable];
-  for (const directory of (process.env.PATH ?? "").split(path.delimiter)) {
+export function pnpmCommand(env = process.env) {
+  const executable = env.npm_execpath;
+  if (executable) return /\.[cm]?js$/i.test(executable) ? [process.execPath, executable] : [executable];
+  for (const directory of (env.PATH ?? "").split(path.delimiter)) {
     const candidate = path.join(directory, process.platform === "win32" ? "pnpm.exe" : "pnpm");
-    try { return [realpathSync(candidate)]; } catch { /* Continue to the next native executable. */ }
+    // Keep the shim name. Tools such as vp select the package manager from argv[0].
+    if (existsSync(candidate)) return [candidate];
   }
   throw new Error("Cannot locate pnpm; run through a pnpm package script");
 }
