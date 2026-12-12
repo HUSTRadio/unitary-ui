@@ -11,6 +11,9 @@ Write README files, application guides, contributor documentation, and maintenan
 people who need them. The generated files in `docs/llm/pages/` are a separate machine-readable copy
 of the docs site.
 
+For component, shared style, or library API design, fixes, refactors and reviews, use
+`.agents/skills/unitary-ui-engineering/SKILL.md`. Read it directly if skill discovery is unavailable.
+
 ## Sources of truth
 
 Use these locations in this order:

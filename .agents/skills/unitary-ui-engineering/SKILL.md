@@ -1,62 +1,60 @@
 ---
 name: unitary-ui-engineering
-description: Use when refactoring or extending unitary-ui.
-version: 0.1.0
+description: >-
+  Design, refactor, fix, or review Unitary UI components, shared styles and
+  library APIs. Use for component boundaries, interaction behavior, public
+  exports, consumer compatibility and verification scope.
+metadata:
+  version: "0.2.0"
 ---
 
 # Unitary UI Engineering
 
-## Principle
+Follow root `AGENTS.md` for repository gates and delivery. A task manifest's
+write limits apply to that task. The docs-update allowlist does not restrict
+ordinary implementation work.
 
-Preserve observable contracts while making the smallest change that localizes real complexity. Repository evidence outranks file size, convention, and model self-report.
+## Define the intended change
 
-## Before changing code
+- **Review or plan** — stay read-only unless asked to implement. Cite the
+  affected code, observable consequence and smallest remedy.
+- **Fix** — reproduce the failure, trace its cause and add a regression test
+  that distinguishes the broken behavior from the fix.
+- **Extend** — specify new behavior, defaults and what existing callers
+  observe when they omit the option. Check existing primitives before adding one.
+- **Refactor** — preserve observable behavior. Extract only when a boundary
+  hides coherent complexity or localizes a likely change. File length, repeated
+  constants and caller count alone prove little. Keep the structure if no
+  useful boundary emerges. Add characterization tests where evidence is missing.
 
-1. Read the root `AGENTS.md`; inspect the current implementation, consumers, tests, package entry, and canonical documentation sources.
-2. Before extracting or deleting code, establish why it exists. Use available history when intent is unclear. Do not infer an abstraction from line count or a fixed number of callers.
-3. Name the contracts being protected: named/default exports, package-root symbols, props, controlled and uncontrolled callbacks, cancellation, accessibility, DOM hooks, styles, examples, and generated documentation.
+## Trace the affected contracts
 
-## Make the boundary earn its cost
+Start with the implementation and nearest tests. Follow relevant consumers
+and expand when another contract is implicated. Consult history if the purpose
+of code being removed is unclear. Stop exploratory reading once the change,
+risks and required checks are clear.
 
-Extract only when the new boundary hides coherent complexity or localizes an expected class of change. A pass-through module, a constants-only file, or several callers is not sufficient evidence. If no independently useful boundary exists, leave the structure intact and improve characterization coverage instead.
+- **Interaction** — trace controlled and uncontrolled state, callback order,
+  cancellation, prop spread precedence, focus, accessibility and DOM hooks.
+- **Exports** — check named and default declarations separately. Trace values
+  and types through `src/lib/index.ts` and `src/lib/bundle.ts`. A root symbol
+  rarely needs a new package subpath. Keep internal helpers off the public surface.
+- **Styles** — trace utility classes and token owners through both themes.
+  For motion, check transitions and reduced motion. Skip screenshot regeneration
+  for motion-only changes when captured states stay identical.
+- **Consumers** — for public changes check templates, demo IDs and canonical
+  bilingual docs. Regenerate derived pages through the docs build. Require
+  official evidence for new Geist parity claims. Missing evidence blocks only
+  the claim that depends on it.
 
-Move behavior without renaming or exporting internals. Verify the actual export chain: a new package-root symbol usually changes the source entry; it does not imply that `package.json.exports` needs a new subpath. Never claim named/default compatibility without reading the declarations.
+## Match evidence to risk
 
-## Evidence and documentation
+Use the root validation workflow with task-owned paths. On `BLOCKED_SCOPE`,
+check associations and use focused equivalents for excessive selections.
+Prove interactions in a browser and package boundaries with installed consumers
+and package contents. Source matches and builds alone cannot prove behavior.
 
-- Existing verified repository contracts can protect an internal refactor. A new Geist parity claim requires relevant official evidence. If that evidence is unavailable, block only the unverified claim; do not guess or automatically block unrelated internal work.
-- Derive the documentation surface from the current repository and generators. Do not invent filenames, extensions, demo IDs, commands, or export paths. Generated `docs/llm/**` files are outputs, not the source of truth.
-- Policies listed in a task manifest govern that task. In particular, the docs-update agent's documentation-only allowlist does not prohibit the primary implementation from changing source under the root `AGENTS.md` contract.
-
-## When the documentation agent is unavailable
-
-Manually reconcile the canonical bilingual docs and generated corpus, then run the deterministic validators. `UNITARY_DOCS_HOOK_SKIP=1` is an explicit emergency bypass evaluated before the runner; it is not validation and has no source-defined “local versus CI” distinction. Use it only with the authorization appropriate to the push, record that it was used, and never report the skipped gate as passed.
-
-A blocker is not Definition of Done. Report the exact missing evidence, affected surface, commands and exits, and recovery condition. If required documentation still drifts, status remains `BLOCKED` even if a push can be bypassed.
-
-## Verification
-
-Record the starting dirty files and this task's edits. Run the narrowest behavior checks first, then
-the gates required by the changed contract. Inspect `pnpm run verify -- --dry-run` with repeated
-`--path <file>` for all task-owned changes before execution. Unrelated dirty files must not broaden
-the task's checks. Preserve them and report their exclusion.
-
-If the plan selects full suites or package acceptance, explain the affected shared contract before
-running it. `BLOCKED_SCOPE` is a signal to correct scope/associations or use equivalent focused
-commands, not to mechanically retry with `--full` or `--allow-broad`. Reserve full verification for
-deliberate repository-wide work; avoid repeating passed checks while their inputs remain unchanged.
-Leaf motion changes need affected interaction coverage; they do not alone justify package acceptance
-or screenshot regeneration when the captured states are unchanged.
-
-For package-boundary changes, inspect the built package through the existing package test. Report
-actual commands, exit codes, protected contracts, omitted planned checks with reasons, and unresolved
-risks; never substitute test counts, source-string matches, or an agent's answer for observed behavior.
-
-## Red flags
-
-- “The file is large, so split it into N files.”
-- “Multiple consumers prove this abstraction.”
-- “The component keeps its default export” without reading the export.
-- “Root export” interpreted as a new `package.json.exports` entry without tracing the bundle entry.
-- Task-specific write rules applied to every contributor.
-- `SKIP=1`, `BLOCKED`, or a build reported as documentation or interaction proof.
+If the docs agent fails, reconcile docs manually and run deterministic checks.
+Emergency pre-push bypass skips both screenshot and docs gates. Require explicit
+bypass authorization and disclose skipped checks. Report remaining drift as
+blocked with the failed command, exit status and recovery condition.

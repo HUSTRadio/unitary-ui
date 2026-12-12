@@ -226,7 +226,7 @@ export const INDIRECT_INPUT_GROUPS = [
   { tests: unitFiles("changelog-contract.test.ts"), inputs: ["CHANGELOG*.md", "package.json", "tests/fixtures/npm-publications.json"] },
   {
     tests: unitFiles("gitignore-policy.test.ts readme-agents-contract.test.ts"),
-    inputs: [".gitignore", "AGENTS.md", "README*.md"],
+    inputs: [".gitignore", "AGENTS.md", "README*.md", ".agents/skills/unitary-ui-engineering/SKILL.md"],
   },
   {
     tests: unitFiles("license-contract.test.ts"),

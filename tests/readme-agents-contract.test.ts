@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { parse } from "yaml";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -68,4 +69,17 @@ describe(".gitignore contract", () => {
     const gitignore = read(".gitignore");
     expect(gitignore).toContain(".scratch/");
   });
+});
+
+it("exposes a discoverable engineering skill with supported frontmatter", () => {
+  const name = "unitary-ui-engineering";
+  const entry = `.agents/skills/${name}/SKILL.md`;
+  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(read(entry));
+  expect(frontmatter).toBeTruthy();
+  const fields = parse(frontmatter![1]);
+  const supported = ["name", "description", "license", "allowed-tools", "metadata"];
+  expect(Object.keys(fields).filter((key) => !supported.includes(key))).toEqual([]);
+  expect(fields.name).toBe(name);
+  expect(fields.description).toEqual(expect.stringMatching(/\S/));
+  expect(read("AGENTS.md")).toContain(entry);
 });
