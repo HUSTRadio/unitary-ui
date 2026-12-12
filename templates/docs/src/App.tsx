@@ -52,8 +52,21 @@ function Docs() {
     window.scrollTo(0, 0);
   }, [pathname]);
   useEffect(() => {
-    if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
-  }, [pathname, hash, locale]);
+    if (!hash || !current) return;
+    let id: string;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return; // An incomplete percent escape must not take down the page.
+    }
+    if (!outline.some((heading) => heading.id === id)) {
+      // Translations use the same heading order, with different slugs.
+      const other = documentOutline(current.content[locale === "en" ? "zh-CN" : "en"]);
+      const index = other.findIndex((heading) => heading.id === id);
+      if (index >= 0 && outline[index]?.depth === other[index].depth) id = outline[index].id;
+    }
+    document.getElementById(id)?.scrollIntoView();
+  }, [current, hash, locale, outline]);
   useEffect(() => {
     document.title = `${current?.title[locale] ?? site.title[locale]} · ${site.brand}`;
   }, [current, locale]);
@@ -146,7 +159,7 @@ function Docs() {
           <Routes>
             <Route path="/" element={<Navigate replace to="/introduction" />} />
             <Route
-              path="/:documentId"
+              path="*"
               element={
                 current ? (
                   <>

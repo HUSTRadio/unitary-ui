@@ -28,7 +28,7 @@ describe("template Markdown mapping", () => {
   });
   it("renders GFM tables, inline code, public CodeBlock and router-aware links", () => {
     const source =
-      '# Guide\n\nUse `active`.\n\n| A | B |\n| - | - |\n| 1 | 2 |\n\n```json\n{"a": 1}\n```\n\n[Next](faq.md) [Section](#guide)';
+      '# Guide\n\nUse `active`.\n\n| A | B |\n| - | - |\n| 1 | 2 |\n\n```json\n{"a": 1}\n```\n\n[Next](faq.md) [Section](#guide) [Local](./faq.md#help) [External](https://example.org/guide.md#help)';
     const html = renderToStaticMarkup(
       <MemoryRouter initialEntries={["/configuration"]}>
         <I18nProvider locale="en">
@@ -40,6 +40,8 @@ describe("template Markdown mapping", () => {
     expect(html).toContain('data-slot="inline-code"');
     expect(html).toContain('data-slot="code-block"');
     expect(html).toContain('href="/faq"');
+    expect(html).toContain('href="/faq#help"');
+    expect(html).toContain('href="https://example.org/guide.md#help"');
     expect(html).toContain('href="/configuration#guide"');
     expect(html).not.toContain("<pre><div");
   });

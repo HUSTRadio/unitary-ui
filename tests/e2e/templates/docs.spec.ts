@@ -69,3 +69,23 @@ test("portable package docs", async ({ page }) => {
 test("docs language and theme switches", async ({ page }) => {
   await switchPreferences(page, "docs");
 });
+
+test("shared sections survive language switches and malformed links keep the document usable", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await preferences(page, "docs", "en", "light");
+  await page.setViewportSize({ width: 390, height: 500 });
+  await page.goto("/#/configuration#connecting-data");
+  const section = page.getByRole("heading", { name: "Connecting data" });
+  await expect(section).toBeInViewport();
+  // The translated heading must be found again even after leaving the section.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(section).not.toBeInViewport();
+  await page.getByRole("button", { name: "切换为中文" }).click();
+  await expect(page.getByRole("heading", { name: "数据接入" })).toBeInViewport();
+  await page.goto("/#/getting-started#100%");
+  await expect(page.getByRole("heading", { name: "快速开始", level: 1 })).toBeVisible();
+  await page.goto("/#/missing/document");
+  await expect(page.getByRole("heading", { name: "文档不存在" })).toBeVisible();
+  expect(errors).toEqual([]);
+});

@@ -119,12 +119,13 @@ export function DocumentBody({ source }: { source: string }) {
             return (
               <RouterLink {...props} className="focus-ring underline" to={`${pathname}${href}`} />
             );
-          if (/\.md(?:#|$)/.test(href))
+          const local = /^(?:\.\/)?([\w-]+)\.md(#.*)?$/.exec(href);
+          if (local)
             return (
               <RouterLink
                 {...props}
                 className="focus-ring underline"
-                to={`/${href.replace(/^\.\//, "").replace(/\.md(?=#|$)/, "")}`}
+                to={`/${local[1]}${local[2] ?? ""}`}
               />
             );
           return <Link {...props} href={href} />;

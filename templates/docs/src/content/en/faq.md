@@ -12,7 +12,7 @@ Add matching Markdown files to both language content directories, then register 
 
 ## How do I share a section?
 
-Click a section in the page outline and copy the browser address. Section identifiers are generated from headings.
+Click a heading in the page outline and copy the URL from your browser. The link uses an ID based on the heading. When you switch languages, the template finds the same section by its position in the outline. Keep heading order and levels consistent across translations.
 
 ## How do I change a code example?
 
