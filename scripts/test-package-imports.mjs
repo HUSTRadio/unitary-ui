@@ -60,6 +60,8 @@ for (const format of ["CJS", "ESM"]) for (const preset of [
         React.createElement('button',{onClick:()=>ref.current.play()},'Play'),
         React.createElement(CodeBlock,{language:'tsx'},'const View = () => <main>Hello</main>;')));`);
     await build({ configFile: false, root: directory, base: "./", logLevel: "silent",
+      // The absolute CJS entry and the app must share the consumer's React peers.
+      resolve: { dedupe: ["react", "react-dom"] },
       build: { outDir: "dist", commonjsOptions: { include: [/node_modules/, /\.cjs$/] } } });
     // Preview the built files; an ephemeral local port avoids other test servers.
     server = await startDocsPreview(path.join(directory, "dist"));

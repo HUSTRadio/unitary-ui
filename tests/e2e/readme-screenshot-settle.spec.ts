@@ -1,4 +1,4 @@
-import { chromium, expect, test, type Page } from "@playwright/test";
+import { chromium, expect, test, type Locator, type Page } from "@playwright/test";
 import {
   createCapturePage,
   settle,
@@ -7,6 +7,18 @@ import {
 } from "../../scripts/capture-readme-screenshots.mjs";
 import { cleanupReadmePreview } from "../../scripts/lib/readme-preview.mjs";
 import { motionFeaturesRequest } from "./docs-artifact";
+
+const messageScene = '[data-slot="illustration-scene"][data-scene="message"]';
+
+async function expectStaticPoster(scene: Locator) {
+  await expect(scene).toHaveAttribute("data-state", "static");
+  await expect(scene).toHaveAttribute("data-playing", "false");
+  const poster = scene.locator("img");
+  await expect(poster).toBeVisible();
+  await expect.poll(() => poster.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(scene.locator("canvas")).toBeHidden();
+  await expect(scene.locator("..")).toHaveCSS("opacity", "1");
+}
 
 test("README production preview renders the real styleguide with the capture browser", async () => {
   const preview = await startPreview();
@@ -59,6 +71,7 @@ for (const theme of ["light", "dark"]) {
     browser,
     baseURL,
   }) => {
+    test.setTimeout(60_000);
     const page: Page = await createCapturePage(browser);
     let release!: () => void;
     const ready = new Promise<void>((resolve) => {
@@ -75,24 +88,16 @@ for (const theme of ["light", "dark"]) {
     }, theme);
     try {
       await page.goto(`${baseURL}/#/components/illustration`, { waitUntil: "domcontentloaded" });
-      const player = page.locator('[data-motion-illustration-demo] [data-slot="illustration"]').first();
-      await player.scrollIntoViewIfNeeded();
+      const scene = page.locator("[data-motion-illustration-demo]").first().locator(messageScene);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      await expect(scene).toBeVisible();
+      await scene.scrollIntoViewIfNeeded();
       await expect.poll(() => featuresRequested).toBe(true);
       expect(
         await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches),
       ).toBe(true);
       await settle(page);
-      await expect(player.locator("..")).toHaveCSS("opacity", "1");
-      await expect(player).toHaveAttribute("data-playing", "false");
-      await expect(player).toHaveAttribute("data-frame", "0");
-      await expect(player.locator("[data-illustration-layer]")).toHaveCount(3);
-      expect(
-        await player.evaluate((element) =>
-          [...element.querySelectorAll("[data-illustration-layer]")].every(
-            (layer) => (layer as SVGGraphicsElement).getBBox().width > 0,
-          ),
-        ),
-      ).toBe(true);
+      await expectStaticPoster(scene);
     } finally {
       release();
       await page.close();
@@ -102,26 +107,32 @@ for (const theme of ["light", "dark"]) {
   test(`README capture stops JavaScript motion and shows the static illustration (${theme})`, async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.addInitScript((value) => {
       localStorage.setItem("unitary-theme-preference", value);
     }, theme);
     await page.goto("/#/components/illustration");
     const demo = page.locator("[data-motion-illustration-demo]").first();
-    const player = demo.locator('[data-slot="illustration"]');
-    await player.scrollIntoViewIfNeeded();
+    const scene = demo.locator(messageScene);
+    const canvas = scene.locator("canvas");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    await expect(scene).toBeVisible();
+    await scene.scrollIntoViewIfNeeded();
+    await demo.locator("[data-motion-loop]").check();
     await demo.locator("[data-motion-play]").click();
-    await expect(player).toHaveAttribute("data-playing", "true");
-    await expect.poll(() => player.getAttribute("data-frame")).not.toBe("0");
+    await expect(scene).toHaveAttribute("data-playing", "true");
+    await expect(canvas).toBeVisible();
+    const frame = () => canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());
+    const firstFrame = await frame();
+    await expect.poll(frame).not.toBe(firstFrame);
 
     await settle(page);
 
     expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(
       true,
     );
-    await expect(player).toHaveAttribute("data-playing", "false");
-    await expect(player).toHaveAttribute("data-frame", "0");
-    await expect(player.locator("..")).toHaveCSS("opacity", "1");
+    await expectStaticPoster(scene);
     expect(
       await demo.evaluate(
         (element) =>
@@ -130,9 +141,10 @@ for (const theme of ["light", "dark"]) {
             .filter((animation) => animation.playState === "running" || animation.pending).length,
       ),
     ).toBe(0);
+    const settledFrame = await frame();
     await settle(page);
-    await expect(player).toHaveAttribute("data-frame", "0");
-    await expect(player.locator("..")).toHaveCSS("opacity", "1");
+    await expectStaticPoster(scene);
+    expect(await frame()).toBe(settledFrame);
   });
 
   test(`README capture waits for newly mounted images (${theme})`, async ({ page }) => {

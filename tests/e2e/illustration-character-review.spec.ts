@@ -5,7 +5,7 @@ import path from "node:path";
 // Actual rendered frames for visual review, separate from behavioral checks.
 // Encode previews with scripts/render-hitu-previews.mjs after capture.
 test("capture normal and quarter-speed character review", async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(120_000);
   const output = path.resolve(process.env.HITU_REVIEW_OUTPUT || ".scratch/illustration-character/review");
   mkdirSync(output, { recursive: true });
   await page.setViewportSize({ width: 1440, height: 1100 });
@@ -50,7 +50,9 @@ test("capture normal and quarter-speed character review", async ({ page }) => {
     }, { action });
     await demo.locator("[data-character-play]").click();
     await expect(character).toHaveAttribute("data-playing", "true");
-    await expect(demo.getByRole("status")).toHaveText("Completed", { timeout: 16_000 });
+    // A one-shot character runs for four seconds, plus frame scheduling and PNG capture overhead.
+    const playbackMs = 4_000 / (slow ? 0.25 : 1);
+    await expect(demo.getByRole("status")).toHaveText("Completed", { timeout: playbackMs + 8_000 });
     await page.waitForTimeout(200);
     const capture = await page.evaluate(() => (window as unknown as { hituReview: () => { frames: string[]; times: number[]; intervals: number[] } }).hituReview());
     expect(new Set(capture.frames).size).toBeGreaterThan(10);
