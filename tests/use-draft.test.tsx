@@ -174,9 +174,81 @@ describe("useDraft persistence semantics", () => {
 
     rerender({ key: "second", initial: "", storage });
     expect(latest.value).toBe("second draft");
+    expect(storage.calls.set).toEqual([]);
+    expect(storage.calls.remove).toEqual([]);
 
     act(() => latest.setValue("second edited"));
     expect(storage.dump()["unitary-draft/v1/first"]).toBe(JSON.stringify("first draft"));
+  });
+
+  test("switches versions and adapters without ever writing a previous draft into the new target", () => {
+    const storage = memoryStorage({
+      "unitary-draft/v1/a": '"A"',
+      "unitary-draft/v2/a": '"B"',
+    });
+    const other = memoryStorage({ "unitary-draft/v2/a": '"C"' });
+    mount({ key: "a", initial: "", storage });
+    rerender({ key: "a", version: 2, initial: "", storage });
+    expect(latest.value).toBe("B");
+    rerender({ key: "a", version: 2, initial: "", storage: other });
+    expect(latest.value).toBe("C");
+    expect(storage.calls.set).toEqual([]);
+    expect(other.calls.set).toEqual([]);
+  });
+
+  test("does not carry the old value into an unavailable namespace", () => {
+    const storage = memoryStorage({ "unitary-draft/v1/a": '"first"' });
+    mount({ key: "a", initial: "", storage });
+    rerender({ key: "b", initial: "", storage: null });
+    expect(latest.value).toBe("");
+    expect(latest.isDirty).toBe(false);
+    expect(storage.calls.set).toEqual([]);
+  });
+
+  test("applies a custom deserializer even when the raw record matches the initial value", () => {
+    const storage = memoryStorage({ "unitary-draft/v1/a": '"old"' });
+    mount({ key: "a", initial: "old", storage, deserialize: () => "migrated" });
+    expect(latest.value).toBe("migrated");
+  });
+
+  test("an inline object deserializer does not trigger another restore on every render", () => {
+    const storage = memoryStorage({ "unitary-draft/v1/a": '{"text":"A"}' });
+    const deserialize = vi.fn((raw: string) => JSON.parse(raw) as { text: string });
+    function ObjectDraft() {
+      const draft = useDraft({
+        key: "a",
+        initial: { text: "" },
+        storage,
+        deserialize: (raw) => {
+          if (storage.calls.get > 3) throw new Error("unexpected extra restore");
+          return deserialize(raw);
+        },
+      });
+      return draft.value.text;
+    }
+    container = document.createElement("div");
+    root = createRoot(container);
+    act(() => root?.render(<ObjectDraft />));
+    expect(container.textContent).toBe("A");
+    expect(deserialize).toHaveBeenCalledTimes(1);
+  });
+
+  test("a fresh storage wrapper does not repeatedly schedule identical hydration results", () => {
+    const storage = memoryStorage({ "unitary-draft/v1/a": '"A"' });
+    let renders = 0;
+    function WrappedDraft() {
+      if (++renders > 5) throw new Error("repeated hydration");
+      latest = useDraft({ key: "a", initial: "", storage: { ...storage } });
+      return latest.value;
+    }
+    container = document.createElement("div");
+    root = createRoot(container);
+    act(() => root?.render(<WrappedDraft />));
+    expect(container.textContent).toBe("A");
+    expect(storage.calls.set).toEqual([]);
+    act(() => latest.setValue("B"));
+    expect(container.textContent).toBe("B");
+    expect(storage.dump()["unitary-draft/v1/a"]).toBe('"B"');
   });
 
   test("stays deterministic on the server and reads nothing", () => {

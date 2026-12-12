@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
@@ -30,6 +30,19 @@ function parseRecords(): RegistryRecord[] {
 }
 
 describe("docs registry 完整性（2026-09-15 治理基线）", () => {
+  test("the motion design notes and audit link to existing guides in each language", () => {
+    for (const stem of ["design/apple-motion-curves", "audits/apple-motion-curves-2026-10-10"]) {
+      for (const suffix of [".md", ".en.md"]) {
+        const file = resolve("docs", stem + suffix);
+        const links = [...readFileSync(file, "utf8").matchAll(/\]\((\.\.?\/[^)#]+\.md)/g)];
+        expect(links.length).toBeGreaterThan(0);
+        for (const [, link] of links) {
+          expect(existsSync(resolve(dirname(file), link)), `${file} -> ${link}`).toBe(true);
+        }
+      }
+    }
+  });
+
   test("registry 记录可解析且规模未退化", () => {
     const records = parseRecords();
     expect(records.length).toBeGreaterThan(300);

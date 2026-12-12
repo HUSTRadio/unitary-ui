@@ -108,6 +108,29 @@ describe("component API registry", () => {
     expect(row("browser", "url")).toBeUndefined();
     expect(row("code-block", "children")?.type).toBe("string");
     expect(row("code-block", "code")).toBeUndefined();
+    for (const [component, props] of [
+      ["command-menu", ["open", "setOpen"]],
+      ["import-mapper", ["onMappingChange"]],
+      ["tabs", ["tabs", "selected", "setSelected"]],
+    ] as const) {
+      for (const prop of props) expect(row(component, prop)?.required, prop).toBe(true);
+    }
+    expect(row("category-bar", "marker")?.type).toContain("showAnimation?: boolean");
+    expect(row("category-bar", "marker")?.type).not.toContain("className");
+    expect(row("bar-list", "data")?.type).not.toContain("icon");
+    expect(row("bar-list", "color")).toBeUndefined();
+    expect(row("bar-list", "onValueChange")).toBeDefined();
+    expect(row("tracker", "children")).toBeUndefined();
+    expect(row("tracker", "defaultBackgroundColor")?.defaultValue).toBe('"bg-gray-400"');
+    expect(row("tracker", "hoverEffect")?.type).toBe("boolean");
+    expect(COMPONENT_API["progress-circle"].extends).toBe("React.SVGProps<SVGSVGElement>");
+    expect(row("progress-circle", "color")).toBeUndefined();
+    for (const [name, value] of Object.entries({
+      value: "0", max: "100", radius: "32", strokeWidth: "6", variant: '"default"', showAnimation: "true",
+    })) {
+      expect(row("progress-circle", name)?.required).not.toBe(true);
+      expect(row("progress-circle", name)?.defaultValue).toBe(value);
+    }
     expect(row("command-menu", "setOpen")?.type).toBe("(open: boolean) => void");
     expect(row("command-menu", "onOpenChange")).toBeUndefined();
 

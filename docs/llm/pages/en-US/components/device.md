@@ -14,41 +14,41 @@ Present screenshots or recordings in a phone or tablet frame of a specified mode
 
 ## When to use
 
-- Around phone or tablet screenshots, recordings, and demo images on landing pages, docs, and introduction pages.
-- When one showcase must cover registered iPhone, Pixel, Galaxy, or iPad models through the same component contract.
+- Frame phone or tablet screenshots, recordings, and demo images on landing pages, in docs, or in introductions.
+- Use the same component to display registered iPhone, Pixel, Galaxy, or iPad models.
 
 ## When not to use
 
-- Don't render live product UI inside the frame; device chrome implies a captured surface, not an interactive one.
+- Reserve the frame for captured images or recordings. Keep interactive product controls outside it.
 - Use Browser instead when the goal is to demonstrate responsive web pages.
 
 ## Examples
 
 ### Composition
 
-Selects iPhone 17 through the required model prop and wraps the accessibly named screenshot in DeviceScreen.
+Select iPhone 17 with the required model prop. Place the coastal illustration inside DeviceScreen and describe it with alt text.
 
 ### Device models
 
-Shows the registered iPhone 17, Pixel 10, Galaxy S25, and iPad Pro models; non-iOS models disable the iOS-only status bar.
+Compare the registered iPhone 17, Pixel 10, Galaxy S25, and iPad Pro models. The example turns off the iOS status bar on non-iOS devices.
 
 ### Dynamic Island
 
-Enables dynamicIsland only on models with notch capability; unsupported models warn in development and ignore it.
+Enable dynamicIsland only on models with a notch. Unsupported models ignore the option and warn in development.
 
 ## Accessibility
 
-- The device frame, status bar, and Safari chrome are decorative; accessible naming belongs on the screenshot or recording inside DeviceScreen.
-- Set meaningful alt text on inner screenshots so screen reader users understand the captured content and purpose.
+- The frame, status bar, and Safari controls are decorative. Give the screenshot or recording inside DeviceScreen an accessible name.
+- Use alt text to describe what the screenshot shows and why it matters.
 
 ## Controlled behavior
 
-Not applicable: Device is presentational. Its model, color, chrome options, and screen content are all determined by props rather than internal product state.
+Not applicable: Props set the model, color, browser and device controls, and screen content. Device has no interaction state of its own.
 
 ## Responsive behavior
 
-- autoFit uses ResizeObserver to shrink the frame for narrow containers without enlarging it beyond its original scale.
-- An explicit zoom takes precedence over autoFit; landscape swaps the frame dimensions.
+- By default, autoFit uses ResizeObserver to shrink the frame for narrow containers. It never enlarges the frame beyond its original size.
+- An explicit zoom overrides autoFit. Use landscape to swap the frame width and height.
 
 ## Theme behavior
 
@@ -59,7 +59,7 @@ Not applicable: Device is presentational. Its model, color, chrome options, and 
 
 08:00
 
-![Unitary dashboard on iPhone](/dashboard.png)
+![Coastline on an iPhone screen](/gallery-coast.svg)
 
 ```tsx
 import { Device, DeviceScreen } from "@hustradio/unitary-ui";
@@ -69,10 +69,10 @@ export function DeviceComposition47FCA483Example() {
     <div className="w-full max-w-xs">
       <Device model="iphone-17">
         <DeviceScreen>
-          {/* 截图/录屏承担可访问名称 */}
+          {/* 用 alt 描述屏幕中的插图 */}
           <img
-            src="/dashboard.png"
-            alt="Unitary dashboard on iPhone"
+            src="/gallery-coast.svg"
+            alt="Coastline on an iPhone screen"
             className="h-full w-full object-cover"
           />
         </DeviceScreen>
@@ -153,7 +153,7 @@ export function DeviceStatusBar3EF6E901Example() {
 
 example.com↻
 
-![Website shown in the Safari mockup](/page.png)
+![Forest illustration in Safari](/gallery-forest.svg)
 
 ```tsx
 import { Device, DeviceScreen } from "@hustradio/unitary-ui";
@@ -163,8 +163,8 @@ export function DeviceSafariChrome0140AFFBExample() {
     <Device model="iphone-17" safari={{ layout: "compact", url: "example.com" }}>
       <DeviceScreen>
         <img
-          src="/page.png"
-          alt="Website shown in the Safari mockup"
+          src="/gallery-forest.svg"
+          alt="Forest illustration in Safari"
           className="h-full w-full object-cover"
         />
       </DeviceScreen>
@@ -246,8 +246,8 @@ import { Device, DeviceScreen } from "@hustradio/unitary-ui";
 
 ## Best Practices
 
-- Use Device as marketing chrome around phone or tablet screenshots, recordings, and demo images on landing pages and docs.
-- Choose a registered model explicitly; pass the model id that matches the screenshot's device.
-- Don't render live product UI inside the frame; the chrome implies a captured screen, not an interactive surface.
-- Treat the device chrome as decorative; accessible naming belongs on the inner screenshot or recording.
-- Use statusBar, safari, and dynamicIsland only with models whose chrome capability supports them.
+- Use Device to frame phone or tablet screenshots, recordings, and demo images on landing pages and in docs.
+- Pass the registered model id that matches the device in the screenshot.
+- Keep live product controls outside the frame. It signals that users are looking at a capture.
+- The frame is decorative. Give the screenshot or recording inside it an accessible name.
+- Use statusBar, safari, and dynamicIsland only with models that support them.

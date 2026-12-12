@@ -2,7 +2,7 @@
 
 > Route: `/components/destructive-action-modal`
 
-Confirm high-risk actions such as deletion; require a matching phrase before submission.
+Ask users to type a matching phrase before they can confirm a high-risk action such as deletion.
 
 [Back to Components](#/components)
 
@@ -10,59 +10,59 @@ Confirm high-risk actions such as deletion; require a matching phrase before sub
 
 destructive-action-modal
 
-Confirm high-risk actions such as deletion; require a matching phrase before submission.
+Ask users to type a matching phrase before they can confirm a high-risk action such as deletion.
 
 ## When to use
 
-- When the action is destructive and warrants friction — delete, rotate, revoke, disconnect, downgrade. The 确认短语输入 forces deliberate intent.
-- For reversible destructive actions too, when the consequence is serious enough to warrant a pause but still benefit from the 确认短语输入.
-- When you need the user to type a confirmation phrase to prove their understanding of the consequences before proceeding.
+- Use DestructiveActionModal when users must type a phrase to confirm a project deletion, key revocation, or plan downgrade.
+- Even if you can restore deleted data, the deletion may affect the whole team. Name the affected resource or team in the title and omit the warning about irreversible actions.
+- Users can submit only when their entry matches verificationPhrase exactly.
 
 ## When not to use
 
-- Routine confirmations such as save draft, discard changes, or close without saving should use a plain Modal — the 确认短语输入 reads as melodrama when the 操作风险 are low.
-- Actions that only involve a light UI refresh or immediate undo don't merit an input barrier — use a non-blocking toast instead.
-- Non-blocking acknowledgments belong to Toast, not Modal — a destructive confirmation needs the blocking overlay.
+- Saving a draft rarely needs a dialog. If users need to confirm that they want to discard changes, use a regular Modal without a confirmation phrase.
+- Skip typed confirmation for a minor refresh or an action users can undo immediately.
+- Use Toast for messages that let people keep working.
 
 ## Examples
 
 ### Default destructive confirmation
 
-The minimal structure with title, body text, and input verification — the user must type the phrase exactly to enable confirm.
+The dialog explains what deleting the project will do. To confirm, type the project name next-year-boilerplate, the value of verificationPhrase.
 
 ### Reversible destructive action
 
-The action itself is reversible but still requires caution — show this mode and drop the irreversibility band from the body.
+Keep the confirmation step for a reversible action that requires care. Omit the warning about permanent changes.
 
 ### Loading state
 
-Both buttons are disabled during loading — the caller owns the open state and closes after the API settles.
+Both buttons stay disabled during the request. The parent controls open and closes the dialog when the request succeeds.
 
 ### Error handling
 
-Keep the modal open on API failure so the user can retry, rather than silently dismissing.
+Keep the dialog open if the request fails so the user can retry.
 
 ## Accessibility
 
-- The verification input gets focus on open so the user can start typing immediately; submit stays disabled until the value matches exactly.
-- Title should be a Title Case statement — never a question — e.g. Delete Project, not Delete this project?.
+- The input gets focus when the dialog opens. The confirm button stays disabled until the phrase matches exactly.
+- Use a title-case action such as "Delete Project" for the title. Avoid questions.
 - The loading state disables both buttons to prevent duplicate submissions.
 
 ## Controlled behavior
 
-- The parent controls open: close after a successful request and keep it open on failure for retry.
-- The loading property disables both buttons simultaneously, managed by the parent component.
-- The input field auto-focuses on open and continuously validates against the confirmation phrase.
+- Control open from the parent. Close the dialog on success and leave it open on failure so the user can retry.
+- Set loading in the parent to disable both buttons while the request runs.
+- The input gets focus on open and checks the phrase as the user types.
 
 ## Responsive behavior
 
-- On small screens the modal displays as a full-screen cover; on larger viewports it centers with appropriate margins.
-- Font sizes for the title and input field scale responsively across breakpoints.
+- The dialog stays centered at every screen size. Users can scroll inside it when the content exceeds the height limit.
+- The height limit is the smaller of 800px and 80vh. Browsers that support dynamic viewport units use 80dvh in place of 80vh.
 
 ## Theme behavior
 
-- Uses semantic variant coloring for destructive actions (red tones).
-- Dark/light theme switching preserves the red warning signal across all themes.
+- The warning for irreversible actions and the enabled confirm button use red to draw attention to the consequences.
+- The warning stays red in both light and dark themes.
 
 ## Live Demo
 
@@ -221,11 +221,11 @@ import { DestructiveActionModal } from "@hustradio/unitary-ui";
 
 ## Best Practices
 
-- Reach for this over Modal when the action is destructive and warrants friction: delete, rotate, revoke, disconnect, downgrade. The 确认短语输入 forces deliberate intent.
-- Use it for reversible destructive actions too, when the consequence is serious enough to warrant a pause. Keep the 确认短语输入; drop the irreversibility band.
-- Don't use for routine confirmations (save draft, discard changes, close without saving). The 确认短语输入 reads as melodrama when the 操作风险 are low — use a plain Modal.
-- Title is Title Case, Verb + Noun, a statement — never a question. Delete Project, not Delete this project?.
-- confirmLabel matches the title 1:1. Never generic (Confirm, OK, Continue), never a bare verb (Delete).
-- loading disables both buttons. The caller owns open — do not self-dismiss from onConfirm. Close after the API settles, or keep open on error so the user can retry.
-- The verification input gets focus on open so the user can start typing immediately. Submit stays disabled until the value matches the verification phrase exactly.
-- Treat this as one of only two blurred overlays in the library. Backdrop blur expresses a foreground layer — the primary screen, an AI suggestion, or a temporary front surface — and must be applied through the shared overlay blur token (--uni-overlay-backdrop-blur), never a raw blur step. Any new blurred overlay requires design confirmation.
+- Use DestructiveActionModal when users must type a phrase to confirm a project deletion, key rotation, or plan downgrade.
+- For a reversible action, you can still ask users to type a phrase to confirm what it affects. Omit irreversibleDescription.
+- Saving a draft rarely needs a dialog. Use a regular Modal to confirm whether to discard changes.
+- Name the action and its target in the title, for example, "Delete Project".
+- Match confirmLabel to the title so users know exactly what the button will do.
+- Set loading to disable both buttons during submission. Set open to false only after the request succeeds. If it fails, leave the dialog open so the user can retry.
+- The input gets focus when the dialog opens. Users can submit only when the text matches verificationPhrase exactly.
+- This dialog is one of two overlays in the library with a blurred backdrop. Blur distinguishes the foreground layer, such as the main screen, an AI suggestion, or a temporary panel. Always use the shared --uni-overlay-backdrop-blur token. Ask the design team before adding another blurred overlay.

@@ -6,7 +6,7 @@ import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { layoutRootStyle, type ControlLayout } from "@/lib/control-layout";
-import { Input } from "./input";
+import { Input, clearInputValue, useInputRef } from "./input";
 import { Kbd } from "./keyboard-input";
 import { Spinner } from "./spinner";
 
@@ -34,12 +34,14 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     ref,
   ) => {
     const { t } = useI18n();
+    const [inputRef, setRefs] = useInputRef(ref);
     const [internalValue, setInternalValue] = React.useState(
       typeof defaultValue === "string" || typeof defaultValue === "number" ? defaultValue : "",
     );
     const isControlled = value !== undefined;
     const currentValue = isControlled ? value : internalValue;
     const showClear = String(currentValue ?? "").length > 0;
+    const locked = props.disabled || props.readOnly;
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       if (!isControlled) setInternalValue(event.target.value);
@@ -47,11 +49,7 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     };
 
     const handleClear = () => {
-      if (!isControlled) setInternalValue("");
-      onChange?.({
-        target: { value: "" },
-        currentTarget: { value: "" },
-      } as React.ChangeEvent<HTMLInputElement>);
+      if (!locked && inputRef.current) clearInputValue(inputRef.current);
     };
 
     const leading = loading ? (
@@ -63,6 +61,7 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     const trailing = showClear ? (
       <button
         type="button"
+        disabled={locked}
         onClick={handleClear}
         aria-label={t("Clear search")}
         className="pointer-coarse:hidden flex h-full cursor-pointer items-center rounded-r-overlay-item border-0 bg-transparent px-2.5 text-gray-700 outline-none transition-colors duration-(--uni-duration-fast) hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring"
@@ -98,7 +97,7 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         )}
       >
         <Input
-          ref={ref}
+          ref={setRefs}
           prefix={leading}
           prefixStyling={false}
           suffix={trailing}

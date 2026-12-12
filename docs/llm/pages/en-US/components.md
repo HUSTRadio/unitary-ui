@@ -124,7 +124,7 @@ clearable-input
 
 ### Clearable Input
 
-A text input with an Esc button; click it or press Escape to clear the value.
+Clear a text field by clicking the Esc button or pressing Escape.
 
 ](#/components/clearable-input)[
 
@@ -220,7 +220,7 @@ destructive-action-modal
 
 ### Destructive Action Modal
 
-Confirm high-risk actions such as deletion; require a matching phrase before submission.
+Ask users to type a matching phrase before they can confirm a high-risk action such as deletion.
 
 ](#/components/destructive-action-modal)[
 
@@ -612,7 +612,7 @@ show-more
 
 ### Show More
 
-Request expanded or collapsed content with a button; the page manages the content itself.
+Show a button that lets users expand or collapse content. Your page controls which items appear.
 
 ](#/components/show-more)[
 

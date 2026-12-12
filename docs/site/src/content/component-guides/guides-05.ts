@@ -7,12 +7,12 @@ export const GUIDES_05_ZH: Record<string, ComponentGuide> = {
     summary:
       "确认删除等高风险操作；输入指定短语后才能提交。",
     whenToUse: [
-      "当操作具有不可逆或严重后果（如删除、吊销密钥、降级计划）且需要强制用户明确意图时使用。",
-      "对于可恢复但后果严重的数据删除操作，使用此组件并在标题中说明影响范围。",
-      "需要在提交前让用户输入确认短语以证明其理解操作后果时。",
+      "删除项目、吊销密钥或降级套餐前，如果需要用户输入指定短语来确认操作，请使用 DestructiveActionModal。",
+      "即使数据可以恢复，删除操作也可能影响整个团队。用标题说明影响范围，并省略不可逆操作的警告。",
+      "用户输入的内容与 verificationPhrase 完全一致后，才能提交。",
     ],
     whenNotToUse: [
-      "常规低风险确认不需要二次验证的保存草稿、丢弃未保存更改等场景，应使用普通 Modal。",
+      "保存草稿通常无需弹窗。确需确认丢弃更改时，用普通 Modal，无需输入确认短语。",
       "操作结果仅涉及轻度界面刷新或可立即撤销的情况不应引入额外的输入门槛。",
       "非阻塞式轻量提示应使用 Toast 而非 Modal。",
     ],
@@ -22,7 +22,7 @@ export const GUIDES_05_ZH: Record<string, ComponentGuide> = {
         kind: "minimal",
         title: "默认危险操作确认",
         description:
-          "展示标题、描述文本和输入验证的最小结构，用户须输入与标题完全匹配的短语才能点击确认。",
+          "弹窗说明删除项目的后果。输入 verificationPhrase 指定的项目名 next-year-boilerplate 后，才能确认删除。",
         demoKey: "Default",
       },
       {
@@ -66,14 +66,14 @@ export const GUIDES_05_ZH: Record<string, ComponentGuide> = {
     responsiveBehavior: {
       status: "covered",
       content: [
-        "模态框在小屏幕上显示为全屏覆盖，在大屏上居中显示。",
-        "标题和输入字段的字体大小根据视口宽度进行响应式调整。",
+        "弹窗在不同尺寸的屏幕上都居中显示。内容超出高度限制时，可在弹窗内滚动。",
+        "高度上限取 800px 和 80vh 中较小的值。浏览器支持动态视口单位时，用 80dvh 代替 80vh。",
       ],
     },
     themeBehavior: {
       status: "covered",
       content: [
-        "使用语义化变体颜色表示危险操作（红色渐变）。",
+        "不可逆操作的警告和确认按钮使用红色，提醒用户留意操作后果。",
         "支持暗色/亮色主题切换，红色警示信号在所有主题下保持一致。",
       ],
     },
@@ -647,16 +647,16 @@ export const GUIDES_05_EN: Record<string, ComponentGuide> = {
     slug: "destructive-action-modal",
     locale: "en-US",
     summary:
-      "Confirm high-risk actions such as deletion; require a matching phrase before submission.",
+      "Ask users to type a matching phrase before they can confirm a high-risk action such as deletion.",
     whenToUse: [
-      "When the action is destructive and warrants friction — delete, rotate, revoke, disconnect, downgrade. The 确认短语输入 forces deliberate intent.",
-      "For reversible destructive actions too, when the consequence is serious enough to warrant a pause but still benefit from the 确认短语输入.",
-      "When you need the user to type a confirmation phrase to prove their understanding of the consequences before proceeding.",
+      "Use DestructiveActionModal when users must type a phrase to confirm a project deletion, key revocation, or plan downgrade.",
+      "Even if you can restore deleted data, the deletion may affect the whole team. Name the affected resource or team in the title and omit the warning about irreversible actions.",
+      "Users can submit only when their entry matches verificationPhrase exactly.",
     ],
     whenNotToUse: [
-      "Routine confirmations such as save draft, discard changes, or close without saving should use a plain Modal — the 确认短语输入 reads as melodrama when the 操作风险 are low.",
-      "Actions that only involve a light UI refresh or immediate undo don't merit an input barrier — use a non-blocking toast instead.",
-      "Non-blocking acknowledgments belong to Toast, not Modal — a destructive confirmation needs the blocking overlay.",
+      "Saving a draft rarely needs a dialog. If users need to confirm that they want to discard changes, use a regular Modal without a confirmation phrase.",
+      "Skip typed confirmation for a minor refresh or an action users can undo immediately.",
+      "Use Toast for messages that let people keep working.",
     ],
     examples: [
       {
@@ -664,7 +664,7 @@ export const GUIDES_05_EN: Record<string, ComponentGuide> = {
         kind: "minimal",
         title: "Default destructive confirmation",
         description:
-          "The minimal structure with title, body text, and input verification — the user must type the phrase exactly to enable confirm.",
+          "The dialog explains what deleting the project will do. To confirm, type the project name next-year-boilerplate, the value of verificationPhrase.",
         demoKey: "Default",
       },
       {
@@ -672,7 +672,7 @@ export const GUIDES_05_EN: Record<string, ComponentGuide> = {
         kind: "stateful",
         title: "Reversible destructive action",
         description:
-          "The action itself is reversible but still requires caution — show this mode and drop the irreversibility band from the body.",
+          "Keep the confirmation step for a reversible action that requires care. Omit the warning about permanent changes.",
         demoKey: "Reversible",
       },
       {
@@ -680,7 +680,7 @@ export const GUIDES_05_EN: Record<string, ComponentGuide> = {
         kind: "variant",
         title: "Loading state",
         description:
-          "Both buttons are disabled during loading — the caller owns the open state and closes after the API settles.",
+          "Both buttons stay disabled during the request. The parent controls open and closes the dialog when the request succeeds.",
         demoKey: "Loading",
       },
       {
@@ -688,38 +688,38 @@ export const GUIDES_05_EN: Record<string, ComponentGuide> = {
         kind: "variant",
         title: "Error handling",
         description:
-          "Keep the modal open on API failure so the user can retry, rather than silently dismissing.",
+          "Keep the dialog open if the request fails so the user can retry.",
         demoKey: "With error",
       },
     ],
     accessibility: {
       status: "covered",
       content: [
-        "The verification input gets focus on open so the user can start typing immediately; submit stays disabled until the value matches exactly.",
-        "Title should be a Title Case statement — never a question — e.g. Delete Project, not Delete this project?.",
+        "The input gets focus when the dialog opens. The confirm button stays disabled until the phrase matches exactly.",
+        "Use a title-case action such as \"Delete Project\" for the title. Avoid questions.",
         "The loading state disables both buttons to prevent duplicate submissions.",
       ],
     },
     controlledBehavior: {
       status: "covered",
       content: [
-        "The parent controls open: close after a successful request and keep it open on failure for retry.",
-        "The loading property disables both buttons simultaneously, managed by the parent component.",
-        "The input field auto-focuses on open and continuously validates against the confirmation phrase.",
+        "Control open from the parent. Close the dialog on success and leave it open on failure so the user can retry.",
+        "Set loading in the parent to disable both buttons while the request runs.",
+        "The input gets focus on open and checks the phrase as the user types.",
       ],
     },
     responsiveBehavior: {
       status: "covered",
       content: [
-        "On small screens the modal displays as a full-screen cover; on larger viewports it centers with appropriate margins.",
-        "Font sizes for the title and input field scale responsively across breakpoints.",
+        "The dialog stays centered at every screen size. Users can scroll inside it when the content exceeds the height limit.",
+        "The height limit is the smaller of 800px and 80vh. Browsers that support dynamic viewport units use 80dvh in place of 80vh.",
       ],
     },
     themeBehavior: {
       status: "covered",
       content: [
-        "Uses semantic variant coloring for destructive actions (red tones).",
-        "Dark/light theme switching preserves the red warning signal across all themes.",
+        "The warning for irreversible actions and the enabled confirm button use red to draw attention to the consequences.",
+        "The warning stays red in both light and dark themes.",
       ],
     },
   },

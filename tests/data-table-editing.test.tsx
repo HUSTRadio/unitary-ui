@@ -82,6 +82,29 @@ afterEach(async () => {
 });
 
 describe("DataTable cell editing", () => {
+  test.each(["readOnly", "predicate"])("cancels the draft when %s revokes editing", async (mode) => {
+    const onCellChange = vi.fn();
+    const table = (locked: boolean) => (
+      <DataTable
+        rows={ROWS}
+        getRowKey={(row) => row.id}
+        columns={[{ ...editableColumns()[0], editable: () => mode !== "predicate" || !locked }]}
+        readOnly={mode === "readOnly" && locked}
+        onCellChange={onCellChange}
+      />
+    );
+    await mount(table(false));
+    await dblClick(cell(0, 0));
+    const input = editor()!;
+    await typeInto(input, "discard me");
+    await act(async () => root?.render(table(true)));
+    expect(editor()).toBeNull();
+    await blur(input);
+    await act(async () => root?.render(table(false)));
+    expect(editor()).toBeNull();
+    expect(onCellChange).not.toHaveBeenCalled();
+  });
+
   test("keeps cells inert without an editable column", async () => {
     await mount(
       createElement(DataTable<Row>, {

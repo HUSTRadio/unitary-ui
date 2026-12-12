@@ -6,14 +6,14 @@ export const GUIDES_09_ZH: Record<string, ComponentGuide> = {
     locale: "zh-CN",
     summary: "打开对话框，让用户先完成决策或表单再继续操作。",
     whenToUse: [
-      "当一个决策必须阻止用户继续操作整个页面时（如确认删除、转移项目等）。",
-      "需要确认破坏性操作时——Drawer 和 Sheet 不会完全遮住页面，因此对删除或撤销等操作显得力度不够。",
+      "只有在用户做出决定后才能继续操作时，使用 Modal。例如，转移项目前请用户确认接收方。",
+      "关闭表单会丢失未保存的更改时，可以用 Modal 请用户确认是否丢弃。",
       "需要弹窗内包含表单输入、Combobox 或其他复杂交互元素时。",
     ],
     whenNotToUse: [
       "对于有独立页面的常规创建流程，应路由到该页面而非使用 Modal。",
       "当只需要展示持久性关联上下文且底层页面仍可读时，桌面端请使用 Sheet，移动端请使用 Drawer。",
-      "不要把 Modal 用于低风险的日常确认（保存草稿、丢弃更改），这会带来不必要的摩擦感。",
+      "保存草稿通常无需弹窗。如果删除等高风险操作需要输入确认短语，请使用 DestructiveActionModal。",
     ],
     examples: [
       {
@@ -53,7 +53,7 @@ export const GUIDES_09_ZH: Record<string, ComponentGuide> = {
       status: "covered",
       content: [
         "Modal 将焦点困在对话框内部直至关闭，并将焦点返回给触发元素，确保键盘用户不会迷失在页面上。",
-        "通过 aria-labelledby 指向 Modal.Title 的 id，屏幕阅读器在打开时会正确播报标题。",
+        "使用 ModalTitle 为弹窗命名。自定义标题的 id 时，将 ModalContent 的 aria-labelledby 指向该 id。",
         "Enter 键永远不应该在未输入确认文本的情况下触发破坏性操作；应先聚焦 Cancel 按钮以防止误触。",
       ],
     },
@@ -62,14 +62,14 @@ export const GUIDES_09_ZH: Record<string, ComponentGuide> = {
       content: [
         "遮罩只执行一次淡入淡出，内容仅做缩放或位移；进入 200ms、退出 120ms，减少动画时立即完成。",
         "父组件通过 open 属性完全控制 Modal 的显示与隐藏；关闭应在 API 响应后或在错误时保持打开以便重试。",
-        "支持设置初始焦点目标（如 focus-input-on-open），可以将焦点直接定位到模态框内的某个输入控件上。",
+        "在 ModalContent 的 onOpenAutoFocus 回调中可以指定初始焦点，示例 focus-input-on-open 将焦点移到输入框。",
       ],
     },
     responsiveBehavior: {
       status: "covered",
       content: [
-        "小视口下 Modal 仍保持居中，仅将宽度限制为视口减 20 px。",
-        "内容区域最高为 80vh 并可滚动；需要移动端底部面板时应改用 BottomSheet。",
+        "默认居中的弹窗在小屏幕上仍然居中，宽度最多为视口宽度减去 20px。",
+        "内容超出弹窗时可滚动。弹窗高度上限取 800px 和 80vh 中较小的值，支持动态视口单位时用 80dvh 代替 80vh。需要移动端底部面板时，用 BottomSheet。",
       ],
     },
     themeBehavior: {
@@ -298,7 +298,7 @@ export const GUIDES_09_ZH: Record<string, ComponentGuide> = {
         kind: "minimal",
         title: "组合结构",
         description:
-          "使用必填 model 选择 iPhone 17，并用 DeviceScreen 包裹承担无障碍名称的截图内容。",
+          "用必填的 model 选择 iPhone 17，在 DeviceScreen 中放入海岸插图，并用 alt 描述画面。",
         demoKey: "Composition",
       },
       {
@@ -354,14 +354,14 @@ export const GUIDES_09_EN: Record<string, ComponentGuide> = {
     summary:
       "Open a dialog for a decision or form that must be completed before continuing.",
     whenToUse: [
-      "When a decision must block the rest of the page, such as confirming a deletion or transferring a project.",
-      "When you need to confirm destructive actions; Drawer and Sheet don't fully dim the page so they read as too soft for delete or revoke flows.",
-      "When the dialog needs to contain form inputs, a Combobox, or other complex interactive elements.",
+      "Use Modal when users must decide before continuing. For example, ask them to confirm the recipient before transferring a project.",
+      "If closing a form would lose unsaved changes, ask whether to discard them.",
+      "A dialog can contain form fields, a Combobox, or other interactive controls.",
     ],
     whenNotToUse: [
-      "Skip Modal for routine create flows that have a dedicated page; route the user to the page instead.",
-      "For persistent associated context where the underlying page stays readable, use Sheet on desktop or Drawer on mobile.",
-      "Don't use Modal for low-操作风险 daily confirmations like saving drafts or discarding changes—the 确认短语输入 creates unnecessary friction.",
+      "If users can create an item on a dedicated page, take them there directly.",
+      "When users need to refer to the underlying page, use Sheet on desktop or Drawer on mobile.",
+      "Saving a draft rarely needs a dialog. Use DestructiveActionModal when a high-risk action such as deletion requires a typed phrase.",
     ],
     examples: [
       {
@@ -369,7 +369,7 @@ export const GUIDES_09_EN: Record<string, ComponentGuide> = {
         kind: "minimal",
         title: "Default modal",
         description:
-          "The most basic Modal usage: displays a standard dialog with a title, body copy, and action buttons overlaid on a dimmed mask to interrupt the user's current task.",
+          "A dialog with a title, message, and action buttons opens over a dimmed page.",
         demoKey: "default",
       },
       {
@@ -377,7 +377,7 @@ export const GUIDES_09_EN: Record<string, ComponentGuide> = {
         kind: "variant",
         title: "Sticky mode",
         description:
-          'Uses the placement="top" form: the dialog pins to the viewport top edge with squared top corners and drops in from above (macOS sheet), while the bottom action bar stays pinned to the visible area so the actions remain clickable even when content overflows.',
+          "With placement=\"top\", the dialog slides down from the top of the viewport like a macOS sheet. The top corners are square, and a sticky footer keeps the actions visible as the content scrolls.",
         demoKey: "sticky",
       },
       {
@@ -385,7 +385,7 @@ export const GUIDES_09_EN: Record<string, ComponentGuide> = {
         kind: "stateful",
         title: "Inset spacing",
         description:
-          "Compose an inset surface with className, bodyClassName, and a content wrapper; Modal does not expose a component property named inset.",
+          "Use className, bodyClassName, and a content wrapper to add inset spacing. Modal has no inset prop.",
         demoKey: "inset",
       },
       {
@@ -393,31 +393,31 @@ export const GUIDES_09_EN: Record<string, ComponentGuide> = {
         kind: "advanced",
         title: "Disabled actions",
         description:
-          "Demonstrates disabling the primary action button within a Modal, typically used while awaiting validation results or when prerequisites are not met, paired with visual feedback to communicate the reason for the disabled state.",
+          "Disable the primary action while validation runs or a requirement is unmet. Explain why the action is unavailable.",
         demoKey: "disabled-actions",
       },
     ],
     accessibility: {
       status: "covered",
       content: [
-        "Modal traps focus inside the dialog until closed, and returns focus to the trigger element, ensuring keyboard users don't lose their place on the page.",
-        "Sets aria-labelledby to the Modal.Title id so screen readers announce the title on open.",
-        "Enter must never trigger a destructive action without a typed confirmation; default focus should land on Cancel to prevent accidental triggers.",
+        "Modal keeps focus inside the dialog until it closes, then returns focus to the trigger.",
+        "Use ModalTitle to name the dialog. If you set a custom title id, point aria-labelledby on ModalContent to that id.",
+        "Focus Cancel first. Pressing Enter must never trigger a destructive action without typed confirmation.",
       ],
     },
     controlledBehavior: {
       status: "covered",
       content: [
-        "The backdrop supplies a single fade while content only scales or translates: 200ms to enter and 120ms to exit; reduced motion completes immediately.",
-        "The parent controls the Modal's open/close state entirely through the open prop; close should happen after the API settles or stay open on error for retry.",
-        "Supports setting an initial focus target (e.g., focus-input-on-open) to direct focus into a specific input control inside the modal on open.",
+        "The backdrop fades once as the content scales or slides. Opening takes 200ms and closing takes 120ms. Both finish immediately with reduced motion.",
+        "Control the dialog from the parent with open. Close it when the request succeeds and keep it open for retries on failure.",
+        "Use onOpenAutoFocus on ModalContent to choose the initial focus. The focus-input-on-open example focuses an input.",
       ],
     },
     responsiveBehavior: {
       status: "covered",
       content: [
-        "On small viewports Modal remains centered and limits its width to the viewport minus 20 px.",
-        "Content is capped at 80vh and scrolls; use BottomSheet when the experience should be a mobile bottom panel.",
+        "By default the dialog stays centered on small screens. Its maximum width is the viewport width minus 20px.",
+        "The dialog scrolls when its content exceeds the smaller of 800px and 80vh. Browsers that support dynamic viewport units use 80dvh in place of 80vh. Use BottomSheet for a mobile bottom panel.",
       ],
     },
     themeBehavior: {
@@ -635,11 +635,11 @@ export const GUIDES_09_EN: Record<string, ComponentGuide> = {
     summary:
       "Present screenshots or recordings in a phone or tablet frame of a specified model.",
     whenToUse: [
-      "Around phone or tablet screenshots, recordings, and demo images on landing pages, docs, and introduction pages.",
-      "When one showcase must cover registered iPhone, Pixel, Galaxy, or iPad models through the same component contract.",
+      "Frame phone or tablet screenshots, recordings, and demo images on landing pages, in docs, or in introductions.",
+      "Use the same component to display registered iPhone, Pixel, Galaxy, or iPad models.",
     ],
     whenNotToUse: [
-      "Don't render live product UI inside the frame; device chrome implies a captured surface, not an interactive one.",
+      "Reserve the frame for captured images or recordings. Keep interactive product controls outside it.",
       "Use Browser instead when the goal is to demonstrate responsive web pages.",
     ],
     examples: [
@@ -648,7 +648,7 @@ export const GUIDES_09_EN: Record<string, ComponentGuide> = {
         kind: "minimal",
         title: "Composition",
         description:
-          "Selects iPhone 17 through the required model prop and wraps the accessibly named screenshot in DeviceScreen.",
+          "Select iPhone 17 with the required model prop. Place the coastal illustration inside DeviceScreen and describe it with alt text.",
         demoKey: "Composition",
       },
       {
@@ -656,7 +656,7 @@ export const GUIDES_09_EN: Record<string, ComponentGuide> = {
         kind: "variant",
         title: "Device models",
         description:
-          "Shows the registered iPhone 17, Pixel 10, Galaxy S25, and iPad Pro models; non-iOS models disable the iOS-only status bar.",
+          "Compare the registered iPhone 17, Pixel 10, Galaxy S25, and iPad Pro models. The example turns off the iOS status bar on non-iOS devices.",
         demoKey: "Models",
       },
       {
@@ -664,27 +664,27 @@ export const GUIDES_09_EN: Record<string, ComponentGuide> = {
         kind: "variant",
         title: "Dynamic Island",
         description:
-          "Enables dynamicIsland only on models with notch capability; unsupported models warn in development and ignore it.",
+          "Enable dynamicIsland only on models with a notch. Unsupported models ignore the option and warn in development.",
         demoKey: "Dynamic Island",
       },
     ],
     accessibility: {
       status: "covered",
       content: [
-        "The device frame, status bar, and Safari chrome are decorative; accessible naming belongs on the screenshot or recording inside DeviceScreen.",
-        "Set meaningful alt text on inner screenshots so screen reader users understand the captured content and purpose.",
+        "The frame, status bar, and Safari controls are decorative. Give the screenshot or recording inside DeviceScreen an accessible name.",
+        "Use alt text to describe what the screenshot shows and why it matters.",
       ],
     },
     controlledBehavior: {
       status: "not-applicable",
       reason:
-        "Device is presentational. Its model, color, chrome options, and screen content are all determined by props rather than internal product state.",
+        "Props set the model, color, browser and device controls, and screen content. Device has no interaction state of its own.",
     },
     responsiveBehavior: {
       status: "covered",
       content: [
-        "autoFit uses ResizeObserver to shrink the frame for narrow containers without enlarging it beyond its original scale.",
-        "An explicit zoom takes precedence over autoFit; landscape swaps the frame dimensions.",
+        "By default, autoFit uses ResizeObserver to shrink the frame for narrow containers. It never enlarges the frame beyond its original size.",
+        "An explicit zoom overrides autoFit. Use landscape to swap the frame width and height.",
       ],
     },
     themeBehavior: {

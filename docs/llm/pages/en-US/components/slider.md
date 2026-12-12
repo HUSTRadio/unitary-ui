@@ -14,50 +14,50 @@ Drag a slider to choose a value within a numeric range.
 
 ## When to use
 
-- Use a slider for ranged numeric input where shape and proximity matter more than precision: bandwidth caps, opacity, audio volume, color channels.
-- Pair the slider with a numeric Input for exact values like port numbers or memory limits, where keyboard users prefer typing.
-- Snap to a sensible step (1, 5, 10%) so dragging never produces odd values like 47.83291; clamp min and max to real product limits.
+- A slider shows where a setting falls within its range as users adjust a bandwidth limit, opacity, volume, or a color channel.
+- Pair the slider with a numeric input when users need to type an exact value, such as a memory limit.
+- Set min and max to the limits you allow. For percentages, try steps of 1%, 5%, or 10%.
 
 ## When not to use
 
-- Where a specific discrete value needs exact selection, use Select, Input, or Combobox instead of a slider.
-- For fewer than 4 mutually exclusive options, use a Radio Group for clarity rather than forcing a slider.
-- Avoid using the slider as the sole input method on mobile—touch drag accuracy is limited; always provide a numeric fallback.
+- Use Select, Input, or Combobox when users need to pick a specific value.
+- Use Radio Group for fewer than 4 mutually exclusive options.
+- Dragging on a touchscreen can be imprecise. Offer a numeric input on mobile.
 
 ## Examples
 
 ### Default slider
 
-Displays a default-styled Range Slider with its track and thumb.
+The slider starts at 50.
 
 ### Step and maximum
 
-Demonstrates a Range Slider with custom step sizes and bounds.
+The slider moves in steps of 10 up to a maximum of 50.
 
 ### With label
 
-Demonstrates the label prop providing a visible and accessible name above the track.
+Set label to display a label above the track and give the slider an accessible name.
 
 ## Accessibility
 
-- Give the slider an accessible name through a sibling <label htmlFor> or aria-label; native arrow-key, Page Up/Down, Home/End behavior handles keyboard input.
-- For exact values, explicitly enable showStartInput/showEndInput or render a caller-owned adjacent value with units.
-- Disabled sliders still need a Tooltip naming the reason—a greyed slider with no explanation reads as a bug.
+- Give the slider an accessible name with label or aria-label. Keep the arrow keys, Page Up/Down, and Home/End available.
+- For precise values, enable showStartInput or showEndInput, or show the value and its unit beside the slider.
+- Use a tooltip to explain why a slider is disabled.
 
 ## Controlled behavior
 
-- Slider accepts value/defaultValue: value is controlled, while onValueChange fires for drag, keyboard, and the optional numeric-input path and hands the new value back to the parent.
-- onValueCommit fires once a track interaction settles (onValueCommitted is a compatibility alias); repeated calls within the same turn are collapsed, making it safe under StrictMode.
-- A disabled thumb prevents all keyboard and mouse input, useful for temporarily locking settings.
+- Pass value to control the slider or defaultValue to set its initial value. Dragging, pressing a key, and editing a numeric input all report the new value through onValueChange.
+- onValueCommit fires when a drag ends or a keyboard change commits. Repeated commits in the same turn produce one notification. For typed changes, use onValueChange.
+- Disabling the thumb temporarily blocks mouse and keyboard input.
 
 ## Responsive behavior
 
-Not applicable: The track fills its container, but the component does not resize labels at breakpoints or guarantee a 44px touch target. Validate mobile layout and hit area in caller code.
+Not applicable: The track fills its container. Labels keep their size across breakpoints, and the touch target may be smaller than 44px. Check the layout and hit area on mobile.
 
 ## Theme behavior
 
-- Track color, active-fill background, and thumb styles follow theme variables, with corresponding palettes in both dark and light modes.
-- There is no dedicated color prop. Brand overrides belong in the surrounding style or token layer.
+- Theme variables set the track, fill, and thumb colors in light and dark modes.
+- Slider has no color prop. Override styles or tokens in the surrounding page to match your brand.
 
 ## Live Demo
 
@@ -156,12 +156,12 @@ import { Slider } from "@hustradio/unitary-ui";
 
 ### Props & callbacks
 
-<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">Name</th><th class="px-3 py-2 font-medium">Type</th><th class="px-3 py-2 font-medium">Description</th><th class="px-3 py-2 font-medium">Default</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">value</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Controlled value.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onValueChange</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number[]) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Called for every value change from dragging, keyboard input, or the numeric inputs.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">marks</code><span data-slot="docs-api-extension-badge" class="ml-2 rounded-sm border border-gray-alpha-400 px-1 text-label-12 text-muted-foreground">Extension</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean | Array&lt;{ value: number; label?: string }&gt;</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Tick marks: `true` generates one per step (max 50), or an explicit array.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">markLabelFormat</code><span data-slot="docs-api-extension-badge" class="ml-2 rounded-sm border border-gray-alpha-400 px-1 text-label-12 text-muted-foreground">Extension</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number) =&gt; string</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Formats labels for marks without an explicit label.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onValueCommit</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number[]) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Canonical callback after a committed change.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr></tbody></table>
+<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">Name</th><th class="px-3 py-2 font-medium">Type</th><th class="px-3 py-2 font-medium">Description</th><th class="px-3 py-2 font-medium">Default</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">value</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Controlled value.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onValueChange</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number[]) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Called for every value change from dragging, keyboard input, or the numeric inputs.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">marks</code><span data-slot="docs-api-extension-badge" class="ml-2 rounded-sm border border-gray-alpha-400 px-1 text-label-12 text-muted-foreground">Extension</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean | Array&lt;{ value: number; label?: string }&gt;</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Tick marks: `true` generates one per step (max 50), or an explicit array.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">markLabelFormat</code><span data-slot="docs-api-extension-badge" class="ml-2 rounded-sm border border-gray-alpha-400 px-1 text-label-12 text-muted-foreground">Extension</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number) =&gt; string</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Formats labels for marks without an explicit label.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onValueCommit</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number[]) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Fires when a drag ends or the user adjusts the slider with the keyboard. Use onValueChange for typed values.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr></tbody></table>
 
 ## Best Practices
 
-- Use a slider for ranged numeric input where shape and proximity matter more than precision: bandwidth caps, opacity, audio volume, color channels.
-- For exact values like a port number or memory limit, pair the slider with a numeric Input; keyboard users default to typing.
-- Snap to a sensible step (1, 5, 10%) so dragging never produces values like 47.83291. Clamp min and max to real product limits.
-- For exact values, enable showStartInput/showEndInput or render an adjacent caller-owned value with units. The label prop names the slider but does not display its value.
-- Give the slider an accessible name through a sibling <label htmlFor> or aria-label, and let the native arrow-key, Page Up/Down, Home/End behavior do the keyboard work. Don't intercept those keys.
+- Use a slider for a value with a defined range, such as a bandwidth limit, opacity, volume, or a color channel.
+- Pair the slider with a numeric input when users need to type an exact value, such as a memory limit.
+- Set min and max to the limits you allow. For percentages, try steps of 1%, 5%, or 10%.
+- Use showStartInput or showEndInput to display a numeric input. If units matter, show the value and its unit beside the slider.
+- Give the slider an accessible name with label or aria-label. Keep the arrow keys, Page Up/Down, and Home/End available.

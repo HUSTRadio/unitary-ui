@@ -11,6 +11,14 @@ const read = (relativePath: string) => readFile(path.join(root, relativePath), "
 const pagePath = "docs/site/src/components/docs-components-page.tsx";
 
 describe("docs Show code footer", () => {
+  test("Device examples use images available on the docs site", async () => {
+    const images = Object.values(EXAMPLE_SOURCE.device).flatMap((source) =>
+      Array.from(source.matchAll(/<img\s+[^>]*?src="\/([^"]+)"/g), (match) => match[1]),
+    );
+    expect(images.length).toBeGreaterThan(0);
+    for (const image of images) expect((await read(`public/${image}`)).length).toBeGreaterThan(0);
+  });
+
   test("has a functional DemoShowCode with onClick toggle", async () => {
     const src = await read("docs/site/src/components/demo-show-code.tsx");
     expect(src).toMatch(/function DemoShowCode/);

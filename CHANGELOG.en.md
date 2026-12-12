@@ -22,6 +22,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Fixed
 
+- Switching keys or versions in `useDraft` no longer overwrites the next draft. A manual `usePolling` refresh starts a request immediately. After a connection change, `useEventStream` waits for the new connection to open before reporting it as connected.
+- `DataTable` cancels edits when it becomes read-only. The selection column respects column widths, and its checkboxes have accessible names. `Slider` inputs and thumbs share the same value and limits. A controlled `FullPageScroller` calculates the next destination from the page on screen.
+- Disabled and read-only search fields and clearable inputs keep their contents when users try to clear them. `Combobox` requests to open once per click. `ComboboxInput` forwards input attributes and its ref. Checkboxes now reflect the indeterminate state, form fields retain their error descriptions, and the select focus ring stays visible in dark mode.
+- `TextWithCopyButton` calls `onError` when the clipboard is unavailable. `Snippet` shows a checkmark and calls `onCopy` only after a successful copy. Custom styles preserve avatar sizing and progress bar colors and dimensions. Screen readers announce the same progress that the ring displays.
+
 - **Character scene pacing** adds stronger nonlinear timing with ±20% single-period modulation for working and ±40% two-period modulation for presenting, each taking 2 seconds.
 
 - **Animated illustrations** preserve material highlights and shadows for paper, clouds and check marks in dark mode. The complete presenting action now takes 2 seconds.

@@ -1,9 +1,20 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { Avatar, AvatarGroup } from "../src/components/ui/avatar";
+import { Avatar, AvatarGroup, AvatarWithIcon } from "../src/components/ui/avatar";
 
 describe("Avatar official API contract", () => {
+  it("preserves the configured size alongside caller styles", () => {
+    for (const avatar of [
+      <Avatar size={42} style={{ margin: 4 }} />,
+      <AvatarWithIcon size={42} icon="A" style={{ margin: 4 }} />,
+    ]) {
+      const markup = renderToStaticMarkup(avatar);
+      expect(markup).toContain("--avatar-size:42px");
+      expect(markup).toContain("margin:4px");
+    }
+  });
+
   it("uses the shared loading cycle and smooth curve for its placeholder animation", () => {
     const markup = renderToStaticMarkup(<Avatar placeholder title="Loading avatar" />);
 

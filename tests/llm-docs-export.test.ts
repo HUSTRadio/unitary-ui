@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
+import { QUICK_START_CODE } from "../docs/site/src/content/getting-started";
 import { DOCS_ROUTE_SEQUENCE } from "../docs/site/src/data/docs-routes";
 import { packageCommand } from "../scripts/lib/package-command.mjs";
 
@@ -60,6 +61,18 @@ describe("LLM docs export contract", () => {
       expect(introduction).not.toMatch(/Loading illustration|插画加载中|加载插画|^Playing$|^Paused$/m);
     }
   });
+
+  it.each(["zh-CN", "en-US"])(
+    "preserves the quick start and labels CSS examples in %s",
+    (locale) => {
+      const introduction = readPage(`pages/${locale}/introduction.md`);
+      const integrations = readPage(`pages/${locale}/api/integrations.md`);
+      expect(introduction).toContain(["```tsx", QUICK_START_CODE, "```"].join("\n"));
+      expect(integrations).toContain(
+        '```css\n@import "tailwindcss";\n@import "@hustradio/unitary-ui/styles.css";',
+      );
+    },
+  );
 
   it("index.json 存在且路由与 canonical registry 一一对应", () => {
     const index = readIndex();

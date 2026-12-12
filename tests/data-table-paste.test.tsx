@@ -107,6 +107,24 @@ describe("isBlockPaste", () => {
 });
 
 describe("DataTable block paste", () => {
+  test("rechecks row editability before reporting a block", async () => {
+    let editable = true;
+    const onPasteBlock = vi.fn();
+    await mount(
+      <DataTable
+        columns={[{ ...COLUMNS[0], editable: () => editable }]}
+        rows={ROWS}
+        getRowKey={(row) => row.id}
+        onPasteBlock={onPasteBlock}
+      />,
+    );
+    await dblClick(cell(0, 0));
+    editable = false;
+    await paste("a\tb");
+    expect(onPasteBlock).not.toHaveBeenCalled();
+    expect(editor()).toBeNull();
+  });
+
   test("reports the block with its start cell and closes the editor", async () => {
     const onPasteBlock = vi.fn();
     const onCellChange = vi.fn();

@@ -56,7 +56,7 @@ Scroller 方向按钮、SidebarNav / Tabs 活动项跟踪、图表图例按钮�
 3. Hitu 原先省略 `cubic` 的片段现在平滑起止。需要另一种曲线时提供显式非线性四元组；帧数、播放方式和 ref 接口不变。
 4. 程序滚动改用共享能力；移除重复原生 smooth 和按固定时长等待的状态更新。原生用户输入无需改造。
 
-真实用法见 [Hitu + Motion 指南](../guides/hitu-motion.md)、[轮播示例](../site/src/examples/carousel/variants.example.tsx)和[分页媒体展示页](../../src/examples/PagedMediaExample.tsx)。首次 Hitu 接入的包体与验收数据保存在[历史报告](../audits/hitu-motion-2026-10-08.md)，不据此宣称本次曲线迁移已通过检查。
+真实用法见 [插画指南](../guides/illustration.md)、[轮播示例](../site/src/examples/carousel/variants.example.tsx)和[分页媒体展示页](../../src/examples/PagedMediaExample.tsx)。首次 Hitu 接入的包体与验收数据保存在[历史报告](../audits/hitu-motion-2026-10-08.md)，不据此宣称本次曲线迁移已通过检查。
 
 ## 验证要求
 

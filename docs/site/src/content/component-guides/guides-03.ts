@@ -31,8 +31,8 @@ export const GUIDES_03_ZH: Record<string, ComponentGuide> = {
       {
         id: "clearable-input-with-cmdk",
         kind: "variant",
-        title: "与命令菜单集成的可清空输入框",
-        description: "在 Command Menu 等命令面板场景中用作搜索输入框，提供 CmdK 风格的键盘交互。",
+        title: "命令菜单快捷键提示",
+        description: "设置 cmdk，在搜索框中显示 ⌘K 提示。打开命令菜单的快捷键由应用绑定。",
         demoKey: "with-cmdk",
       },
       {
@@ -47,7 +47,7 @@ export const GUIDES_03_ZH: Record<string, ComponentGuide> = {
         kind: "stateful",
         title: "带清空回调的可清空输入框",
         description:
-          "通过 onChange 处理程序监听值的变化，便于在清空后执行自定义逻辑，如重置搜索结果。",
+          "用 onChange 更新输入值，用 onClear 记录用户清空输入框的次数。",
         demoKey: "with-clear-callback",
       },
     ],
@@ -55,7 +55,7 @@ export const GUIDES_03_ZH: Record<string, ComponentGuide> = {
       status: "covered",
       content: [
         "为原生输入设置可见标签，确保屏幕阅读器能够正确读取。",
-        "清除按钮作为输入的一部分，不需要额外的 aria-label；Escape 键从输入本身即可触发清除。",
+        "清空按钮自带可访问名称。输入框可编辑时，也可以按 Escape 清空内容。禁用或只读时，两种方式都不会清空内容。",
       ],
     },
     controlledBehavior: {
@@ -386,14 +386,14 @@ export const GUIDES_03_EN: Record<string, ComponentGuide> = {
   "clearable-input": {
     slug: "clearable-input",
     locale: "en-US",
-    summary: "A text input with an Esc button; click it or press Escape to clear the value.",
+    summary: "Clear a text field by clicking the Esc button or pressing Escape.",
     whenToUse: [
-      "Users frequently need to reset the current value in search, filter, or short query fields.",
-      "You need a fast way to clear the input without adding an extra button to the layout; the inline clear icon serves as a low-friction reset affordance.",
+      "Use ClearableInput for searches, filters, and short queries that users often reset.",
+      "The inline Esc button clears the field without taking up extra space beside it.",
     ],
     whenNotToUse: [
-      "When the field value must not be easily cleared, such as sensitive authentication credentials; use an explicit Delete button that requires confirmation instead.",
-      "When users may want to partially retain long input; Middle Truncate is better suited for display-only truncation of long identifiers.",
+      "If deleting a value such as a credential requires confirmation, use a separate Delete button.",
+      "Avoid one-click clearing when users may want to keep part of a long entry. Use Middle Truncate to shorten long identifiers for display.",
     ],
     examples: [
       {
@@ -401,7 +401,7 @@ export const GUIDES_03_EN: Record<string, ComponentGuide> = {
         kind: "minimal",
         title: "Default clearable input",
         description:
-          "A base Clearable Input without a label, showing the input area and its inline clear keycap.",
+          "The Esc button appears inside the field when it has a value.",
         demoKey: "default",
       },
       {
@@ -409,15 +409,15 @@ export const GUIDES_03_EN: Record<string, ComponentGuide> = {
         kind: "minimal",
         title: "Clearable input with label",
         description:
-          "Associate the visible label with the input; Escape still clears it.",
+          "Associate the visible label with the input. Escape still clears the field.",
         demoKey: "with-label",
       },
       {
         id: "clearable-input-with-cmdk",
         kind: "variant",
-        title: "Clearable input integrated with command menu",
+        title: "Command menu shortcut hint",
         description:
-          "Used as a search input in command menus like Command Menu, providing CmdK-style keyboard interaction patterns.",
+          "Set cmdk to show a ⌘K hint in the search field. Your app binds the shortcut to open the command menu.",
         demoKey: "with-cmdk",
       },
       {
@@ -425,7 +425,7 @@ export const GUIDES_03_EN: Record<string, ComponentGuide> = {
         kind: "stateful",
         title: "Disabled clearable input",
         description:
-          "Displays the disabled visual state of the input; the entire field becomes inert, not just the clear icon.",
+          "Disabling the input prevents both editing and clearing.",
         demoKey: "disabled",
       },
       {
@@ -433,29 +433,29 @@ export const GUIDES_03_EN: Record<string, ComponentGuide> = {
         kind: "stateful",
         title: "Clearable input with clear callback",
         description:
-          "Leverages the onChange handler to detect when the value is cleared, enabling custom post-clear logic such as resetting filtered results.",
+          "Use onChange to update the value and onClear to count how often users clear the field.",
         demoKey: "with-clear-callback",
       },
     ],
     accessibility: {
       status: "covered",
       content: [
-        "Provide a visible label associated with the native input so screen readers announce the field name correctly.",
-        "The clear icon is part of the input experience; Escape clears from the input itself without requiring an extra accessible element.",
+        "Associate a visible label with the native input so screen readers announce its name.",
+        "The clear button has a built-in accessible name. Users can also press Escape to clear an editable field. Both methods leave disabled and read-only fields unchanged.",
       ],
     },
     controlledBehavior: {
       status: "covered",
       content: [
-        "Clearable Input's controlled behavior is driven by the parent input's value and onChange.",
-        "Pass value and onChange for fully controlled mode; activating the clear keycap or pressing Escape clears through the native input event path, then calls optional onClear.",
+        "Pass value and onChange to control the input from its parent.",
+        "Clicking the Esc button or pressing Escape clears the field through the native input event, then calls onClear if provided.",
       ],
     },
     responsiveBehavior: {
       status: "covered",
       content: [
-        "Width is controlled by the parent or layout, including fixed, min/max, and flex constraints.",
-        "The CmdK shortcut suffix hides on narrow viewports; the clear keycap button hides on coarse-pointer devices while keyboard users can still press Escape from the input.",
+        "Use the parent layout to set a fixed width, apply min/max widths, or let the field flex.",
+        "Narrow screens hide the CmdK hint. Devices with a coarse pointer hide the Esc button, but keyboard users can still press Escape in the input.",
       ],
     },
     themeBehavior: {

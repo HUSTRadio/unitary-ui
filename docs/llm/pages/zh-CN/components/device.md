@@ -26,7 +26,7 @@ device
 
 ### 组合结构
 
-使用必填 model 选择 iPhone 17，并用 DeviceScreen 包裹承担无障碍名称的截图内容。
+用必填的 model 选择 iPhone 17，在 DeviceScreen 中放入海岸插图，并用 alt 描述画面。
 
 ### 设备型号
 
@@ -59,7 +59,7 @@ device
 
 08:00
 
-![Unitary dashboard on iPhone](/dashboard.png)
+![Coastline on an iPhone screen](/gallery-coast.svg)
 
 ```tsx
 import { Device, DeviceScreen } from "@hustradio/unitary-ui";
@@ -69,10 +69,10 @@ export function DeviceComposition47FCA483Example() {
     <div className="w-full max-w-xs">
       <Device model="iphone-17">
         <DeviceScreen>
-          {/* 截图/录屏承担可访问名称 */}
+          {/* 用 alt 描述屏幕中的插图 */}
           <img
-            src="/dashboard.png"
-            alt="Unitary dashboard on iPhone"
+            src="/gallery-coast.svg"
+            alt="Coastline on an iPhone screen"
             className="h-full w-full object-cover"
           />
         </DeviceScreen>
@@ -153,7 +153,7 @@ export function DeviceStatusBar3EF6E901Example() {
 
 example.com↻
 
-![Website shown in the Safari mockup](/page.png)
+![Forest illustration in Safari](/gallery-forest.svg)
 
 ```tsx
 import { Device, DeviceScreen } from "@hustradio/unitary-ui";
@@ -163,8 +163,8 @@ export function DeviceSafariChrome0140AFFBExample() {
     <Device model="iphone-17" safari={{ layout: "compact", url: "example.com" }}>
       <DeviceScreen>
         <img
-          src="/page.png"
-          alt="Website shown in the Safari mockup"
+          src="/gallery-forest.svg"
+          alt="Forest illustration in Safari"
           className="h-full w-full object-cover"
         />
       </DeviceScreen>

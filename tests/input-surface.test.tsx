@@ -4,6 +4,7 @@ import { act } from "react";
 import { describe, expect, test } from "vitest";
 
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -70,6 +71,19 @@ describe("Input wrapper contract (B0 input-wrapper)", () => {
     expect(wrapper!.className).toContain(
       "focus-within:!shadow-[0_0_0_1px_var(--input-focus-border),0_0_0_4px_var(--input-focus-glow)]",
     );
+  });
+
+  test.each([Input, Textarea])("keeps the help text while showing and clearing an error on $displayName", (Control) => {
+    const container = document.createElement("div");
+    const root = createRoot(container);
+    act(() => root.render(<Control label="Project" error="Required" aria-describedby="help" />));
+    const field = container.querySelector("input,textarea")!;
+    const alertId = container.querySelector('[role="alert"]')!.id;
+    expect(field.getAttribute("aria-describedby")?.split(" ")).toEqual([alertId, "help"]);
+    act(() => root.render(<Control label="Project" aria-describedby="help" />));
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+    expect(field.getAttribute("aria-describedby")).toBe("help");
+    act(() => root.unmount());
   });
 
   test("error-only input remains rendered and described by its alert", () => {

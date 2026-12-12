@@ -123,7 +123,7 @@ async function startPreview(): Promise<{ child: ChildProcess | null; port: numbe
   const baseUrl = `http://127.0.0.1:${port}`;
   const child = spawn(
     process.execPath,
-    packageCommand(ROOT, ["bin", "vite-plus", "vp", "dev", "docs", "--host", "127.0.0.1", "--port", String(port), "--strictPort"]),
+    packageCommand(ROOT, ["bin", "vite", "vite", "dev", "docs", "--host", "127.0.0.1", "--port", String(port), "--strictPort"]),
     {
       cwd: ROOT,
       stdio: "ignore",
@@ -189,12 +189,14 @@ function makeTurndown(): TurndownService {
     codeBlockStyle: "fenced",
     bulletListMarker: "-",
   });
-  // 代码块：pre 转围栏代码块（tsx）。
+  // 保留 CodeBlock 的语言。未声明语言的代码块使用普通围栏。
   service.addRule("fencedPre", {
     filter: (node) => node.nodeName === "PRE",
-    replacement: (content, node) => {
-      const text = (node as HTMLElement).textContent ?? "";
-      return `\n\n\`\`\`tsx\n${text.replace(/\n+$/, "")}\n\`\`\`\n\n`;
+    replacement: (_content, node) => {
+      const element = node as HTMLElement;
+      const language = element.closest("[data-language]")?.getAttribute("data-language") ?? "";
+      const text = element.textContent ?? "";
+      return `\n\n\`\`\`${language}\n${text.replace(/\n+$/, "")}\n\`\`\`\n\n`;
     },
   });
   // 内联 code 保持反引号。
@@ -328,6 +330,18 @@ async function captureAllRoutes(): Promise<RouteOutput[]> {
     const avatarHosts = new Set(["github.com", "gitlab.com", "bitbucket.org"]);
     await context.route("**/*", async (route) => {
       const request = route.request();
+      // Serve the preview's actual module graph through Playwright's HTTP client.
+      // Chromium can cancel loopback requests when a host network adapter changes.
+      if (new URL(request.url()).origin === baseUrl && request.method() === "GET" &&
+        ["document", "script", "stylesheet"].includes(request.resourceType())) {
+        const response = await route.fetch({ maxRedirects: 0 });
+        try {
+          await route.fulfill({ response });
+        } finally {
+          await response.dispose();
+        }
+        return;
+      }
       if (request.resourceType() === "image" && avatarHosts.has(new URL(request.url()).hostname)) {
         await route.fulfill({
           status: 200,

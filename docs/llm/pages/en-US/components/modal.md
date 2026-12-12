@@ -14,50 +14,50 @@ Open a dialog for a decision or form that must be completed before continuing.
 
 ## When to use
 
-- When a decision must block the rest of the page, such as confirming a deletion or transferring a project.
-- When you need to confirm destructive actions; Drawer and Sheet don't fully dim the page so they read as too soft for delete or revoke flows.
-- When the dialog needs to contain form inputs, a Combobox, or other complex interactive elements.
+- Use Modal when users must decide before continuing. For example, ask them to confirm the recipient before transferring a project.
+- If closing a form would lose unsaved changes, ask whether to discard them.
+- A dialog can contain form fields, a Combobox, or other interactive controls.
 
 ## When not to use
 
-- Skip Modal for routine create flows that have a dedicated page; route the user to the page instead.
-- For persistent associated context where the underlying page stays readable, use Sheet on desktop or Drawer on mobile.
-- Don't use Modal for low-操作风险 daily confirmations like saving drafts or discarding changes—the 确认短语输入 creates unnecessary friction.
+- If users can create an item on a dedicated page, take them there directly.
+- When users need to refer to the underlying page, use Sheet on desktop or Drawer on mobile.
+- Saving a draft rarely needs a dialog. Use DestructiveActionModal when a high-risk action such as deletion requires a typed phrase.
 
 ## Examples
 
 ### Default modal
 
-The most basic Modal usage: displays a standard dialog with a title, body copy, and action buttons overlaid on a dimmed mask to interrupt the user's current task.
+A dialog with a title, message, and action buttons opens over a dimmed page.
 
 ### Sticky mode
 
-Uses the placement="top" form: the dialog pins to the viewport top edge with squared top corners and drops in from above (macOS sheet), while the bottom action bar stays pinned to the visible area so the actions remain clickable even when content overflows.
+With placement="top", the dialog slides down from the top of the viewport like a macOS sheet. The top corners are square, and a sticky footer keeps the actions visible as the content scrolls.
 
 ### Inset spacing
 
-Compose an inset surface with className, bodyClassName, and a content wrapper; Modal does not expose a component property named inset.
+Use className, bodyClassName, and a content wrapper to add inset spacing. Modal has no inset prop.
 
 ### Disabled actions
 
-Demonstrates disabling the primary action button within a Modal, typically used while awaiting validation results or when prerequisites are not met, paired with visual feedback to communicate the reason for the disabled state.
+Disable the primary action while validation runs or a requirement is unmet. Explain why the action is unavailable.
 
 ## Accessibility
 
-- Modal traps focus inside the dialog until closed, and returns focus to the trigger element, ensuring keyboard users don't lose their place on the page.
-- Sets aria-labelledby to the Modal.Title id so screen readers announce the title on open.
-- Enter must never trigger a destructive action without a typed confirmation; default focus should land on Cancel to prevent accidental triggers.
+- Modal keeps focus inside the dialog until it closes, then returns focus to the trigger.
+- Use ModalTitle to name the dialog. If you set a custom title id, point aria-labelledby on ModalContent to that id.
+- Focus Cancel first. Pressing Enter must never trigger a destructive action without typed confirmation.
 
 ## Controlled behavior
 
-- The backdrop supplies a single fade while content only scales or translates: 200ms to enter and 120ms to exit; reduced motion completes immediately.
-- The parent controls the Modal's open/close state entirely through the open prop; close should happen after the API settles or stay open on error for retry.
-- Supports setting an initial focus target (e.g., focus-input-on-open) to direct focus into a specific input control inside the modal on open.
+- The backdrop fades once as the content scales or slides. Opening takes 200ms and closing takes 120ms. Both finish immediately with reduced motion.
+- Control the dialog from the parent with open. Close it when the request succeeds and keep it open for retries on failure.
+- Use onOpenAutoFocus on ModalContent to choose the initial focus. The focus-input-on-open example focuses an input.
 
 ## Responsive behavior
 
-- On small viewports Modal remains centered and limits its width to the viewport minus 20 px.
-- Content is capped at 80vh and scrolls; use BottomSheet when the experience should be a mobile bottom panel.
+- By default the dialog stays centered on small screens. Its maximum width is the viewport width minus 20px.
+- The dialog scrolls when its content exceeds the smaller of 800px and 80vh. Browsers that support dynamic viewport units use 80dvh in place of 80vh. Use BottomSheet for a mobile bottom panel.
 
 ## Theme behavior
 
@@ -667,19 +667,19 @@ import {
 
 ## Best Practices
 
-- Use Modal when a decision must block the rest of the page. For persistent associated context where the underlying page stays readable, use Sheet on desktop or Drawer on mobile.
-- Confirm destructive actions in a Modal. Drawer and Sheet don't fully dim the page, so they read as too soft for a delete or revoke.
-- Skip Modal for routine create flows that have a dedicated page; route to the page instead.
-- Default focus to Cancel on any destructive Modal. Enter must never trigger the destructive action without a typed confirmation.
-- Allow Escape and outside-click to dismiss non-destructive Modals; gate dismissal on destructive ones with unsaved input.
-- Trap focus inside the Modal while it's open and return focus to the trigger after close. Restore body scroll on the same tick the Modal unmounts.
-- For high-操作风险 destructive actions (delete production resource, rotate signing key, downgrade plan), gate the primary button on a typed match of the resource name.
-- Modal.Title is a Title Case statement, never a question. Transfer Project is correct; Transfer Project? is wrong.
-- Modal body copy is sentence case, 1-3 sentences. State the consequence first, then any cascade.
-- Primary button is Verb + Noun and matches the title verb (Transfer Project title pairs with Transfer Project button). Never Confirm, OK, or a bare verb on a destructive primary.
-- Cancel literal stays Cancel. Acknowledgment-only Modals (after a key reveal, after a one-time-show) use Done, never OK or Close.
-- Close irreversible bodies with This cannot be undone.; close cascade-only bodies with Some effects cannot be undone. Don't claim full irreversibility for a partial cascade.
-- Pair the success toast verb 1:1 with the primary button: Delete Project button, Project deleted toast.
-- Set aria-labelledby to the Modal.Title id so screen readers announce the title on open.
-- Keep the Cancel button literally Cancel so screen-reader users hear a stable dismissal label across destructive flows.
-- After an error inside the Modal, keep focus inside so the user can retry; after success, return focus to the trigger.
+- Use Modal when users must decide before continuing. If they need to refer to the page underneath, use Sheet on desktop or Drawer on mobile.
+- If closing a form would lose unsaved changes, ask users whether to discard them.
+- If users can create an item on a dedicated page, take them there directly.
+- Focus Cancel first for destructive actions. Pressing Enter must never trigger one without typed confirmation.
+- Let users dismiss routine dialogs with Escape or an outside click. In a destructive dialog, check for unsaved input before allowing dismissal.
+- Keep focus in the dialog until it closes, then return focus to the trigger. Restore page scrolling in the same frame that Modal unmounts.
+- Use DestructiveActionModal when a high-risk action, such as deleting a production resource, requires users to type its name.
+- Name the action and its target in ModalTitle, for example, "Transfer Project".
+- Write the body in 1 to 3 sentences using sentence case. Explain the direct consequence first, then any further effects.
+- Use the same verb and object for the title and primary button, such as "Transfer Project". Avoid "Confirm", "OK", or a verb alone for destructive actions.
+- Use "Cancel" to dismiss a dialog. For acknowledgment after a one-time reveal, use "Done" and avoid "OK" or "Close".
+- End the message with "This cannot be undone." if the entire action is irreversible. If only some consequences are permanent, use "Some effects cannot be undone."
+- Use the primary action verb in the success toast. For "Delete Project", show "Project deleted".
+- Point aria-labelledby to the ModalTitle id so screen readers announce the title when the dialog opens.
+- Keep the "Cancel" label consistent across destructive actions so screen reader users can recognize it.
+- After an error, keep focus inside the dialog so the user can retry. After success, return focus to the trigger.

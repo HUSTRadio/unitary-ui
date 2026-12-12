@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
  * - 颜色全部消费语义 token；size 为本地扩展（sm=16 / default=18 / lg=20）
  */
 function Checkbox({
+  ref,
   className,
   checked,
   defaultChecked,
@@ -48,8 +49,6 @@ function Checkbox({
   size?: "sm" | "default" | "lg";
   children?: React.ReactNode;
 }) {
-  const inputRef = React.useRef<HTMLInputElement>(null);
-
   // 非受控模式：仅当未提供 checked 时启用内部状态（defaultChecked 为初值）
   const [internalChecked, setInternalChecked] = React.useState(defaultChecked ?? false);
   const isControlled = checked !== undefined;
@@ -61,9 +60,11 @@ function Checkbox({
   };
 
   // 原生 indeterminate 是 DOM 属性（非 HTML 属性），需 ref 同步
-  React.useEffect(() => {
-    if (inputRef.current) inputRef.current.indeterminate = Boolean(indeterminate);
-  }, [indeterminate]);
+  const inputRef = React.useCallback((node: HTMLInputElement | null) => {
+    if (node) node.indeterminate = Boolean(indeterminate);
+    if (typeof ref === "function") return ref(node);
+    if (ref) ref.current = node;
+  }, [ref, indeterminate]);
 
   const control = (
     <span className="relative inline-flex shrink-0 items-center justify-center">

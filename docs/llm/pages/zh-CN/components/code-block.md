@@ -66,7 +66,7 @@ code-block
 
 Table.jsx
 
-```tsx
+```jsx
 // Usage:
 //   enabled by `--debug-prerender`
 //   route patterns: [id...] or [...id]
@@ -108,7 +108,7 @@ export function CodeBlockDefault37A8EEC1Example() {
 
 ## 不显示文件名
 
-```tsx
+```jsx
 function MyComponent(props) {
   return (
     <div>
@@ -144,7 +144,7 @@ export function CodeBlockNoFilenameC9029DC2Example() {
 
 highlighted.jsx
 
-```tsx
+```jsx
 function MyComponent(props) {
   return (
     <div>
@@ -185,7 +185,7 @@ export function CodeBlockHighlightedLines610E38F8Example() {
 
 next.config.js
 
-```tsx
+```jsx
 module.exports = {
 -    experimental: {
 -      appDir: true,
@@ -221,7 +221,7 @@ export function CodeBlockAddedRemovedLinesED9789E1Example() {
 
 ## 引用行
 
-```tsx
+```jsx
 function MyComponent(props) {
   return (
     <div>
@@ -255,7 +255,7 @@ export function CodeBlockReferencedLines009BBC04Example() {
 
 language-switcher.jsx
 
-```tsx
+```jsx
 function MyComponent(props) {
   return (
     <div>
@@ -343,7 +343,7 @@ export function CodeBlockLanguageSwitcherEFBF544EExample() {
 
 language-switcher.jsx
 
-```tsx
+```jsx
 function MyComponent(props) {
   return (
     <div>
@@ -432,7 +432,7 @@ export function CodeBlockLanguageSwitcherWithTabs22834C2CExample() {
 
 hidden-line-numbers.jsx
 
-```tsx
+```jsx
 function MyComponent(props) {
   return (
     <div>
@@ -473,7 +473,7 @@ export function CodeBlockHiddenLineNumbers3831A2F1Example() {
 
 Table.jsx
 
-```tsx
+```jsx
 function MyComponent(props) {
   return (
     <div>
@@ -488,7 +488,7 @@ function MyComponent(props) {
 
 Table.jsx
 
-```tsx
+```jsx
 function MyComponent(props) {
   return (
     <div>

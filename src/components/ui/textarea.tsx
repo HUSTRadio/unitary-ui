@@ -36,7 +36,7 @@ const TEXTAREA_SIZE_CLASSES: Record<TextareaSize, { height: string; className: s
 };
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, size = "medium", error, label, layout, ...props }, ref) => {
+  ({ className, size = "medium", error, label, layout, "aria-describedby": describedBy, ...props }, ref) => {
     const large = size === "large";
     const errorId = React.useId();
 
@@ -58,7 +58,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           data-slot="textarea"
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? joinDescribedBy(errorId, props["aria-describedby"]) : undefined}
+          aria-describedby={error ? joinDescribedBy(errorId, describedBy) : describedBy}
           className={cn(
             "flex min-w-0 w-full resize-none border-none bg-background text-black dark:text-white outline-none",
             "placeholder:text-muted-foreground",

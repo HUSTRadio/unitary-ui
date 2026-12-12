@@ -52,8 +52,8 @@ Not applicable: Code preserves preformatted content and uses overflow-x-auto whe
 
 Install with `npm i @hustradio/unitary-ui` and import the component.
 
-```tsx
-console.log("Hello");
+```
+console.log("Hello")
 ```
 
 ```tsx

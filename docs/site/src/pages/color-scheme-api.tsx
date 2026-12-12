@@ -6,20 +6,27 @@ import type { DocsLanguage } from "../i18n/language";
 const example = `import { applyColorScheme, applyCodeTheme } from "@hustradio/unitary-ui";
 import "@hustradio/unitary-ui/styles.css";
 
-const restoreUI = applyColorScheme(frame, {
-  scheme: "unitary-blue", mode: "light",
-});
-const restoreInline = applyCodeTheme(inlineContainer, {
-  theme: "light", mode: "light", kind: "inline",
-});
-const restoreBlock = applyCodeTheme(blockContainer, {
-  theme: "monokai", mode: "light",
-});
+export function applyPreview(
+  frame: HTMLElement,
+  inlineContainer: HTMLElement,
+  blockContainer: HTMLElement,
+) {
+  const restoreUI = applyColorScheme(frame, {
+    scheme: "unitary-blue", mode: "light",
+  });
+  const restoreInline = applyCodeTheme(inlineContainer, {
+    theme: "light", mode: "light", kind: "inline",
+  });
+  const restoreBlock = applyCodeTheme(blockContainer, {
+    theme: "monokai", mode: "light",
+  });
 
-// Restore before changing a selection or disposing the demo.
-restoreBlock();
-restoreInline();
-restoreUI();`;
+  return () => {
+    restoreBlock();
+    restoreInline();
+    restoreUI();
+  };
+}`;
 const reactExample = `useLayoutEffect(() => {
   const restoreUI = applyColorScheme(frameRef.current, { scheme, mode });
   const restoreCode = applyCodeTheme(codeRef.current, {
@@ -44,7 +51,7 @@ const { mode, colors } = resolveCodeTheme(theme, ui, "light");
     </DocsSection>
     <DocsSection><DocsSectionTitle>{en ? "Apply and restore" : "应用与恢复"}</DocsSectionTitle>
       <DocsParagraph>{en ? "applyColorScheme(target, {scheme = 'default', mode}) applies UI colors. applyCodeTheme(target, {theme = 'default', scheme = 'default', mode, kind = 'block'}) applies a block theme or, with kind: 'inline', only the three inline roles. mode is required and must be light or dark; kind must be inline or block. Both return an idempotent restore callback. A null target is a safe no-op for refs and server rendering." : "applyColorScheme(target, {scheme = 'default', mode}) 应用 UI 配色。applyCodeTheme(target, {theme = 'default', scheme = 'default', mode, kind = 'block'}) 应用代码块主题，kind: 'inline' 时只设置三个行内角色。mode 必填且只能为 light 或 dark；kind 只能为 inline 或 block。二者返回可重复调用的恢复回调，null 目标用于尚未就绪的 ref 或服务端时安全地不写入。"}</DocsParagraph>
-      <DocsParagraph>{en ? "Targets are explicit HTMLElement or SVGElement values. No global root is selected implicitly. Restore before reapplying: it restores previous inline values, priorities and attributes still owned by that application, preserving subsequent external edits and unrelated styles. It does not restore ancestor themes or persist preferences." : "目标须明确传入 HTMLElement 或 SVGElement，不会隐式选择全局根节点。重新应用前先恢复：回调恢复仍由本次应用持有的行内值、优先级与属性，保留后续外部修改及无关样式；不改变祖先主题，也不持久化偏好。"}</DocsParagraph>
+      <DocsParagraph>{en ? "Pass an HTMLElement or SVGElement as the target. Neither function picks a global root. In this example, pass the preview frame and both code containers to applyPreview. Call the function it returns before switching palettes or removing the preview. It restores the previous inline styles, priorities and attributes unless another caller has changed them. It leaves ancestor themes alone and does not save preferences." : "目标须明确传入 HTMLElement 或 SVGElement，不会隐式选择全局根节点。将预览区、行内代码和代码块的容器传给 applyPreview。切换配色或移除预览区前，调用它返回的函数。这个函数只恢复本次设置且未被外部修改的行内样式、优先级和属性，不影响祖先主题，也不保存偏好。"}</DocsParagraph>
       <CodeBlock filename="color-scheme.ts" language="typescript">{example}</CodeBlock>
       <DocsParagraph>{en ? "In React, apply to refs in an effect and return the cleanup. The showcase uses this same public API." : "React 中在 effect 内应用到 refs，并返回清理回调。配色展示使用同一套公共 API。"}</DocsParagraph>
       <CodeBlock language="tsx">{reactExample}</CodeBlock>

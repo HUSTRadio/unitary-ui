@@ -31,6 +31,20 @@ async function renderCheckbox(node: React.ReactNode) {
 }
 
 describe("Checkbox uncontrolled support (framework extension)", () => {
+  test("forwards object and callback refs without losing the native mixed state", async () => {
+    const ref = React.createRef<HTMLInputElement>();
+    const input = await renderCheckbox(<Checkbox ref={ref} indeterminate />);
+    expect(ref.current).toBe(input);
+    expect(input.indeterminate).toBe(true);
+    const callback = vi.fn();
+    const next = await renderCheckbox(<Checkbox ref={callback} indeterminate>All</Checkbox>);
+    expect(callback).toHaveBeenCalledWith(next);
+    expect(ref.current).toBeNull();
+    expect(next.indeterminate).toBe(true);
+    await renderCheckbox(<Checkbox ref={callback} indeterminate={false}>All</Checkbox>);
+    expect(next.indeterminate).toBe(false);
+  });
+
   test("toggles internally when only defaultChecked is given", async () => {
     const input = await renderCheckbox(<Checkbox defaultChecked aria-label="subscribe" />);
     expect(input.checked).toBe(true);

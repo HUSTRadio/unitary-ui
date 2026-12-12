@@ -70,26 +70,24 @@ function TextWithCopyButton({
 
   React.useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const handleCopy = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleCopy = async (event: React.MouseEvent<HTMLButtonElement>) => {
     if (!textToCopy || !callWithCancelGuard(event, onClick)) return;
 
     window.clearTimeout(timer.current);
     // 官方：点击立即显示成功图标（不等待 promise）；成功 toast.message，失败 toast.error。
     setCopied(true);
-
-    navigator.clipboard
-      .writeText(textToCopy)
-      .then(() => {
-        toast.message({ text: resolvedSuccessMessage });
-        onCopy?.(textToCopy);
-      })
-      .catch((error: unknown) => {
-        toast.error(t("Failed to copy to clipboard"));
-        onError?.(error);
-      });
-
-    // 官方 revert = 1000ms
     timer.current = window.setTimeout(() => setCopied(false), 1000);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API is unavailable");
+      await navigator.clipboard.writeText(textToCopy);
+    } catch (error) {
+      setCopied(false);
+      toast.error(t("Failed to copy to clipboard"));
+      onError?.(error);
+      return;
+    }
+    toast.message({ text: resolvedSuccessMessage });
+    onCopy?.(textToCopy);
   };
 
   const button = (

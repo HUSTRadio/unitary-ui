@@ -17,8 +17,8 @@
         "en-US": "pages/en-US/introduction.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:a8d0b8c3d3899b1c9bb86adfe40c2bddde4d433c93c3794ae7e880a6b83f9f83",
-        "en-US": "sha256:919ab6da3c330429c6cf67db2f0fbc23fc1773effbeb6b2d4ef04b812286c65e"
+        "zh-CN": "sha256:d61e5cbe208b983c7007b2a93e380ae438799cac54f71a7617a83368a8c32afa",
+        "en-US": "sha256:09cd98f95074652537ce089b56fcd0355fa6bd9aeb8fb6cb3d282368662cbe93"
       }
     },
     {
@@ -65,8 +65,8 @@
         "en-US": "pages/en-US/color-schemes.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:be3ad5ecc54017e5b23e1243a63b402c21cb1d7aad6ce26462052af803ed4af2",
-        "en-US": "sha256:d9f09904121adb344ad96e02ce3ad3673aa7ad3dde7ef4263d6a0e30ae3a70f9"
+        "zh-CN": "sha256:93bbbb2151cd6ee0825f00533617f29b6445f72511820680fe550e3bf9c8ce9f",
+        "en-US": "sha256:d078f45f81525e9bbb66eb475fb297f4d0277be18eafd79d256c0faba617771e"
       }
     },
     {
@@ -193,8 +193,8 @@
         "en-US": "pages/en-US/api/integrations.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:5f970a9cf6850cb2d81c8e0a9b3eaa04525cbfbaeff66db1ec4ef3837147d67b",
-        "en-US": "sha256:371026b80d1f5d24f092edca38925b454378a7224ccd16530eadf3dbf9c2a3d5"
+        "zh-CN": "sha256:bebfd8e881a170e742ca28d38db5a56289b97214cd2f599b5e1314f5a83bbb58",
+        "en-US": "sha256:8d37ef4b8d1a583b5fc303020e36eaff00c6441913ca2bba20ca11d1e3ee68bc"
       }
     },
     {
@@ -209,8 +209,8 @@
         "en-US": "pages/en-US/api/state-and-events.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:1862931eef61be877acd8f162aac9b0dc232a0dee89382571e5dc9c6c63e77e9",
-        "en-US": "sha256:f2531ef533bb963062344ae4502c803e5d203b0bc278a522896ed3f4d429a393"
+        "zh-CN": "sha256:c9ac9da22e5ca36bf1b0e2b0747a569159b476f3ac1aea7992a0bf214bfe0621",
+        "en-US": "sha256:484c60555c334a7aa64082c5c482951236c208e723e3c92d6eabad4df696b1d4"
       }
     },
     {
@@ -241,8 +241,8 @@
         "en-US": "pages/en-US/api/color-schemes.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:c7477133f38c994b567af3335bbc91a6cc4e91ddd9cb9647a0e3118f2ba89287",
-        "en-US": "sha256:aff4893a8703abce21dcf1d92528add974b52acce27e45bd4be4fe7dd7fccc2b"
+        "zh-CN": "sha256:1d56c9a908833c67c6e578a3f07fd36bc4764f81496d67ed33a456b2386ed521",
+        "en-US": "sha256:2892bff8fdbba67be1207966f07f20e0dc58397c349701c53344b33dde5d02a8"
       }
     },
     {
@@ -290,7 +290,7 @@
       },
       "sourceHash": {
         "zh-CN": "sha256:a1d8e5fd9ee2e118ee7fff26e2b7e93ebfc464486d9424a7092eb369ae035c54",
-        "en-US": "sha256:71433fbc8958aff42f2a973d4c0353590e3ae5bc35bf72feeb41fda380cfbd56"
+        "en-US": "sha256:b4245001b8cb08d4a19218df45afddce5e4cc2338504c39c7c4a3fbc3f2eb8d7"
       }
     },
     {
@@ -321,8 +321,8 @@
         "en-US": "pages/en-US/components/command-menu.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:6d4e34ba3805eca8256d73af847131299fb4c5af9a7e3fbdade62e49f7465b85",
-        "en-US": "sha256:945ea4f34cf9ff08335cdbeda8af6f8b40340d0b8c8309638420c8ff7027ea71"
+        "zh-CN": "sha256:1a99e371597695c642f0f9825b3852695658216a007e70f7e497aa8981696863",
+        "en-US": "sha256:d62c32da731e2038e29c1961cc819b37900f6ea73808b74f06cf0700491905b8"
       }
     },
     {
@@ -465,8 +465,8 @@
         "en-US": "pages/en-US/components/show-more.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:23b6b1bf54f98b29e60ebefe2a768d7405b4ddf086aee7659fac90002f29927b",
-        "en-US": "sha256:4df635f8a5d66c21bc7133be57de176f4b4b2c5aae644d8487f3d4f0c9faed37"
+        "zh-CN": "sha256:c57c7d04cf5d37d447ab23b64e0c4598deb33885adbd0e3ba7b9b2e639036c22",
+        "en-US": "sha256:22d7e2db93cdefbb6a186c732aaea5a9bc2e54569db04be1952b179d16d1883d"
       }
     },
     {
@@ -561,8 +561,8 @@
         "en-US": "pages/en-US/components/clearable-input.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:9100f46772fc70f7c6fc6dcc476256e7608222b9f54bcdab34891dddd70a1df9",
-        "en-US": "sha256:612de52072872284f18703783345df11b2c6f115b699304805171874d5c0921e"
+        "zh-CN": "sha256:171b5f2abcd6784fc471fee945ad1c3f8d89b062d4c9bdedc3476475818af750",
+        "en-US": "sha256:3de473ea6b7ce34e35c59e0a6062a5648bd6ecaeb3ca773246e39b914dcb915c"
       }
     },
     {
@@ -625,8 +625,8 @@
         "en-US": "pages/en-US/components/import-mapper.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:83e54c20544388c63a56b8fa70248c337850bc2f864d13fa39d2e3006a0bda38",
-        "en-US": "sha256:dadbea305d6d1d5e79d871c584b062da86bfccc9990de6b2f2a7cce82892a49e"
+        "zh-CN": "sha256:75235df75312e0c03632578a42799cb44cbb9ca48b4b9ec1af5a0a023353b429",
+        "en-US": "sha256:15a99a189e6da0aa11f392d47a1557895f841c383a2a27301d15529f9771bdb4"
       }
     },
     {
@@ -753,8 +753,8 @@
         "en-US": "pages/en-US/components/slider.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:1df53b174d75e87fa2fb12081cae6c0970ca611ad187eebe584007f5ea700111",
-        "en-US": "sha256:449bf204faeea54211881fd4739e5aecfef4a96e8d602a20f1c1a46831b6acd4"
+        "zh-CN": "sha256:e5ebcf3e7865e7184abce1352a5e786cc0f4bc9bc52813716d86e286cc7731b4",
+        "en-US": "sha256:bf32df93c2bec5c85c2519ec4edb2835bc7484e015cbc985649116671ba8f569"
       }
     },
     {
@@ -961,8 +961,8 @@
         "en-US": "pages/en-US/components/tabs.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:885e5e29b18b012334e9ea4e367cf06bc11ba95676e1eb50b99643ab5915efba",
-        "en-US": "sha256:a72731a00a4681058e71ecf0f05fdd4e714cf2f4e6701b6b4778d4deb1ecc881"
+        "zh-CN": "sha256:9463ac712434dd7937fe525bc83ada67f856789f8593a7ece983184b30e5f515",
+        "en-US": "sha256:c447ee01e8705e7f5de6f0870b975ac0818b2659d7ed5c10e4378450b1c5a5e5"
       }
     },
     {
@@ -1089,8 +1089,8 @@
         "en-US": "pages/en-US/components/json-view.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:8e4617291f8d2f7525ed60f5cfe99ea46be63eaafaf2953d1a627b2e414698f6",
-        "en-US": "sha256:1ed64fea81fa83fc42df93c70c6c9f5358260331153c061866aa5b3a88fa7fc7"
+        "zh-CN": "sha256:3f80b67d659a681a41f62cf77bf996f9bab7b3245ee48e846507a19525d94c38",
+        "en-US": "sha256:65c2427202a52bc5c343ba8b93a8c245ada6a68569280fa260e103ce6b405f21"
       }
     },
     {
@@ -1473,8 +1473,8 @@
         "en-US": "pages/en-US/components/destructive-action-modal.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:5d305bac23e066cb09ad4c20c5b45b54d3e96103584b8275936ff9c6a1cbed86",
-        "en-US": "sha256:2b58fe8d3f9749fd7ff3798bf2506bdf5cce45ac5e027ce537cfe6864af172c6"
+        "zh-CN": "sha256:43bbb0f02496e36bf75308178273e849c3c472358c1670cd0eb55f1c85493d8d",
+        "en-US": "sha256:316b3699b0e5945ff4e24e6904bdb94a318f48f2c3776372b85df68f51c36424"
       }
     },
     {
@@ -1505,8 +1505,8 @@
         "en-US": "pages/en-US/components/modal.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:ccf6ba5abd617dc59e3f161de43e25d00d159328bb8faf2409042ae2a3296ce4",
-        "en-US": "sha256:e9e2105fd28dc8cf610d5a471d448b7dfd4aa5a6cc94e68e100fab75c348e042"
+        "zh-CN": "sha256:447a4e565fe6ec4081c9387a56b30de619e96d32c11bbfc1c76918f6a862b98c",
+        "en-US": "sha256:36314aeb63915c77dc5250304c9f86aa7752be1de6d19819cfa58a232b6884ad"
       }
     },
     {
@@ -1681,8 +1681,8 @@
         "en-US": "pages/en-US/components/code.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:2a91fa7cc0eeacfe819627f123b7f2d6d2c6a0afb4f7f46811b183608a53e59c",
-        "en-US": "sha256:859d310a88a029c42bd3b60753e28f2a475f344fad6566ad53c36f57b2c28cb3"
+        "zh-CN": "sha256:64f1c1a965d315a2418b501611720641524e2f26445ae5acc996f0146bdff62e",
+        "en-US": "sha256:bdb3055dbe259d1a592f7e7594c49282f121656902c1c4a884d59e98b4d17e4d"
       }
     },
     {
@@ -1697,8 +1697,8 @@
         "en-US": "pages/en-US/components/code-block.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:8495fea3d6cc8f68f256f5b16b0b6bd87b114751aa6de4c2464cdb3d4b5c3463",
-        "en-US": "sha256:8cb5bdc2a5679e17685728a7ccaf3f897917cf21011e42f1f9ae62efe9f62f51"
+        "zh-CN": "sha256:05ba38ddf0b51c071c7efed062f812d867e24872da71c4803008c61eefb7052a",
+        "en-US": "sha256:4b88c28032824471590355fad4aaa0e789ac62a99484d29ef7e3323739db0c7d"
       }
     },
     {
@@ -1713,8 +1713,8 @@
         "en-US": "pages/en-US/components/device.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:7004df15545cf35b1c2ef09cee13ee879b8c19deff0eb16cb9822a66c14b72bb",
-        "en-US": "sha256:a161ba08581a66c6a23d7c1221f4c69b92c2dec9af0850c89346fda2f3261bb0"
+        "zh-CN": "sha256:1bf5482fc25fac7f1cecfc765db89d49f97e1ee3607034cff45b6c68676e1336",
+        "en-US": "sha256:911e42b6fe25c1ce2cd36bd1d8fc173a2da6000f1d17a06c46e57da15507011b"
       }
     },
     {
@@ -1809,8 +1809,8 @@
         "en-US": "pages/en-US/components/snippet.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:56ece70869e08a9454f54aa5e9c464da6cd079b6031d4963e5c74510de519954",
-        "en-US": "sha256:b4759ff1f906bf534f5100d7b643094778e1d79c1b0b16f77d1baea0d49b794f"
+        "zh-CN": "sha256:d46996c7bfaca009fc3a35dab4616f84a0d66738cd8e51a29437d865235cceca",
+        "en-US": "sha256:9e9f0e8faa44a98989d7cb33b09ddc9b40a616b7fc728812db7c9223464bcada"
       }
     },
     {
@@ -1921,8 +1921,8 @@
         "en-US": "pages/en-US/charts/bar-list.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:2cb6f9571e0a20c3960af832ae0af52e78187cfbf7ac1edb78da032bb0584549",
-        "en-US": "sha256:bcbea8ea929da1239e36c8bb65eb7eed68f151627335828a5c8c0f7c3114ab3e"
+        "zh-CN": "sha256:b92e9df9826b96d82b7f4f08178318bba08fbe64b492d0bb73a6f5e537dfd8bb",
+        "en-US": "sha256:45fb0e3d9ed7eae75e2dea7284bf768a7e51c93f4a47d476b3ca52e8cd0f7009"
       }
     },
     {
@@ -1937,8 +1937,8 @@
         "en-US": "pages/en-US/charts/category-bar.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:cce75252fada767036398c2e7b3b7207d4754cc73881147448b925402f95c886",
-        "en-US": "sha256:5827f550a893f8b17bf3b0aad28a29545e9e3b178fd30ff004127e2fe02e982b"
+        "zh-CN": "sha256:c2be0da3dba50cd4fe84ae74cf348826a2f4db41d0ff779e06e4bc5584623166",
+        "en-US": "sha256:bca63be19ef239c3b5c357caf7c58dc99805ddc9dd2e3fc991a549525a421809"
       }
     },
     {
@@ -1969,8 +1969,8 @@
         "en-US": "pages/en-US/charts/donut-chart.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:d8e4a19a7feaa85b89321dffa60bec9ba8ca052592e58e2711ce00f3560d48ff",
-        "en-US": "sha256:7f51f311171221f7f2fa31c57a335e7fc5c11748b71b57179cf301f25c80a0ba"
+        "zh-CN": "sha256:bd06bc9c32f5b746dbcafadef0e462b16e05be693b47793e879be5e951c8b8b3",
+        "en-US": "sha256:09a856bbd4f4afb18a704c5f0577ab4a68b02daa7107cba37e54c9c9af69483a"
       }
     },
     {
@@ -2001,8 +2001,8 @@
         "en-US": "pages/en-US/charts/progress-circle.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:651256344bc12768150ff4bdb9c21ba318571328747d4f9159698b436742096c",
-        "en-US": "sha256:269ed387795a27008c3d473e4b7314fba318d64d4164a95f5d7bb2e9df79dac9"
+        "zh-CN": "sha256:36cbc4b06447f3eadb3cd1732755e2cdd1040af88a45a71358e2902566211071",
+        "en-US": "sha256:edcc3ba2e7458f22883be1b0ca71e2f59039163203629eec89560e4a23ab59d7"
       }
     },
     {
@@ -2033,8 +2033,8 @@
         "en-US": "pages/en-US/charts/tracker.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:a28f20cf2d72f4e5a998aa96b22c00b51e98242ca00153ae5b769f33acb2fed7",
-        "en-US": "sha256:d3f5f6336852fc5252327b37dadcd5a4601b39a99e15ac63c1afe8b8a6330c8f"
+        "zh-CN": "sha256:ce3d07965bef553dd4b8d3da59e03ad9c144110deed85b9f1e0c58a6bfea6d6c",
+        "en-US": "sha256:448630d266185939737dbc3f13e7d54f22fb0fadf5a1882c00b1f8cd581ce9b8"
       }
     },
     {
@@ -2049,8 +2049,8 @@
         "en-US": "pages/en-US/charts.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:4c701f64556a180427cf3efa3c984cdeb04e459753bd4c2972eb837a4936fe88",
-        "en-US": "sha256:51974edfbaf6edbdbd5363ac944d625aa578d75bc95950dc47687aabde7b521f"
+        "zh-CN": "sha256:156a8a961a0ee9ca692e12619ffe9cc7355cb69ba27cdb6915c2fae229c814f6",
+        "en-US": "sha256:e853a8f0bcf3b6ade8b409c44a555d1564806477a1d10f15acbb012f03e48add"
       }
     },
     {

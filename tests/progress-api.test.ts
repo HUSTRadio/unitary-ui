@@ -18,6 +18,16 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relativePath: string) => readFile(path.join(root, relativePath), "utf8");
 
 describe("Progress label positions", () => {
+  test("keeps dimensions and semantic color alongside caller styles", () => {
+    const html = renderToStaticMarkup(createElement(Progress, {
+      value: 25, type: "success", width: 200, height: 12, style: { margin: 4 },
+    }));
+    expect(html).toContain("margin:4px");
+    expect(html).toContain("width:200px");
+    expect(html).toContain("height:12px");
+    expect(html).toContain("--fg:var(--color-progress)");
+  });
+
   test("no label renders bare progress bar (backward compatible)", () => {
     const html = renderToStaticMarkup(createElement(Progress, { value: 30 }));
     expect(html).toContain('data-slot="progress"');

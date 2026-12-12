@@ -56,7 +56,7 @@ Continuous loading rotations remain constant-rate, with exceptions registered by
 3. Hitu segments that previously omitted `cubic` now start and finish smoothly. Supply an explicit nonlinear tuple for another curve; frame counts, playback controls and ref methods are unchanged.
 4. Use shared programmatic scrolling instead of overlapping native smooth scrolling or fixed-duration state updates. Native user input needs no adaptation.
 
-See the [Hitu + Motion guide](../guides/hitu-motion.en.md), [carousel example](../site/src/examples/carousel/variants.example.tsx) and [paged media styleguide](../../src/examples/PagedMediaExample.tsx) for real usage. The initial Hitu integration's package sizes and validation remain in the [historical report](../audits/hitu-motion-2026-10-08.md); they do not establish that this curve migration has passed verification.
+See the [illustration guide](../guides/illustration.en.md), [carousel example](../site/src/examples/carousel/variants.example.tsx) and [paged media styleguide](../../src/examples/PagedMediaExample.tsx) for real usage. The initial Hitu integration's package sizes and validation remain in the [historical report](../audits/hitu-motion-2026-10-08.md); they do not establish that this curve migration has passed verification.
 
 ## Verification requirements
 

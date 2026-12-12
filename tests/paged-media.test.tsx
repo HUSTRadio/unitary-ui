@@ -83,6 +83,18 @@ describe("NumberedPagination", () => {
 });
 
 describe("FullPageScroller", () => {
+  it("retries the same controlled page after rejected requests and forwards the root ref", () => {
+    vi.useFakeTimers();
+    const ref = React.createRef<HTMLDivElement>();
+    const change = vi.fn();
+    render(<FullPageScroller ref={ref} index={0} onIndexChange={change}>{sections}</FullPageScroller>);
+    wheel(100);
+    act(() => vi.advanceTimersByTime(1000));
+    wheel(100);
+    expect(change.mock.calls).toEqual([[1], [1]]);
+    expect(ref.current).toBe(host.firstElementChild);
+  });
+
   it("accumulates to the threshold and rejects one gesture's momentum", () => {
     vi.useFakeTimers();
     const change = vi.fn();

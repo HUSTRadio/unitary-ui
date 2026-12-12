@@ -5,10 +5,10 @@ export function DeviceComposition47FCA483Example() {
     <div className="w-full max-w-xs">
       <Device model="iphone-17">
         <DeviceScreen>
-          {/* 截图/录屏承担可访问名称 */}
+          {/* 用 alt 描述屏幕中的插图 */}
           <img
-            src="/dashboard.png"
-            alt="Unitary dashboard on iPhone"
+            src="/gallery-coast.svg"
+            alt="Coastline on an iPhone screen"
             className="h-full w-full object-cover"
           />
         </DeviceScreen>

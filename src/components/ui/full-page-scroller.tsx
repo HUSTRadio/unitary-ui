@@ -17,6 +17,7 @@ export interface FullPageScrollerProps extends Omit<React.ComponentProps<"div">,
 }
 
 function FullPageScroller({
+  ref,
   orientation = "vertical",
   index,
   defaultIndex = 0,
@@ -39,6 +40,7 @@ function FullPageScroller({
     );
   const current = clamp(index ?? internalIndex);
   const rootRef = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => rootRef.current!, []);
   const currentRef = React.useRef(current);
   currentRef.current = current;
   const vertical = orientation === "vertical";
@@ -46,8 +48,10 @@ function FullPageScroller({
   change.current = (value: number) => {
     const target = clamp(value);
     if (disabled || target === currentRef.current) return;
-    currentRef.current = target;
-    if (index === undefined) setInternalIndex(target);
+    if (index === undefined) {
+      currentRef.current = target;
+      setInternalIndex(target);
+    }
     onIndexChange?.(target);
   };
 
@@ -199,12 +203,6 @@ function FullPageScroller({
     };
   }, [disabled, vertical, items.length, wheelThreshold, touchThreshold]);
 
-  const keyboardChange = (value: number) => {
-    const target = clamp(value);
-    if (disabled || target === current) return;
-    if (index === undefined) setInternalIndex(target);
-    onIndexChange?.(target);
-  };
   return (
     <div
       {...props}
@@ -232,7 +230,7 @@ function FullPageScroller({
                   : null;
         if (target === null) return;
         event.preventDefault();
-        keyboardChange(target);
+        change.current(target);
       }}
     >
       <div

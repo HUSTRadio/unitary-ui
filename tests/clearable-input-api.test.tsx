@@ -100,14 +100,15 @@ describe("ClearableInput official runtime contract", () => {
     expect(suffix.firstElementChild?.className).toContain("max-grid-md:hidden");
   });
 
-  test("a value renders an aria-hidden inline Esc keycap clear segment", () => {
+  test("a value renders an accessible inline Esc keycap clear button", () => {
     const { container, input } = renderInput({ defaultValue: "unitary" });
     const suffix = container.querySelector<HTMLElement>("[data-uni-input-suffix]")!;
     const button = suffix.querySelector("button")!;
     const kbd = button.querySelector("kbd")!;
 
     expect(input.nextElementSibling).toBe(suffix);
-    expect(suffix.getAttribute("aria-hidden")).toBe("true");
+    expect(button.closest('[aria-hidden="true"]')).toBeNull();
+    expect(button.getAttribute("aria-label")).toBe("Clear input");
     expect(button.type).toBe("button");
     expect(button.className).toContain("pointer-coarse:hidden");
     expect(button.className).toContain("px-2.5");
@@ -169,6 +170,19 @@ describe("ClearableInput official runtime contract", () => {
     setNativeValue(input, "query");
     expect(input.value).toBe("query");
     expect(container.querySelector("[data-uni-input-suffix]")).not.toBeNull();
+  });
+
+  test("read-only fields ignore clear requests and leave Escape available to the parent", () => {
+    const onClear = vi.fn();
+    const { container, input } = renderInput({ defaultValue: "fixed", readOnly: true, onClear });
+    const escape = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    act(() => input.dispatchEvent(escape));
+    expect(escape.defaultPrevented).toBe(false);
+    const button = container.querySelector("button")!;
+    expect(button.disabled).toBe(true);
+    click(button);
+    expect(input.value).toBe("fixed");
+    expect(onClear).not.toHaveBeenCalled();
   });
 
   test("disabled blocks click and Escape clearing and removes the button from tab order", () => {

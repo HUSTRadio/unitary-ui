@@ -73,7 +73,7 @@ export function IntroductionPage() {
         <DocsSectionTitle>{language === "zh-CN" ? "开始使用" : "Get Started"}</DocsSectionTitle>
         <DocsParagraph>{language === "zh-CN" ? "安装组件库，在浏览器应用入口引入样式，然后开始使用组件。" : "Install the library, import the stylesheet in your browser application, and start using components."}</DocsParagraph>
         <div className="my-6"><Snippet text={INSTALL_COMMAND} /></div>
-        <Snippet text={QUICK_START_CODE.split("\n")} prompt={false} className="[&_code]:whitespace-pre-wrap [&_code]:break-words" />
+        <Snippet data-language="tsx" text={QUICK_START_CODE.split("\n")} prompt={false} className="[&_code]:whitespace-pre-wrap [&_code]:break-words" />
       </DocsSection>
       <DocsSection data-motion-intro>
         <DocsSectionTitle>{demoText(language, "Motion and Illustrations")}</DocsSectionTitle>

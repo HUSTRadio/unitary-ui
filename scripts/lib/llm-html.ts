@@ -17,6 +17,18 @@ export function extractMainHtml(): string {
     pre.textContent = text;
   }
 
+  // Snippet 每行渲染一个 code，导出时合并到 pre 里保留空行和缩进。
+  // Snippet renders one code element per line. A single pre preserves blank lines and indentation.
+  for (const snippet of Array.from(clone.querySelectorAll('[data-slot="snippet"]'))) {
+    const lines = Array.from(snippet.querySelectorAll("code"));
+    if (lines.length < 2) continue;
+    const pre = document.createElement("pre");
+    pre.textContent = lines.map((line) => line.textContent).join("\n");
+    const language = snippet.getAttribute("data-language");
+    if (language) pre.setAttribute("data-language", language);
+    snippet.replaceWith(pre);
+  }
+
   // 测量截断片段与 sr-only 原文会重复且随字体度量变化；仅提取组件的真实完整值。
   // Normalize measured fragments and duplicate accessible text to the real complete value.
   for (const el of Array.from(

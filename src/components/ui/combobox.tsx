@@ -8,6 +8,7 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { layoutRootStyle, layoutSurfaceStyle, type ControlLayout } from "@/lib/control-layout";
+import { useInputRef } from "./input";
 
 const LayerPopoverPrimitiveContent = withLayerBridge(PopoverPrimitive.Content);
 
@@ -37,7 +38,7 @@ const LayerPopoverPrimitiveContent = withLayerBridge(PopoverPrimitive.Content);
  * - clearable：显式开启清除按钮（默认不渲染，官方语义）
  * - ComboboxOption prefix / suffix：选项行首/行尾图标
  * - ComboboxOption ignoreDefaultHeight：取消固定行高，支持多行内容
- * - ComboboxInput onChange：输入变化回调（外部受控 query）
+ * - ComboboxInput 转发原生输入属性和 ref；onChange 可观察内部查询文本的变化。
  */
 type ComboboxSize = "small" | "medium" | "large";
 
@@ -70,7 +71,6 @@ type ComboboxContextValue = {
   disabled: boolean;
   clearable: boolean;
   errored: boolean;
-  inputOnChange?: React.ChangeEventHandler<HTMLInputElement>;
 };
 
 const ComboboxContext = React.createContext<ComboboxContextValue | null>(null);
@@ -159,7 +159,7 @@ function Combobox({
   placeholder: placeholderProp,
   "aria-label": searchLabelProp,
   label,
-  disabled = false,
+  disabled: disabledProp = false,
   size = "medium",
   errored = false,
   clearable = false,
@@ -169,8 +169,17 @@ function Combobox({
   children,
 }: ComboboxProps) {
   const { t } = useI18n();
-  const placeholder = placeholderProp ?? t("Search…");
-  const searchLabel = searchLabelProp ?? t("Search");
+  // 直接子元素在服务端就能提供输入属性。包装组件里的输入框仍可在挂载时注册。
+  const directInputProps = React.Children.toArray(children).find(
+    (child): child is React.ReactElement<React.ComponentProps<"input">> =>
+      React.isValidElement(child) && child.type === ComboboxInput,
+  )?.props;
+  const [nestedInput, registerInput] = React.useState<React.ComponentProps<"input">>();
+  const inputProps = directInputProps ?? nestedInput ?? {};
+  const disabled = disabledProp || Boolean(inputProps.disabled);
+  const locked = disabled || inputProps.readOnly;
+  const placeholder = placeholderProp ?? inputProps.placeholder ?? t("Search…");
+  const searchLabel = searchLabelProp ?? inputProps["aria-label"] ?? t("Search");
   // open：受控双模（HIG-AUD-018）。下方全部写入点（选中 / 键盘导航 / 根与输入面点击 /
   // Radix 的 Escape 与外点回调）统一走 setOpen，受控时只上报、不写内部 state。
   const isOpenControlled = openProp !== undefined;
@@ -178,10 +187,11 @@ function Combobox({
   const open = isOpenControlled ? openProp : openState;
   const setOpen = React.useCallback(
     (next: boolean) => {
+      if (next && locked) return;
       if (!isOpenControlled) setOpenState(next);
       onOpenChange?.(next);
     },
-    [isOpenControlled, onOpenChange],
+    [isOpenControlled, locked, onOpenChange],
   );
   const [query, setQuery] = React.useState("");
   const [internalValue, setInternalValue] = React.useState(defaultValue);
@@ -191,13 +201,10 @@ function Combobox({
     maxWidth?: number;
     emptyMessage?: string;
   }>({});
-  const [inputOnChange, setInputOnChange] = React.useState<
-    React.ChangeEventHandler<HTMLInputElement> | undefined
-  >();
   const itemsRef = React.useRef<Map<string, OptionMeta>>(new Map());
   const rootRef = React.useRef<HTMLDivElement>(null);
   const groupRef = React.useRef<HTMLDivElement>(null);
-  const inputRef = React.useRef<HTMLInputElement>(null);
+  const [inputRef, setInputRef] = useInputRef(inputProps.ref);
   const value = valueProp !== undefined ? valueProp : internalValue;
 
   const handleValueChange = (next: string) => {
@@ -206,6 +213,7 @@ function Combobox({
   };
 
   const selectValue = (next: string) => {
+    if (locked) return;
     handleValueChange(next);
     setQuery("");
     setOpen(false);
@@ -261,6 +269,8 @@ function Combobox({
   const optionId = (itemValue: string) => `${listId}-option-${itemValue}`;
 
   const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    inputProps.onKeyDown?.(event);
+    if (event.defaultPrevented || locked) return;
     const navigationKey = ["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key);
     if (!open && navigationKey) setOpen(true);
     if (visibleValues.length === 0) {
@@ -305,13 +315,9 @@ function Combobox({
     );
   }, []);
 
-  const registerInput = React.useCallback(
-    (onChange?: React.ChangeEventHandler<HTMLInputElement>) => {
-      setInputOnChange((prev: React.ChangeEventHandler<HTMLInputElement> | undefined) =>
-        prev === onChange ? prev : onChange,
-      );
-    },
-    [],
+  const listMetaContext = React.useMemo(
+    () => ({ registerList, registerInput: directInputProps ? undefined : registerInput }),
+    [registerList, directInputProps],
   );
 
   const ctx: ComboboxContextValue = {
@@ -335,7 +341,6 @@ function Combobox({
     disabled,
     clearable,
     errored,
-    inputOnChange,
   };
 
   const inputDisplay = query !== "" ? query : value ? getLabel(value) : "";
@@ -392,7 +397,7 @@ function Combobox({
         aria-label={t("Clear selected value")}
         data-open={open}
         tabIndex={0}
-        disabled={disabled}
+        disabled={locked}
         onClick={(event) => {
           event.stopPropagation();
           handleValueChange("");
@@ -416,7 +421,7 @@ function Combobox({
         aria-label={t("Open menu")}
         data-open={open}
         tabIndex={-1}
-        disabled={disabled}
+        disabled={locked}
         className={cn(
           OPEN_BUTTON_CLASS,
           errored && "text-[var(--button-error)]",
@@ -453,8 +458,8 @@ function Combobox({
         "focus-ring relative outline-hidden rounded-lg transition-shadow duration-(--uni-duration-base)",
         className,
       )}
-      onClick={() => {
-        if (!open) setOpen(true);
+      onClick={(event) => {
+        if (!open && !event.defaultPrevented) setOpen(true);
       }}
     >
       {/* 弹层定位锚点 = 输入表面（virtualRef 不产出 DOM，宽度联动走 anchor 变量） */}
@@ -463,9 +468,6 @@ function Combobox({
         ref={groupRef}
         style={layoutSurfaceStyle(layout)}
         className={cn(GROUP_SIZE_CLASS[size])}
-        onClick={() => {
-          if (!open) setOpen(true);
-        }}
       >
         <div
           aria-hidden="true"
@@ -477,27 +479,30 @@ function Combobox({
           <Search className="size-(--uni-control-decoration-size)" aria-hidden />
         </div>
         <input
-          ref={inputRef}
+          autoComplete="off"
+          spellCheck={false}
+          {...inputProps}
+          ref={setInputRef}
           role="searchbox"
           aria-autocomplete="list"
           aria-controls={listId}
           aria-label={searchLabel}
           aria-activedescendant={open && activeValue ? optionId(activeValue) : undefined}
-          aria-invalid={errored || undefined}
-          autoComplete="off"
-          spellCheck={false}
+          aria-invalid={errored || inputProps["aria-invalid"]}
           type="text"
+          defaultValue={undefined}
           value={inputDisplay}
           placeholder={placeholder}
           disabled={disabled}
           onChange={(event) => {
             setQuery(event.target.value);
-            inputOnChange?.(event);
+            inputProps.onChange?.(event);
           }}
           onKeyDown={handleInputKeyDown}
           className={cn(
             INPUT_CLASS,
             errored && "text-[var(--button-error)] placeholder:text-[var(--button-error)]",
+            inputProps.className,
           )}
         />
         {clearButton}
@@ -551,7 +556,7 @@ function Combobox({
   );
 
   return (
-    <ListMetaContext.Provider value={{ registerList, registerInput }}>
+    <ListMetaContext.Provider value={listMetaContext}>
       <ComboboxContext.Provider value={ctx}>
         <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
           {label ? (
@@ -578,7 +583,7 @@ function Combobox({
 
 type ListMetaContextValue = {
   registerList: (meta: { maxWidth?: number; emptyMessage?: string }) => void;
-  registerInput: (onChange?: React.ChangeEventHandler<HTMLInputElement>) => void;
+  registerInput?: (props: React.ComponentProps<"input"> | undefined) => void;
 };
 
 const ListMetaContext = React.createContext<ListMetaContextValue | null>(null);
@@ -590,13 +595,13 @@ function useListMeta() {
 }
 
 const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
-  ({ onChange }, _ref) => {
-    useCombobox();
+  (props, ref) => {
     const { registerInput } = useListMeta();
-    React.useEffect(() => {
-      registerInput(onChange);
+    React.useLayoutEffect(() => {
+      if (!registerInput) return;
+      registerInput({ ...props, ref });
       return () => registerInput(undefined);
-    }, [onChange, registerInput]);
+    }, [props, ref, registerInput]);
     return null;
   },
 );

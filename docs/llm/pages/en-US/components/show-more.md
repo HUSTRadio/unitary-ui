@@ -2,7 +2,7 @@
 
 > Route: `/components/show-more`
 
-Request expanded or collapsed content with a button; the page manages the content itself.
+Show a button that lets users expand or collapse content. Your page controls which items appear.
 
 [Back to Components](#/components)
 
@@ -10,53 +10,52 @@ Request expanded or collapsed content with a button; the page manages the conten
 
 show-more
 
-Request expanded or collapsed content with a button; the page manages the content itself.
+Show a button that lets users expand or collapse content. Your page controls which items appear.
 
 ## When to use
 
-- Use ShowMore for showing content on demand of a single long list or block (recent activity, repo branches, attached resources). For sibling pages of the same data set, use Pagination; for optional sections, use Collapse.
-- Show enough rows to convey the shape of the list before truncating (5–10 typical); this helps users understand the full scope of hidden content.
-- The component label is fixed to "Show More" / "Show Less". If hidden-item count matters, render that count in adjacent caller-owned content.
+- Let users expand a long list of recent activity, repository branches, or attachments.
+- Start with 5 to 10 rows so users can see what the list contains before they expand it.
+- The English labels are "Show More" and "Show Less". If users need to know how many items remain, show the count next to the button.
 
 ## When not to use
 
-- For sibling pages of the same data set, use Pagination rather than ShowMore; for optional sections, use Collapse instead.
-- Show short lists in full; for longer lists, show 5–10 rows before offering an expand button.
-- Do not collapse content automatically after expansion; preserve the user’s reading position.
+- Use Pagination to browse pages of the same dataset and Collapse to reveal optional sections.
+- Show short lists in full.
+- Keep the list open after users expand it so they don't lose their place.
 
 ## Examples
 
 ### Default state
 
-Displays the default collapsed appearance with the trigger button.
+The button starts in the collapsed state and reads "Show More".
 
 ### Expanded state
 
-Shows the fully expanded effect after clicking; the trigger swaps to "Show Less".
+The expanded button reads "Show Less".
 
 ### No border variant
 
-Remove the border so the content sits directly in the page layout.
+Remove the trigger button's border.
 
 ## Accessibility
 
-- The trigger must be a <button> with aria-expanded, paired with aria-controls pointing to the target list region.
-- The component provides a native button and aria-expanded; callers should connect it to the revealed region with aria-controls.
-- The component does not move focus or create a live region. Add announcement behavior to the content region only when the product flow requires it.
+- ShowMore renders a native button with aria-expanded. Use aria-controls to link the button to the region it reveals.
+- ShowMore leaves focus in place and creates no live region. If users need an announcement, add it to the content region.
 
 ## Controlled behavior
 
-- expanded controls the label, arrow direction, and aria-expanded; the caller updates external state through the native onClick handler.
-- ShowMore renders only the trigger and does not manage the target content, expansion animation, or focus position.
+- The expanded prop sets the label, arrow direction, and aria-expanded. Update your state in the button's onClick handler.
+- Your page controls the content, any expansion animation, and focus.
 
 ## Responsive behavior
 
-Not applicable: ShowMore renders only a fixed 32px-high trigger. It does not manage target-row layout or breakpoint behavior; callers own the responsive content layout.
+Not applicable: ShowMore renders a 32px-high button. Your page handles the content layout at each breakpoint.
 
 ## Theme behavior
 
-- Button colors, hover states, and highlights follow Unitary theme variables, adapting automatically between dark and light modes.
-- noBorder only removes the default border. There are no dedicated border-color or background props; use className for additional styling.
+- Unitary theme variables set button colors and hover effects for light and dark themes.
+- Use noBorder to remove the default border. Use className for other styles, including border and background colors.
 
 ## Live Demo
 
@@ -109,9 +108,9 @@ Also accepts props defined by: `ButtonHTMLAttributes<HTMLButtonElement>`
 
 ## Best Practices
 
-- Use ShowMore for showing content on demand of a single long list or block (recent activity, repo branches, attached resources). For sibling pages of the same data set, use Pagination; for optional sections, use Collapse.
-- Show enough rows to convey the shape of the list before truncating (5–10 typical). Truncating at 2 makes the affordance feel performative.
-- ShowMore uses fixed "Show More" / "Show Less" labels. Put any hidden-item count in adjacent caller-owned content.
-- Don’t cycle Show More then Show Less mid-flow on the same data set; collapsing rows after the user expanded them scrolls them away from where they were reading.
-- Render hidden rows in the DOM when the count is small so find-in-page works; lazy-load only when the dataset is large enough to hurt initial render.
-- The trigger is a <button> with aria-expanded; pass aria-controls to point at the revealed region. ShowMore does not manage that content, move focus, or create a live region.
+- Use ShowMore to expand a long list, Pagination to browse pages of the same dataset, and Collapse to reveal optional sections.
+- Start with 5 to 10 rows so users can see what the list contains before they expand it.
+- The English labels are "Show More" and "Show Less". If users need to know how many items remain, show the count next to the button.
+- Keep the list open after users expand it so they don't lose their place.
+- If users rely on Find in Page, check that the browser can search collapsed items. For large datasets, you can load the remaining items on expansion.
+- ShowMore renders a button with aria-expanded. Use aria-controls to link it to the content region. Your page manages that content, focus, and any live announcements.

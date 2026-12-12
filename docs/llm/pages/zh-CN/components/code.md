@@ -52,8 +52,8 @@ Code 显示可横向滚动的代码块；InlineCode 显示正文中的短代码�
 
 Install with `npm i @hustradio/unitary-ui` and import the component.
 
-```tsx
-console.log("Hello");
+```
+console.log("Hello")
 ```
 
 ```tsx

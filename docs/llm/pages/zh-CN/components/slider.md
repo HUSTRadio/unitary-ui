@@ -14,9 +14,9 @@ slider
 
 ## 何时使用
 
-- 用于需要对数值范围敏感的输入场景：带宽上限、透明度、音频音量、颜色通道等形状和距离比精度更重要的情况。
-- 需要将滑块与数字输入框配对使用，供键盘用户在精确值（端口号、内存限制）间进行选择。
-- 设定合理的步长（1、5、10%），避免拖拽产生不精确的值（如 47.83291），同时上下限钳制到真实的产品极限。
+- 调整带宽上限、透明度、音量或颜色通道时，滑块能直观地显示当前值在范围内的位置。
+- 如果还需要精确设置内存上限等数值，搭配数字输入框，方便用户直接键入。
+- 按实际取值范围设置 min 和 max。调整百分比时，可将步长设为 1%、5% 或 10%。
 
 ## 何时不应使用
 
@@ -28,26 +28,26 @@ slider
 
 ### 默认滑块
 
-展示默认样式的 Range Slider，包含轨道和手柄。
+滑块的初始值为 50。
 
 ### 步长与最大值
 
-展示自定义步长和大小的 Range Slider。
+每次调整 10，最大值为 50。
 
 ### 带标签
 
-展示通过 label prop 在轨道上方提供可见且无障碍名称的 Range Slider。
+用 label 在轨道上方显示标签，并为滑块提供可访问名称。
 
 ## 无障碍
 
-- 通过兄弟 <label htmlFor> 或 aria-label 给滑块提供无障碍名称，原生箭头键、Page Up/Down、Home/End 行为负责键盘操作。
+- 用 label 或 aria-label 为滑块提供可访问名称。保留方向键、Page Up/Down 和 Home/End 的键盘操作。
 - 需要精确值时显式启用 showStartInput / showEndInput，或由调用方在相邻区域渲染带单位的数值。
 - 禁用态的滑块仍需 tooltip 命名原因，以免用户困惑为什么无法调节。
 
 ## 受控行为
 
 - Slider 接受 value/defaultValue：value 受控；onValueChange 在拖拽、键盘与可选数值输入路径都会触发，把新值交还父组件。
-- 轨道交互结束后触发 onValueCommit（onValueCommitted 为兼容别名）；同一轮内的重复调用会被合并，便于在 StrictMode 下安全使用。
+- 拖动结束或用键盘确认滑块值时触发 onValueCommit。同一轮内重复的提交会合并。手动编辑数值框时，通过 onValueChange 获取新值。
 - 禁用手柄会阻止任何键盘和鼠标输入，适合需要临时锁定设置的场景。
 
 ## 响应式行为
@@ -156,12 +156,12 @@ import { Slider } from "@hustradio/unitary-ui";
 
 ### 属性与回调
 
-<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">名称</th><th class="px-3 py-2 font-medium">类型</th><th class="px-3 py-2 font-medium">说明</th><th class="px-3 py-2 font-medium">默认值</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">value</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">受控值。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onValueChange</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number[]) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">拖拽、键盘或数值输入导致的值变化都会调用。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">marks</code><span data-slot="docs-api-extension-badge" class="ml-2 rounded-sm border border-gray-alpha-400 px-1 text-label-12 text-muted-foreground">框架扩展</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean | Array&lt;{ value: number; label?: string }&gt;</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">刻度：`true` 按 step 自动生成（上限 50），或传入显式数组。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">markLabelFormat</code><span data-slot="docs-api-extension-badge" class="ml-2 rounded-sm border border-gray-alpha-400 px-1 text-label-12 text-muted-foreground">框架扩展</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number) =&gt; string</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">为未显式提供 label 的刻度格式化标签。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onValueCommit</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number[]) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">确认变更后的标准回调。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr></tbody></table>
+<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">名称</th><th class="px-3 py-2 font-medium">类型</th><th class="px-3 py-2 font-medium">说明</th><th class="px-3 py-2 font-medium">默认值</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">value</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">number[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">受控值。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onValueChange</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number[]) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">拖拽、键盘或数值输入导致的值变化都会调用。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">marks</code><span data-slot="docs-api-extension-badge" class="ml-2 rounded-sm border border-gray-alpha-400 px-1 text-label-12 text-muted-foreground">框架扩展</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean | Array&lt;{ value: number; label?: string }&gt;</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">刻度：`true` 按 step 自动生成（上限 50），或传入显式数组。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">markLabelFormat</code><span data-slot="docs-api-extension-badge" class="ml-2 rounded-sm border border-gray-alpha-400 px-1 text-label-12 text-muted-foreground">框架扩展</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number) =&gt; string</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">为未显式提供 label 的刻度格式化标签。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onValueCommit</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number[]) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">拖动结束或通过键盘调整滑块时触发。手动输入数值时请使用 onValueChange。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr></tbody></table>
 
 ## 最佳实践
 
-- 形状与邻近性比精度更重要的范围数字输入用 slider：带宽上限、透明度、音量、颜色通道。
-- 端口号或内存限制这类精确值，slider 配数字 Input；键盘用户默认输入。
-- 吸附到合理步长（1、5、10%），拖拽绝不产生 47.83291 这类值。min 与 max 夹到真实产品限制。
-- 需要精确值时启用 showStartInput/showEndInput，或由调用方在相邻区域渲染带单位的数值；label 只负责命名滑块。
-- 通过兄弟 <label htmlFor> 或 aria-label 给 slider 无障碍名称，让原生方向键、Page Up/Down、Home/End 行为承担键盘工作。不要拦截这些键。
+- 用滑块调整带宽上限、透明度、音量或颜色通道等有明确范围的数值。
+- 如果还需要精确设置内存上限等数值，搭配数字输入框，方便用户直接键入。
+- 按实际取值范围设置 min 和 max。调整百分比时，可将步长设为 1%、5% 或 10%。
+- 用 showStartInput 或 showEndInput 显示数值输入框。需要注明单位时，可在滑块旁显示带单位的数值。
+- 用 label 或 aria-label 为滑块提供可访问名称。保留方向键、Page Up/Down 和 Home/End 的键盘操作。

@@ -79,6 +79,32 @@ const WRAPPER_BASE = cn(
 /** prefixStyling/suffixStyling=false：官方 bg-background-100，无分隔线。 */
 const NO_STYLING_CLASSES = cn("bg-background-100");
 
+/** 输入控件和调用方共用真实的 input 节点，保留 React 19 回调 ref 的清理函数。 */
+export function useInputRef(ref?: React.Ref<HTMLInputElement>) {
+  const input = React.useRef<HTMLInputElement>(null);
+  const attach = React.useCallback((node: HTMLInputElement | null) => {
+    input.current = node;
+    if (typeof ref === "function") {
+      const cleanup = ref(node);
+      if (cleanup) return () => {
+        input.current = null;
+        cleanup();
+      };
+    } else if (ref) {
+      ref.current = node;
+    }
+  }, [ref]);
+  return [input, attach] as const;
+}
+
+/** 通过原生 setter 清空，让 React 从 input 事件生成完整的 ChangeEvent。 */
+export function clearInputValue(input: HTMLInputElement) {
+  const view = input.ownerDocument.defaultView ?? window;
+  const setter = Object.getOwnPropertyDescriptor(view.HTMLInputElement.prototype, "value")!.set!;
+  setter.call(input, "");
+  input.dispatchEvent(new view.Event("input", { bubbles: true }));
+}
+
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   (
     {
@@ -94,6 +120,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       rounded,
       layout,
       id: idProp,
+      "aria-describedby": describedBy,
       ...props
     },
     ref,
@@ -144,9 +171,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           id={id}
           data-slot="input"
           aria-invalid={error ? true : false}
-          aria-describedby={
-            error ? joinDescribedBy(errorId, props["aria-describedby"]) : props["aria-describedby"]
-          }
+          aria-describedby={error ? joinDescribedBy(errorId, describedBy) : describedBy}
           className={cn(
             INPUT_BASE,
             "h-full flex-1 w-auto min-w-0",

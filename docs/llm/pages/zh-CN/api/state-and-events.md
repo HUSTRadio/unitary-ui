@@ -31,7 +31,7 @@
 useDraft(options) 把表单草稿存进一个带命名空间与 schema 版本的存储键（`unitary-draft/v<version>/<key>`）：只在当前值与基线不同时写入，回到基线即删除记录，因此未编辑的表单不会留下存储痕迹。
 
 - 不传 `key` 时完全不触碰存储；`storage` 传 `null` 或不可用（服务端渲染、隐私模式）时退化为普通 state。
-- 服务端渲染返回 `initial`，`isHydrated` 只在客户端恢复完成后为 true，恢复前不会把默认值写回存储。
+- 服务端渲染返回 `initial`，`isHydrated` 在客户端恢复完成后变为 true。切换存储键或版本时，组件先读取对应的草稿，避免把上一份草稿写入新位置。
 - `reset()` 回到基线并清理本命名空间的旧版本残留，不会碰其它命名空间或无关的存储键。
 - 损坏的 JSON、旧版本记录、配额异常与存储禁用都只影响持久化，不抛给调用方；`serialize` / `deserialize` 可替换序列化方式。
 
@@ -40,7 +40,7 @@ useDraft(options) 把表单草稿存进一个带命名空间与 schema 版本的
 usePolling 与 useEventStream 只负责「怎么拿数据」：前者按间隔轮询、后者订阅事件流。两者都不缓存、不共享状态，也不提供通用 async store——每个实例只管理自己的一次订阅。
 
 - 失败后统一走 `nextBackoffDelay(attempt, options)` 指数退避（默认 1s 起、2 倍增长、30s 封顶），两个适配器共用同一套参数。
-- `usePolling` 单飞请求：上一次未完成时不会叠加新请求；`isDone(value)` 返回 true（例如已到终态）后停止调度。
+- `usePolling` 会等上一次请求结束再发起下一次。设置 immediate: false 后，仍可调用 refresh() 立即请求数据。`isDone(value)` 返回 true（例如已到终态）后停止调度。
 - 卸载、`stop()`、`close()` 以及参数变化都会清理定时器并 abort 或 close 当前连接，不残留订阅。
-- `useEventStream` 在 `error` 后关闭旧连接并按退避重连；解析失败只上报 `onError`，连接保持。
+- `useEventStream` 在连接打开后将 isConnected 设为 true。收到 `error` 后关闭旧连接，逐步延长重试间隔。解析失败时只调用 `onError`，连接保持。
 - 两者都接受 `enabled` 以按条件挂起；`fetcher` 应尊重传入的 AbortSignal。

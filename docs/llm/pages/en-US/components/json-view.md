@@ -61,10 +61,8 @@ Not applicable: JsonView uses fixed typography and indentation and does not add 
 
 ## Live Demo
 
-```tsx
-{
-  foo: "bar";
-}
+```
+{ foo: "bar" }
 ```
 
 ```tsx
@@ -81,10 +79,8 @@ export function JsonViewSingleLineD66572A5Example() {
 
 ## Wrapped
 
-```tsx
-{
-  browserApiUrl: "https://api.example.com/screenshot?url=https%3A%2F%2Fexample.com&width=1440&height=900&fullPage=true";
-}
+```
+{browserApiUrl: "https://api.example.com/screenshot?url=https%3A%2F%2Fexample.com&width=1440&height=900&fullPage=true"}
 ```
 
 ```tsx
@@ -102,7 +98,7 @@ export function JsonViewWrapped62540EE0Example() {
 
 ## Collapsed
 
-```tsx
+```
 { … }
 ```
 
@@ -130,7 +126,7 @@ export function JsonViewCollapsedB322B652Example() {
 
 ## Highlighted
 
-```tsx
+```
 {level: "error",requestId: "req_00042",deploymentId: "dpl_9WjH8QFQySx7",message: "Deployment request failed",statusCode: 500}
 ```
 

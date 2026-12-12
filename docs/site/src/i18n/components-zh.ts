@@ -10,7 +10,7 @@ const COMPONENT_DESCRIPTION_ZH: Record<string, string> = {
   "donut-chart": "用环形或饼形显示各部分占比，环形中心可显示主指标。",
   "spark-chart": "用迷你面积图、折线图或柱状图显示卡片和表格中的趋势。",
   "category-bar": "用分段横条显示占比，可添加阈值标记和提示。",
-  "bar-list": "按数值排列名称、条形和读数，条目可带链接和图标。",
+  "bar-list": "用条形和数值展示排名，条目名称可链接到详情页。",
   tracker: "用一系列状态块显示可用性、构建结果等事件历史。",
   "progress-circle": "用圆环显示完成度或容量占比，中心可放数值和说明。",
   "responsive-drawer": "同一个抽屉在手机上从底部打开、在桌面上从右侧打开，支持底部高度档位。",

@@ -156,6 +156,22 @@ describe("non-recharts micro visualizations", () => {
     expect(container.textContent).toContain("75%");
   });
 
+  test.each([
+    [150, 100, 100, 100],
+    [-4, 12, 0, 12],
+    [30, 0, 30, 100],
+    [NaN, Infinity, 0, 100],
+  ])("ProgressCircle synchronizes the SVG and accessible range for %s / %s", (value, max, now, limit) => {
+    render(<ProgressCircle value={value} max={max} />);
+    const bar = container.querySelector('[role="progressbar"]')!;
+    expect(bar.getAttribute("aria-valuemax")).toBe(String(limit));
+    expect(bar.getAttribute("aria-valuenow")).toBe(String(now));
+    expect(bar.getAttribute("data-value")).toBe(String(now));
+    const ring = bar.querySelectorAll("circle")[1];
+    const full = 2 * Math.PI * Number(ring.getAttribute("r"));
+    expect(Number(ring.getAttribute("stroke-dashoffset"))).toBeCloseTo(full * (1 - now / limit));
+  });
+
   test("ProgressCircle settles color and value changes without a linear curve", () => {
     render(<ProgressCircle value={25} radius={40} strokeWidth={6} />);
     const circles = container.querySelectorAll("circle");

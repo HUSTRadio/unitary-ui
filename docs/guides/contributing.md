@@ -29,7 +29,7 @@ pnpm run docs:llm:generate
 pnpm run docs:llm:check
 ```
 
-如果 styleguide 的截图画面或 README 截图列表发生变化，按[截图维护说明](../../scripts/README.md#readme-截图--readme-screenshots)更新明暗两套截图。
+`docs-update` 会检查已有的语料和截图。若检查提示内容过期，先审阅工作区的修改，再运行上面的命令更新语料。若 styleguide 的画面或 README 截图列表发生变化，按[截图维护说明](../../scripts/README.md#readme-截图--readme-screenshots)更新明暗两套截图。
 
 ## 查 CI 或准备发布
 

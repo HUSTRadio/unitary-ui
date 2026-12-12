@@ -104,13 +104,13 @@ export default function ErrorBoundary({ error, reset }: { error: Error; reset: (
 
 tailwind-reference.css 是与 src/styles/index.css 同源发布的 canonical 主题（含 @import "tailwindcss"、@theme 与 @source），只用于在应用自有 CSS 里 @reference 读库的主题变量。把它当普通样式表导入会再生成一遍 utility，体积与层叠顺序都会失控。
 
-```tsx
+```css
 /* app/globals.css — 与既有 Tailwind v4 样式共存 */
 @import "tailwindcss";
 @import "@hustradio/unitary-ui/styles.css";
 ```
 
-```tsx
+```css
 /* 应用自有 CSS 需要读取库的主题变量时 */
 @reference "@hustradio/unitary-ui/tailwind-reference.css";
 
@@ -124,7 +124,7 @@ tailwind-reference.css 是与 src/styles/index.css 同源发布的 canonical 主
 
 库用 @theme inline 把语义 token 映射到基础变量，用 @theme static 无条件发射运行时变量——若不发射，未被 utility 引用的变量会被裁掉，主题切换随即失效。消费端覆盖时遵守两条：覆盖块放在导入之后（同一层内后声明者胜出），且必须留在顶层，@theme 不能写进 @layer 或选择器里。
 
-```tsx
+```css
 @import "tailwindcss";
 @import "@hustradio/unitary-ui/styles.css";
 
@@ -142,7 +142,7 @@ tailwind-reference.css 是与 src/styles/index.css 同源发布的 canonical 主
 
 库把 Tailwind 的隐式默认绑定到自己的档位：--default-transition-duration: var(--uni-duration-fast)、--default-transition-timing-function: var(--ease-snap)。所以裸 transition-\*（不带 duration-/ease-\* 类）也走库的节奏。在 :root 覆盖这两个变量会同时改变库组件，属于全局行为，请先回归再改。
 
-```tsx
+```css
 :root {
   /* 影响所有裸 transition-* 用法，包括库组件；默认绑定 --uni-duration-fast */
   --default-transition-duration: 200ms;
@@ -153,7 +153,7 @@ tailwind-reference.css 是与 src/styles/index.css 同源发布的 canonical 主
 
 库的样式入口以 source(none) 导入 Tailwind，再用显式 @source "../" 与 @source inline(...) 补齐公共形状 utility。所以消费端既不需要、也不应该扫描库源码：反过来给 node\_modules/@hustradio/unitary-ui 加 @source，会让消费端再生成一批基础 utility，并与库内响应式规则发生同层竞争（库因此改用非分层 \[data-uni-responsive\] 契约）。
 
-```tsx
+```css
 @import "tailwindcss";
 
 /* 不要把 @source 指向 node_modules/@hustradio/unitary-ui：

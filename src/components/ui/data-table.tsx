@@ -4,6 +4,7 @@ import * as React from "react";
 import { ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
 
 import { isBlockPaste, parsePasteMatrix } from "@/lib/paste-matrix";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 import { Checkbox } from "./checkbox";
@@ -157,6 +158,7 @@ function DataTable<T>({
   onPasteBlock,
   ...props
 }: DataTableProps<T>) {
+  const { t } = useI18n();
   const state: DataTableState = loading
     ? "loading"
     : error !== undefined && error !== null && error !== false && error !== ""
@@ -208,6 +210,7 @@ function DataTable<T>({
   };
 
   const commitEdit = (row: T, index: number, column: DataTableColumn<T>) => {
+    if (!canEdit(column, row, index)) return cancelEdit();
     const previousValue = rawValue(column, row);
     const error = column.validate?.(draft, row, index) ?? null;
     if (error) {
@@ -234,6 +237,7 @@ function DataTable<T>({
     column: DataTableColumn<T>,
   ) => {
     if (!onPasteBlock) return;
+    if (!canEdit(column, row, index)) return cancelEdit();
     const text = event.clipboardData?.getData("text") ?? "";
     const matrix = parsePasteMatrix(text);
     if (!isBlockPaste(matrix)) return;
@@ -247,6 +251,12 @@ function DataTable<T>({
     });
     cancelEdit();
   };
+
+  // 行或编辑权限消失时清理草稿，避免恢复权限后重新打开旧编辑器。
+  // Discard the draft when the editable cell leaves the rendered table.
+  React.useEffect(() => {
+    if (editing && !editor.current) cancelEdit();
+  });
 
   // 校验失败后把焦点还回输入框，避免用户必须再点一次。
   React.useEffect(() => {
@@ -313,6 +323,7 @@ function DataTable<T>({
       >
         {caption ? <TableCaption>{caption}</TableCaption> : null}
         <TableColgroup>
+          {selectionEnabled && <TableCol className="w-10" />}
           {columns.map((column) => (
             <TableCol key={column.id} style={column.width === undefined ? undefined : { width: column.width }} />
           ))}
@@ -323,6 +334,7 @@ function DataTable<T>({
               <TableHead className="w-10" data-slot="data-table-select-head">
                 {showSelectAll ? (
                   <Checkbox
+                    aria-label={t("Select All")}
                     checked={allSelected}
                     indeterminate={someSelected}
                     onChange={toggleAll}
@@ -382,6 +394,7 @@ function DataTable<T>({
                   {selectionEnabled ? (
                     <TableCell className="w-10" onClick={(event) => event.stopPropagation()}>
                       <Checkbox
+                        aria-label={t("Select row {index}", { index: index + 1 })}
                         checked={selectedSet.has(String(rowKeys[index].key))}
                         disabled={!rowKeys[index].selectable}
                         onChange={() => toggleRow(rowKeys[index].key)}
@@ -392,7 +405,7 @@ function DataTable<T>({
                   {columns.map((column) => {
                     const editable = canEdit(column, row, index);
                     const isEditing =
-                      editing?.rowKey === String(rowKeys[index].key) && editing?.columnId === column.id;
+                      editable && editing?.rowKey === String(rowKeys[index].key) && editing.columnId === column.id;
                     return (
                       <TableCell
                         key={column.id}

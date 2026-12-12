@@ -14,13 +14,13 @@ snippet
 
 ## 何时使用
 
-- 为用户希望一键复制的运行型 shell 命令使用 Snippet，它自带提示符字符和复制辅助功能。
+- 用 Snippet 展示可直接执行的 shell 命令。组件自带提示符和复制按钮。
 - 内联令牌（环境变量名、路径）应使用 InlineCode，多行源代码应使用 CodeBlock；单行短命令则使用 Snippet。
-- 搭配 CopyButton 使用户无需手动选中即可获取命令，提升用户体验。
+- 提示符只用于显示，复制时不会带上它。
 
 ## 何时不应使用
 
-- 每个 Snippet 只放一条命令——更长的脚本应切换到 CodeBlock，让用户先阅读再复制。
+- 较长的脚本请用 CodeBlock，方便用户先读完再复制。
 - 不要把 Snippet 用作文档中的伪代码或伪语法示例——它应该呈现真实的、可粘贴执行的命令。
 - 不要在一个 Snippet 中组合多条命令——每条命令独立为一个 Snippet，避免复制混乱。
 
@@ -34,24 +34,24 @@ snippet
 
 展示 \`dark\` 反色变体：浅色主题下为深底浅字，深色主题下自动切换为浅底深字。
 
-### 全部变体
+### 语义颜色
 
-展示 Snippet 的所有变体和样式配置选项。
+比较 success、error 和 warning 三种文字颜色。
 
 ## 无障碍
 
-- 复制按钮必须是 icon-only 按钮且带有明确的 aria-label，以便屏幕阅读器朗读操作意图（如“复制部署 URL”）。
-- Snippets 的文本内容应在复制成功后通过视觉反馈（勾选图标）确认，持续约 1.5 秒后重置。
-- 优先使用 navigator.clipboard.writeText 并提供隐藏的 textarea execCommand 降级方案。
+- 复制按钮只显示图标，组件通过 aria-label 提供本地化的可访问名称。
+- 未传入 copied 时，复制成功后会显示勾选图标，约 1.5 秒后恢复复制图标。
+- 组件先尝试 navigator.clipboard.writeText。写入失败时，再通过隐藏的 textarea 和 execCommand 尝试复制。
 
 ## 受控行为
 
 - 支持受控的已复制状态（copied），开发者可以编程式控制复制反馈的显示和隐藏。
-- 回调函数允许在复制动作发生时执行额外的业务逻辑。
+- 只有成功写入剪贴板后才会调用 onCopy。复制失败时，组件不会自行显示成功反馈。
 
 ## 响应式行为
 
-- Snippet 在窄屏上保持同一内边距与字号，命令文本过长时在文本区域内部横向滚动（sm- 起 min-w 收缩），不做字号降级。
+- 窄屏上，Snippet 的内边距和字号保持不变。命令过长时，请在页面中设置换行或横向滚动。
 - 复制按钮在全屏幕上保持一致的可见性和点击区域大小。
 
 ## 主题行为
@@ -86,7 +86,10 @@ export function SnippetInverted7A2F99B7Example() {
 
 ## 多行代码片段
 
-`$ cd project``$ now`
+```
+$ cd project
+$ now
+```
 
 ```tsx
 import { Snippet } from "@hustradio/unitary-ui";
@@ -212,7 +215,7 @@ import { Snippet } from "@hustradio/unitary-ui";
 
 ## 最佳实践
 
-- 用户要复制的可运行 shell 命令用 Snippet。内联 token（环境变量名、路径）用 InlineCode，多行源码用 CodeBlock。
-- 把命令作为文本传入。组件自行渲染提示符；让复制的负载与用户所见保持同步。
+- 用 Snippet 展示可直接执行的 shell 命令。环境变量名和路径用 InlineCode，多行源码用 CodeBlock。
+- 直接传入命令文本。提示符由组件显示，复制时不会带上它。
 - 一个 Snippet 一条命令。较长脚本改用 CodeBlock，让用户复制前能阅读。
-- Snippet 配 CopyButton 功能，让用户无需手选文本即可取走命令。
+- Snippet 自带复制按钮。只有复制成功后才会触发 onCopy。

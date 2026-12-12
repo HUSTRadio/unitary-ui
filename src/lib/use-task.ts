@@ -85,12 +85,15 @@ export function usePolling<T>(options: UsePollingOptions<T>): UsePollingResult<T
   const [isPolling, setIsPolling] = React.useState(false);
   const [stopped, setStopped] = React.useState(false);
   const [nonce, setNonce] = React.useState(0);
+  const lastRefresh = React.useRef(nonce);
 
   // 回调与判定放进 ref，避免每次渲染都重启调度。
   const latest = React.useRef({ fetcher, isDone, onData, onError });
   latest.current = { fetcher, isDone, onData, onError };
 
   React.useEffect(() => {
+    const refreshed = lastRefresh.current !== nonce;
+    lastRefresh.current = nonce;
     if (!enabled || stopped) {
       setIsPolling(false);
       return;
@@ -135,7 +138,7 @@ export function usePolling<T>(options: UsePollingOptions<T>): UsePollingResult<T
       }
     };
 
-    if (immediate) void run();
+    if (immediate || refreshed) void run();
     else schedule(interval);
 
     return () => {
@@ -228,10 +231,8 @@ export function useEventStream<T>(options: UseEventStreamOptions<T>): UseEventSt
   const resolvedUrl = typeof url === "function" ? url() : url;
 
   React.useEffect(() => {
-    if (!enabled || closed) {
-      setIsConnected(false);
-      return;
-    }
+    setIsConnected(false);
+    if (!enabled || closed) return;
     const factory = latest.current.eventSourceFactory ?? defaultEventSourceFactory;
     let disposed = false;
     let stream: EventStreamLike | undefined;

@@ -29,7 +29,7 @@ pnpm run docs:llm:generate
 pnpm run docs:llm:check
 ```
 
-When the captured styleguide states or the README screenshot list changes, follow the [screenshot instructions](../../scripts/README.md#readme-截图--readme-screenshots) to update both themes.
+`docs-update` checks the existing corpus and screenshots. If the corpus is out of date, review your changes and run the commands above. If the styleguide looks different or the README screenshot list changes, follow the [screenshot instructions](../../scripts/README.md#readme-截图--readme-screenshots) to update both themes.
 
 ## Check CI or prepare a release
 

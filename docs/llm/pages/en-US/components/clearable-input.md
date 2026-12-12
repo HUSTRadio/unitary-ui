@@ -2,7 +2,7 @@
 
 > Route: `/components/clearable-input`
 
-A text input with an Esc button; click it or press Escape to clear the value.
+Clear a text field by clicking the Esc button or pressing Escape.
 
 [Back to Components](#/components)
 
@@ -10,54 +10,54 @@ A text input with an Esc button; click it or press Escape to clear the value.
 
 clearable-input
 
-A text input with an Esc button; click it or press Escape to clear the value.
+Clear a text field by clicking the Esc button or pressing Escape.
 
 ## When to use
 
-- Users frequently need to reset the current value in search, filter, or short query fields.
-- You need a fast way to clear the input without adding an extra button to the layout; the inline clear icon serves as a low-friction reset affordance.
+- Use ClearableInput for searches, filters, and short queries that users often reset.
+- The inline Esc button clears the field without taking up extra space beside it.
 
 ## When not to use
 
-- When the field value must not be easily cleared, such as sensitive authentication credentials; use an explicit Delete button that requires confirmation instead.
-- When users may want to partially retain long input; Middle Truncate is better suited for display-only truncation of long identifiers.
+- If deleting a value such as a credential requires confirmation, use a separate Delete button.
+- Avoid one-click clearing when users may want to keep part of a long entry. Use Middle Truncate to shorten long identifiers for display.
 
 ## Examples
 
 ### Default clearable input
 
-A base Clearable Input without a label, showing the input area and its inline clear keycap.
+The Esc button appears inside the field when it has a value.
 
 ### Clearable input with label
 
-Associate the visible label with the input; Escape still clears it.
+Associate the visible label with the input. Escape still clears the field.
 
-### Clearable input integrated with command menu
+### Command menu shortcut hint
 
-Used as a search input in command menus like Command Menu, providing CmdK-style keyboard interaction patterns.
+Set cmdk to show a ⌘K hint in the search field. Your app binds the shortcut to open the command menu.
 
 ### Disabled clearable input
 
-Displays the disabled visual state of the input; the entire field becomes inert, not just the clear icon.
+Disabling the input prevents both editing and clearing.
 
 ### Clearable input with clear callback
 
-Leverages the onChange handler to detect when the value is cleared, enabling custom post-clear logic such as resetting filtered results.
+Use onChange to update the value and onClear to count how often users clear the field.
 
 ## Accessibility
 
-- Provide a visible label associated with the native input so screen readers announce the field name correctly.
-- The clear icon is part of the input experience; Escape clears from the input itself without requiring an extra accessible element.
+- Associate a visible label with the native input so screen readers announce its name.
+- The clear button has a built-in accessible name. Users can also press Escape to clear an editable field. Both methods leave disabled and read-only fields unchanged.
 
 ## Controlled behavior
 
-- Clearable Input's controlled behavior is driven by the parent input's value and onChange.
-- Pass value and onChange for fully controlled mode; activating the clear keycap or pressing Escape clears through the native input event path, then calls optional onClear.
+- Pass value and onChange to control the input from its parent.
+- Clicking the Esc button or pressing Escape clears the field through the native input event, then calls onClear if provided.
 
 ## Responsive behavior
 
-- Width is controlled by the parent or layout, including fixed, min/max, and flex constraints.
-- The CmdK shortcut suffix hides on narrow viewports; the clear keycap button hides on coarse-pointer devices while keyboard users can still press Escape from the input.
+- Use the parent layout to set a fixed width, apply min/max widths, or let the field flex.
+- Narrow screens hide the CmdK hint. Devices with a coarse pointer hide the Esc button, but keyboard users can still press Escape in the input.
 
 ## Theme behavior
 
@@ -208,5 +208,5 @@ Also accepts props defined by: `InputHTMLAttributes<HTMLInputElement>`
 
 ## Best Practices
 
-- Use Clearable Input for search, filter, and short query fields where resetting the current value is frequent.
-- Associate visible labels with the native input, and keep Escape clearing available from the input itself.
+- Use ClearableInput for searches, filters, and short queries that users often reset.
+- Associate a visible label with the native input and let users press Escape in the field to clear it.

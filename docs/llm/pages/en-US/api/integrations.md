@@ -104,13 +104,13 @@ The two style entries have different jobs, and only one may be imported as a sty
 
 tailwind-reference.css is the canonical theme published from the same source as src/styles/index.css (including @import "tailwindcss", @theme and @source). Use it only through @reference from your own CSS to read library theme variables. Importing it as a stylesheet regenerates the utility set and destabilizes both size and cascade order.
 
-```tsx
+```css
 /* app/globals.css — 与既有 Tailwind v4 样式共存 */
 @import "tailwindcss";
 @import "@hustradio/unitary-ui/styles.css";
 ```
 
-```tsx
+```css
 /* 应用自有 CSS 需要读取库的主题变量时 */
 @reference "@hustradio/unitary-ui/tailwind-reference.css";
 
@@ -124,7 +124,7 @@ tailwind-reference.css is the canonical theme published from the same source as 
 
 The library maps semantic tokens to base variables with @theme inline and emits runtime variables unconditionally with @theme static; without that emission, variables no utility references would be pruned and theme switching would stop working. When overriding, follow two rules: put the override block after the library stylesheet, since later declarations win inside a layer, and keep it at the top level — @theme cannot live inside @layer or a selector.
 
-```tsx
+```css
 @import "tailwindcss";
 @import "@hustradio/unitary-ui/styles.css";
 
@@ -142,7 +142,7 @@ Dark mode is decided by the library's @custom-variant dark (&:is(.dark \*, \[dat
 
 The library binds Tailwind's implicit defaults to its own scale: --default-transition-duration: var(--uni-duration-fast) and --default-transition-timing-function: var(--ease-snap). Bare transition-\* utilities therefore follow the library rhythm as well. Overriding either variable on :root also changes library components — treat it as a global behavior change and verify before shipping.
 
-```tsx
+```css
 :root {
   /* 影响所有裸 transition-* 用法，包括库组件；默认绑定 --uni-duration-fast */
   --default-transition-duration: 200ms;
@@ -153,7 +153,7 @@ The library binds Tailwind's implicit defaults to its own scale: --default-trans
 
 The library imports Tailwind with source(none), then adds explicit @source "../" and @source inline(...) for the public shape utilities. Consumers therefore neither need nor should scan library sources: adding @source for node\_modules/@hustradio/unitary-ui regenerates a second set of base utilities that competes with the library's responsive rules in the same layer (which is why the library moved visibility to the unlayered \[data-uni-responsive\] contract).
 
-```tsx
+```css
 @import "tailwindcss";
 
 /* 不要把 @source 指向 node_modules/@hustradio/unitary-ui：

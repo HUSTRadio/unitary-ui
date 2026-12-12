@@ -24,7 +24,10 @@ for (const theme of ["light", "dark"]) {
     const trigger = fixture.getByRole("combobox", { name: "Controlled choice", exact: true });
     const list = page.getByRole("listbox");
     await fixture.getByRole("checkbox", { name: "Cancel item selection" }).check();
-    await trigger.focus(); await page.keyboard.press("Enter");
+    await trigger.focus();
+    const focusColor = theme === "dark" ? "rgba(255, 255, 255," : "rgba(0, 0, 0,";
+    await expect.poll(() => trigger.evaluate(node => getComputedStyle(node).boxShadow)).toContain(focusColor);
+    await page.keyboard.press("Enter");
     await expect(list).toBeVisible();
     await page.keyboard.press("Home"); await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("option", { name: "Beta" })).toBeFocused();

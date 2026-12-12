@@ -6,7 +6,7 @@
 
 ## 实现契约
 
-[src/styles/index.css](../../src/styles/index.css)是参数唯一来源。[token 生成器](../../scripts/generate-token-catalog.mjs)派生小型内部 JS 默认表，不增加公共入口，也不手工维护第二套项目默认值。完整契约见[曲线规范](../design/apple-motion-curves.md)与 [Hitu + Motion 指南](../guides/hitu-motion.md)。
+[src/styles/index.css](../../src/styles/index.css)是参数唯一来源。[token 生成器](../../scripts/generate-token-catalog.mjs)派生小型内部 JS 默认表，不增加公共入口，也不手工维护第二套项目默认值。完整契约见[曲线规范](../design/apple-motion-curves.md)与 [插画指南](../guides/illustration.md)。
 
 | 用途 | 贝塞尔参数 | Token |
 | --- | --- | --- |

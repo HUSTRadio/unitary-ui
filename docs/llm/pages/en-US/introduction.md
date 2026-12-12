@@ -60,7 +60,14 @@ Install the library, import the stylesheet in your browser application, and star
 
 `$ pnpm add @hustradio/unitary-ui@beta`
 
-`import { Button } from "@hustradio/unitary-ui";``import "@hustradio/unitary-ui/styles.css";``export function App() {` `return <Button>Create the One.</Button>;``}`
+```tsx
+import { Button } from "@hustradio/unitary-ui";
+import "@hustradio/unitary-ui/styles.css";
+
+export function App() {
+  return <Button>Create the One.</Button>;
+}
+```
 
 ## Motion and Illustrations
 

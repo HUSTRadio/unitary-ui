@@ -58,6 +58,54 @@ function commitInput(input: HTMLInputElement, text: string) {
 }
 
 describe("Slider range manual input cross clamp", () => {
+  test("keeps uncontrolled keyboard changes and both inputs in sync", () => {
+    const onValueChange = vi.fn();
+    mount({ defaultValue: [50, 75], showStartInput: true, showEndInput: true, onValueChange });
+    const [start, end] = valueInputs();
+    const thumbs = container.querySelectorAll<HTMLElement>('[role="slider"]');
+    act(() => {
+      thumbs[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    });
+    expect(start.value).toBe("51");
+    commitInput(start, "60");
+    commitInput(end, "82");
+    expect(onValueChange.mock.calls).toEqual([[[51, 75]], [[60, 75]], [[60, 82]]]);
+    expect(Array.from(thumbs, thumb => thumb.getAttribute("aria-valuenow"))).toEqual(["60", "82"]);
+    commitInput(end, "140");
+    commitInput(start, "-20");
+    expect(onValueChange).toHaveBeenLastCalledWith([0, 100]);
+    expect([start.value, end.value]).toEqual(["0", "100"]);
+  });
+
+  test("snaps typed values to the configured step and reflects the accepted prop", () => {
+    const onValueChange = vi.fn();
+    mount({ value: [5], min: 5, step: 10, showStartInput: true, onValueChange });
+    const [input] = valueInputs();
+    commitInput(input, "19");
+    expect(onValueChange).toHaveBeenCalledWith([15]);
+    expect(input.value).toBe("5");
+  });
+
+  test("uses the same fractional step and minimum separation as the track", () => {
+    const onValueChange = vi.fn();
+    mount({
+      defaultValue: [0, 0.7], step: 0.1, minStepsBetweenThumbs: 2, showStartInput: true, onValueChange,
+    });
+    const [input] = valueInputs();
+    commitInput(input, "0.31");
+    expect(onValueChange).toHaveBeenCalledWith([0.3, 0.7]);
+    commitInput(input, "0.6");
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    expect(input.value).toBe("0.3");
+  });
+
+  test("preserves steps written in scientific notation", () => {
+    const onValueChange = vi.fn();
+    mount({ defaultValue: [0], step: 1e-7, showStartInput: true, onValueChange });
+    commitInput(valueInputs()[0], "0.00000031");
+    expect(onValueChange).toHaveBeenCalledWith([3e-7]);
+  });
+
   test("start above end collapses to [next, next]", () => {
     const onValueChange = vi.fn();
     mount({
@@ -88,6 +136,23 @@ describe("Slider range manual input cross clamp", () => {
     commitInput(end!, "20");
 
     expect(onValueChange).toHaveBeenCalledWith([20, 20]);
+  });
+
+  test("keeps the fractional origin of the step grid", () => {
+    const onValueChange = vi.fn();
+    mount({ min: 0.05, step: 0.1, showStartInput: true, onValueChange });
+    commitInput(valueInputs()[0]!, "0.15");
+    expect(onValueChange).toHaveBeenCalledWith([0.15]);
+  });
+
+  test("accepts exactly the minimum gap between decimal values", () => {
+    const onValueChange = vi.fn();
+    mount({
+      defaultValue: [0, 0.3], step: 0.1, minStepsBetweenThumbs: 2,
+      showStartInput: true, onValueChange,
+    });
+    commitInput(valueInputs()[0]!, "0.1");
+    expect(onValueChange).toHaveBeenCalledWith([0.1, 0.3]);
   });
 
   test("in-range start update only replaces its own slot", () => {

@@ -94,7 +94,8 @@ function Snippet({
     try {
       await copyTextToClipboard(payload);
     } catch {
-      // 尽力复制语义：无任何剪贴板通道时仍继续播报已复制（与 CopyButton 的"不谎报"策略相异，为组件各自产品语义）
+      setInternalCopied(false);
+      return;
     }
     if (copiedProp === undefined) {
       setInternalCopied(true);

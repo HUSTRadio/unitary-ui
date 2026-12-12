@@ -41,6 +41,31 @@ function extractedFragment(html: string): DocumentFragment {
 }
 
 describe("portable LLM HTML extraction", () => {
+  it("joins snippet rows without losing indentation or blank lines and leaves single commands inline", () => {
+    document.body.innerHTML = `
+      <main id="main-content">
+        <div data-slot="snippet"><code><span>$ </span>pnpm install</code><button>Copy</button></div>
+        <div data-slot="snippet" data-language="tsx">
+          <div>
+            <code>function App() {</code><code></code>
+            <code>  return &lt;Button /&gt;;</code><code>}</code>
+          </div>
+          <button>Copy</button>
+        </div>
+        <div data-slot="snippet"><code>first</code><code>second</code></div>
+      </main>
+    `;
+    const fragment = extractedFragment(extractMainHtml());
+    const [example, plain] = fragment.querySelectorAll("pre");
+    expect(example.getAttribute("data-language")).toBe("tsx");
+    expect(example.textContent).toBe("function App() {\n\n  return <Button />;\n}");
+    expect(plain.hasAttribute("data-language")).toBe(false);
+    expect(plain.textContent).toBe("first\nsecond");
+    expect([...fragment.querySelectorAll("code")].map((node) => node.textContent)).toEqual([
+      "$ pnpm install",
+    ]);
+  });
+
   it("normalizes different measured fragments and active tooltip payloads to identical semantic HTML without mutating the page", () => {
     const captures: string[] = [];
     for (const [measured, tooltip] of [

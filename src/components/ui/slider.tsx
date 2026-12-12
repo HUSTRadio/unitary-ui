@@ -55,26 +55,25 @@ export interface SliderProps extends React.ComponentPropsWithoutRef<typeof Slide
 
 interface ValueInputProps {
   value: number;
-  min?: number;
-  max?: number;
   disabled?: boolean;
   ariaLabel: string;
   type?: "text" | "number";
   onChange: (next: number) => void;
 }
 
+function decimalPlaces(value: number) {
+  const [coefficient, exponent = "0"] = String(value).split("e");
+  return Math.max(0, (coefficient.split(".")[1]?.length ?? 0) - Number(exponent));
+}
+
 function ValueInput({
   value,
-  min,
-  max,
   disabled,
   ariaLabel,
   type = "number",
   onChange,
 }: ValueInputProps) {
   const [text, setText] = React.useState(String(value));
-  const valueRef = React.useRef(value);
-  valueRef.current = value;
 
   React.useEffect(() => {
     setText(String(value));
@@ -82,13 +81,8 @@ function ValueInput({
 
   const commit = () => {
     const parsed = Number(text);
-    if (Number.isNaN(parsed)) {
-      setText(String(valueRef.current));
-      return;
-    }
-    const clamped = Math.min(max ?? Infinity, Math.max(min ?? -Infinity, parsed));
-    setText(String(clamped));
-    onChange(clamped);
+    setText(String(value));
+    if (text.trim() && Number.isFinite(parsed) && parsed !== value) onChange(parsed);
   };
 
   return (
@@ -122,38 +116,41 @@ const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, S
       marks,
       markLabelFormat,
       onValueCommit,
+      onValueChange,
       value: valueProp,
       defaultValue,
-      min,
-      max,
+      min = 0,
+      max = 100,
+      step = 1,
       disabled,
       ...props
     },
     ref,
   ) => {
     const { t } = useI18n();
-    const value = valueProp ?? defaultValue ?? [min ?? 0];
+    const [internalValue, setInternalValue] = React.useState(() => defaultValue ?? [min]);
+    const value = valueProp ?? internalValue;
+    const changeValue = (next: number[]) => {
+      if (valueProp === undefined) setInternalValue(next);
+      onValueChange?.(next);
+    };
     const rootId = React.useId();
     const thumbAriaLabel = props["aria-label"] ?? label;
-    // min/max 是可选透传 props（Radix 默认 0/100），本地兜底避免 NaN 定位
-    const lo = min ?? 0;
-    const hi = max ?? 100;
 
     const resolvedMarks: SliderMark[] = React.useMemo(() => {
       if (marks === true) {
-        const stepValue = Math.max(props.step ?? 1, Number.EPSILON);
-        const count = Math.floor((hi - lo) / stepValue) + 1;
+        const stepValue = Math.max(step, Number.EPSILON);
+        const count = Math.floor((max - min) / stepValue) + 1;
         if (count > 50) {
           console.warn(
             `Slider: ${count} auto marks exceed the 50 limit; pass an explicit marks array instead.`,
           );
           return [];
         }
-        return Array.from({ length: count }, (_, i) => ({ value: lo + i * stepValue }));
+        return Array.from({ length: count }, (_, i) => ({ value: min + i * stepValue }));
       }
       return Array.isArray(marks) ? marks : [];
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [marks, props.step, lo, hi]);
+    }, [marks, step, min, max]);
 
     const hasLabeledMark = resolvedMarks.some(
       (mark) => mark.label != null || markLabelFormat != null,
@@ -180,26 +177,25 @@ const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, S
       });
     }, []);
 
-    const updateValue = (index: number, next: number) => {
-      // 双值 range 手动输入交叉钳制：start ≥ end 或 end ≤ start 时折叠为相等，
-      // 不静默交换另一个输入框的显示值（用户对自己刚键入的值有最高预期）。
-      if (value.length === 2) {
-        const lastIndex = value.length - 1;
-        if (index === 0 && next >= value[lastIndex]) {
-          props.onValueChange?.([next, next]);
-          return;
-        }
-        if (index === lastIndex && next <= value[0]) {
-          props.onValueChange?.([next, next]);
-          return;
-        }
-      }
-      const nextValues = value.map((item, i) => (i === index ? next : item));
-      props.onValueChange?.(nextValues);
+    const updateValue = (index: number, raw: number) => {
+      if (!Number.isFinite(step) || step <= 0) return;
+      const scale = 10 ** Math.max(decimalPlaces(min), decimalPlaces(step));
+      const origin = Math.round(min * scale);
+      const stride = Math.round(step * scale);
+      const snapped = (origin + Math.round((raw * scale - origin) / stride) * stride) / scale;
+      if (!Number.isFinite(snapped)) return;
+      const next = Math.min(max, Math.max(min, snapped));
+      // 双值输入交叉时，让两个值跟随刚输入的一端。
+      // Collapse a crossed pair at the endpoint the user edited.
+      const nextValues = [...value];
+      nextValues[index] = next;
+      if (value.length === 2 && nextValues[0] > nextValues[1]) nextValues.fill(next);
+      const gap = (props.minStepsBetweenThumbs ?? 0) * stride;
+      if (nextValues.some((item, i) =>
+        i > 0 && Math.round(item * scale) - Math.round(nextValues[i - 1] * scale) < gap
+      )) return;
+      changeValue(nextValues);
     };
-    // 手动输入通过 updateValue 应用双值交叉钳制；Radix 轨道、拖拽与键盘交互
-    // 仍必须直接获得消费者回调，否则受控滑块无法把新值交还给父组件。
-    const { onValueChange, ...restProps } = props;
 
     return (
       <div data-slot="slider-field" className={cn("flex w-full flex-col", className)}>
@@ -208,8 +204,6 @@ const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, S
           {showStartInput && (
             <ValueInput
               value={value[0]}
-              min={min}
-              max={max}
               disabled={disabled}
               ariaLabel={t("Starting range value")}
               type="text"
@@ -222,14 +216,14 @@ const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, S
               id={rootId}
               min={min}
               max={max}
+              step={step}
               disabled={disabled}
-              value={valueProp}
-              defaultValue={defaultValue}
-              onValueChange={onValueChange}
+              value={value}
+              onValueChange={changeValue}
               onValueCommit={handleValueCommit}
               data-slot="slider-control"
               className="relative flex h-2 min-w-54 touch-none items-center select-none data-[disabled]:cursor-not-allowed"
-              {...restProps}
+              {...props}
             >
               <SliderPrimitive.Track
                 data-slot="slider-track"
@@ -246,7 +240,7 @@ const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, S
                     className="pointer-events-none absolute inset-0"
                   >
                     {resolvedMarks.map((mark) => {
-                      const pct = ((mark.value - lo) / (hi - lo)) * 100;
+                      const pct = max === min ? 0 : ((mark.value - min) / (max - min)) * 100;
                       const label = mark.label ?? (markLabelFormat ? markLabelFormat(mark.value) : null);
                       return (
                         <div
@@ -280,8 +274,6 @@ const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, S
           {showEndInput && (
             <ValueInput
               value={value[value.length - 1]}
-              min={min}
-              max={max}
               disabled={disabled}
               ariaLabel={t("Ending range value")}
               onChange={(next) => updateValue(value.length - 1, next)}

@@ -8,7 +8,7 @@
  *
  * 失败时抛出原始原因——调用方决定反馈语义：
  * - CopyButton：catch 后走 onError（不谎报成功）
- * - Snippet：catch 静默（按"尽力复制 + 给出反馈"的产品语义继续播报）
+ * - Snippet：写入失败时不显示已复制，也不触发 onCopy
  */
 export async function copyTextToClipboard(text: string): Promise<void> {
   try {

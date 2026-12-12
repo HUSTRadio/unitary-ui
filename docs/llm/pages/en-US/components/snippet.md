@@ -14,51 +14,51 @@ Display a copyable shell command or short code snippet.
 
 ## When to use
 
-- Use Snippet for a runnable shell command the user is meant to copy; it ships with the prompt glyph and copy affordance built in.
-- For inline tokens (env var names, paths) use InlineCode, and for multi-line source use CodeBlock; one-liner commands belong in Snippet.
-- Pair Snippet with a CopyButton so users can grab the command without manually selecting text.
+- Use Snippet for a shell command users can run directly. It includes a prompt and a copy button.
+- Use InlineCode for environment variable names and paths. Use CodeBlock for multiline source code.
+- The prompt appears on screen only. Copying the command leaves it out.
 
 ## When not to use
 
-- Keep one command per Snippet; for longer scripts, switch to CodeBlock so users can read before they copy.
-- Do not use Snippet for pseudocode or pseudo-syntax examples in documentation—it should present real, pasteable commands.
-- Do not combine multiple commands in a single Snippet; each command should be its own independent Snippet to avoid copy confusion.
+- Use CodeBlock for longer scripts so users can read them before copying.
+- Keep pseudocode out of Snippet. Users should be able to paste and run the command.
+- Give each command its own Snippet so users can copy them separately.
 
 ## Examples
 
 ### Default snippet
 
-Displays the default Snippet appearance with the prompt glyph and copy button.
+The default Snippet includes a prompt and a copy button.
 
 ### Inverted variant
 
-Demonstrates the \`dark\` inverted variant: a dark surface with light text in light theme, switching automatically to a light surface with dark text in dark theme.
+With \`dark\`, light mode shows light text on a dark background. Dark mode reverses the colors.
 
-### All variants
+### Semantic colors
 
-Showcases all Snippet variant styles and configuration options available.
+Compare the success, error, and warning text colors.
 
 ## Accessibility
 
-- The Copy button must be an icon-only button with an explicit aria-label so screen readers announce the action intent (e.g., "Copy deployment URL").
-- Provide visual feedback (checkmark) for about 1.5 seconds after a successful copy, then reset before the next click.
-- Prefer navigator.clipboard.writeText with a hidden-textarea execCommand fallback so copying works where clipboard permissions are missing.
+- The icon-only copy button has a localized accessible name set through aria-label.
+- If you omit copied, a checkmark replaces the copy icon for about 1.5 seconds after a successful copy.
+- Snippet tries navigator.clipboard.writeText first. If that fails, it retries with a hidden textarea and execCommand.
 
 ## Controlled behavior
 
-- Supports controlled copied-state (copied), letting developers programmatically manage the visibility and duration of copy feedback.
-- The callback prop allows executing additional business logic when the copy action fires.
+- Pass copied to control when the checkmark appears and disappears.
+- Snippet calls onCopy only after writing to the clipboard. A failed write never triggers the built-in success indicator.
 
 ## Responsive behavior
 
-- Snippet keeps the same padding and font size on narrow screens; overlong command text scrolls horizontally inside the text area (min-w shrink from sm-) instead of scaling text down.
-- The copy button maintains consistent visibility and tap-target size across all screen widths.
+- Snippet keeps the same padding and font size on narrow screens. Set up wrapping or horizontal scrolling on your page for long commands.
+- The copy button stays visible and keeps the same tap target at every screen width.
 
 ## Theme behavior
 
-- Snippet background, border, and text color follow theme variables, each mode having its own color palette.
-- Inverted (\`dark\`) is not a fixed dark skin: it switches the whole subtree to the opposite scheme's color scheme — a \`#0a0a0a\` surface with \`#f2f2f2\` text in light theme, and a \`#ffffff\` surface with \`#1a1a1a\` text in dark theme — staying readable in both modes.
-- Default (\`type="default"\`) code text and the copy button use \`text-inherit\` to follow the container color chain, while \`success\` / \`error\` / \`warning\` semantic colors do not flip with inversion, matching the official component.
+- Theme variables set the background, border, and text colors.
+- With \`dark\`, the light theme uses a \`#0a0a0a\` background and \`#f2f2f2\` text. In the dark theme, the background is \`#ffffff\` and the text is \`#1a1a1a\`.
+- For \`type="default"\`, the code and copy button inherit the container color through \`text-inherit\`. The \`success\`, \`error\`, and \`warning\` colors stay the same when inverted.
 
 ## Live Demo
 
@@ -86,7 +86,10 @@ export function SnippetInverted7A2F99B7Example() {
 
 ## Multi line
 
-`$ cd project``$ now`
+```
+$ cd project
+$ now
+```
 
 ```tsx
 import { Snippet } from "@hustradio/unitary-ui";
@@ -212,7 +215,7 @@ import { Snippet } from "@hustradio/unitary-ui";
 
 ## Best Practices
 
-- Use Snippet for a runnable shell command the user is meant to copy. For inline tokens (env var names, paths) use InlineCode, and for multi-line source use CodeBlock.
-- Pass the command as text. The component renders any prompt itself; keep the copied payload in sync with what the user sees.
-- Keep one command per Snippet. For longer scripts, switch to CodeBlock so users can read before they copy.
-- Pair Snippet with a CopyButton affordance so users can grab the command without selecting text manually.
+- Use Snippet for runnable shell commands, InlineCode for environment variable names and paths, and CodeBlock for multiline source code.
+- Pass the command as text. Snippet displays the prompt but leaves it out when copying.
+- Keep one command per Snippet. Use CodeBlock for longer scripts so users can read them before copying.
+- Snippet includes a copy button and calls onCopy only after a successful copy.

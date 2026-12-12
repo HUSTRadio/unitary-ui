@@ -2,7 +2,7 @@
 
 // Tremor Raw · ProgressCircle [v0.0.3] —— 源码内置自 github.com/tremorlabs/tremor（Apache-2.0，© Tremor contributors）
 // 本地适配：去除 tailwind-variants 依赖（改用静态变体映射）、cn 工具、动效时长 token 化
-// （duration-300 → --uni-duration-base）、移除 tremor-id 标记；绘制逻辑保持上游一致。
+// （duration-300 → --uni-duration-base）、移除 tremor-id 标记，统一进度范围和无障碍读数。
 
 import React from "react"
 
@@ -61,10 +61,11 @@ const ProgressCircle = React.forwardRef<SVGSVGElement, ProgressCircleProps>(
     forwardedRef,
   ) => {
     const { t } = useI18n()
-    const safeValue = Math.min(max, Math.max(value, 0))
+    const safeMax = Number.isFinite(max) && max > 0 ? max : 100
+    const safeValue = Number.isFinite(value) ? Math.min(safeMax, Math.max(value, 0)) : 0
     const normalizedRadius = radius - strokeWidth / 2
     const circumference = normalizedRadius * 2 * Math.PI
-    const offset = circumference - (safeValue / max) * circumference
+    const offset = circumference - (safeValue / safeMax) * circumference
 
     const { background, circle } = progressCircleVariants[variant]
     return (
@@ -73,11 +74,11 @@ const ProgressCircle = React.forwardRef<SVGSVGElement, ProgressCircleProps>(
         className="relative"
         role="progressbar"
         aria-label={t("Progress circle")}
-        aria-valuenow={value}
+        aria-valuenow={safeValue}
         aria-valuemin={0}
-        aria-valuemax={max}
-        data-max={max}
-        data-value={safeValue ?? null}
+        aria-valuemax={safeMax}
+        data-max={safeMax}
+        data-value={safeValue}
       >
         <svg
           ref={forwardedRef}
@@ -97,25 +98,23 @@ const ProgressCircle = React.forwardRef<SVGSVGElement, ProgressCircleProps>(
             strokeLinecap="round"
             className={cn("transition-colors ease-snap", background)}
           />
-          {safeValue >= 0 ? (
-            <circle
-              r={normalizedRadius}
-              cx={radius}
-              cy={radius}
-              strokeWidth={strokeWidth}
-              strokeDasharray={`${circumference} ${circumference}`}
-              strokeDashoffset={offset}
-              fill="transparent"
-              stroke=""
-              strokeLinecap="round"
-              className={cn(
-                "transition-colors ease-snap",
-                circle,
-                showAnimation &&
-                  "transform-gpu transition-all duration-(--uni-duration-base)",
-              )}
-            />
-          ) : null}
+          <circle
+            r={normalizedRadius}
+            cx={radius}
+            cy={radius}
+            strokeWidth={strokeWidth}
+            strokeDasharray={`${circumference} ${circumference}`}
+            strokeDashoffset={offset}
+            fill="transparent"
+            stroke=""
+            strokeLinecap="round"
+            className={cn(
+              "transition-colors ease-snap",
+              circle,
+              showAnimation &&
+                "transform-gpu transition-all duration-(--uni-duration-base)",
+            )}
+          />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
           {children}

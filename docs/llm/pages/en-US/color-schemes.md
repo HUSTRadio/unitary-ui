@@ -72,7 +72,7 @@ Use `loadProject(id)` to fetch a project; set `retries = 3` to control retries.
 
 project.ts
 
-```tsx
+```typescript
 // A small, readable example
 export async function loadProject(id: string) {
   const retries = 3;
@@ -82,7 +82,7 @@ export async function loadProject(id: string) {
 }
 ```
 
-```tsx
+```
 const count = 3;
 console.log("Unitary", count);
 ```
@@ -101,14 +101,10 @@ Inline code and code blocks can be selected independently. Default inline code p
 
 Exports include both UI modes, independent code colors and local variable bindings. Load after library styles. Keep code containers' data-ui-theme aligned with the UI; data-theme uses the code theme's own mode.
 
-```tsx
+```html
 <section data-color-scheme="default" data-theme="light">
-  <p data-inline-code-theme="default" data-ui-theme="light">
-    ...
-  </p>
-  <div data-code-scheme="default" data-theme="light" data-ui-theme="light">
-    ...
-  </div>
+  <p data-inline-code-theme="default" data-ui-theme="light">...</p>
+  <div data-code-scheme="default" data-theme="light" data-ui-theme="light">...</div>
 </section>
 ```
 

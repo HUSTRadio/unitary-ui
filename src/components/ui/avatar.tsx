@@ -47,6 +47,7 @@ interface AvatarProps extends Omit<React.ComponentProps<typeof AvatarPrimitive.R
 
 function Avatar({
   className,
+  style,
   size = 32,
   src,
   username,
@@ -98,7 +99,7 @@ function Avatar({
           "before:pointer-events-none before:absolute before:inset-0 before:size-full before:animate-[unitary-avatar-loading_var(--uni-loop-standard)_var(--ease-in-out)_infinite] before:bg-[linear-gradient(to_right_in_oklab,#fafafa,#eaeaea,#fafafa)] before:bg-[length:400%_100%] dark:before:bg-[linear-gradient(to_right_in_oklab,#111111,#333333,#111111)]",
         className,
       )}
-      style={{ "--avatar-size": `${px}px` } as React.CSSProperties}
+      style={{ "--avatar-size": `${px}px`, ...style } as React.CSSProperties}
       {...props}
     >
       <style>{AVATAR_LOADING_CSS}</style>
@@ -194,6 +195,7 @@ interface AvatarWithIconProps extends React.ComponentProps<typeof AvatarPrimitiv
 
 function AvatarWithIcon({
   className,
+  style,
   icon,
   size = 32,
   iconBackground = false,
@@ -210,7 +212,7 @@ function AvatarWithIcon({
         "relative inline-flex size-[var(--avatar-size)] shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-alpha-200 align-top leading-[0]",
         className,
       )}
-      style={{ "--avatar-size": `${size}px` } as React.CSSProperties}
+      style={{ "--avatar-size": `${size}px`, ...style } as React.CSSProperties}
       {...props}
     >
       {iconBackground ? (

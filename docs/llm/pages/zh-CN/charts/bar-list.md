@@ -2,7 +2,7 @@
 
 > Route: `/charts/bar-list`
 
-按数值排列名称、条形和读数，条目可带链接和图标。
+用条形和数值展示排名，条目名称可链接到详情页。
 
 [返回图表](#/charts)
 
@@ -10,11 +10,11 @@
 
 bar-list
 
-按数值排列名称、条形和读数，条目可带链接和图标。
+用条形和数值展示排名，条目名称可链接到详情页。
 
 ## 何时使用
 
-- 需要行上下文（名称 + 数值 + 链接）的排名比较。
+- 在同一行显示名称、数值和详情链接。
 - 页面流量、来源榜等榜单场景。
 
 ## 何时不应使用
@@ -34,7 +34,7 @@ bar-list
 
 ## 受控行为
 
-不适用: 纯展示组件。
+不适用: 数据由调用方提供。设置 onValueChange 后，点击条形会返回对应条目。
 
 ## 响应式行为
 
@@ -42,7 +42,7 @@ bar-list
 
 ## 主题行为
 
-- 文本与条形底色走语义 token。
+- 文字使用主题前景色，条形在浅色和深色主题中使用不同深浅的蓝色。
 
 ## 实时示例
 
@@ -102,10 +102,10 @@ import { BarList } from "@hustradio/unitary-ui";
 
 ### 属性与回调
 
-<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">名称</th><th class="px-3 py-2 font-medium">类型</th><th class="px-3 py-2 font-medium">说明</th><th class="px-3 py-2 font-medium">默认值</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">data</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">{ name: string; value: number; href?: string; icon?: React.ElementType; key?: string }[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">待渲染的排名条目。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">color</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">AvailableChartColorsKeys</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">条形颜色。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"gray"</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">valueFormatter</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number) =&gt; string</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">格式化行尾数值。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">showAnimation</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">挂载时播放条形动画。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">sortOrder</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"ascending" | "descending" | "none"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">按数值排序条目。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"descending"</td></tr></tbody></table>
+<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">名称</th><th class="px-3 py-2 font-medium">类型</th><th class="px-3 py-2 font-medium">说明</th><th class="px-3 py-2 font-medium">默认值</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">data</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">{ name: string; value: number; href?: string; key?: string }[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">待渲染的排名条目。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onValueChange</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(item: { name: string; value: number; href?: string; key?: string }) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">点击条目时返回该条目的完整数据。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">valueFormatter</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number) =&gt; string</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">格式化行尾数值。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">showAnimation</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">条形宽度改变时使用较长的过渡时间。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">sortOrder</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"ascending" | "descending" | "none"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">按数值排序条目。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"descending"</td></tr></tbody></table>
 
 ## 最佳实践
 
-- 排名比较需要行上下文（名称 + 数值 + 链接）时使用条形列表。
-- 提供 valueFormatter 以输出货币、百分比等单位。
-- showAnimation 谨慎使用；静态条形已足够且降低动效开销。
+- 用条形列表比较排名。每行可以同时显示名称、数值和详情链接。
+- 用 valueFormatter 为数值加上货币符号或百分号。
+- 静态榜单可保留默认设置。需要延长条形宽度变化时的过渡时间，可以开启 showAnimation。

@@ -6,7 +6,7 @@ The implementation, complete unified verification and actual release-package che
 
 ## Implementation contracts
 
-[src/styles/index.css](../../src/styles/index.css) is the only parameter source. The [token generator](../../scripts/generate-token-catalog.mjs) derives a small internal JS default table without another public entry or a manually maintained copy of project defaults. Full contracts appear in the [curve specification](../design/apple-motion-curves.en.md) and [Hitu + Motion guide](../guides/hitu-motion.en.md).
+[src/styles/index.css](../../src/styles/index.css) is the only parameter source. The [token generator](../../scripts/generate-token-catalog.mjs) derives a small internal JS default table without another public entry or a manually maintained copy of project defaults. Full contracts appear in the [curve specification](../design/apple-motion-curves.en.md) and [illustration guide](../guides/illustration.en.md).
 
 | Purpose | Bezier parameters | Tokens |
 | --- | --- | --- |

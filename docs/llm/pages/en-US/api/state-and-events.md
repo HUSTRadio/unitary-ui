@@ -31,7 +31,7 @@ See the relevant component page for its hooks and events, such as [Radio useRadi
 useDraft(options) keeps a form draft in one namespaced, versioned storage key (`unitary-draft/v<version>/<key>`). It writes only while the current value differs from the baseline and deletes the record once the value returns to it, so an untouched form leaves nothing behind.
 
 - Without a `key` the hook never touches storage; `storage` set to `null` or unavailable (server rendering, private mode) degrades to plain state.
-- Server rendering returns `initial`; `isHydrated` only becomes true after client restore, and the default value is never written back beforehand.
+- Server rendering returns `initial`. `isHydrated` becomes true after the client restores the draft. When the key or version changes, the hook reads the new location before writing so the previous draft cannot overwrite it.
 - `reset()` returns to the baseline and removes stale versions of its own namespace without touching other namespaces or unrelated keys.
 - Corrupt JSON, stale versions, quota failures and disabled storage only affect persistence and never throw at the caller; `serialize` / `deserialize` can replace the wire format.
 
@@ -40,7 +40,7 @@ useDraft(options) keeps a form draft in one namespaced, versioned storage key (`
 usePolling and useEventStream only decide how data arrives: the first polls on an interval, the second subscribes to an event stream. Neither caches, shares state or offers a general async store — each instance owns one subscription.
 
 - Failures share `nextBackoffDelay(attempt, options)` exponential backoff (1s start, 2x growth, 30s cap), so both adapters take the same options.
-- `usePolling` keeps a single request in flight, never stacking a second one, and stops scheduling once `isDone(value)` reports a terminal value.
+- `usePolling` waits for each request to finish before starting another. With immediate: false, you can still call refresh() to request data right away. Polling stops when `isDone(value)` reports a terminal value.
 - Unmount, `stop()`, `close()` and option changes all clear timers and abort or close the current connection, leaving no subscription behind.
-- `useEventStream` closes the old connection after `error` and reconnects with backoff; a parse failure only reports `onError` and keeps the connection.
+- `useEventStream` sets isConnected to true when the connection opens. After an `error`, it closes the old connection and retries with backoff. A parse failure calls `onError` and leaves the connection open.
 - Both accept `enabled` to suspend conditionally, and `fetcher` must honour the AbortSignal it receives.

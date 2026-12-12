@@ -14,13 +14,13 @@ Show event history, such as uptime or build results, as a sequence of status blo
 
 ## When to use
 
-- Discrete event histories (uptime, build outcomes).
-- A compact timeline status overview.
+- Show individual events such as uptime checks or build results.
+- Summarize changes in status on a compact timeline.
 
 ## When not to use
 
-- Continuous metrics — use area or line charts.
-- Exact value labels — use a table.
+- Use an area or line chart for continuous metrics.
+- Use a table to show exact values.
 
 ## Examples
 
@@ -30,7 +30,7 @@ A 29-day sequence of status blocks.
 
 ## Accessibility
 
-- Every block color must be paired with tooltip text; color never carries meaning alone.
+- Describe each status in a tooltip so users can interpret the blocks without relying on color.
 
 ## Controlled behavior
 
@@ -38,11 +38,11 @@ Not applicable: Static display component.
 
 ## Responsive behavior
 
-- Block count should match container width; long histories scroll horizontally.
+- Choose a block count that fits the available width. For longer histories, let the surrounding container scroll horizontally.
 
 ## Theme behavior
 
-- Status colors reuse functional tokens; empty slots use low-contrast tones.
+- Use semantic color tokens for status blocks and a muted color for empty slots.
 
 ## Live Demo
 
@@ -76,10 +76,10 @@ Also accepts props defined by: `React.HTMLAttributes<HTMLDivElement>`
 
 ### Props & callbacks
 
-<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">Name</th><th class="px-3 py-2 font-medium">Type</th><th class="px-3 py-2 font-medium">Description</th><th class="px-3 py-2 font-medium">Default</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">data</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">TrackerBlockProps[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Status blocks rendered left to right.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">children</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">React.ReactNode</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Optional overlay content.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr></tbody></table>
+<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">Name</th><th class="px-3 py-2 font-medium">Type</th><th class="px-3 py-2 font-medium">Description</th><th class="px-3 py-2 font-medium">Default</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">data</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">TrackerBlockProps[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Status blocks rendered left to right.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">defaultBackgroundColor</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">string</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Background class for blocks without a color.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"bg-gray-400"</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">hoverEffect</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">Dims a block on hover.</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr></tbody></table>
 
 ## Best Practices
 
-- Use Tracker for discrete event history (uptime, CI runs), not continuous metrics.
-- Pair each block color with a tooltip so color never carries meaning alone.
-- Keep the block count reasonable for the container width; long histories scroll horizontally.
+- Use Tracker for individual events such as uptime checks and CI runs. Choose a chart for continuous metrics.
+- Describe each status in a tooltip so readers can interpret the blocks without relying on color.
+- Choose a block count that fits the container. For longer histories, let the surrounding container scroll horizontally.

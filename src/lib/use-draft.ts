@@ -93,7 +93,7 @@ function removeStaleVersions(storage: DraftStorage, namespace: string, keep: str
 
 export function useDraft<T>(options: UseDraftOptions<T>): UseDraftResult<T> {
   const { key, version = 1, initial, storage, serialize, deserialize } = options;
-  const baseline = React.useRef<T>(resolveInitial(initial)).current;
+  const [baseline] = React.useState(() => resolveInitial(initial));
   const serializeValue = React.useCallback(
     (value: T) => (serialize ? serialize(value) : JSON.stringify(value)),
     [serialize],
@@ -101,43 +101,48 @@ export function useDraft<T>(options: UseDraftOptions<T>): UseDraftResult<T> {
   const baselineText = React.useMemo(() => serializeValue(baseline), [baseline, serializeValue]);
 
   const [value, setValue] = React.useState<T>(baseline);
-  const [isHydrated, setIsHydrated] = React.useState(false);
+  const storageKey = key ? draftStorageKey(key, version) : null;
+  const [hydratedKey, setHydratedKey] = React.useState<string | null>();
+  const isHydrated = hydratedKey === storageKey;
+  const hydratedStorage = React.useRef<DraftStorage | null>(null);
   // 上次落盘的内容：用于跳过重复写入（含恢复后原样回写）。
   const persisted = React.useRef<string | null>(null);
-  const storageKey = key ? draftStorageKey(key, version) : null;
 
   React.useEffect(() => {
-    const target = resolveStorage(storage);
-    if (!storageKey || !target) {
-      persisted.current = null;
-      setIsHydrated(true);
-      return;
-    }
-    let restored: T | undefined;
-    try {
-      const raw = target.getItem(storageKey);
-      if (raw !== null) {
-        persisted.current = raw;
-        restored = deserialize ? deserialize(raw) : (JSON.parse(raw) as T);
-      } else {
+    const target = storageKey ? resolveStorage(storage) : null;
+    // 切换存储或键时先恢复，当前渲染中的旧值不能写入新目标。
+    // Restore on a target change and never save the previous render's draft there.
+    if (!isHydrated || hydratedStorage.current !== target) {
+      const previous = hydratedStorage.current;
+      hydratedStorage.current = target;
+      if (!isHydrated) setHydratedKey(storageKey);
+      if (!storageKey || !target) {
         persisted.current = null;
+        if (!isHydrated) setValue(baseline);
+        return;
       }
-    } catch {
-      // 损坏 JSON / 反序列化失败 / 读取异常：按无草稿处理。
-      persisted.current = null;
-      restored = undefined;
+      let restored = baseline;
+      let raw: string | null = null;
+      let unchanged = false;
+      try {
+        raw = target.getItem(storageKey);
+        // An inline storage adapter can change identity on every keystroke.
+        // Keep local edits when the same key still holds the last saved record.
+        unchanged = isHydrated && previous !== null && raw === persisted.current;
+        if (!unchanged && raw !== null) {
+          const decoded = deserialize ? deserialize(raw) : (JSON.parse(raw) as T);
+          if (decoded !== undefined) restored = decoded;
+        }
+      } catch {
+        raw = null;
+      }
+      if (!unchanged) {
+        persisted.current = raw;
+        if (!isHydrated || serializeValue(value) !== serializeValue(restored)) setValue(restored);
+        return;
+      }
     }
-    if (restored !== undefined) setValue(restored);
-    else setValue(baseline);
-    setIsHydrated(true);
-    // 基线在会话内稳定；key 或 version 变化时重新恢复。
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [storageKey, storage, deserialize]);
-
-  React.useEffect(() => {
-    if (!isHydrated || !storageKey) return;
-    const target = resolveStorage(storage);
-    if (!target) return;
+    if (!storageKey || !target) return;
     const text = serializeValue(value);
     if (text === persisted.current) return;
     try {
@@ -151,12 +156,13 @@ export function useDraft<T>(options: UseDraftOptions<T>): UseDraftResult<T> {
     } catch {
       // 配额超限或存储禁用：保留内存态，不抛给调用方。
     }
-  }, [value, isHydrated, storageKey, storage, serializeValue, baselineText]);
+  }, [value, isHydrated, storageKey, storage, serializeValue, deserialize, baseline, baselineText]);
 
   const reset = React.useCallback(() => {
-    const target = resolveStorage(storage);
     setValue(baseline);
-    if (!storageKey || !target || !key) return;
+    if (!storageKey || !key) return;
+    const target = resolveStorage(storage);
+    if (!target) return;
     try {
       target.removeItem(storageKey);
       removeStaleVersions(target, key, storageKey);
@@ -166,11 +172,12 @@ export function useDraft<T>(options: UseDraftOptions<T>): UseDraftResult<T> {
     }
   }, [baseline, key, storage, storageKey]);
 
+  const currentValue = isHydrated ? value : baseline;
   return {
-    value,
+    value: currentValue,
     setValue,
     baseline,
-    isDirty: serializeValue(value) !== baselineText,
+    isDirty: serializeValue(currentValue) !== baselineText,
     isHydrated,
     reset,
   };

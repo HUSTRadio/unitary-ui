@@ -36,7 +36,7 @@ bar-list
 
 ### Bar List
 
-Rank items with names, bars, and values, plus optional links and icons.
+Rank items with bars and values. Each name can link to a details page.
 
 ](#/charts/bar-list)[
 

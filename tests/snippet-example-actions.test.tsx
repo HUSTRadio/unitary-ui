@@ -36,6 +36,15 @@ describe("Snippet example actions", () => {
     expect(container.querySelector('[role="status"]')?.textContent).toContain("Copied npm init next-app");
   });
 
+  test("does not report success when both clipboard channels fail", async () => {
+    writeText.mockRejectedValueOnce(new Error("clipboard denied"));
+    await act(async () => root.render(<SnippetCallback32E8D276Example />));
+    const button = container.querySelector<HTMLButtonElement>('[data-slot="snippet-copy"]')!;
+    await act(async () => button.click());
+    expect(button.textContent).not.toContain("Copied");
+    expect(container.querySelector('[role="status"]')?.textContent ?? "").not.toContain("Copied");
+  });
+
   test("Controlled Copied State delegates copying to the native Snippet button", async () => {
     await act(async () => root.render(<SnippetControlledCopiedStateB953E7D9Example />));
     const trigger = container.querySelector<HTMLButtonElement>('[data-slot="snippet-copy"]');

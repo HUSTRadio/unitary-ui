@@ -14,15 +14,15 @@ modal
 
 ## 何时使用
 
-- 当一个决策必须阻止用户继续操作整个页面时（如确认删除、转移项目等）。
-- 需要确认破坏性操作时——Drawer 和 Sheet 不会完全遮住页面，因此对删除或撤销等操作显得力度不够。
+- 只有在用户做出决定后才能继续操作时，使用 Modal。例如，转移项目前请用户确认接收方。
+- 关闭表单会丢失未保存的更改时，可以用 Modal 请用户确认是否丢弃。
 - 需要弹窗内包含表单输入、Combobox 或其他复杂交互元素时。
 
 ## 何时不应使用
 
 - 对于有独立页面的常规创建流程，应路由到该页面而非使用 Modal。
 - 当只需要展示持久性关联上下文且底层页面仍可读时，桌面端请使用 Sheet，移动端请使用 Drawer。
-- 不要把 Modal 用于低风险的日常确认（保存草稿、丢弃更改），这会带来不必要的摩擦感。
+- 保存草稿通常无需弹窗。如果删除等高风险操作需要输入确认短语，请使用 DestructiveActionModal。
 
 ## 示例
 
@@ -45,19 +45,19 @@ modal
 ## 无障碍
 
 - Modal 将焦点困在对话框内部直至关闭，并将焦点返回给触发元素，确保键盘用户不会迷失在页面上。
-- 通过 aria-labelledby 指向 Modal.Title 的 id，屏幕阅读器在打开时会正确播报标题。
+- 使用 ModalTitle 为弹窗命名。自定义标题的 id 时，将 ModalContent 的 aria-labelledby 指向该 id。
 - Enter 键永远不应该在未输入确认文本的情况下触发破坏性操作；应先聚焦 Cancel 按钮以防止误触。
 
 ## 受控行为
 
 - 遮罩只执行一次淡入淡出，内容仅做缩放或位移；进入 200ms、退出 120ms，减少动画时立即完成。
 - 父组件通过 open 属性完全控制 Modal 的显示与隐藏；关闭应在 API 响应后或在错误时保持打开以便重试。
-- 支持设置初始焦点目标（如 focus-input-on-open），可以将焦点直接定位到模态框内的某个输入控件上。
+- 在 ModalContent 的 onOpenAutoFocus 回调中可以指定初始焦点，示例 focus-input-on-open 将焦点移到输入框。
 
 ## 响应式行为
 
-- 小视口下 Modal 仍保持居中，仅将宽度限制为视口减 20 px。
-- 内容区域最高为 80vh 并可滚动；需要移动端底部面板时应改用 BottomSheet。
+- 默认居中的弹窗在小屏幕上仍然居中，宽度最多为视口宽度减去 20px。
+- 内容超出弹窗时可滚动。弹窗高度上限取 800px 和 80vh 中较小的值，支持动态视口单位时用 80dvh 代替 80vh。需要移动端底部面板时，用 BottomSheet。
 
 ## 主题行为
 
@@ -667,19 +667,19 @@ import {
 
 ## 最佳实践
 
-- 当决定必须阻断页面其余部分时用 Modal。需要持久关联上下文且底层页面保持可读时，桌面用 Sheet、移动端用 Drawer。
-- 在 Modal 中确认破坏性动作。Drawer 和 Sheet 不完全遮罩页面，对删除或撤销来说太软。
+- 只有在用户做出决定后才能继续操作时，才使用 Modal。需要对照原页面内容时，桌面端用 Sheet，移动端用 Drawer。
+- 关闭表单会丢失未保存的更改时，用 Modal 请用户确认是否丢弃。
 - 有专门页面的常规创建流程不要用 Modal；直接路由到页面。
 - 任何破坏性 Modal 的默认焦点落在 Cancel。没有输入确认时，Enter 绝不能触发破坏性动作。
 - 非破坏性 Modal 允许 Escape 与外部点击关闭；有未保存输入的破坏性 Modal 要门控关闭。
 - Modal 打开时困住焦点，关闭时还给触发器。在 Modal 卸载的同一帧恢复 body 滚动。
-- 高风险破坏性动作（删除生产资源、轮换签名密钥、降级套餐）用资源名称的输入匹配门控主按钮。
-- Modal.Title 是首字母大写陈述句，绝不是疑问句。Transfer Project 正确；Transfer Project? 错误。
+- 删除生产资源等高风险操作需要用户输入资源名确认时，用 DestructiveActionModal。
+- 用 ModalTitle 写明操作和对象，例如“转移项目”。
 - Modal 正文句首大写、1–3 句。先说后果，再说任何级联。
 - 主按钮是 动词 + 名词 且与标题动词匹配（Transfer Project 标题配 Transfer Project 按钮）。破坏性主按钮绝不用 Confirm、OK 或裸动词。
 - Cancel 字面保持 Cancel。纯确认型 Modal（密钥揭示后、一次性展示后）用 Done，绝不用 OK 或 Close。
 - 不可逆正文用 This cannot be undone.；仅级联正文用 Some effects cannot be undone.。对部分级联不要宣称完全不可逆。
 - 成功 toast 动词与主按钮 1:1 配对：Delete Project 按钮，Project deleted toast。
-- 把 aria-labelledby 设为 Modal.Title 的 id，让屏幕阅读器打开即播报标题。
+- 让 aria-labelledby 指向 ModalTitle 的 id，方便屏幕阅读器在弹窗打开时播报标题。
 - Cancel 按钮字面保持 Cancel，让读屏用户在跨破坏性流程中听到稳定的关闭标签。
 - Modal 内出错后保持焦点在内部让用户重试；成功后把焦点还给触发器。

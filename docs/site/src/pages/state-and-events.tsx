@@ -146,7 +146,7 @@ const zh: DocPageContent = {
               { code: "initial" },
               "，",
               { code: "isHydrated" },
-              " 只在客户端恢复完成后为 true，恢复前不会把默认值写回存储。",
+              " 在客户端恢复完成后变为 true。切换存储键或版本时，组件先读取对应的草稿，避免把上一份草稿写入新位置。",
             ],
             [
               { code: "reset()" },
@@ -180,7 +180,7 @@ const zh: DocPageContent = {
             ],
             [
               { code: "usePolling" },
-              " 单飞请求：上一次未完成时不会叠加新请求；",
+              " 会等上一次请求结束再发起下一次。设置 immediate: false 后，仍可调用 refresh() 立即请求数据。",
               { code: "isDone(value)" },
               " 返回 true（例如已到终态）后停止调度。",
             ],
@@ -193,9 +193,9 @@ const zh: DocPageContent = {
             ],
             [
               { code: "useEventStream" },
-              " 在 ",
+              " 在连接打开后将 isConnected 设为 true。收到 ",
               { code: "error" },
-              " 后关闭旧连接并按退避重连；解析失败只上报 ",
+              " 后关闭旧连接，逐步延长重试间隔。解析失败时只调用 ",
               { code: "onError" },
               "，连接保持。",
             ],
@@ -351,9 +351,9 @@ const en: DocPageContent = {
             [
               "Server rendering returns ",
               { code: "initial" },
-              "; ",
+              ". ",
               { code: "isHydrated" },
-              " only becomes true after client restore, and the default value is never written back beforehand.",
+              " becomes true after the client restores the draft. When the key or version changes, the hook reads the new location before writing so the previous draft cannot overwrite it.",
             ],
             [
               { code: "reset()" },
@@ -387,7 +387,7 @@ const en: DocPageContent = {
             ],
             [
               { code: "usePolling" },
-              " keeps a single request in flight, never stacking a second one, and stops scheduling once ",
+              " waits for each request to finish before starting another. With immediate: false, you can still call refresh() to request data right away. Polling stops when ",
               { code: "isDone(value)" },
               " reports a terminal value.",
             ],
@@ -400,11 +400,11 @@ const en: DocPageContent = {
             ],
             [
               { code: "useEventStream" },
-              " closes the old connection after ",
+              " sets isConnected to true when the connection opens. After an ",
               { code: "error" },
-              " and reconnects with backoff; a parse failure only reports ",
+              ", it closes the old connection and retries with backoff. A parse failure calls ",
               { code: "onError" },
-              " and keeps the connection.",
+              " and leaves the connection open.",
             ],
             [
               "Both accept ",

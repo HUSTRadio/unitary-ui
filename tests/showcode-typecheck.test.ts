@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { expect, test } from "vitest";
@@ -15,6 +15,14 @@ test(
   { timeout: 360000 },
   async () => {
     const standalone: Record<string, Record<string, string>> = {};
+    // Type-check what readers can copy from the rendered API guide in each language.
+    for (const locale of ["zh-CN", "en-US"]) {
+      const guide = await readFile(path.join(repoRoot, "docs/llm/pages", locale, "api/color-schemes.md"), "utf8");
+      const preview = [...guide.matchAll(/^```\w*\n([\s\S]*?)\n```$/gm)]
+        .find(([, code]) => code.includes("import { applyColorScheme"));
+      expect(preview, `Missing color scheme preview in ${locale}`).toBeDefined();
+      (standalone["color-schemes"] ??= {})[locale] = preview![1];
+    }
     const galleryInputs = new Set<string>();
     for (const { slug, id, source, codeDisplay } of EXAMPLE_RECORDS) {
       if (codeDisplay === "per-item") {

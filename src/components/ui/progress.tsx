@@ -83,6 +83,7 @@ export interface ProgressProps extends Omit<React.ComponentProps<"progress">, "m
 
 function Progress({
   className,
+  style,
   value,
   max = 100,
   type,
@@ -129,6 +130,7 @@ function Progress({
         width: inlineLabel ? undefined : width,
         height: resolvedHeight,
         ["--fg" as string]: fg,
+        ...style,
       }}
       {...props}
     />

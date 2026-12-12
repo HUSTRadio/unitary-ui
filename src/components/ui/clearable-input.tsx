@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { Kbd } from "@/components/ui/keyboard-input";
+import { clearInputValue, useInputRef } from "./input";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { layoutRootStyle, layoutSurfaceStyle, type ControlLayout } from "@/lib/control-layout";
@@ -68,21 +69,13 @@ const ClearableInput = React.forwardRef<HTMLInputElement, ClearableInputProps>(
     const { t } = useI18n();
     const generatedId = React.useId();
     const id = idProp ?? `input-${generatedId.replaceAll(":", "")}`;
-    const inputRef = React.useRef<HTMLInputElement | null>(null);
+    const [inputRef, setRefs] = useInputRef(forwardedRef);
     const isControlled = valueProp !== undefined;
     const [internalValue, setInternalValue] = React.useState(String(defaultValue));
     const value = String(isControlled ? valueProp : internalValue);
     const showClear = value.length > 0;
     const showSuffix = showClear || cmdk;
-
-    const setRefs = React.useCallback(
-      (node: HTMLInputElement | null) => {
-        inputRef.current = node;
-        if (typeof forwardedRef === "function") forwardedRef(node);
-        else if (forwardedRef) forwardedRef.current = node;
-      },
-      [forwardedRef],
-    );
+    const locked = disabled || props.readOnly;
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       if (!isControlled) setInternalValue(event.target.value);
@@ -90,21 +83,14 @@ const ClearableInput = React.forwardRef<HTMLInputElement, ClearableInputProps>(
     };
 
     const handleClear = () => {
-      if (disabled || value.length === 0) return;
-
       const input = inputRef.current;
-      if (isControlled && input) {
-        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
-        setter?.call(input, "");
-        input.dispatchEvent(new Event("input", { bubbles: true }));
-      } else {
-        setInternalValue("");
-      }
+      if (locked || !input || !showClear) return;
+      clearInputValue(input);
       onClear?.();
     };
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-      if (event.key === "Escape" && value.length > 0 && !disabled) {
+      if (event.key === "Escape" && showClear && !locked) {
         event.preventDefault();
         handleClear();
       }
@@ -153,9 +139,8 @@ const ClearableInput = React.forwardRef<HTMLInputElement, ClearableInputProps>(
         />
 
         {showSuffix ? (
-          <label
-            htmlFor={id}
-            aria-hidden="true"
+          <div
+            aria-hidden={cmdk || undefined}
             data-uni-input-suffix=""
             className={cn(
               "order-2 relative flex h-full shrink-0 items-center bg-background-100 pl-3 text-[var(--uni-gray-700)]",
@@ -187,7 +172,9 @@ const ClearableInput = React.forwardRef<HTMLInputElement, ClearableInputProps>(
             ) : showClear ? (
               <button
                 type="button"
-                tabIndex={disabled ? -1 : undefined}
+                disabled={locked}
+                aria-label={t("Clear input")}
+                tabIndex={locked ? -1 : undefined}
                 onClick={handleClear}
                 className="pointer-coarse:hidden flex h-full max-w-full shrink-0 cursor-pointer items-center rounded-r-overlay-item border-0 bg-transparent px-2.5 font-inherit text-base text-[var(--uni-gray-700)] no-underline outline-none transition-[color,box-shadow,border-color] duration-(--uni-duration-fast) ease-snap hover:text-foreground focus-visible:-outline-offset-1 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--uni-focus-color)] disabled:cursor-not-allowed"
               >
@@ -196,7 +183,7 @@ const ClearableInput = React.forwardRef<HTMLInputElement, ClearableInputProps>(
                 </Kbd>
               </button>
             ) : null}
-          </label>
+          </div>
         ) : null}
       </div>
     );

@@ -32,6 +32,18 @@ function measurements(value: unknown): string[] {
 }
 
 describe("component guide locale parity", () => {
+  it("keeps localized controls and confirmation guidance in the right language", () => {
+    for (const slug of ["modal", "destructive-action-modal"]) {
+      const metadata = COMPONENTS.find((item) => item.name === slug);
+      expect(JSON.stringify([COMPONENT_GUIDES_EN[slug], metadata?.bestPractices])).not.toMatch(/\p{Script=Han}/u);
+    }
+    expect(JSON.stringify(COMPONENT_GUIDES_ZH["show-more"])).toContain("收起");
+    expect(JSON.stringify(COMPONENT_GUIDES_ZH["show-more"])).not.toContain("显示更少");
+    for (const guides of [COMPONENT_GUIDES_ZH, COMPONENT_GUIDES_EN]) {
+      expect(JSON.stringify(guides.slider)).not.toContain("onValueCommitted");
+    }
+  });
+
   it("pairs every documented component in the bilingual registry", () => {
     expect(Object.keys(COMPONENT_GUIDES).sort()).toEqual(componentSlugs);
   });

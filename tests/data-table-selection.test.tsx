@@ -47,6 +47,24 @@ afterEach(async () => {
 });
 
 describe("DataTable controlled selection", () => {
+  test("aligns the width of each data column and names each selection control", async () => {
+    await mount(
+      <DataTable
+        rows={ROWS}
+        columns={[{ ...COLUMNS[0], width: 210 }]}
+        getRowKey={(row) => row.id}
+        selection={{ selectedKeys: [], onChange: vi.fn() }}
+      />,
+    );
+    const cols = container.querySelectorAll("col");
+    expect(cols).toHaveLength(2);
+    expect(cols[1].style.width).toBe("210px");
+    expect(selectAll()?.getAttribute("aria-label")).toBe("Select All");
+    expect(rowCheckboxes().map(box => box.getAttribute("aria-label"))).toEqual([
+      "Select row 1", "Select row 2", "Select row 3",
+    ]);
+  });
+
   test("renders no checkbox column without a selection prop", async () => {
     await mount(
       createElement(DataTable<Row>, { columns: COLUMNS, rows: ROWS, getRowKey: (row) => row.id }),

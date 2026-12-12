@@ -72,7 +72,7 @@ UI 配色
 
 project.ts
 
-```tsx
+```typescript
 // A small, readable example
 export async function loadProject(id: string) {
   const retries = 3;
@@ -82,7 +82,7 @@ export async function loadProject(id: string) {
 }
 ```
 
-```tsx
+```
 const count = 3;
 console.log("Unitary", count);
 ```
@@ -101,14 +101,10 @@ Default 保存了当前 docs 两种主题各 313 个运行时颜色变量。品�
 
 导出包含界面双主题、独立代码颜色和局部变量绑定，放在库样式之后加载。代码容器的 data-ui-theme 与界面明暗同步；data-theme 使用代码主题自身的明暗。
 
-```tsx
+```html
 <section data-color-scheme="default" data-theme="light">
-  <p data-inline-code-theme="default" data-ui-theme="light">
-    ...
-  </p>
-  <div data-code-scheme="default" data-theme="light" data-ui-theme="light">
-    ...
-  </div>
+  <p data-inline-code-theme="default" data-ui-theme="light">...</p>
+  <div data-code-scheme="default" data-theme="light" data-ui-theme="light">...</div>
 </section>
 ```
 

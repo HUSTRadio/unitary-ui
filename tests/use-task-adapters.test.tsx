@@ -75,6 +75,22 @@ describe("nextBackoffDelay", () => {
 });
 
 describe("usePolling", () => {
+  test("manual refresh runs immediately even when the first scheduled fetch is delayed", async () => {
+    const fetcher = vi.fn(async () => 1);
+    const options = { fetcher, immediate: false, interval: 1000 };
+    await mount(createElement(PollingHarness, { options }));
+    await flush(500);
+    expect(fetcher).not.toHaveBeenCalled();
+    await act(async () => polling.refresh());
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    await flush(999);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    await flush(1);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    await act(async () => root?.render(<PollingHarness options={{ ...options, interval: 2000 }} />));
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
   test("fetches immediately, then on the interval", async () => {
     const fetcher = vi.fn(async () => 1);
     await mount(createElement(PollingHarness, { options: { fetcher, interval: 1000 } }));
@@ -218,6 +234,22 @@ describe("useEventStream", () => {
     await act(async () => stream.emit("message", { data: JSON.stringify({ id: 7 }) }));
     expect(onMessage).toHaveBeenCalledWith({ id: 7 });
     expect(streaming.error).toBeNull();
+  });
+
+  test("a replacement stream only becomes connected when it opens", async () => {
+    const factory = vi.fn(createStream);
+    const options = { url: "/a", onMessage: vi.fn(), eventSourceFactory: factory };
+    await mount(<StreamHarness options={options} />);
+    const first = factory.mock.results[0].value;
+    await act(async () => first.emit("open", {}));
+    expect(streaming.isConnected).toBe(true);
+    await act(async () => root?.render(<StreamHarness options={{ ...options, url: "/b" }} />));
+    expect(first.closed).toBe(true);
+    expect(streaming.isConnected).toBe(false);
+    await act(async () => factory.mock.results[1].value.emit("open", {}));
+    expect(streaming.isConnected).toBe(true);
+    await act(async () => streaming.reconnect());
+    expect(streaming.isConnected).toBe(false);
   });
 
   test("reconnects with backoff after a disconnect", async () => {
