@@ -363,6 +363,7 @@ export const GUIDES_03_ZH: Record<string, ComponentGuide> = {
       content: [
         "Combobox 的选中值支持 value/onValueChange 受控模式，也支持 defaultValue 非受控模式。",
         "搜索查询由组件内部维护；ComboboxInput 的 onChange 可观察输入变化，但当前没有受控 query prop。",
+        "ComboboxInput 会把 placeholder、readOnly、aria-describedby 等输入属性及 ref 转发给搜索框；设置 readOnly 或 disabled 后无法打开列表或更改选中值。",
       ],
     },
     responsiveBehavior: {
@@ -772,6 +773,7 @@ export const GUIDES_03_EN: Record<string, ComponentGuide> = {
       content: [
         "The selected value supports controlled value/onValueChange and uncontrolled defaultValue modes.",
         "The search query is internal; ComboboxInput onChange can observe typing, but there is currently no controlled query prop.",
+        "ComboboxInput forwards input attributes such as placeholder, readOnly and aria-describedby, plus its ref, to the search field. Setting readOnly or disabled prevents opening the list or changing the selection.",
       ],
     },
     responsiveBehavior: {

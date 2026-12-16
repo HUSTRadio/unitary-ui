@@ -530,8 +530,8 @@ const O = {
       row(
         "onClear",
         "() => void",
-        "Called when the clear affordance is activated.",
-        "点击清除控件时调用。",
+        "Called after the user clears the input with the button or Escape.",
+        "用户点击清除按钮或按 Escape 清空输入框后调用。",
       ),
       row("layout", "ControlLayout", "Controls root width and input surface height constraints.", "控制根容器宽度和输入表面高度约束。"),
     ],
@@ -2186,6 +2186,8 @@ const O = {
   combobox: component(
     ["Combobox", "ComboboxInput", "ComboboxList", "ComboboxOption"],
     [
+      row("ComboboxInput.onChange", "React.ChangeEventHandler<HTMLInputElement>", "Observes changes to the internal search query; it does not control the query.", "观察内部搜索文本变化；此回调不控制搜索文本。"),
+      row("ComboboxInput.ref", "React.Ref<HTMLInputElement>", "Receives the native search input. ComboboxInput also forwards attributes such as placeholder, readOnly and aria-describedby.", "获取原生搜索输入框。ComboboxInput 也会转发 placeholder、readOnly 和 aria-describedby 等属性。"),
       row("value", "string | null", "Controlled selected value.", "受控选择值。"),
       row("defaultValue", "string", "Initial uncontrolled selected value.", "非受控选择的初始值。", {
         defaultValue: '""',
