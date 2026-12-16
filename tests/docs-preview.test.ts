@@ -25,3 +25,44 @@ it("serves the built artifact and range requests without source fallback", async
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+it("retries a reset GET, but reports a persistent reset to the capture owner", async () => {
+  const { createServer } = await import("node:http");
+  const { request } = await import("@playwright/test");
+  const { proxyPreviewRequest } = await import("../scripts/lib/docs-preview.mjs");
+  let attempts = 0;
+  const server = createServer((req, res) => {
+    attempts++;
+    if (attempts === 1 || req.url === "/broken") req.socket.destroy();
+    else res.end("preview");
+  });
+  await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
+  const address = server.address();
+  if (!address || typeof address === "string") throw new Error("Missing test server");
+  const client = await request.newContext({ baseURL: `http://127.0.0.1:${address.port}` });
+  const errors: Error[] = [];
+  const events: string[] = [];
+  const fetchPreview = (url: string) => proxyPreviewRequest({
+    fetch: (options: Parameters<typeof client.get>[1]) => client.get(url, options),
+    fulfill: async ({ response }: { response: { text(): Promise<string> } }) => {
+      events.push(await response.text());
+    },
+    abort: async () => { events.push("abort"); },
+  }, (error: Error) => errors.push(error));
+  try {
+    await fetchPreview("/example");
+    expect(attempts).toBe(2);
+    expect(events).toEqual(["preview"]);
+    expect(errors).toHaveLength(0);
+    attempts = 0;
+    await fetchPreview("/broken");
+    expect(attempts).toBe(3);
+    expect(events).toEqual(["preview", "abort"]);
+    expect(errors).toHaveLength(1);
+    expect(errors[0].message).toMatch(/ECONNRESET|socket hang up/);
+  } finally {
+    await client.dispose();
+    server.closeAllConnections();
+    server.close();
+  }
+}, 20_000);

@@ -226,7 +226,7 @@ export const INDIRECT_INPUT_GROUPS = [
   { tests: unitFiles("changelog-contract.test.ts"), inputs: ["CHANGELOG*.md", "package.json", "tests/fixtures/npm-publications.json"] },
   {
     tests: unitFiles("gitignore-policy.test.ts readme-agents-contract.test.ts"),
-    inputs: [".gitignore", "AGENTS.md", "README*.md", ".agents/skills/unitary-ui-engineering/SKILL.md"],
+    inputs: [".gitignore", "AGENTS.md", "README*.md", ".agents/skills/unitary-ui-engineering/SKILL.md", ".agents/README*.md", "docs/guides/contributing*.md"],
   },
   {
     tests: unitFiles("license-contract.test.ts"),
@@ -242,8 +242,16 @@ export const INDIRECT_INPUT_GROUPS = [
     ],
   },
   {
+    tests: unitFiles("component-api-registry.test.ts"),
+    inputs: ["tsconfig.lib.json", "package.json", "pnpm-lock.yaml", "src/**", "tests/helpers/component-*.ts"],
+  },
+  {
+    tests: unitFiles("corpus-evidence.test.ts docs-corpus-scope.test.ts"),
+    inputs: ["scripts/generate-llm-docs.ts", "scripts/lib/corpus-evidence.mjs", "scripts/lib/docs-corpus-scope.ts", "scripts/lib/pre-push-classifier.mjs", "scripts/lib/verification-context.mjs", "docs/site/src/data/docs-routes.ts"],
+  },
+  {
     tests: unitFiles("llm-docs-export.test.ts"),
-    inputs: ["docs/**", "scripts/generate-llm-docs.ts", "scripts/lib/llm-html.ts", "package.json"],
+    inputs: ["docs/**", "scripts/generate-llm-docs.ts", "scripts/lib/llm-html.ts", "scripts/lib/corpus-evidence.mjs", "scripts/lib/docs-corpus-scope.ts", "package.json"],
   },
   {
     tests: unitFiles("playwright-discovery.test.ts"),
@@ -456,6 +464,8 @@ export const BROWSER_INPUT_GROUPS = [
     inputs: [
       "scripts/generate-llm-docs.ts",
       "scripts/lib/llm-html.ts",
+      "scripts/lib/docs-corpus-scope.ts",
+      "scripts/lib/corpus-evidence.mjs",
       "docs/site/**",
       "docs/vite.config.ts",
       "docs/index.html",
@@ -631,6 +641,7 @@ export function classifyVerification(context, full = false) {
         ])
       )
         Object.assign(scope, { corpus: true, screenshots: true });
+      if (matches(file, ["scripts/lib/docs-corpus-scope.ts", "scripts/lib/corpus-evidence.mjs"])) Object.assign(scope, {corpus: true, browser: true});
       if (matches(file, ["scripts/generate-llm-docs.ts", "scripts/lib/llm-html.ts"]))
         scope.browser = true;
     } else if (file.startsWith("tests/") || isUnitTest(file) || file.startsWith("docs/")) {
@@ -643,12 +654,12 @@ export function classifyVerification(context, full = false) {
       if (
         file.startsWith("tests/") &&
         !isUnitTest(file) &&
-        !matches(file, ["tests/fixtures/**", "tests/audit/**", "tests/e2e/**"])
+        !matches(file, ["tests/fixtures/**", "tests/audit/**", "tests/e2e/**", "tests/helpers/component-props.ts", "tests/helpers/component-api-exceptions.ts"])
       )
         reasons.push(`Unknown fixture dependency: ${file}`);
       if (
         file.startsWith("docs/") &&
-        !matches(file, ["docs/llm/**", "docs/audits/**", "docs/site-replica-acceptance.md", "docs/guides/npm-release.md", "docs/guides/npm-release.en.md"])
+        !matches(file, ["docs/llm/**", "docs/audits/**", "docs/site-replica-acceptance.md", "docs/guides/npm-release.md", "docs/guides/npm-release.en.md", "docs/guides/contributing.md", "docs/guides/contributing.en.md"])
       )
         reasons.push(`Unknown documentation input: ${file}`);
       if (file.startsWith("docs/llm/")) scope.corpus = true;

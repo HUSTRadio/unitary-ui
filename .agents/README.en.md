@@ -2,7 +2,7 @@
 
 [简体中文](./README.md)
 
-`docs-update` checks whether the Chinese and English docs, examples, and reference corpus match the current code. It also reviews pages in the order readers use them, looking for missing prerequisites, repetition, and details readers would expect to find elsewhere.
+The [pre-push checks](../docs/guides/contributing.en.md#pre-push-checks) run without calling a model. To have Codex compare the Chinese and English docs, examples, and reference corpus with the current code, run `docs-update` separately. It also reviews pages in the order readers use them, looking for missing prerequisites, repetition, and details readers would expect to find elsewhere.
 
 ## Run the documentation check
 
@@ -12,6 +12,14 @@ Run these commands from the repository root. The manual check needs a working Co
 pnpm run llm -- docs-update --dry-run
 pnpm run llm -- docs-update --manual
 ```
+
+`pnpm run docs:agent:update` is shorthand for the manual command above. By default, the task reviews all documentation it can edit. To limit the review to pages affected by your commits, check that your local base ref points to the intended revision, then supply `--base`. This example compares committed changes between the local `origin/master` ref and `HEAD`.
+
+```sh
+pnpm run docs:agent:update -- --base origin/master
+```
+
+The task can edit documentation and examples. You decide what to commit and push.
 
 Exit code 0 means the checks passed with no changes. Exit code 2 means they passed and there are edits to review and commit. If a check fails, find the validator name in the terminal output and inspect the changes in your worktree. If the generated corpus differs, follow the [contributor guide](../docs/guides/contributing.en.md#edit-docs-or-examples) to regenerate and check it. Successful run records live under `.scratch/llm-runs/`.
 

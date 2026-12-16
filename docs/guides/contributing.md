@@ -21,6 +21,8 @@ pnpm run verify -- --path src/components/ui/button.tsx --path tests/button-api.t
 
 在[文档站源码](../site/README.md)找到对应页面。本地打开中文和英文，看读者是否能找到适用条件、复制示例并得到文中描述的结果。改组件 API 时一并更新两种语言的说明和示例。
 
+新增公开属性时，在 [API 表](../site/src/data/component-api.ts) 中写明用途和默认值。检查会对照 TypeScript 导出、组件属性和能直接读取的默认值。补齐[现有例外清单](../../tests/helpers/component-api-exceptions.ts)中的缺项后，删掉对应记录。对于运行时计算的默认值，用行为测试核实。
+
 改动文档站内容后，从渲染结果重新生成参考语料并检查一致性。首次运行需要安装 Chromium。
 
 ```sh
@@ -29,7 +31,19 @@ pnpm run docs:llm:generate
 pnpm run docs:llm:check
 ```
 
-`docs-update` 会检查已有的语料和截图。若检查提示内容过期，先审阅工作区的修改，再运行上面的命令更新语料。若 styleguide 的画面或 README 截图列表发生变化，按[截图维护说明](../../scripts/README.md#readme-截图--readme-screenshots)更新明暗两套截图。
+这两条命令用浏览器抓取页面，不调用模型。若 styleguide 的画面或 README 截图列表发生变化，按[截图维护说明](../../scripts/README.md#readme-截图--readme-screenshots)更新明暗两套截图。
+
+## 推送前检查
+
+在仓库根目录执行一次 `pnpm run hooks:install`，即可为当前仓库启用 `pre-push`。首次运行浏览器检查前，按上节安装 Chromium。推送无需安装 Codex 或配置模型。
+
+提交改动后，用 `git status --short` 检查工作区。确保待推送的提交是当前 `HEAD`，已跟踪的文件没有未提交的改动，检查要用的文件也都已纳入版本管理。执行 `git push` 时，Git 钩子会按本次推送涉及的文件选择检查。
+
+- **文档契约检查失败时**，根据报错核对组件 API、示例、双语说明和变更记录。校验能发现缺项，仍需对照实际交互确认文案是否准确。
+- **参考语料过期时**，按上节重新生成并检查。若浏览器或构建出错，先解决运行错误。
+- **钩子更新截图或 README 中的清单后**，推送会暂停。检查明暗两套截图和清单，确认改动符合预期后再提交。
+
+按提示修复问题，审查并提交相关改动后重新执行 `git push`。需要模型协助审阅文档时，可单独运行[文档维护命令](../../.agents/README.md)。如需了解哪些语料检查结果可以复用，见[脚本说明](../../scripts/README.md#llm-语料--llm-corpus)。
 
 ## 查 CI 或准备发布
 

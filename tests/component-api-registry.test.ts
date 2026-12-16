@@ -11,8 +11,78 @@ import {
 import { COMPONENTS } from "../docs/site/src/data/components";
 import { EXAMPLE_SOURCE } from "../docs/site/src/examples/registry";
 import { DOCS_ROUTE_GROUPS } from "../docs/site/src/data/docs-routes";
+import { auditComponentApi, libraryProgram } from "./helpers/component-props";
+import { componentApiExceptions } from "./helpers/component-api-exceptions";
+
+describe("public TypeScript props and API table coverage", () => {
+  it("resolves exports and prevents new omissions or stale rows and defaults", () => {
+    const { errors, ...gaps } = auditComponentApi(libraryProgram(), COMPONENT_API);
+    expect(errors, "Correct stale export names, prop rows or defaults in component-api.ts").toEqual([]);
+    expect(
+      gaps,
+      "Document new props and literal defaults in component-api.ts. Remove resolved exceptions.",
+    ).toEqual(componentApiExceptions);
+  }, 60_000);
+
+  it("distinguishes inherited attributes, union props, aliases and qualified rows", () => {
+    const files = new Map([
+      ["native.d.ts", "interface NativeProps { tabIndex?: number; title?: string }"],
+      ["src/lib/index.ts", `
+        type Props = NativeProps & ({ mode?: string } | { size?: number });
+        function Control(props: Props & { marker?: number }) { const { marker = 3 } = props; return null; }
+        export { Control as Input };
+        export function Group({ open: expanded = false }: { open?: boolean }) {}
+        export function Extra() {}
+        export type { Control as TypeOnly };
+      `],
+    ]);
+    const options = { noLib: true, types: [] };
+    const host = ts.createCompilerHost(options);
+    host.getSourceFile = (file, version) => files.has(file)
+      ? ts.createSourceFile(file, files.get(file)!, version)
+      : undefined;
+    const program = ts.createProgram([...files.keys()], options, host);
+    const audit = auditComponentApi(program, {
+      input: {
+        exports: ["Input", "Group", "TypeOnly"],
+        rows: [
+          { name: "mode", defaultValue: '"primary"' },
+          { name: "marker" },
+          { name: "title" },
+          { name: "removed" },
+          { name: "Group.size" },
+          { name: "Group.open", defaultValue: "true" },
+        ],
+      },
+    });
+    expect(audit.errors).toEqual([
+      "Extra: public component missing from API tables",
+      "input: unknown public export TypeOnly",
+      "input.removed: unknown prop",
+      "input.Group.size: unknown prop",
+      "Group.open: default is false, docs say true",
+    ]);
+    expect(audit.omitted).toEqual({ Input: "size" });
+    expect(audit.omittedDefaults).toEqual({ "Input.marker": "3" });
+    expect(audit.indirectDefaults).toEqual({ "input.mode": '"primary"' });
+  });
+});
 
 describe("component API registry", () => {
+  it("resolves every localized guide demo key to a live example with source", () => {
+    const missing: string[] = [];
+    for (const guides of [COMPONENT_GUIDES_ZH, COMPONENT_GUIDES_EN]) {
+      for (const { slug, locale, examples } of Object.values(guides)) {
+        for (const { id, demoKey } of examples) {
+          if (demoKey !== undefined && !EXAMPLE_SOURCE[slug]?.[demoKey]?.trim()) {
+            missing.push(`${locale}/${slug}/${id}: ${demoKey}`);
+          }
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
   it("has an API entry for every documented component", () => {
     expect(Object.keys(COMPONENT_API).sort()).toEqual(COMPONENTS.map(({ name }) => name).sort());
   });

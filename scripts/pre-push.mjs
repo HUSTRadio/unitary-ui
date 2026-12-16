@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { lstatSync, readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-import { affectsScreenshots, classifyScreenshotImpact } from "./lib/pre-push-classifier.mjs";
+import {
+  affectsPush,
+  classifyScreenshotImpact,
+  documentationPlan,
+} from "./lib/pre-push-classifier.mjs";
 import {
   assertPushedCheckout,
   parsePushedRefs,
@@ -13,8 +17,6 @@ import {
   pushGit,
   worktreeChanges,
 } from "./lib/pre-push-context.mjs";
-import { resolveTask } from "./lib/llm-task-contract.mjs";
-import { matchesAny } from "./lib/llm-task-runner.mjs";
 import {
   leasePackageLockProcess,
   packageLockEnvironment,
@@ -30,10 +32,19 @@ const SCREENSHOT_SCRIPT =
   TEST_MODE && process.env.UNITARY_PRE_PUSH_SCREENSHOT_SCRIPT
     ? path.resolve(process.env.UNITARY_PRE_PUSH_SCREENSHOT_SCRIPT)
     : path.join(SCRIPT_ROOT, "scripts", "capture-readme-screenshots.mjs");
-const DOCS_ADAPTER =
-  TEST_MODE && process.env.UNITARY_PRE_PUSH_DOCS_ADAPTER
-    ? path.resolve(process.env.UNITARY_PRE_PUSH_DOCS_ADAPTER)
-    : path.join(SCRIPT_ROOT, "scripts", "ai-docs-pre-push.mjs");
+const LOCKED_SCRIPT = path.join(SCRIPT_ROOT, "scripts", "run-locked-script.mjs");
+
+// No remote URLs, Git overrides, agent configuration or account credentials.
+function checkEnvironment() {
+  const environment = packageLockEnvironment();
+  const allowed =
+    /^(?:PATH|PATHEXT|SYSTEMROOT|WINDIR|COMSPEC|HOME|USERPROFILE|APPDATA|LOCALAPPDATA|TEMP|TMP|TMPDIR|LANG|LC_ALL|LC_CTYPE|LC_MESSAGES|LC_TIME|LC_NUMERIC|TZ|TERM|NO_COLOR|FORCE_COLOR|XDG_CACHE_HOME|PLAYWRIGHT_BROWSERS_PATH|CI|UNITARY_PACKAGE_LOCKS)$/i;
+  return Object.fromEntries(
+    Object.entries(environment).filter(
+      ([key]) => allowed.test(key) || (TEST_MODE && /^(?:FAKE_|GATE_NAME$)/.test(key)),
+    ),
+  );
+}
 
 function printRecovery(missing, steps) {
   process.stderr.write(
@@ -53,7 +64,6 @@ function fail(message, options = {}) {
     steps = [
       "阅读上方错误并修复对应问题",
       "pnpm run docs:readme:screenshots:check",
-      "pnpm run llm -- check",
       "修复后重新执行 git push",
     ],
   } = options;
@@ -79,7 +89,7 @@ async function runNode(script, args, options = {}) {
   const { input, ...spawnOptions } = options;
   const child = spawn(process.execPath, [script, ...args], {
     cwd: ROOT,
-    env: packageLockEnvironment(),
+    env: checkEnvironment(),
     ...spawnOptions,
   });
   const release = child.pid ? leasePackageLockProcess(child.pid) : () => {};
@@ -174,31 +184,56 @@ async function runScreenshotGate(context) {
   process.exit(2);
 }
 
-async function runDocsGate(input) {
-  const result = await runNode(DOCS_ADAPTER, process.argv.slice(2), {
-    input,
-    stdio: ["pipe", "inherit", "inherit"],
-  });
-  if (result.error) throw result.error;
-  if (result.status === 0) process.exit(0);
-  if (result.status === 2) {
-    printRecovery("LLM 生成的文档变更尚未审查和提交", [
-      "git status --short",
-      "审查上方列出的文档变更，并只暂存确认无误的文件",
-      "git add <上方列出的文档文件>",
-      'git commit -m "docs: 同步组件文档"',
-      "提交后重新执行 git push",
-    ]);
-    process.exit(2);
+async function runDocsGate(paths, input) {
+  const plan = documentationPlan(paths);
+  const checks = [];
+  if (plan.tasks) checks.push(["本地任务配置（不调用模型）", "llm", "check"]);
+  if (plan.tests.length) checks.push(["文档契约", "test", ...plan.tests]);
+  if (plan.corpus) checks.push(["文档语料", "docs:llm:check", "--reuse-verified"]);
+
+  for (const [label, name, ...args] of checks) {
+    const command =
+      name === "llm"
+        ? [path.join(SCRIPT_ROOT, "scripts/run-llm-task.mjs"), ...args]
+        : [LOCKED_SCRIPT, name, ...args];
+    const [script, ...argv] = command;
+    process.stderr.write(`[pre-push] 正在校验${label}。\n`);
+    const testAdapter = TEST_MODE && process.env.UNITARY_PRE_PUSH_DOCS_ADAPTER;
+    // A missing Vitest filter can be silently ignored if another filter matches.
+    if (!testAdapter && name === "test") {
+      for (const file of args) {
+        if (!lstatSync(file, { throwIfNoEntry: false })?.isFile()) {
+          fail(`缺少文档契约测试：${file}`, {
+            missing: "文档契约测试文件不完整",
+            steps: ["恢复该测试或更新门禁中的测试路径", "审查并提交后重新执行 git push"],
+          });
+        }
+      }
+    }
+    const result = await runNode(testAdapter || script, argv, {
+      input: testAdapter ? input : undefined,
+      stdio: ["pipe", "inherit", "inherit"],
+    });
+    if (result.status === 0) continue;
+    const recovery =
+      name === "docs:llm:check"
+        ? [
+            "确认出现语料漂移后运行 pnpm run docs:llm:generate，浏览器或构建错误请先修复",
+            "pnpm run docs:llm:check",
+          ]
+        : [["pnpm run", name, "--", ...args].join(" ")];
+    if (name === "test" && plan.corpus) {
+      recovery.push("若语料已过期，运行 pnpm run docs:llm:generate 和 pnpm run docs:llm:check");
+    }
+    fail(`${label}检查失败，状态 ${result.status}`, {
+      missing: `${label}校验没有完成`,
+      steps: [
+        "查看上方失败详情，运行 git status --short 核对改动",
+        ...recovery,
+        "修复并提交后重新执行 git push",
+      ],
+    });
   }
-  printRecovery("文档同步与确定性校验没有完成", [
-    "阅读上方 ai-docs-pre-push 错误并修复对应问题",
-    "pnpm run llm -- check",
-    "如需同步文档与示例，执行 pnpm run docs:agent:update",
-    "审查并提交生成的文档",
-    "修复并提交后重新执行 git push",
-  ]);
-  process.exit(result.status ?? 1);
 }
 
 async function main() {
@@ -234,23 +269,19 @@ async function checkPush(input) {
 
   const paths = new Set();
   const commits = [];
-  const task = resolveTask(SCRIPT_ROOT, "docs-update");
-  const affectsInput = (file) =>
-    affectsScreenshots(file) ||
-    matchesAny(file, task.impactGlobs) ||
-    matchesAny(file, task.allowedWriteGlobs);
   const affectedRefs = [];
   for (const ref of refs) {
     const changed = pushedPaths(ROOT, ref);
     for (const file of changed) paths.add(file);
-    if (changed.some(affectsInput)) affectedRefs.push(ref);
+    if (changed.some(affectsPush)) affectedRefs.push(ref);
     commits.push(...commitMessages(ref));
   }
 
-  assertPushedCheckout(ROOT, affectedRefs, affectsInput);
+  assertPushedCheckout(ROOT, affectedRefs, affectsPush);
   await runScreenshotGate({ changedPaths: [...paths].sort(), commits });
-  assertPushedCheckout(ROOT, affectedRefs, affectsInput);
-  await runDocsGate(input);
+  assertPushedCheckout(ROOT, affectedRefs, affectsPush);
+  await runDocsGate([...paths], input);
+  assertPushedCheckout(ROOT, affectedRefs, affectsPush);
 }
 
 main().catch((error) => {
@@ -275,7 +306,6 @@ main().catch((error) => {
         : [
             "阅读上方错误并修复对应问题",
             "pnpm run docs:readme:screenshots:check",
-            "pnpm run llm -- check",
             "修复后重新执行 git push",
           ],
   });

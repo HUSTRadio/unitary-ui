@@ -4,7 +4,9 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 import { loadRunnerConfig, resolveTask, validateAllTasks } from "./lib/llm-task-contract.mjs";
-import { CONTEXT_PROVIDER_IDS, VALIDATORS, runTask } from "./lib/llm-task-runner.mjs";
+import { CONTEXT_PROVIDER_IDS, VALIDATORS, matchesAny, runTask } from "./lib/llm-task-runner.mjs";
+
+import { assertPushedCheckout, pushedPaths, pushGit } from "./lib/pre-push-context.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VALIDATOR_IDS = Object.freeze(Object.keys(VALIDATORS));
@@ -43,6 +45,20 @@ function dryRunMetadata(task, runnerConfig) {
   };
 }
 
+function comparison(task, base) {
+  const commit = (ref) =>
+    pushGit(REPO_ROOT, ["rev-parse", "--verify", "--end-of-options", ref + "^{commit}"]).trim();
+  const ref = {
+    localRef: "HEAD",
+    localSha: commit("HEAD"),
+    remoteRef: "base",
+    remoteSha: commit(base),
+  };
+  const changedPaths = pushedPaths(REPO_ROOT, ref);
+  const impactPaths = changedPaths.filter((file) => matchesAny(file, task.impactGlobs));
+  return { mode: "manual-diff", refs: [{ ...ref, changedPaths, impactPaths }] };
+}
+
 async function main(argv) {
   if (argv.length === 1 && argv[0] === "list") {
     for (const task of validateRepositoryTasks()) {
@@ -57,13 +73,21 @@ async function main(argv) {
     return;
   }
 
-  if (argv.length !== 2) {
+  const [taskId, mode, ...options] = argv;
+  if (options[0] === "--") options.shift();
+  if (
+    argv.length < 2 ||
+    (options.length &&
+      (options.length !== 2 ||
+        options[0] !== "--base" ||
+        !options[1] ||
+        options[1].startsWith("-")))
+  ) {
     throw new Error(
-      "usage: run-llm-task.mjs list | check | <task-id> --dry-run | <task-id> --manual",
+      "usage: run-llm-task.mjs list | check | <task-id> (--dry-run | --manual) [--base <ref>]",
     );
   }
 
-  const [taskId, mode] = argv;
   if (mode !== "--dry-run" && mode !== "--manual") {
     throw new Error(`unknown option for ${taskId}: ${mode}`);
   }
@@ -72,16 +96,30 @@ async function main(argv) {
   const task = resolveTask(REPO_ROOT, taskId);
   const runnerConfig = loadRunnerConfig(REPO_ROOT);
 
+  const scope = options.length ? comparison(task, options[1]) : undefined;
   if (mode === "--dry-run") {
-    process.stdout.write(`${JSON.stringify(dryRunMetadata(task, runnerConfig), null, 2)}\n`);
+    process.stdout.write(
+      `${JSON.stringify({ ...dryRunMetadata(task, runnerConfig), scope }, null, 2)}\n`,
+    );
     return;
   }
 
+  if (scope) {
+    if (!scope.refs[0].impactPaths.length) {
+      process.stderr.write("[llm-task] No documentation inputs changed. Skipping agent.\n");
+      return;
+    }
+    assertPushedCheckout(
+      REPO_ROOT,
+      scope.refs,
+      (file) => matchesAny(file, task.impactGlobs) || matchesAny(file, task.allowedWriteGlobs),
+    );
+  }
   const result = await runTask({
     repoRoot: REPO_ROOT,
     resolvedTask: task,
     runnerConfig,
-    runtimeContext: {
+    runtimeContext: scope ?? {
       mode: "manual",
       note: "No push context is available. Review the documentation tree for drift.",
     },

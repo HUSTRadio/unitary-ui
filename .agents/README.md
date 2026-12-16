@@ -2,7 +2,7 @@
 
 [English](./README.en.md)
 
-`docs-update` 检查中英文说明、示例和参考语料是否与当前代码一致。它也会按读者的操作顺序检查页面，找出缺失的前置条件、重复段落和放错位置的细节。
+[推送前检查](../docs/guides/contributing.md#推送前检查)不调用模型。需要 Codex 帮忙核对中英文说明、示例和参考语料时，可单独运行 `docs-update`。它也会按读者的操作顺序检查页面，找出缺失的前置条件、重复段落和放错位置的细节。
 
 ## 运行文档检查
 
@@ -12,6 +12,14 @@
 pnpm run llm -- docs-update --dry-run
 pnpm run llm -- docs-update --manual
 ```
+
+`pnpm run docs:agent:update` 是上面手动命令的简写。默认会审阅允许修改的全部文档。如果只想审阅这批提交影响的页面，先确认本地的基准引用指向预期版本，再指定 `--base`。以下命令比较本地 `origin/master` 与 `HEAD` 之间已提交的改动。
+
+```sh
+pnpm run docs:agent:update -- --base origin/master
+```
+
+任务可以修改文档和示例，提交和推送由你决定。
 
 退出码 0 表示检查通过且没有改动，2 表示检查通过且有文档改动需要审阅和提交。检查失败时先看终端给出的校验器名称，再查看工作区里的改动。若提示生成的语料有差异，按[贡献指南](../docs/guides/contributing.md#改文档或示例)重新生成并检查。成功的运行可在 `.scratch/llm-runs/` 中查到记录。
 

@@ -25,7 +25,7 @@ Package 脚本在运行前获取当前 checkout 的跨进程锁；并发调用�
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `workspace-checks` | `verify`, `build`, `build:lib`, `build:docs`, `lint`, `test`, `typecheck`, `typecheck:tests`, `tokens:generate`, `tokens:check`, `test:package`, `prepublishOnly`, `test:docs-layout`, `docs:llm:generate`, `docs:llm:check`, `docs:readme:screenshots`, `docs:readme:screenshots:check` |
 | `pre-push`         | Complete pre-push gate / 完整 pre-push 检查链                                                                                                                                                                                                                                            |
-| `docs-agent`       | Manual and pre-push documentation Agent runs / 手动与 pre-push 文档 Agent 执行                                                                                                                                                                                                           |
+| `docs-agent`       | Manual documentation reviews / 手动运行的文档审阅任务 |
 
 The screenshot and corpus entrypoints also lock when invoked directly. Nested
 commands reuse verified lock ownership, so `build` calling `tokens:check` does not
@@ -82,6 +82,10 @@ the check.
 pnpm run docs:llm:generate
 pnpm run docs:llm:check
 ```
+
+上述命令处理全部路由和两种语言，不调用模型。安装 [pre-push 钩子](../docs/guides/contributing.md#推送前检查)后，若语料检查的输入、导出文件和运行环境都没有变化，推送时可复用本地检查成功的结果。若能确认自上次完整检查以来只有个别组件指南和对应的导出内容发生了变化，钩子会重新抓取受影响页面的中英文版本，并核对索引和其余页面。缺少可信的检查结果、共享内容有改动或无法确定影响范围时，会重新检查全部路由。CI 始终检查全部语料。README 截图单独检查。
+
+These commands cover every route in both languages without calling a model. The [pre-push hook](../docs/guides/contributing.en.md#pre-push-checks) can reuse a successful local check when the corpus inputs, exports, and environment match. If it can prove that only individual component guides and their corresponding exports changed since the last full check, it recaptures the affected pages in both languages and verifies the index and remaining pages. Missing evidence, shared changes, or uncertain scope trigger a full check. CI always checks the complete corpus. README screenshots are checked separately.
 
 ## README 截图 / README screenshots
 

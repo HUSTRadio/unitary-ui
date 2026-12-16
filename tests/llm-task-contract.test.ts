@@ -270,6 +270,20 @@ describe("versioned LLM task package contract", () => {
     expect(first.stdout).not.toContain("RUNTIME CONTEXT");
   });
 
+  it("bounds manual review to committed differences without launching an agent", () => {
+    const preview = runCli(["docs-update", "--dry-run", "--base", "HEAD"]);
+    expect(preview.status).toBe(0);
+    expect(JSON.parse(preview.stdout).scope).toMatchObject({
+      mode: "manual-diff", refs: [{ changedPaths: [], impactPaths: [] }],
+    });
+    const noop = runCli(["docs-update", "--manual", "--", "--base", "HEAD"]);
+    expect(noop.status).toBe(0);
+    expect(noop.stderr).toContain("Skipping agent");
+    for (const ref of ["--help", "refs/heads/does-not-exist-unitary"]) {
+      expect(runCli(["docs-update", "--dry-run", "--base", ref]).status).toBe(1);
+    }
+  });
+
   it("fails closed for an unknown task and unknown options through the unified CLI", () => {
     const result = runCli(["unknown-task", "--dry-run"]);
     expect(result.status).toBe(1);

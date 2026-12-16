@@ -8,6 +8,7 @@
  * 用法：
  *   tsx scripts/generate-llm-docs.ts            生成并原子替换 docs/llm
  *   tsx scripts/generate-llm-docs.ts --check    只比较漂移，不写 tracked 文件（漂移时 exit 1）
+ *   tsx scripts/generate-llm-docs.ts --check --reuse-verified    本地推送时可复用完整校验结果
  *
  * 安全/确定性合同：
  * - 独占启动预览进程（端口 5212），结束后始终回收；
@@ -20,6 +21,7 @@ import {
   cpSync,
   existsSync,
   mkdirSync,
+  mkdtempSync,
   readFileSync,
   readdirSync,
   rmSync,
@@ -33,9 +35,11 @@ import { fileURLToPath } from "node:url";
 
 import { chromium, type Page } from "@playwright/test";
 import TurndownService from "turndown";
+import { beginCorpusCheck } from "./lib/corpus-evidence.mjs";
+import { CORPUS_LOCALES as LOCALES, pagePath, planCorpusCheck } from "./lib/docs-corpus-scope";
 import { extractMainHtml } from "./lib/llm-html";
 import { withPackageLock } from "./lib/package-script-lock.mjs";
-import { startDocsPreview } from "./lib/docs-preview.mjs";
+import { proxyPreviewRequest, startDocsPreview } from "./lib/docs-preview.mjs";
 import { packageCommand } from "./lib/package-command.mjs";
 
 import { COMPONENTS } from "../docs/site/src/data/components";
@@ -44,10 +48,14 @@ import { DOCS_ROUTE_SEQUENCE, type DocsRoute } from "../docs/site/src/data/docs-
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LLM_DIR = path.join(ROOT, "docs", "llm");
 const START_PORT = 5212;
-const LOCALES = ["zh-CN", "en-US"] as const;
 type Locale = (typeof LOCALES)[number];
 
 const CHECK_MODE = process.argv.includes("--check");
+const REUSE_VERIFIED = process.argv.includes("--reuse-verified");
+if (REUSE_VERIFIED && !CHECK_MODE) {
+  throw new Error("--reuse-verified requires --check");
+}
+
 function argument(name: string): string | undefined {
   const index = process.argv.indexOf(name);
   if (index < 0) return undefined;
@@ -57,7 +65,8 @@ function argument(name: string): string | undefined {
 }
 const BUILT_DIR = argument("--built-dir");
 const OUTPUT_DIR = argument("--output");
-const COMPARE_DIR = argument("--compare") ?? LLM_DIR;
+const CUSTOM_COMPARE_DIR = argument("--compare");
+const COMPARE_DIR = CUSTOM_COMPARE_DIR ?? LLM_DIR;
 if (BUILT_DIR && !CHECK_MODE && !OUTPUT_DIR) {
   throw new Error("Built artifact capture requires --check or an explicit scratch --output");
 }
@@ -316,7 +325,7 @@ async function captureRoute(
   return `${pagePreamble(route, locale)}\n${markdown}\n`;
 }
 
-async function captureAllRoutes(): Promise<RouteOutput[]> {
+async function captureRoutes(routes: readonly DocsRoute[]): Promise<RouteOutput[]> {
   const { child, port, close } = await startPreview();
   const baseUrl = `http://127.0.0.1:${port}`;
   const outputs: RouteOutput[] = [];
@@ -328,19 +337,16 @@ async function captureAllRoutes(): Promise<RouteOutput[]> {
     // between runs. Keep the rendered semantic image nodes deterministic for the
     // generated corpus; fallback behavior is covered by the component browser tests.
     const avatarHosts = new Set(["github.com", "gitlab.com", "bitbucket.org"]);
+    let previewFailure: Error | undefined;
     await context.route("**/*", async (route) => {
       const request = route.request();
       // Serve the preview's actual module graph through Playwright's HTTP client.
       // Chromium can cancel loopback requests when a host network adapter changes.
       if (new URL(request.url()).origin === baseUrl && request.method() === "GET" &&
         ["document", "script", "stylesheet"].includes(request.resourceType())) {
-        const response = await route.fetch({ maxRedirects: 0 });
-        try {
-          await route.fulfill({ response });
-        } finally {
-          await response.dispose();
-        }
-        return;
+        return proxyPreviewRequest(route, (error: Error) => {
+          previewFailure ??= error;
+        });
       }
       if (request.resourceType() === "image" && avatarHosts.has(new URL(request.url()).hostname)) {
         await route.fulfill({
@@ -359,7 +365,7 @@ async function captureAllRoutes(): Promise<RouteOutput[]> {
     // HashRouter 下查询参数必须在 # 之前才能被 window.location.search 读到）。
     const pagesByRoute = new Map<string, Partial<Record<Locale, string>>>();
     for (const locale of LOCALES) {
-      for (const route of DOCS_ROUTE_SEQUENCE) {
+      for (const route of routes) {
         const attempts = 2;
         let captured: string | null = null;
         let lastError: unknown = null;
@@ -369,11 +375,13 @@ async function captureAllRoutes(): Promise<RouteOutput[]> {
             if (attempt > 1) await page.goto("about:blank").catch(() => undefined);
             captured = await captureRoute(page, turndown, baseUrl, route, locale);
           } catch (error) {
+            if (previewFailure) throw previewFailure;
             lastError = error;
             const message = error instanceof Error ? error.message : String(error);
             if (attempt < attempts) log(`重试 ${route.to} [${locale}]：${message}`);
           }
         }
+        if (previewFailure) throw previewFailure;
         if (captured === null) {
           const message =
             lastError instanceof Error ? (lastError.stack ?? lastError.message) : String(lastError);
@@ -385,7 +393,9 @@ async function captureAllRoutes(): Promise<RouteOutput[]> {
         log(`抓取 ${route.to} [${locale}]`);
       }
     }
-    for (const route of DOCS_ROUTE_SEQUENCE) {
+    await context.unrouteAll({ behavior: "wait" });
+    if (previewFailure) throw previewFailure;
+    for (const route of routes) {
       const record = pagesByRoute.get(route.to);
       if (!record || !record["zh-CN"] || !record["en-US"]) {
         fail(`route ${route.to} 缺少语言输出`);
@@ -400,25 +410,39 @@ async function captureAllRoutes(): Promise<RouteOutput[]> {
   return outputs;
 }
 
-function writeOutput(outputs: RouteOutput[], targetDir: string): void {
-  for (const locale of LOCALES) {
-    rmSync(path.join(targetDir, "pages", locale), { recursive: true, force: true });
-  }
-  const indexRoutes = outputs.map(({ route, pages }) => {
-    const locales: Record<string, string> = {};
-    const sourceHash: Record<string, string> = {};
+function writeOutput(
+  outputs: RouteOutput[],
+  targetDir: string,
+  reuse?: Map<string, Buffer>,
+): void {
+  const pagesDir = path.join(targetDir, "pages");
+  for (const { route, pages } of outputs) {
     for (const locale of LOCALES) {
-      const rel = `pages/${locale}${route.to === "/" ? "/introduction" : route.to}.md`;
-      const filePath = path.join(targetDir, rel);
-      mkdirSync(path.dirname(filePath), { recursive: true });
+      const file = path.join(targetDir, pagePath(route, locale));
+      mkdirSync(path.dirname(file), { recursive: true });
       // 行尾空白归一：turndown 的硬换行（两个尾随空格）与缩进残留在语料里是噪声。
       const normalized = pages[locale]
         .split("\n")
         .map((line) => line.replace(/[ \t]+$/g, ""))
         .join("\n");
-      writeFileSync(filePath, normalized, "utf8");
+      writeFileSync(file, normalized, "utf8");
+    }
+  }
+  runFormatter(pagesDir);
+  // 已校验的页面保留原始字节，索引始终根据完整路由表和最终文件重建。
+  for (const [relative, bytes] of reuse ?? []) {
+    const file = path.join(targetDir, relative);
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, bytes);
+  }
+
+  const indexRoutes = DOCS_ROUTE_SEQUENCE.map((route) => {
+    const locales: Record<string, string> = {};
+    const sourceHash: Record<string, string> = {};
+    for (const locale of LOCALES) {
+      const rel = pagePath(route, locale);
       locales[locale] = rel;
-      sourceHash[locale] = sha256(normalized);
+      sourceHash[locale] = sha256(readFileSync(path.join(targetDir, rel), "utf8"));
     }
     return {
       path: route.to,
@@ -435,21 +459,11 @@ function writeOutput(outputs: RouteOutput[], targetDir: string): void {
     primaryLocale: "zh-CN",
     alternativeLocales: ["en-US"],
     canonicalSource: "docs/site/src/data/docs-routes.ts",
-    generatedAt: undefined as unknown,
     routes: indexRoutes,
   };
-  // 稳定输出：不包含生成时间戳，保证重复生成零漂移。
-  delete (index as Record<string, unknown>).generatedAt;
-  writeFileSync(path.join(targetDir, "index.json"), `${JSON.stringify(index, null, 2)}\n`, "utf8");
-}
-
-interface GeneratedIndexRoute {
-  locales: Record<Locale, string>;
-  sourceHash: Record<Locale, string>;
-}
-
-interface GeneratedIndex {
-  routes: GeneratedIndexRoute[];
+  const indexPath = path.join(targetDir, "index.json");
+  writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`, "utf8");
+  runFormatter(indexPath);
 }
 
 function runFormatter(targetPath: string): void {
@@ -463,24 +477,6 @@ function runFormatter(targetPath: string): void {
       `formatter 失败 (${targetPath}, exit ${result.status ?? "not started"}): ${[result.error?.message, result.stdout, result.stderr].filter(Boolean).join("\n")}`,
     );
   }
-}
-
-/** 格式化页面后重算 hash，保证 index 记录的是最终落盘字节。 */
-function formatOutput(targetDir: string): void {
-  const pagesDir = path.join(targetDir, "pages");
-  const indexPath = path.join(targetDir, "index.json");
-  runFormatter(pagesDir);
-
-  const index = JSON.parse(readFileSync(indexPath, "utf8")) as GeneratedIndex;
-  for (const route of index.routes) {
-    for (const locale of LOCALES) {
-      route.sourceHash[locale] = sha256(
-        readFileSync(path.join(targetDir, route.locales[locale]), "utf8"),
-      );
-    }
-  }
-  writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`, "utf8");
-  runFormatter(indexPath);
 }
 
 /** 逐字节比较两个目录下的 pages 与 index.json。 */
@@ -500,16 +496,16 @@ function findDrift(generatedDir: string, currentDir: string): string[] {
       drift.push(`缺失: pages/${rel}`);
       continue;
     }
-    const a = readFileSync(path.join(generatedDir, "pages", rel), "utf8");
-    const b = readFileSync(path.join(currentDir, "pages", rel), "utf8");
-    if (a !== b) drift.push(`漂移: pages/${rel}`);
+    const a = readFileSync(path.join(generatedDir, "pages", rel));
+    const b = readFileSync(path.join(currentDir, "pages", rel));
+    if (!a.equals(b)) drift.push(`漂移: pages/${rel}`);
   }
   for (const rel of currentFiles) {
     if (!generatedFiles.has(rel)) drift.push(`多余: pages/${rel}`);
   }
   const indexA = path.join(generatedDir, "index.json");
   const indexB = path.join(currentDir, "index.json");
-  if (!existsSync(indexB) || readFileSync(indexA, "utf8") !== readFileSync(indexB, "utf8")) {
+  if (!existsSync(indexB) || !readFileSync(indexA).equals(readFileSync(indexB))) {
     drift.push("漂移: index.json");
   }
   return drift;
@@ -517,14 +513,34 @@ function findDrift(generatedDir: string, currentDir: string): string[] {
 
 async function main(): Promise<void> {
   log(`模式: ${CHECK_MODE ? "check（只比较，不写）" : "generate（原子替换）"}`);
-  const outputs = await captureAllRoutes();
+  // 只有本地默认语料检查可以提供复用依据。CI、发布产物和自定义比较始终完整抓取。
+  const evidence = CHECK_MODE && !BUILT_DIR && !OUTPUT_DIR && !CUSTOM_COMPARE_DIR && process.env.CI === undefined
+    ? beginCorpusCheck(ROOT, REUSE_VERIFIED)
+    : undefined;
+  if (evidence?.hit) {
+    evidence.confirm();
+    log("--check 通过：输入和语料与上次完整检查一致");
+    return;
+  }
+  let scope: ReturnType<typeof planCorpusCheck> = null;
+  if (evidence?.baseline) {
+    scope = planCorpusCheck(
+      evidence.baseline,
+      evidence.guides,
+      DOCS_ROUTE_SEQUENCE,
+      (file) => readFileSync(path.join(ROOT, file)),
+    );
+    log(
+      scope
+        ? `增量检查：双语抓取 ${scope.capture.length} 条路由，复用 ${scope.reuse.size} 页`
+        : "无法确认变更范围，完整抓取",
+    );
+  }
+  const outputs = await captureRoutes(scope?.capture ?? DOCS_ROUTE_SEQUENCE);
 
-  const stagingDir = path.join(os.tmpdir(), `unitary-llm-docs-${process.pid}`);
-  rmSync(stagingDir, { recursive: true, force: true });
-  mkdirSync(stagingDir, { recursive: true });
+  const stagingDir = mkdtempSync(path.join(os.tmpdir(), "unitary-llm-docs-"));
   try {
-    writeOutput(outputs, stagingDir);
-    formatOutput(stagingDir);
+    writeOutput(outputs, stagingDir, scope?.reuse);
 
     if (CHECK_MODE) {
       if (OUTPUT_DIR) {
@@ -536,6 +552,8 @@ async function main(): Promise<void> {
         for (const item of drift) log(item);
         fail(`--check 发现 ${drift.length} 处漂移`);
       }
+      if (scope) evidence?.confirm();
+      else evidence?.record();
       log("--check 通过：无漂移");
       return;
     }

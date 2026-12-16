@@ -68,7 +68,15 @@ process.exit(Number(update ? process.env.FAKE_SCREENSHOT_CHECK : process.env.FAK
   );
   writeFileSync(
     docs,
-    `import { writeFileSync } from "node:fs";\nwriteFileSync(process.env.FAKE_DOCS_MARKER, "called");\nprocess.exit(Number(process.env.FAKE_DOCS_EXIT ?? 0));\n`,
+    `import { appendFileSync } from "node:fs";
+if (process.env.LC_CTYPE !== "C" || process.env.XDG_CACHE_HOME !== "fixture-cache") throw new Error("lost browser location");
+if (process.env.SECRET_FOR_HOOK_TEST) throw new Error("unexpected parent environment");
+appendFileSync(process.env.FAKE_DOCS_MARKER, JSON.stringify(process.argv.slice(2)) + "\\n");
+if (process.env.FAKE_DOCS_EXIT === "2" && process.argv[2] === "docs:llm:check") {
+  console.error("漂移: pages/en-US/components/button.md");
+  process.exit(2);
+}
+process.exit(process.env.FAKE_DOCS_EXIT === "1" ? 1 : 0);`,
   );
   return { screenshot, docs };
 }
@@ -113,6 +121,9 @@ function runHook({
       FAKE_SCREENSHOT_WRITE: writeScreenshot ? "1" : "0",
       FAKE_SCREENSHOT_CALLED: screenshotCalled,
       UNITARY_DOCS_HOOK_SKIP: skip ? "1" : "0",
+      XDG_CACHE_HOME: "fixture-cache",
+      LC_CTYPE: "C",
+      SECRET_FOR_HOOK_TEST: "test-only",
       FAKE_DOCS_EXIT: String(docsStatus),
       FAKE_SCREENSHOT_MARKER: screenshotMarker,
       FAKE_DOCS_MARKER: docsMarker,
@@ -191,7 +202,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
       expect(await first.done).toBe(0);
       expect(await second.done).toBe(0);
       expect(readFileSync(path.join(dir, "gates.txt"), "utf8")).toBe(
-        `screenshot:first\ndocs:first:${input}screenshot:second\ndocs:second:${input}`,
+        `screenshot:first\ndocs:first:${input}docs:first:${input}screenshot:second\ndocs:second:${input}docs:second:${input}`,
       );
     } finally {
       writeFileSync(path.join(dir, "release.txt"), "release");
@@ -319,7 +330,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
     expect(existsSync(docsMarker)).toBe(false);
   });
 
-  it("截图漂移时生成受管文件、给出固定提交信息，并阻止 LLM gate", () => {
+  it("截图漂移时生成受管文件、给出固定提交信息，并阻止后续检查", () => {
     const { dir, remoteSha } = makeRepo();
     const localSha = addCommit(dir, "src/App.tsx", "feat(ui): add page");
     const { result, screenshotMarker, docsMarker } = runHook({
@@ -381,32 +392,60 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
     expect(result.status).toBe(1);
     expect(existsSync(docsMarker)).toBe(true);
-    expect(result.stderr).toContain("未完成：文档同步与确定性校验没有完成");
-    expect(result.stderr).toContain("pnpm run llm -- check");
-    expect(result.stderr).toContain("pnpm run docs:agent:update");
+    expect(result.stderr).toContain("未完成：文档契约校验没有完成");
+    expect(result.stderr).toContain("pnpm run test --");
+    expect(result.stderr).not.toContain("pnpm run docs:agent:update");
     expect(result.stderr).not.toContain("pnpm run llm -- docs-update --manual");
     expect(result.stderr).toContain("修复并提交后重新执行 git push");
   });
 
-  it("文档 gate 生成变更时说明必须审查、提交并重推", () => {
+  it("语料单独漂移时打印具体页面和修复命令，不调用模型或自动写入", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "feat(component): add state");
-    const { result } = runHook({
+    const localSha = addCommit(dir, "docs/llm/index.json", "docs: edit corpus");
+    const { result, screenshotCalled } = runHook({
       dir,
       remoteSha,
       localSha,
       checkStatus: 0,
       docsStatus: 2,
     });
-
-    expect(result.status).toBe(2);
-    expect(result.stderr).toContain("未完成：LLM 生成的文档变更尚未审查和提交");
-    expect(result.stderr).toContain("git status --short");
-    expect(result.stderr).toContain('git commit -m "docs: 同步组件文档"');
-    expect(result.stderr).toContain("提交后重新执行 git push");
+    expect(result.status).toBe(1);
+    expect(existsSync(screenshotCalled)).toBe(false);
+    expect(result.stderr).toContain("漂移: pages/en-US/components/button.md");
+    expect(result.stderr).toContain("pnpm run docs:llm:generate");
+    expect(result.stderr).toContain("pnpm run docs:llm:check");
+    expect(result.stderr).not.toMatch(/agent|codex/i);
+    expect(git(dir, ["diff", "HEAD"])).toBe("");
   });
 
-  it("无视觉路径或 commit 信号时跳过截图并继续文档 gate", () => {
+  it("不读取模型配置，复用同一次推送的检查并保留两组语言契约", () => {
+    const { dir, remoteSha } = makeRepo();
+    const localSha = addCommit(dir, "src/components/ui/checkbox.tsx", "fix: checkbox");
+    const { result, docsMarker } = runHook({
+      dir,
+      remoteSha,
+      localSha,
+      checkStatus: 0,
+      input: ["one", "two"]
+        .map((name) => `refs/heads/main ${localSha} refs/heads/${name} ${remoteSha}\n`)
+        .join(""),
+    });
+    expect(result.status).toBe(0);
+    const commands = readFileSync(docsMarker, "utf8")
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line));
+    expect(commands).toEqual([
+      expect.arrayContaining([
+        "test",
+        "tests/component-api-registry.test.ts",
+        "tests/docs-i18n-parity.test.ts",
+      ]),
+      ["docs:llm:check", "--reuse-verified"],
+    ]);
+  });
+
+  it("测试文件不启动浏览器或文档检查", () => {
     const { dir, remoteSha } = makeRepo();
     const localSha = addCommit(dir, "tests/parser.test.ts", "test(parser): add coverage");
     const { result, screenshotMarker, docsMarker } = runHook({
@@ -418,7 +457,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
     expect(result.status).toBe(0);
     expect(existsSync(screenshotMarker)).toBe(false);
-    expect(existsSync(docsMarker)).toBe(true);
+    expect(existsSync(docsMarker)).toBe(false);
     expect(result.stderr).toContain("跳过浏览器检查");
   });
 
@@ -434,8 +473,29 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
     expect(result.status).toBe(0);
     expect(existsSync(screenshotMarker)).toBe(false);
-    expect(existsSync(docsMarker)).toBe(true);
+    expect(existsSync(docsMarker)).toBe(false);
     expect(result.stderr).toContain("无权威影响路径");
+  });
+
+  it("拒绝用部分契约测试掩盖缺失的文件", () => {
+    const { dir } = makeRepo();
+    addCommit(dir, "tests/llm-docs-export.test.ts", "test: add export checks");
+    const remoteSha = addCommit(
+      dir,
+      "tests/component-api-registry.test.ts",
+      "test: add API checks",
+    );
+    git(dir, ["rm", "tests/component-api-registry.test.ts"]);
+    git(dir, ["commit", "-qm", "test: delete API checks"]);
+    const sha = addCommit(dir, "docs/site/demo.ts", "docs: new demo");
+    const result = spawnSync(process.execPath, [RUNNER], {
+      cwd: dir,
+      input: `refs/heads/main ${sha} refs/heads/main ${remoteSha}\n`,
+      env: { ...process.env, UNITARY_DOCS_HOOK_SKIP: "0" },
+      encoding: "utf8",
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("缺少文档契约测试");
   });
 
   it("没有待推送 ref 时按 Git 的 no-op push 语义放行", () => {

@@ -86,7 +86,8 @@ prompt discovery must remain possible by reading these repository paths alone.
 
 For every human-facing documentation change, apply the reader walkthrough in
 `.agents/policies/documentation.md`. Use Humanizer-zh for Chinese prose when it is available.
-The same walkthrough is built into `pnpm run llm -- docs-update --manual` and the push task.
+The optional `pnpm run docs:agent:update` task uses the same walkthrough. With
+`-- --base <ref>`, review only pages affected by committed changes from that ref to HEAD.
 Document scope and editing permissions still come from the active task.
 
 Component documentation is structured data rendered by the Geist docs application.
@@ -121,6 +122,14 @@ Exact preview fixtures and palette swatches may retain literals when their purpo
 Reuse existing library tokens for site styling; keep docs-only shell geometry and media-query
 constants in `docs/site/src/index.css` instead of expanding the public library token catalog.
 Trace indirect consumption through CSS owners and utility classes before declaring a token unused.
+
+## Pre-push checks
+
+The installed hook selects deterministic checks from the pushed paths. Keep the hook independent
+of model availability and credentials. Run documentation maintenance separately when needed.
+The hook can reuse a successful local corpus check on matching inputs, or recapture both locales
+of isolated component guide changes when it can prove the scope. Uncertain scope requires a full
+check. CI always checks the full corpus. Keep the explicit full check above for documentation changes.
 
 ## README screenshot workflow
 
@@ -239,10 +248,11 @@ verification is required. Independently verify delegated output before integrati
 
 ## Safety boundaries
 
-The documentation update hook must remain fail-closed for validation errors and must not expose the
-parent process environment. Its fixed prompt forbids runtime changes, commits, and pushes. Changes to
-that runner require security-focused regression tests covering command selection, environment
-filtering, repository metadata mutation, write boundaries, and skip behavior.
+The pre-push hook must block on validation errors. The optional documentation agent must keep
+its restricted environment and must never receive the full parent process environment. Its fixed
+prompt forbids runtime changes, commits, and pushes. Changes to these runners require regression
+tests covering command selection, environment filtering, repository metadata mutation, write
+boundaries, and skip behavior.
 
 ## Completion checklist
 

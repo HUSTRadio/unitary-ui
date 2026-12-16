@@ -58,6 +58,25 @@ describe("AGENTS.md LLM entry contract", () => {
   });
 });
 
+describe("local push and optional documentation review", () => {
+  it.each(["", ".en"])("keeps the same contributor commands in contributing%s.md", (locale) => {
+    const guide = read(`docs/guides/contributing${locale}.md`);
+    const manual = read(`.agents/README${locale}.md`);
+    for (const command of [
+      "pnpm run hooks:install",
+      "pnpm run docs:llm:generate",
+      "pnpm run docs:llm:check",
+      "git status --short",
+      "git push",
+    ]) {
+      expect(guide).toContain(command);
+    }
+    expect(guide).toContain(`../../.agents/README${locale}.md`);
+    expect(manual).toContain("pnpm run docs:agent:update -- --base origin/master");
+    expect(manual).toContain(`../docs/guides/contributing${locale}.md#`);
+  });
+});
+
 describe(".gitignore contract", () => {
   it("不再忽略 AGENTS.md", () => {
     const gitignore = read(".gitignore");

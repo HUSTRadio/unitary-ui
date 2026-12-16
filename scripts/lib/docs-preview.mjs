@@ -63,3 +63,22 @@ export async function startDocsPreview(directory, port = 0) {
     }),
   };
 }
+
+/**
+ * Serve same-origin preview GETs. Playwright retries only connection resets,
+ * never HTTP errors. Forward exhausted requests to the capture owner so that
+ * the route callback cannot crash Node before the preview is shut down.
+ */
+export async function proxyPreviewRequest(route, reportFailure) {
+  try {
+    const response = await route.fetch({ maxRedirects: 0, maxRetries: 2 });
+    try {
+      await route.fulfill({ response });
+    } finally {
+      await response.dispose();
+    }
+  } catch (error) {
+    reportFailure(error);
+    await route.abort().catch(() => undefined);
+  }
+}
