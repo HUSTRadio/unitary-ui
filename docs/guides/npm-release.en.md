@@ -40,13 +40,13 @@ When a subsequent release is needed, prepare the next unused beta version in `pa
 gh workflow run publish.yml --repo HUSTRadio/unitary-ui --ref master -f version=0.1.0-beta.2
 ```
 
-The requested version must match the package and be a `-beta.N` version. All CI, the full browser matrix and Windows README screenshots remain required. The final tarball is published with `--tag beta --provenance`; verification checks the `beta` tag and provenance from `refs/heads/master`. No Release or version tag is required. Keep the stable Release as a draft. Keep changelog entries in `Unreleased` until registry verification succeeds.
+The requested version must match the package and be a `-beta.N` version. All CI, the full browser matrix and README screenshot checks on Ubuntu 24.04 remain required. The final tarball is published with `--tag beta --provenance`. Verification checks the `beta` tag and provenance from `refs/heads/master`. No Release or version tag is required. Keep the stable Release as a draft. Keep changelog entries in `Unreleased` until registry verification succeeds.
 
 ## Create a formal Release
 
 1. Keep `package.json` at `0.1.0`; point `v0.1.0` at a reviewed and validated commit in `master` history.
 2. Prepare a GitHub Release draft using the [0.1.0 draft notes](./npm-release-0.1.0.md), verify its tag and clear the prerelease flag. During preparation, keep changes under `Unreleased` in both changelogs.
-3. Publish the formal Release. The workflow checks the event, tag, commit, version and registry, then calls all existing CI and nightly checks, including Windows README screenshots.
+3. Publish the formal Release. The workflow checks the event, tag, commit, version and registry, then calls all existing CI and nightly checks, including README screenshot checks on Ubuntu 24.04.
 4. After every check passes, create and validate the final tarball. The publishing job downloads that exact artifact, checks its digest and the registry again, then publishes publicly with provenance. It does not install project dependencies, rebuild or execute tarball lifecycle scripts. npm runs from the runner temporary directory so the repository's pnpm-only `devEngines` does not block archive publication.
 5. Inspect `npm-package`, `npm-publication-evidence` and final verification in Actions. The workflow checks the version, `latest`, public access, integrity and provenance bundle, polling read-only for up to 20 minutes while npm scans accepted uploads, within a 30-minute publishing job. A timeout never repeats publication. [npm scanning](https://github.blog/changelog/2026-07-28-npm-publish-time-malware-scanning-and-dual-use-metadata/)
 

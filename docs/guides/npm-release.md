@@ -40,13 +40,13 @@ pnpm run verify -- --full
 gh workflow run publish.yml --repo HUSTRadio/unitary-ui --ref master -f version=0.1.0-beta.2
 ```
 
-输入版本必须与包版本一致，且为 `-beta.N`。仍须通过全部 CI、全量浏览器矩阵和 Windows README 截图检查。最终压缩包以 `--tag beta --provenance` 发布，核验 `beta` 标签及 `refs/heads/master` 的 provenance。无需 Release 或版本 tag，正式 Release 保持草稿。远端核验成功之前，Changelog 继续保留在 `Unreleased`。
+输入版本必须与包版本一致，且为 `-beta.N`。仍须通过全部 CI、全量浏览器矩阵和 Ubuntu 24.04 上的 README 截图检查。最终压缩包以 `--tag beta --provenance` 发布，核验 `beta` 标签及 `refs/heads/master` 的 provenance。无需 Release 或版本 tag，正式 Release 保持草稿。远端核验成功之前，Changelog 继续保留在 `Unreleased`。
 
 ## 创建正式 Release
 
 1. 保持 `package.json` 版本为 `0.1.0`；将版本 tag `v0.1.0` 指向经过审阅、验证且属于 `master` 历史的提交。
 2. 用 [0.1.0 草稿说明](./npm-release-0.1.0.md) 整理 GitHub Release 草稿，确认选择正确 tag，并取消 prerelease 标记。准备阶段 Changelog 保持 `Unreleased`，不提前声明发布成功。
-3. 发布正式 Release。工作流首先核对事件、tag、提交、版本和 npm 远端，再调用现有 CI 和 nightly 的全部检查，包括 Windows README 截图。
+3. 发布正式 Release。工作流首先核对事件、tag、提交、版本和 npm 远端，再调用现有 CI 和 nightly 的全部检查，包括 Ubuntu 24.04 上的 README 截图检查。
 4. 所有检查通过后，生成并验证最终压缩包；发布 job 下载同一份产物，核对摘要并再次检查远端，然后执行带 provenance 的公开发布。发布 job 不安装项目依赖、不运行构建或压缩包生命周期。npm 从 runner 临时目录执行，避免仓库限定 pnpm 的 `devEngines` 阻止压缩包发布。
 5. 在 Actions 查看 `npm-package`、`npm-publication-evidence` 和最终校验结果。工作流核对远端版本、`latest`、公开访问、integrity 和 provenance bundle，在 npm 扫描已接受的上传期间只读轮询最多 20 分钟，发布 job 限时 30 分钟。超时不会重复发布。[npm 扫描说明](https://github.blog/changelog/2026-07-28-npm-publish-time-malware-scanning-and-dual-use-metadata/)
 

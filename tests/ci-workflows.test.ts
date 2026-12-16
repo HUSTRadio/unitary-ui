@@ -124,7 +124,7 @@ describe("GitHub Actions CI contracts", () => {
     }
   });
 
-  it("runs full browser coverage and the Windows screenshot check nightly and manually", () => {
+  it("runs full browser coverage and the Ubuntu screenshot check nightly and manually", () => {
     const nightly = workflow("e2e-nightly");
     expect(nightly.on.schedule).toEqual([{ cron: "0 18 * * *" }]);
     expect(nightly.on).toHaveProperty("workflow_dispatch");
@@ -132,7 +132,7 @@ describe("GitHub Actions CI contracts", () => {
     expect(Object.keys(nightly.jobs).sort()).toEqual(["e2e", "readme-screenshots"]);
     for (const [id, runner, install] of [
       ["e2e", "windows-2025", e2eBrowserInstall],
-      ["readme-screenshots", "windows-2025", browserInstall],
+      ["readme-screenshots", "ubuntu-24.04", browserInstall],
     ] as const) {
       const job = nightly.jobs[id];
       expect(job["runs-on"]).toBe(runner);
