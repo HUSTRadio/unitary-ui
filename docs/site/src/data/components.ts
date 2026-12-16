@@ -453,8 +453,8 @@ const COMPONENTS_EN: ComponentMeta[] = [
     bestPractices: [
       "Pass rows as the single source of truth and provide getRowKey; DataTable never sorts, filters or paginates.",
       "Keep column ids stable so cells keep their identity across renders.",
-      "Treat loading, empty and error as explicit props instead of inferring them from an empty array.",
-      "Compose pagination, sorting and selection in the caller; DataTable v1 stays a presentation layer.",
+      "Pass loading and error explicitly. Use empty to customize the message shown when rows is empty.",
+      "Compose pagination in the caller; keep sorting and selection state there while DataTable reports interaction intent.",
     ],
   },
   {

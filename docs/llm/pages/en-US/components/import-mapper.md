@@ -22,7 +22,7 @@ Map parsed source columns onto target fields, validate the mapping and preview r
 
 - Nothing has been parsed yet: read the file first with Upload or a file input.
 - You only need a plain form: compose Field directly.
-- Cell-level editing or paste correction should wait for the DataTable editing capability.
+- For cell editing or paste correction in a preview, compose DataTable separately; ImportMapper's preview only displays mapped results.
 
 ## Examples
 

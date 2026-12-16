@@ -625,8 +625,8 @@
         "en-US": "pages/en-US/components/import-mapper.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:75235df75312e0c03632578a42799cb44cbb9ca48b4b9ec1af5a0a023353b429",
-        "en-US": "sha256:15a99a189e6da0aa11f392d47a1557895f841c383a2a27301d15529f9771bdb4"
+        "zh-CN": "sha256:e08d4f801ebf680b28d9427688991ac027d93ecd3744a16ba8c951ee13c2717b",
+        "en-US": "sha256:418391482563221dd42781efc41425da0b7491ad84a0764434e0bfe9c14f13b4"
       }
     },
     {
@@ -1009,8 +1009,8 @@
         "en-US": "pages/en-US/components/data-table.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:b45e7357598401395956b10306c6e2dd27edcb6f7dae92ea7b131c524427715a",
-        "en-US": "sha256:6766a2daf8fde0fd924034a4dd25ffe5a5d176dcb8381ab0125efd0afa9f5848"
+        "zh-CN": "sha256:43036009991bcc852b77a8eaa4681172b864c4e2aa755ce386a7acec4c06b40d",
+        "en-US": "sha256:51aa1a9f2738ec08129e02048a2881c6f70fc6fe111dda73b27c6feda67eb36f"
       }
     },
     {

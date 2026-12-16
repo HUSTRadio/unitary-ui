@@ -21,7 +21,7 @@ Render caller-owned rows through typed columns with loading, empty and error sta
 ## When not to use
 
 - A few key-value pairs belong to Description; a single-column list belongs to Bar List.
-- Sorting, selection, editing or virtual scrolling should wait for those capabilities; v1 only presents.
+- For virtual scrolling, choose a solution that renders rows on demand; DataTable renders every supplied row.
 - Complex header merges or spans are better composed directly with Table.
 
 ## Examples
@@ -32,12 +32,13 @@ columns define headers and cells, rows plus getRowKey define the data; switch lo
 
 ## Accessibility
 
-Not applicable: Accessibility work is out of scope this round: DataTable reuses the semantic table structure from Table and declares no aria-sort, selection state or keyboard grid navigation, which stay with a dedicated table-interaction effort.
+- DataTable reuses Table's semantic table structure, and selection checkboxes have accessible names.
+- The component does not declare aria-sort or provide keyboard grid navigation.
 
 ## Controlled behavior
 
 - rows are fully controlled: the component never copies, sorts, filters or fetches them.
-- loading wins over error and error wins over empty; all three are explicit props rather than inferred from an empty array.
+- DataTable checks loading first, then error. When neither applies and rows is empty, the table shows the content supplied in empty.
 - getRowKey(row, index) runs once per row, and stable keys keep row nodes identical across renders.
 - onRowClick only reports the row and index; selection and navigation stay with the caller.
 - Sorting is controlled: sort carries the current state and activating a sortable header only reports the next full array through onSortChange (asc to desc to off); the rows order always belongs to the caller.
@@ -213,5 +214,5 @@ Also accepts props defined by: `ComponentProps<"div">`
 
 - Pass rows as the single source of truth and provide getRowKey; DataTable never sorts, filters or paginates.
 - Keep column ids stable so cells keep their identity across renders.
-- Treat loading, empty and error as explicit props instead of inferring them from an empty array.
-- Compose pagination, sorting and selection in the caller; DataTable v1 stays a presentation layer.
+- Pass loading and error explicitly. Use empty to customize the message shown when rows is empty.
+- Compose pagination in the caller; keep sorting and selection state there while DataTable reports interaction intent.

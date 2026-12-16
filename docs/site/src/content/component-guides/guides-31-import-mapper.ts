@@ -13,7 +13,7 @@ const IMPORT_MAPPER_ZH: ComponentGuide = {
   whenNotToUse: [
     "还没解析文件时，先用 Upload/文件选择把内容读进来。",
     "只是展示一个普通表单，用 Field 组合即可。",
-    "需要列级编辑与粘贴修正时，等 DataTable 编辑能力落地后再组合。",
+    "需要在预览中直接编辑单元格或粘贴修正时，由调用方另行组合 DataTable；ImportMapper 的预览只展示映射结果。",
   ],
   examples: [
     {
@@ -69,7 +69,7 @@ const IMPORT_MAPPER_EN: ComponentGuide = {
   whenNotToUse: [
     "Nothing has been parsed yet: read the file first with Upload or a file input.",
     "You only need a plain form: compose Field directly.",
-    "Cell-level editing or paste correction should wait for the DataTable editing capability.",
+    "For cell editing or paste correction in a preview, compose DataTable separately; ImportMapper's preview only displays mapped results.",
   ],
   examples: [
     {

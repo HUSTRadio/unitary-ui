@@ -237,8 +237,8 @@ const COMPONENT_BEST_PRACTICES_ZH: Record<string, string[]> = {
   "data-table": [
     "rows 是唯一数据源，并提供 getRowKey；DataTable 不排序、不筛选、不分页。",
     "列 id 保持稳定，单元格在多次渲染间才不会重建。",
-    "加载、空、错误都是显式属性，不要用空数组去猜。",
-    "分页、排序、选择由调用方组合；v1 只做展示层。",
+    "显式传入 loading 和 error。用 empty 设置 rows 为空时显示的提示。",
+    "分页由调用方组合；排序与选择状态由调用方持有，DataTable 只上报操作意图。",
   ],
   description: [
     "定义列表式元数据用 <Description>：简短短语的首字母大写键配单个值（Last Deployed、Region、Plan）。表单字段下的内联帮助用 input 的 helper-text 插槽。",

@@ -21,7 +21,7 @@ data-table
 ## 何时不应使用
 
 - 少量键值对用 Description；单列清单用 Bar List。
-- 需要排序、选择、编辑或虚拟滚动时，等对应能力交付后再用；v1 只做展示。
+- 需要虚拟滚动时，选择支持大量行按需渲染的方案；DataTable 会渲染传入的全部 rows。
 - 需要自定义表头合并、复杂 colSpan 排版时直接用 Table 组合。
 
 ## 示例
@@ -32,12 +32,13 @@ columns 决定表头与单元格，rows 与 getRowKey 决定数据行；切换 l
 
 ## 无障碍
 
-不适用: 本轮不含无障碍增强：DataTable 复用 Table 的语义化 table 结构，不额外声明 aria-sort、选择态或键盘网格导航；这些留待表格交互专项。
+- DataTable 沿用 Table 的原生表格结构。选择列的复选框都有可访问名称。
+- 组件未设置 aria-sort，也不支持用方向键在单元格间导航。
 
 ## 受控行为
 
 - rows 完全受控：组件不复制、不排序、不筛选，也不发起请求。
-- loading 优先于 error，error 优先于 empty，三者都显式传入，不由空数组推断。
+- 组件先检查 loading，再检查 error。两者都未触发且 rows 为空时，表格显示 empty 指定的内容。
 - getRowKey(row, index) 每行调用一次，key 稳定时行节点在重渲染间保持不变。
 - onRowClick 只回调行数据与下标，选中态与导航由调用方决定。
 - 排序是受控的：sort 传入当前排序，点击可排序列只通过 onSortChange 报出下一次完整数组（asc → desc → 关闭），rows 顺序始终由调用方决定。
@@ -46,7 +47,7 @@ columns 决定表头与单元格，rows 与 getRowKey 决定数据行；切换 l
 - 编辑是显式 opt-in：只有声明了 editable（布尔或按行函数）且未被 readOnly 关闭的列，双击才进入编辑；失焦提交、Escape 取消，值未变化不回调。
 - 校验返回非空字符串即阻止回写：编辑态保留并显示单元格错误，改对后自动清除；组件仍不持有 rows 副本，撤销由调用方依据 previousValue 实现。
 - 块粘贴从当前编辑单元格向右下填充： 或 , 解析成二维块后一次交给 onPasteBlock，越界由调用方截断。
-- 表头全选只作用于当前可见且可选的行走（保留其它选择），部分选中时表头呈现半选；选择列点击不会触发 onRowClick。
+- 表头全选只作用于当前可见且可选的行（保留其它选择），部分选中时表头呈现半选；选择列点击不会触发 onRowClick。
 
 ## 响应式行为
 
@@ -213,5 +214,5 @@ import { DataTable } from "@hustradio/unitary-ui";
 
 - rows 是唯一数据源，并提供 getRowKey；DataTable 不排序、不筛选、不分页。
 - 列 id 保持稳定，单元格在多次渲染间才不会重建。
-- 加载、空、错误都是显式属性，不要用空数组去猜。
-- 分页、排序、选择由调用方组合；v1 只做展示层。
+- 显式传入 loading 和 error。用 empty 设置 rows 为空时显示的提示。
+- 分页由调用方组合；排序与选择状态由调用方持有，DataTable 只上报操作意图。
