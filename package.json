@@ -80,7 +80,9 @@
   },
   "scripts": {
     "dev": "vite docs",
-    "dev:dev-shell": "frontend-vibeshell --workspace . --target http://127.0.0.1:5173",
+    "dev:dev-shell": "node scripts/dev-shell.mjs",
+    "dev-shell:task": "node scripts/dev-shell-task.mjs",
+    "test:dev-shell": "node scripts/test-dev-shell.mjs",
     "start:dev-shell": "frontend-vibeshell --workspace . --target http://127.0.0.1:5173",
     "dev:website": "node scripts/dev-website.mjs",
     "build:website": "node scripts/run-locked-script.mjs build:website",

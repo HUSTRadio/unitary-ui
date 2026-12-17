@@ -10,6 +10,10 @@ const workflowInputs = workflowFiles("workflows form data-table workflow setting
 
 /** Explicit non-import inputs. Exact test identities make new opaque consumers fail closed. */
 export const INDIRECT_INPUT_GROUPS = [
+  {
+    tests: unitFiles("dev-shell.test.ts"),
+    inputs: ["scripts/*dev-shell*.mjs", "scripts/lib/dev-shell.mjs", "package.json", "src/components/ui/**", "docs/site/src/examples/**"],
+  },
   { tests: unitFiles("select-consumer-contract.test.ts"), inputs: workflowFiles("form data-table settings") },
   { tests: unitFiles("table-consumers.test.ts"), inputs: [...workflowFiles("data-table"), "docs/site/src/components/docs-pages.tsx"] },
   { tests: unitFiles("dev-server-watch.test.ts"), inputs: ["docs/vite.config.ts"] },
@@ -664,7 +668,7 @@ export function classifyVerification(context, full = false) {
         reasons.push(`Unknown fixture dependency: ${file}`);
       if (
         file.startsWith("docs/") &&
-        !matches(file, ["docs/llm/**", "docs/audits/**", "docs/site-replica-acceptance.md", "docs/guides/npm-release.md", "docs/guides/npm-release.en.md", "docs/guides/contributing.md", "docs/guides/contributing.en.md"])
+        !matches(file, ["docs/llm/**", "docs/audits/**", "docs/site-replica-acceptance.md", "docs/guides/npm-release.md", "docs/guides/npm-release.en.md", "docs/guides/contributing.md", "docs/guides/contributing.en.md", "docs/guides/dev-shell.md", "docs/guides/dev-shell.en.md"])
       )
         reasons.push(`Unknown documentation input: ${file}`);
       if (file.startsWith("docs/llm/")) scope.corpus = true;

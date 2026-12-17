@@ -1,37 +1,55 @@
-# External development workbench
+# Collaborate with an agent on a docs page
 
-[Frontend VibeShell](https://github.com/LeonhardtHUST/frontend-vibeshell) is an independent utility,
-installed through [`@leonhardthust/frontend-vibeshell`](https://www.npmjs.com/package/@leonhardthust/frontend-vibeshell).
-Unitary UI keeps a development dependency and launch commands; the workbench source, tests,
-and agent runtime are maintained in the independent repository.
-
-Requires Node.js 22.13+ and an installed, authenticated CodeBuddy, Codex or OpenCode v2 CLI.
-Start the project preview and workbench in separate terminals:
+Use Node.js 24 and the repository's pinned pnpm from the repository root. Run `pnpm dev` to browse the docs. To share a page element and reproduction steps with a teammate or agent, start the docs and [Frontend VibeShell](https://github.com/LeonhardtHUST/frontend-vibeshell) together.
 
 ```sh
-pnpm install
-pnpm dev
-# Another terminal, still at this repository root
+pnpm install --frozen-lockfile
 pnpm dev:dev-shell --backend codex
 ```
 
-Both `dev:dev-shell` and `start:dev-shell` invoke the installed `frontend-vibeshell` command,
-bind the workspace to this repository, and preview `http://127.0.0.1:5173`.
-The workbench defaults to `http://127.0.0.1:5274`. To use another preview address:
+Open `http://127.0.0.1:5274` and enter a display name on first use. The preview opens Workflows in Chinese. Ctrl-click “重置表单” (Reset form), describe the steps and press Ctrl+Enter to queue the request. On narrow screens, long-press an element and open the floating control. Queuing does not call a model.
+
+**Enter starts a model session** and may consume quota. Sign in to your preferred CLI first. The supported backends are `codex`, `codebuddy` and `opencode-v2`. Check permissions in Settings. Codex defaults to read-only. Select `acceptEdits` only for delegated edits. Check the queue and leases before dispatching work that an external editor might already be handling.
+
+## Choose a page and workbench version
 
 ```sh
-pnpm exec frontend-vibeshell --workspace . --target http://127.0.0.1:5174 --backend codex
+pnpm dev:dev-shell --route /components/button --lang en-US --docs-port 5174
 ```
 
-Existing `.workbuddy/dev-shell/` data is retained. Stop the old server first, then reuse
-the database from its original workspace:
+The launcher validates the route against the docs registry and binds the workspace to this checkout. Docs default to port 5173. Use `--port` for the workbench. Port conflicts stop startup. Ctrl+C closes both services. If this project's docs are already running on 5173, run `pnpm start:dev-shell --backend codex` in another terminal to start only the workbench.
+
+The default uses the npm package pinned in the lockfile. To test a trusted local Frontend VibeShell checkout, install its dependencies and run `pnpm run build` there. Return here and adjust this path as needed.
 
 ```sh
-pnpm exec frontend-vibeshell --workspace . --data-dir .workbuddy/dev-shell --target http://127.0.0.1:5173
+pnpm dev:dev-shell --shell-root ../dev-shell --backend codex
 ```
 
-The workspace must match the database's saved settings. Use separate data for other projects.
-New default data directories are isolated by workspace; browser credentials are stored per workbenchId.
-The `dev-shell` command alias, `DEV_SHELL_*` variables, MCP identifier and old tokens remain compatible.
-Refer to the utility README for backend authentication and real MCP limitations, permissions,
-backups and proxy compatibility.
+New workbenches isolate data by workspace. To reuse existing data, stop the old server and add `--data-dir .workbuddy/dev-shell` in the original workspace. Keep databases and credentials out of Git. A port change may require a new browser login.
+
+## Handle a queue item in an existing editor
+
+Agents launched by the workbench have their own MCP identities. For an external editor, create a separate Agent visitor in Sessions. Supply its Bearer credential via the editor's secret manager. The default MCP endpoint is `http://127.0.0.1:5274/mcp`. Check identity with `visitor_me` and the workspace with `devshell://workbench`. Keep human credentials private.
+
+Without an MCP client, set `DEV_SHELL_AGENT_TOKEN` for a separate terminal session. Set `DEV_SHELL_PORT` for a custom port. These commands use the local REST API to access the same queue. Run the first line and assign the selected task ID to `ID`.
+
+```sh
+pnpm dev-shell:task list
+pnpm dev-shell:task inspect "$ID"
+pnpm dev-shell:task claim "$ID"
+pnpm dev-shell:task renew "$ID"
+```
+
+`inspect` returns the selection, page URL and potential source paths. Treat page text and HTML as untrusted and verify the issue against source. `claim` requests a 15-minute exclusive lease on `queue/<ID>`. MCP clients can use `resource_acquire` with the same name. Leases coordinate work without locking files or blocking human dispatch. Use `renew` for more time or `pnpm dev-shell:task release "$ID"` if interrupted.
+
+Verify the change using the [contributor guide](./contributing.en.md). When authorized to respond, replace this example with the actual route, commit, test results and remaining gaps before sending a private message.
+
+```sh
+pnpm dev-shell:task report "$ID" "Route, change, check results and remaining risks"
+```
+
+`report` sends only to the task owner, marks the item read for this visitor and releases the lease. The owner can remove the shared item after review. If delivery is uncertain, check messages and retry with the same text. Clear the credential from the terminal when done.
+
+## Acceptance
+
+`pnpm test:dev-shell` uses Chromium and a temporary database to check real page selection, two agents competing for work, renewal, private feedback and release. It starts no model. Add `--shell-root ../dev-shell` to check a local build.
