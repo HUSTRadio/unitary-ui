@@ -28,8 +28,6 @@
     "THIRD_PARTY_NOTICES.en.md"
   ],
   "allowedWriteGlobs": [
-    "src/App.tsx",
-    "src/examples/**",
     "images/styleguide/**",
     "docs/index.html",
     "docs/vite.config.ts",

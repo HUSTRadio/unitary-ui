@@ -35,16 +35,12 @@ To start with a complete page, copy a [product homepage, project dashboard, or M
 
 <!-- STYLEGUIDE_SCREENSHOTS_START -->
 
-| Page                     | Light                                                                  | Dark                                                                 |
-| ------------------------ | ---------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Pagination and media     | ![Pagination and media Light](images/styleguide/paged-media-light.png) | ![Pagination and media Dark](images/styleguide/paged-media-dark.png) |
-| Components overview      | ![Components overview Light](images/styleguide/components-light.png)   | ![Components overview Dark](images/styleguide/components-dark.png)   |
-| Form example             | ![Form example Light](images/styleguide/form-light.png)                | ![Form example Dark](images/styleguide/form-dark.png)                |
-| Data table               | ![Data table Light](images/styleguide/table-light.png)                 | ![Data table Dark](images/styleguide/table-dark.png)                 |
-| Workflow                 | ![Workflow Light](images/styleguide/workflow-light.png)                | ![Workflow Dark](images/styleguide/workflow-dark.png)                |
-| Settings panel           | ![Settings panel Light](images/styleguide/settings-light.png)          | ![Settings panel Dark](images/styleguide/settings-dark.png)          |
-| Global tokens            | ![Global tokens Light](images/styleguide/tokens-light.png)             | ![Global tokens Dark](images/styleguide/tokens-dark.png)             |
-| Motion and illustrations | ![Motion and illustrations Light](images/styleguide/motion-light.png)  | ![Motion and illustrations Dark](images/styleguide/motion-dark.png)  |
+| Example        | Light                                                         | Dark                                                        |
+| -------------- | ------------------------------------------------------------- | ----------------------------------------------------------- |
+| Member form    | ![Member form Light](images/styleguide/form-light.png)        | ![Member form Dark](images/styleguide/form-dark.png)        |
+| Asset table    | ![Asset table Light](images/styleguide/table-light.png)       | ![Asset table Dark](images/styleguide/table-dark.png)       |
+| Loan approvals | ![Loan approvals Light](images/styleguide/workflow-light.png) | ![Loan approvals Dark](images/styleguide/workflow-dark.png) |
+| Preferences    | ![Preferences Light](images/styleguide/settings-light.png)    | ![Preferences Dark](images/styleguide/settings-dark.png)    |
 
 <!-- STYLEGUIDE_SCREENSHOTS_END -->
 
@@ -66,8 +62,8 @@ Choose a dev server for the area you want to change and open the URL printed in 
 
 | What I want to change | Command | Where to edit |
 | --- | --- | --- |
-| Library components, styles, or examples | `pnpm dev` | `src/components/ui/`, `src/styles/`, and `src/examples/`. Open a component demo to see your change. |
-| Component guides or API examples | `pnpm --filter @hustradio/unitary-ui-docs dev` | `docs/site/src/`. Open the relevant page and preview both languages. |
+| Library components or styles | `pnpm dev` | `src/components/ui/` and `src/styles/`. Open the component guide to see your change. |
+| Component guides or API examples | `pnpm dev` | `docs/site/src/`. Try the examples at `/#/patterns/workflows` and check both languages. |
 | Product homepage | `pnpm run dev:website` | `website/src/`. The homepage links to the local docs site. |
 
 Before committing a component change, run its test. Here is the command for Button.

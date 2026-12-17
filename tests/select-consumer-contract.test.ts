@@ -7,10 +7,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relativePath: string) => readFile(path.join(root, relativePath), "utf8");
 
 const CONSUMERS = [
-  "src/App.tsx",
-  "src/examples/DataTableExample.tsx",
-  "src/examples/FormExample.tsx",
-  "src/examples/SettingsExample.tsx",
+  "docs/site/src/components/patterns/data-table.tsx",
+  "docs/site/src/components/patterns/form.tsx",
+  "docs/site/src/components/patterns/settings.tsx",
 ];
 
 describe("Select v2 API consumed across app & examples", () => {

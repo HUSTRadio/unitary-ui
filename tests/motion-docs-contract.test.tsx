@@ -156,7 +156,7 @@ describe("Motion and Hitu documentation contracts", () => {
     });
   }
 
-  it("uses copyable examples in the standalone styleguide without the docs language provider", async () => {
+  it("uses copyable examples without the docs language provider", async () => {
     await act(async () => root.render(<IllustrationScenesExample />));
     const snippet = container.querySelector("[data-illustration-snippet]")!;
     await act(async () => (snippet.querySelector("button[aria-expanded]") as HTMLButtonElement).click());

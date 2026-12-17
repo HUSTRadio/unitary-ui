@@ -6,7 +6,7 @@ For your first local run, follow the [development steps in the README](../../REA
 
 ## Edit a component or stylesheet
 
-Edit components in `src/components/ui/`. Shared styles and design tokens live in `src/styles/`. Open the relevant styleguide demo to see how it behaves before and after your change. For layout or interaction changes, check the affected pages, viewports, and themes in a browser.
+Edit components in `src/components/ui/`. Shared styles and design tokens live in `src/styles/`. Run `pnpm dev` and open the relevant docs example to see how it behaves before and after your change. For layout or interaction changes, check the affected pages, viewports, and themes in a browser.
 
 Run the test for the change first. Then preview the verification plan to see what else needs checking. Replace the Button example paths below with the files you changed, using one `--path` per file.
 
@@ -31,7 +31,7 @@ pnpm run docs:llm:generate
 pnpm run docs:llm:check
 ```
 
-Both corpus commands capture pages in a browser without calling a model. If the styleguide looks different or the README screenshot list changes, follow the [screenshot instructions](../../scripts/README.md#readme-截图--readme-screenshots) to update both themes.
+Both corpus commands capture pages in a browser without calling a model. If the workflow examples look different or the README screenshot list changes, follow the [screenshot instructions](../../scripts/README.md#readme-截图--readme-screenshots) to update both themes.
 
 ## Pre-push checks
 

@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { expect, test } from "vitest";
 import { createServer, normalizePath, type ViteDevServer } from "vite";
-import styleguideConfig from "../vite.config";
+import docsConfig from "../docs/vite.config";
 
 test("dev watching skips local artifacts while retaining source and versioned agent files", async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "unitary-dev-watch-"));
@@ -19,7 +19,7 @@ test("dev watching skips local artifacts while retaining source and versioned ag
     const devServer = await createServer({
       configFile: false,
       root,
-      server: { ...styleguideConfig.server, middlewareMode: true },
+      server: { ...docsConfig.server, middlewareMode: true },
       optimizeDeps: { noDiscovery: true, include: [] },
     });
     server = devServer;

@@ -11,7 +11,7 @@ export type StaticPageKey =
   | "typography"
   | "materials"
   | "grid";
-export type LocalizedPageKey = "state-and-events" | "app-shell" | "site-shell" | "charts" | "tokens" | "api-overview" | "layer" | "color-schemes" | "color-scheme-api" | "integrations";
+export type LocalizedPageKey = "state-and-events" | "workflows" | "app-shell" | "site-shell" | "charts" | "tokens" | "api-overview" | "layer" | "color-schemes" | "color-scheme-api" | "integrations";
 
 /** 条目状态标记（侧栏 / 汉堡面板右端胶囊的色调）。 */
 export type DocsRouteStatus = "new" | "updated";
@@ -431,6 +431,7 @@ const CHART_GALLERY_ROUTE: DocsRoute = {
 const ALL_DOCS_ROUTES: readonly DocsRoute[] = [
   ...STATIC_DOCS_ROUTES,
   ...COMPONENT_DETAIL_ROUTES,
+  { to: "/patterns/workflows", group: "patterns", label: "Workflows", labelZh: "业务流程", sidebar: true, renderer: { kind: "localized", page: "workflows" } },
   APP_SHELL_ROUTE,
   { to: "/patterns/site-shell", group: "patterns", label: "Website Shell", labelZh: "官网壳层", sidebar: true, renderer: { kind: "localized", page: "site-shell" } },
   CHART_GALLERY_ROUTE,

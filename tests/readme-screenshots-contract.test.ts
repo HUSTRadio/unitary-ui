@@ -47,7 +47,7 @@ describe("README 示例截图生成合同", () => {
     expect(read("AGENTS.md")).toContain("pnpm run docs:readme:screenshots:check");
   });
 
-  it("双语 README 只展示 living styleguide 页面且每页都有 light/dark", () => {
+  it("双语 README 为每个示例展示同一组明暗截图", () => {
     const zh = read("README.md");
     const en = read("README.en.md");
     const zhPaths = screenshotPaths(zh);
@@ -62,30 +62,13 @@ describe("README 示例截图生成合同", () => {
     expect(screenshotRows(en)).toHaveLength(screenshotRows(zh).length);
     expect(zhPaths).toHaveLength(screenshotRows(zh).length * 2);
     expect(new Set(zhPaths).size).toBe(zhPaths.length);
-    expect(zhPaths.some((file) => file.includes("json-view"))).toBe(false);
-
-    for (const imagePath of zhPaths) {
+    for (const [index, imagePath] of zhPaths.entries()) {
+      if (index % 2 === 0) {
+        expect(imagePath).toMatch(/-light\.png$/);
+        expect(zhPaths[index + 1]).toBe(imagePath.replace(/-light\.png$/, "-dark.png"));
+      }
       expect(existsSync(path.join(ROOT, imagePath)), `${imagePath} 必须存在`).toBe(true);
     }
-  });
-
-  it("生成器从导航 DOM 自动发现页面，不硬编码页面名称", () => {
-    const app = read("src/App.tsx");
-    const generator = read("scripts/capture-readme-screenshots.mjs");
-
-    expect(app).toContain("data-styleguide-page");
-    expect(app).toContain("data-styleguide-label-en");
-    expect(generator).toContain("[data-styleguide-page]");
-    expect(generator).toContain("STYLEGUIDE_SCREENSHOTS_START");
-    expect(generator).toContain("--check");
-    expect(generator).toContain('["fmt", targetPath, "--write"]');
-    expect(generator).toContain("must contain exactly one managed screenshot marker pair");
-    expect(generator).not.toContain("组件总览");
-  });
-
-  it("Windows 清理时将 taskkill 的进程不存在状态视为已停止", () => {
-    const generator = read("scripts/capture-readme-screenshots.mjs");
-    expect(generator).toContain("taskkill.status === 128");
   });
 
   it("双语 README 提供语言入口且不包含代理指令", () => {

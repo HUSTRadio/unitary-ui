@@ -3,9 +3,8 @@ import {
   createCapturePage,
   settle,
   startPreview,
-  stopPreview,
+  discoverPatterns,
 } from "../../scripts/capture-readme-screenshots.mjs";
-import { cleanupReadmePreview } from "../../scripts/lib/readme-preview.mjs";
 import { motionFeaturesRequest } from "./docs-artifact";
 
 const messageScene = '[data-slot="illustration-scene"][data-scene="message"]';
@@ -20,17 +19,25 @@ async function expectStaticPoster(scene: Locator) {
   await expect(scene.locator("..")).toHaveCSS("opacity", "1");
 }
 
-test("README production preview renders the real styleguide with the capture browser", async () => {
+test("README preview discovers every workflow from the built docs site", async () => {
   const preview = await startPreview();
   let browser;
   try {
     browser = await chromium.launch();
     const page: Page = await createCapturePage(browser);
+    await preview.attach(page);
     const requests: string[] = [];
     page.on("request", (request) => requests.push(request.url()));
     await page.goto(preview.url, { waitUntil: "networkidle", timeout: 120_000 });
-    await expect(page.locator("header nav")).toBeVisible();
-    expect(await page.locator("header nav [data-styleguide-page]").count()).toBeGreaterThan(0);
+    const patterns = await discoverPatterns(page);
+    await expect(page).toHaveURL(/#\/patterns\/workflows$/);
+    const sections = page.locator("#main-content [data-slot=docs-prose-section]");
+    expect(patterns.length).toBeGreaterThan(0);
+    await expect(sections).toHaveCount(patterns.length);
+    for (const [index, item] of patterns.entries()) {
+      await expect(sections.nth(index)).toHaveAttribute("data-pattern", item.key);
+      await expect(sections.nth(index).locator("h2")).toHaveText(item.labelZh);
+    }
     expect(requests.some((url) => new URL(url).pathname === "/@vite/client")).toBe(false);
     expect(requests.some((url) => new URL(url).pathname.startsWith("/src/"))).toBe(false);
     await settle(page);
@@ -40,7 +47,7 @@ test("README production preview renders the real styleguide with the capture bro
     const { root } = await session.send("DOM.getDocument");
     const { nodeId } = await session.send("DOM.querySelector", {
       nodeId: root.nodeId,
-      selector: 'header nav [data-styleguide-page="tokens"]',
+      selector: "#main-content [data-pattern] h2",
     });
     const { fonts } = await session.send("CSS.getPlatformFontsForNode", { nodeId });
     expect(fonts.length).toBeGreaterThan(0);
@@ -52,18 +59,34 @@ test("README production preview renders the real styleguide with the capture bro
     expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(
       true,
     );
+    await page.goto(`${preview.url}/?lang=en-US`, { waitUntil: "networkidle" });
+    expect(await discoverPatterns(page)).toEqual(patterns);
+    for (const [index, item] of patterns.entries()) {
+      await expect(sections.nth(index).locator("h2")).toHaveText(item.labelEn);
+    }
+    await page.unrouteAll({ behavior: "wait" });
     await page.close();
   } finally {
     try {
       if (browser) await browser.close();
     } finally {
-      try {
-        stopPreview(preview.child);
-      } finally {
-        await cleanupReadmePreview(preview.buildDir);
-      }
+      await preview.close();
     }
   }
+});
+
+test("README discovery rejects incomplete, unsafe or duplicate screenshot metadata", async ({ page }) => {
+  const section = (id: string, label = "Example") =>
+    `<section data-pattern="${id}" data-readme-label-zh="示例" data-readme-label-en="${label}">Example</section>`;
+  const check = async (markup: string) => {
+    await page.setContent(
+      `<aside data-slot="docs-sidebar"><a href="/patterns/workflows" onclick="return false">Open</a></aside><main id="main-content">${markup}</main>`,
+    );
+    return discoverPatterns(page);
+  };
+  await expect(check(section("example", ""))).rejects.toThrow("Invalid docs screenshot metadata");
+  await expect(check(section("../unsafe"))).rejects.toThrow("Invalid docs screenshot metadata");
+  await expect(check(section("same") + section("same"))).rejects.toThrow("Duplicate data-pattern");
 });
 
 for (const theme of ["light", "dark"]) {

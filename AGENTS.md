@@ -133,12 +133,10 @@ check. CI always checks the full corpus. Keep the explicit full check above for 
 
 ## README screenshot workflow
 
-The README screenshot set is generated from the real living styleguide. The generator discovers every
-page from the top navigation through `data-styleguide-page` metadata; do not maintain a second page
-list in the script. Every discovered page must have both light and dark screenshots under
-`images/styleguide`.
+The README screenshot set comes from the built docs route `/#/patterns/workflows`. Discover examples
+through `data-pattern` and bilingual labels. Keep both themes under `images/styleguide`.
 
-Use these commands when rendered styleguide screenshots or README screenshot metadata can change
+Use these commands when rendered workflow screenshots or README screenshot metadata can change
 (for example, component appearance, examples, themes, or navigation). Motion-only changes that leave
 the captured states unchanged do not require regenerating the screenshot set:
 

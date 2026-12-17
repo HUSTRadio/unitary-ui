@@ -4,11 +4,9 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import App from "@/App";
+import { WorkflowsPage } from "../docs/site/src/components/patterns/workflows";
 import { I18nProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/lib/theme";
-
-vi.mock("@/lib/font-metrics", () => ({ useFontMetrics: () => {} }));
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -36,7 +34,7 @@ beforeEach(() => {
     root.render(
       <ThemeProvider>
         <I18nProvider locale="zh-CN">
-          <App />
+          <WorkflowsPage language="zh-CN" />
         </I18nProvider>
       </ThemeProvider>,
     ),
@@ -51,10 +49,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const pageButton = (page: string) =>
-  container.querySelector<HTMLButtonElement>(`button[data-styleguide-page="${page}"]`)!;
-
-const clickPage = (page: string) => act(() => pageButton(page).click());
+const pattern = (id: string) => container.querySelector<HTMLElement>(`[data-pattern="${id}"]`)!;
 
 const click = (element: Element) => act(() => (element as HTMLElement).click());
 
@@ -66,128 +61,106 @@ const setInputValue = (input: HTMLInputElement, value: string) => {
   });
 };
 
-const buttonByType = (type: string) =>
-  container.querySelector<HTMLButtonElement>(`button[data-slot="button"][data-type="${type}"]`);
-
-describe("living styleguide examples track the current component contracts", () => {
-  test("discovers the motion page in top navigation and composes a paused illustration through EmptyState", () => {
-    const entry = pageButton("motion");
-    expect(entry.textContent).toBe("动效与插画");
-    expect(entry.getAttribute("data-styleguide-label-en")).toBe("Motion and illustrations");
-    clickPage("motion");
-    expect(container.querySelector("[data-motion-demo]")).not.toBeNull();
-    const player = container.querySelector('[data-slot="empty-state"] [data-slot="illustration-scene"][data-action="message"]');
-    expect(player?.getAttribute("data-playing")).toBe("false");
-    expect(player?.querySelector("img")).not.toBeNull();
-    expect(container.querySelector("[data-motion-play]")?.textContent).toBe("播放");
-    expect(container.querySelectorAll("[data-illustration-asset]")).toHaveLength(18);
-  });
-
-  test("overview uses semantic action labels and current form components", () => {
-    expect(buttonByType("default")?.textContent).toBe("部署项目");
-    expect(buttonByType("secondary")?.textContent).toBe("查看日志");
-    expect(buttonByType("tertiary")?.textContent).toBe("更多操作");
-    expect(buttonByType("error")?.textContent).toBe("删除项目");
-    expect(buttonByType("warning")?.textContent).toBe("覆盖部署");
-
-    expect(container.querySelector('input[type="search"][aria-label="搜索资产"]')).toBeTruthy();
-    expect(container.querySelectorAll('input[placeholder="禁用状态"]')).toHaveLength(1);
-    expect(container.querySelector('input[value="hustradio"]')).toBeTruthy();
-
-    const toggle = container.querySelector('input[type="checkbox"][aria-label="自动更新"]');
-    expect(toggle?.closest("label")?.textContent).toContain("自动更新");
-    expect(container.querySelector('[data-slot="badge"]')?.textContent).toBe("草稿");
-    const steps = [...container.querySelectorAll("li")].filter((item) =>
-      item.textContent?.match(/^第[一二三]步：/),
-    );
-    expect(steps).toHaveLength(3);
-    expect(steps.every((step) => step.closest('ol[role="list"]') != null)).toBe(true);
+describe("workflow patterns", () => {
+  test("renders all four localized examples with copyable code", () => {
     expect(
-      container.querySelector<HTMLButtonElement>(
-        'button[aria-label="查看 ThinkPad X1 Carbon"]',
-      )?.textContent,
-    ).toContain("查看资产");
-    expect([...container.querySelectorAll("th")].map((cell) => cell.getAttribute("scope"))).toEqual([
-      "col",
-      "col",
-      "col",
-      "col",
-    ]);
-    expect(container.textContent).not.toContain("2026-08-08");
-    expect(container.querySelector("footer")?.textContent).toContain("组件示例与当前组件 API 同步");
+      [...container.querySelectorAll("[data-pattern] h2")].map((node) => node.textContent),
+    ).toEqual(["成员表单", "资产表格", "借用审批", "偏好设置"]);
+    expect(
+      [...container.querySelectorAll("button")].filter((node) => node.textContent === "显示代码"),
+    ).toHaveLength(4);
+    act(() =>
+      root.render(
+        <ThemeProvider>
+          <I18nProvider locale="en">
+            <WorkflowsPage language="en-US" />
+          </I18nProvider>
+        </ThemeProvider>,
+      ),
+    );
+    expect(
+      [...container.querySelectorAll("[data-pattern] h2")].map((node) => node.textContent),
+    ).toEqual(["Member form", "Asset table", "Loan approvals", "Preferences"]);
+    expect(pattern("table").querySelector('[aria-label="Search assets"]')).toBeTruthy();
+    expect(pattern("form").textContent).toContain("Submit member details");
+    expect(pattern("workflow").textContent).toContain("Simulate approval");
+    expect(pattern("settings").textContent).toContain("Restore defaults");
   });
 
   test("composite pages use current field, search, checkbox, and button APIs", () => {
-    clickPage("form");
-    expect(container.querySelector('[data-slot="input-label"]')?.textContent).toContain(
-      "姓名（必填）",
-    );
-    expect(container.querySelector('[data-slot="select-label"]')?.textContent).toBe("部门");
-    expect(container.querySelector('[data-slot="textarea-field"] label')?.textContent).toContain(
+    let scope = pattern("form");
+    expect(scope.querySelector('[data-slot="input-label"]')?.textContent).toContain("姓名（必填）");
+    expect(scope.querySelector('[data-slot="select-label"]')?.textContent).toBe("部门");
+    expect(scope.querySelector('[data-slot="textarea-field"] label')?.textContent).toContain(
       "备注",
     );
-    expect(container.querySelector('button[data-slot="button"]')?.textContent).toBe("提交成员信息");
-    const termsLabel = [...container.querySelectorAll('input[type="checkbox"]')]
+    expect(scope.querySelector('button[data-slot="button"]')?.textContent).toBe("提交成员信息");
+    const termsLabel = [...scope.querySelectorAll('input[type="checkbox"]')]
       .map((input) => input.closest("label"))
       .find((label) => label?.textContent?.includes("我已阅读并同意相关条款"));
     expect(termsLabel?.textContent).toContain("我已阅读并同意相关条款");
 
-    clickPage("table");
+    scope = pattern("table");
     expect(
-      container.querySelector('[data-slot="search-input"] input[aria-label="搜索资产"]'),
+      scope.querySelector('[data-slot="search-input"] input[aria-label="搜索资产"]'),
     ).toBeTruthy();
     expect(
-      container.querySelector<HTMLButtonElement>(
+      scope.querySelector<HTMLButtonElement>(
         'button[data-type="tertiary"][aria-label="查看 ThinkPad X1 Carbon"]',
       )?.textContent,
     ).toBe("查看资产");
 
-    clickPage("workflow");
-    expect(container.querySelector('button[data-type="tertiary"]')?.textContent).toBe("重置流程");
+    scope = pattern("workflow");
+    expect(scope.querySelector('button[data-type="tertiary"]')?.textContent).toBe("重置流程");
 
-    clickPage("settings");
-    expect(container.querySelector('[data-slot="select-label"]')?.textContent).toBe("界面语言");
-    expect(container.querySelector('[data-slot="input-label"]')?.textContent).toBe("组织名称");
+    scope = pattern("settings");
+    expect(scope.querySelector('[data-slot="select-label"]')?.textContent).toBe("界面语言");
+    expect(scope.querySelector('[data-slot="input-label"]')?.textContent).toBe("组织名称");
   });
 
   test("form and settings reset actions restore every interactive default", () => {
-    clickPage("form");
-    const notify = container.querySelector<HTMLInputElement>('input[aria-label="邮件通知"]')!;
-    const terms = [...container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')].find(
+    let scope = pattern("form");
+    const notify = scope.querySelector<HTMLInputElement>('input[aria-label="邮件通知"]')!;
+    const terms = [...scope.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')].find(
       (input) => input.closest("label")?.textContent?.includes("我已阅读并同意相关条款"),
     )!;
     click(notify);
     click(terms);
     expect(notify.checked).toBe(false);
     expect(terms.checked).toBe(true);
-    click([...container.querySelectorAll("button")].find((button) => button.textContent === "重置表单")!);
+    click(
+      [...scope.querySelectorAll("button")].find((button) => button.textContent === "重置表单")!,
+    );
     expect(notify.checked).toBe(true);
     expect(terms.checked).toBe(false);
 
-    clickPage("settings");
-    const email = container.querySelector<HTMLInputElement>('input[aria-label="邮件通知"]')!;
+    scope = pattern("settings");
+    const email = scope.querySelector<HTMLInputElement>('input[aria-label="邮件通知"]')!;
+    const organization = scope.querySelector<HTMLInputElement>('input[data-slot="input"]')!;
+    setInputValue(organization, "Other");
     click(email);
     expect(email.checked).toBe(false);
     click(
-      [...container.querySelectorAll("button")].find(
+      [...scope.querySelectorAll("button")].find(
         (button) => button.textContent === "恢复默认设置",
       )!,
     );
     expect(email.checked).toBe(true);
+    expect(organization.value).toBe("HUST Radio");
   });
 
   test("filtered table selection only toggles visible rows and preserves hidden selections", () => {
-    clickPage("table");
-    click(container.querySelector('input[aria-label="选择 ThinkPad X1 Carbon"]')!);
+    const scope = pattern("table");
+    click(scope.querySelector('input[aria-label="选择 ThinkPad X1 Carbon"]')!);
 
-    const search = container.querySelector<HTMLInputElement>('input[aria-label="搜索资产"]')!;
+    const search = scope.querySelector<HTMLInputElement>('input[aria-label="搜索资产"]')!;
     setInputValue(search, "SIGLENT");
-    const selectAll = container.querySelector<HTMLInputElement>('input[aria-label="全选"]')!;
+    const selectAll = scope.querySelector<HTMLInputElement>('input[aria-label="全选"]')!;
     expect(selectAll.indeterminate).toBe(false);
 
     click(selectAll);
-    expect(container.textContent).toContain("已选择 2 项");
+    expect(scope.textContent).toContain("已选择 2 项");
     click(selectAll);
-    expect(container.textContent).toContain("已选择 1 项");
+    expect(scope.textContent).toContain("已选择 1 项");
   });
 });

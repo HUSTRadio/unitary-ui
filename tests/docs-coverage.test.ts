@@ -112,8 +112,6 @@ describe("Geist documentation coverage", () => {
   it("does not retain removed component APIs", { timeout: 120000 }, async () => {
     const targets = [
       "README.md",
-      "src/App.tsx",
-      "src/examples/DataTableExample.tsx",
       "src/components/ui",
       "docs/site/src",
       "docs/site-docs-findings.md",

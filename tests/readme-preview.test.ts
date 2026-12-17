@@ -1,5 +1,4 @@
 // @vitest-environment node
-import { ChildProcess } from "node:child_process";
 import { readFileSync } from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
@@ -15,14 +14,14 @@ const previews: string[] = [];
 beforeEach(async () => {
   fixture = await fs.mkdtemp(path.join(os.tmpdir(), "unitary-preview-test-"));
   root = path.join(fixture, "repo with spaces & $(literal)");
-  const executableDirectory = path.join(root, "node_modules", "vite-plus");
+  const executableDirectory = path.join(root, "node_modules", "vite");
   await fs.mkdir(executableDirectory, { recursive: true });
   await fs.writeFile(
     path.join(executableDirectory, "package.json"),
-    JSON.stringify({ bin: { vp: "vp.mjs" } }),
+    JSON.stringify({ bin: { vite: "vite.mjs" } }),
   );
   await fs.writeFile(
-    path.join(executableDirectory, "vp.mjs"),
+    path.join(executableDirectory, "vite.mjs"),
     `import fs from "node:fs/promises";
 import path from "node:path";
 const args = process.argv.slice(2);
@@ -83,7 +82,7 @@ describe("fresh production README previews", () => {
     expect(path.dirname(directory)).toBe(await fs.realpath(os.tmpdir()));
     expect(await fs.readFile(path.join(directory, "index.html"), "utf8")).toBe("fresh preview");
     expect(await invocations()).toEqual([
-      { args: ["build", "--outDir", directory], cwd: root, executable: process.execPath },
+      { args: ["build", "--config", "docs/vite.config.ts", "--outDir", directory], cwd: root, executable: process.execPath },
     ]);
     for (const name of ["dist", "lib", "package"]) {
       expect(await fs.readFile(path.join(root, name, "sentinel"), "utf8")).toBe("original output");
@@ -111,7 +110,7 @@ describe("fresh production README previews", () => {
       /README preview build failed \(exit 23\)[\s\S]*reached output[\s\S]*failed deliberately/,
     );
     const attempts = await invocations();
-    const failed = attempts[1].args[2];
+    const failed = attempts[1].args.at(-1)!;
     expect(failed).not.toBe(first);
     await expect(fs.stat(failed)).rejects.toMatchObject({ code: "ENOENT" });
     expect(await fs.readFile(path.join(first, "index.html"), "utf8")).toBe("fresh preview");
@@ -126,48 +125,34 @@ describe("fresh production README previews", () => {
     await scenario({ empty: true });
     await expect(buildReadmePreview(root)).rejects.toMatchObject({ code: "ENOENT" });
     const [{ args }] = await invocations();
-    await expect(fs.stat(args[2])).rejects.toMatchObject({ code: "ENOENT" });
+    await expect(fs.stat(args.at(-1)!)).rejects.toMatchObject({ code: "ENOENT" });
   });
 
-  it("handles asynchronous preview spawn failures and cleans the completed build while preserving older output", async () => {
+  it("closes the server and removes only its own build on success or startup failure", async () => {
     const first = await preview();
-    const originalOutput = path.join(root, "dist");
-    await fs.mkdir(originalOutput);
-    await fs.writeFile(path.join(originalOutput, "sentinel"), "original output");
-    await scenario({ content: "completed build before spawn failure" });
-    const startupError = Object.assign(new Error("spawn EAGAIN"), { code: "EAGAIN" });
-    const child = new ChildProcess();
-    const kill = vi.spyOn(child, "kill");
-    let errorHandled = false;
-    const spawnProcess = vi.fn().mockImplementation((_executable, args) => {
-      const directory = args[args.indexOf("--outDir") + 1];
-      expect(readFileSync(path.join(directory, "index.html"), "utf8")).toBe(
-        "completed build before spawn failure",
-      );
-      queueMicrotask(() => {
-        errorHandled = child.emit("error", startupError);
-      });
-      return child;
+    const previewServer = await startPreview({ root });
+    const second = (await invocations())[1].args.at(-1)!;
+    try {
+      expect(await (await fetch(previewServer.url)).text()).toBe("fresh preview");
+    } finally {
+      await previewServer.close();
+    }
+    await expect(fs.stat(second)).rejects.toMatchObject({ code: "ENOENT" });
+    const startupError = Object.assign(new Error("listen EADDRINUSE"), { code: "EADDRINUSE" });
+    const serve = vi.fn(async (directory: string) => {
+      expect(readFileSync(path.join(directory, "index.html"), "utf8")).toBe("fresh preview");
+      throw startupError;
     });
-
-    await expect(startPreview({ root, spawnProcess })).rejects.toBe(startupError);
-
-    expect(spawnProcess).toHaveBeenCalledOnce();
-    expect(errorHandled).toBe(true);
-    expect(kill).not.toHaveBeenCalled();
-    const attempts = await invocations();
-    const failed = attempts[1].args[2];
-    previews.push(failed);
+    await expect(startPreview({ root, serve })).rejects.toBe(startupError);
+    expect(serve).toHaveBeenCalledOnce();
+    const failed = serve.mock.calls[0][0];
     expect(failed).not.toBe(first);
     await expect(fs.stat(failed)).rejects.toMatchObject({ code: "ENOENT" });
     expect(await fs.readFile(path.join(first, "index.html"), "utf8")).toBe("fresh preview");
-    expect(await fs.readFile(path.join(originalOutput, "sentinel"), "utf8")).toBe(
-      "original output",
-    );
   });
 
   it("cleans the fresh directory when the package command cannot be resolved", async () => {
-    await fs.rm(path.join(root, "node_modules", "vite-plus", "package.json"));
+    await fs.rm(path.join(root, "node_modules", "vite", "package.json"));
     const created = vi.spyOn(fs, "mkdtemp");
     await expect(buildReadmePreview(root)).rejects.toMatchObject({ code: "ENOENT" });
     expect(created).toHaveBeenCalledOnce();

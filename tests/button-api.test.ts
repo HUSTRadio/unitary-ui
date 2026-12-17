@@ -88,7 +88,6 @@ describe("Button official single-track API contract", () => {
 
   test("no consumer uses old variant names (destructive/outline/ghost)", async () => {
     const targets = [
-      "src/App.tsx",
       "src/components/ui/button.tsx",
       "src/components/ui/load-more-button.tsx",
       "src/components/ui/menu.tsx",
@@ -98,7 +97,6 @@ describe("Button official single-track API contract", () => {
       "src/components/ui/destructive-action-modal.tsx",
       "src/components/ui/relative-time-card.tsx",
       "src/components/ui/split-button.tsx",
-      "src/examples",
       "docs/site/src",
     ];
 

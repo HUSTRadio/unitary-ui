@@ -6,8 +6,7 @@ const root = process.cwd();
 const read = (path: string) => readFileSync(resolve(root, path), "utf8");
 
 const consumers = [
-  "src/App.tsx",
-  "src/examples/DataTableExample.tsx",
+  "docs/site/src/components/patterns/data-table.tsx",
   "docs/site/src/components/docs-pages.tsx",
 ];
 

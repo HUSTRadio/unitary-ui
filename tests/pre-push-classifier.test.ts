@@ -24,14 +24,20 @@ describe("pre-push Angular Commit 与截图影响分类", () => {
 
   it("真实视觉路径始终触发截图检查，不依赖提交信息是否正确", () => {
     for (const changedPath of [
-      "src/App.tsx",
-      "src/examples/FormExample.tsx",
+      "docs/index.html",
+      "docs/vite.config.ts",
+      "docs/site/src/App.tsx",
+      "docs/site/src/index.css",
+      "docs/site/src/components/patterns/form.tsx",
+      "docs/site/src/data/docs-routes.ts",
+      "docs/site/src/components/patterns/workflows.tsx",
+      "docs/site/src/i18n/catalog.ts",
+      "scripts/lib/docs-preview.mjs",
       "src/components/ui/button.tsx",
       "src/lib/theme.ts",
       "public/fonts/oppo-sans-l1-vf.woff2",
       "public/gallery-coast.svg",
       "docs/site/build/example-source-plugin.ts",
-      "vite.config.ts",
       "package.json",
     ]) {
       expect(

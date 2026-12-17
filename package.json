@@ -79,7 +79,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "vite docs",
     "dev:dev-shell": "frontend-vibeshell --workspace . --target http://127.0.0.1:5173",
     "start:dev-shell": "frontend-vibeshell --workspace . --target http://127.0.0.1:5173",
     "dev:website": "node scripts/dev-website.mjs",
@@ -95,7 +95,7 @@
     "lint": "node scripts/run-locked-script.mjs lint",
     "test": "node scripts/run-locked-script.mjs test",
     "verify": "node scripts/run-locked-script.mjs verify",
-    "preview": "vite preview",
+    "preview": "vite preview docs",
     "typecheck": "node scripts/run-locked-script.mjs typecheck",
     "typecheck:docs": "node scripts/run-locked-script.mjs typecheck:docs",
     "typecheck:templates": "node scripts/run-locked-script.mjs typecheck:templates",

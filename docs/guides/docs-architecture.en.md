@@ -21,7 +21,7 @@ The private `@hustradio/unitary-ui-docs` workspace uses the public library API. 
 
 Documentation code, types, and copyable examples import library symbols from `@hustradio/unitary-ui`. Use relative imports for the site's own modules. If the docs need an API, look for an existing public type before adding an export and check whether it would serve other consumers.
 
-Documentation CSS imports `@hustradio/unitary-ui/styles.css`, references theme and utility definitions through `@hustradio/unitary-ui/tailwind-reference.css`, and scans its own source. The build copies the reference and palette directly from canonical CSS; tokens are not maintained twice. The root living styleguide scans the shared docs examples separately. Docs shell geometry stays in docs CSS.
+Documentation CSS imports `@hustradio/unitary-ui/styles.css`, references theme and utility definitions through `@hustradio/unitary-ui/tailwind-reference.css`, and scans its own source. The build copies the reference and palette directly from canonical CSS; tokens are not maintained twice. Docs shell geometry stays in docs CSS.
 
 ## Preview from source or an installed package
 

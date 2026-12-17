@@ -2054,6 +2054,22 @@
       }
     },
     {
+      "path": "/patterns/workflows",
+      "title": {
+        "zh-CN": "业务流程",
+        "en-US": "Workflows"
+      },
+      "category": "pattern",
+      "locales": {
+        "zh-CN": "pages/zh-CN/patterns/workflows.md",
+        "en-US": "pages/en-US/patterns/workflows.md"
+      },
+      "sourceHash": {
+        "zh-CN": "sha256:70d14af08e2673dd398862b619611c7afa8df79528c93f4459703df9133fb239",
+        "en-US": "sha256:cc24f2ff64047723a0d878afd61713f7f33fd5e567f0eb588350cafdfe0a8926"
+      }
+    },
+    {
       "path": "/patterns/app-shell",
       "title": {
         "zh-CN": "应用壳层",

@@ -6,7 +6,7 @@
 
 ## 改组件或样式
 
-在 `src/components/ui/` 修改组件，在 `src/styles/` 查找共用样式和设计变量。先在 styleguide 打开对应示例，确认改动前后的行为。若改了布局或交互，用浏览器检查受影响的页面、视口和主题。
+在 `src/components/ui/` 修改组件，在 `src/styles/` 查找共用样式和设计变量。运行 `pnpm dev`，在文档站 打开对应示例，确认改动前后的行为。若改了布局或交互，用浏览器检查受影响的页面、视口和主题。
 
 提交前先跑对应测试。想知道这次改动还需要哪些检查，可以预览验证计划。以下以 Button 为例，请把两个路径替换成自己的改动文件，每个文件用一个 `--path`。
 
@@ -31,7 +31,7 @@ pnpm run docs:llm:generate
 pnpm run docs:llm:check
 ```
 
-这两条命令用浏览器抓取页面，不调用模型。若 styleguide 的画面或 README 截图列表发生变化，按[截图维护说明](../../scripts/README.md#readme-截图--readme-screenshots)更新明暗两套截图。
+这两条命令用浏览器抓取页面，不调用模型。若 文档站组合示例的画面或 README 截图列表发生变化，按[截图维护说明](../../scripts/README.md#readme-截图--readme-screenshots)更新明暗两套截图。
 
 ## 推送前检查
 

@@ -6,9 +6,8 @@ const checks = (...steps) => ({ resource: "workspace-checks", steps });
 
 export const LOCKED_PACKAGE_SCRIPTS = {
   build: checks(
-    script("tokens:check"),
     bin("typescript", "tsc", "-b"),
-    bin("vite", "vite", "build"),
+    script("build:docs"),
   ),
   "build:lib": checks(
     script("tokens:check"),

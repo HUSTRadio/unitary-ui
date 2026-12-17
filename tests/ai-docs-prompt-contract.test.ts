@@ -64,13 +64,13 @@ describe("AI documentation update prompt contract", () => {
   it("includes living demo maintenance and screenshot drift in the update contract", () => {
     const task = resolveTask(root, "docs-update");
     expect(task.allowedWriteGlobs).toEqual(
-      expect.arrayContaining(["src/App.tsx", "src/examples/**", "images/styleguide/**"]),
+      expect.arrayContaining(["docs/site/**", "images/styleguide/**"]),
     );
     expect(task.allowedWriteGlobs).not.toContain("src/components/**");
     expect(task.validators).toContain("styleguide-screenshots");
 
     const prompt = assembledPrompt();
-    expect(prompt).toContain("living demo pages in `src/App.tsx` and `src/examples/**`");
+    expect(prompt).toContain("live examples and patterns in `docs/site/src`");
     expect(prompt).toContain("Leave `images/styleguide` and `docs/llm` to the generators");
     expect(prompt).toContain("The runner checks the existing screenshots and corpus");
     expect(prompt).toContain("the maintainer regenerates and rechecks them before committing");

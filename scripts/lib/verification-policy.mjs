@@ -4,10 +4,15 @@ import { affectsScreenshots } from "./pre-push-classifier.mjs";
 
 const names = (text) => text.trim().split(/\s+/);
 const unitFiles = (text) => names(text).map((name) => `tests/${name}`);
+const workflowFiles = (text) =>
+  names(text).map((name) => `docs/site/src/components/patterns/${name}.tsx`);
+const workflowInputs = workflowFiles("workflows form data-table workflow settings");
 
 /** Explicit non-import inputs. Exact test identities make new opaque consumers fail closed. */
 export const INDIRECT_INPUT_GROUPS = [
-  { tests: unitFiles("dev-server-watch.test.ts"), inputs: ["vite.config.ts"] },
+  { tests: unitFiles("select-consumer-contract.test.ts"), inputs: workflowFiles("form data-table settings") },
+  { tests: unitFiles("table-consumers.test.ts"), inputs: [...workflowFiles("data-table"), "docs/site/src/components/docs-pages.tsx"] },
+  { tests: unitFiles("dev-server-watch.test.ts"), inputs: ["docs/vite.config.ts"] },
   { tests: unitFiles("illustration-scene-sources.test.ts"), inputs: ["src/vendor/illustration/characters/**", "scripts/illustration/prepare-scene-characters.mjs", "scripts/illustration/review-scene-characters.mjs"] },
   { tests: unitFiles("illustration-scene.test.tsx"), inputs: ["src/vendor/hitu/scenes/**", "scripts/illustration/import-scene-artwork.mjs"] },
   { tests: unitFiles("poritos-casual-gait.test.ts"), inputs: ["src/vendor/hitu/characters/poritos-walk/**", "src/vendor/hitu/characters/haider-walk/walk-native.json", "scripts/hitu/author-poritos-casual-walk.mjs"] },
@@ -100,6 +105,7 @@ export const INDIRECT_INPUT_GROUPS = [
     inputs: [
       "scripts/capture-readme-screenshots.mjs",
       "scripts/lib/readme-preview.mjs",
+      "scripts/lib/docs-preview.mjs",
       "scripts/lib/package-command.mjs",
       "scripts/lib/package-script-lock.mjs",
     ],
@@ -182,7 +188,7 @@ export const INDIRECT_INPUT_GROUPS = [
       "CREDITS*.md",
       "public/**",
       "scripts/generate-token-catalog.mjs",
-      "index.html", "docs/index.html", "website/index.html", "templates/*/index.html",
+      "docs/index.html", "website/index.html", "templates/*/index.html",
     ],
   },
   { tests: unitFiles("docs-showcode.test.ts"), inputs: ["public/**"] },
@@ -216,9 +222,9 @@ export const INDIRECT_INPUT_GROUPS = [
       label-api.test.ts layout-primitives.test.tsx menu.test.ts middle-truncate-api.test.ts modal-api.test.ts
       modal-typography-geometry.test.ts multi-select-api.test.tsx nav-surface-parity.test.tsx phone-mockframe.test.ts
       progress-api.test.ts quick-actions-api.test.tsx qz-public-api.test.ts radio-api.test.tsx relative-time-card.test.tsx
-      search-input-api.test.ts select-api.test.ts select-consumer-contract.test.ts separator-api.test.ts sheet-api.test.ts
+      search-input-api.test.ts select-api.test.ts separator-api.test.ts sheet-api.test.ts
       side-panel-api.test.tsx slider-api.test.tsx slider-toggle-docs-alignment.test.ts split-button-api.test.ts
-      status-dot-visual.test.tsx step-point-geometry.test.tsx table-api.test.ts table-consumers.test.ts task-api.test.tsx switch-api.test.tsx
+      status-dot-visual.test.tsx step-point-geometry.test.tsx table-api.test.ts task-api.test.tsx switch-api.test.tsx
       text-with-copy-button-api.test.ts textarea-api.test.ts toast-api.test.ts toggle-api.test.ts tooltip-api.test.ts
       tooltip-tip.test.ts video-api.test.ts`),
     inputs: ["src/**", "docs/site/**", "docs/llm/**", "docs/geist-markdown-refs/**", "public/**"],
@@ -258,15 +264,17 @@ export const INDIRECT_INPUT_GROUPS = [
     inputs: ["playwright*.config.ts", "tests/e2e/**", ".github/**"],
   },
   {
-    tests: unitFiles("readme-screenshots-contract.test.ts readme-screenshot-comparison.test.ts"),
+    tests: unitFiles("readme-screenshot-comparison.test.ts"),
+    inputs: ["scripts/lib/readme-screenshots.mjs"],
+  },
+  {
+    tests: unitFiles("readme-screenshots-contract.test.ts"),
     inputs: [
+      "AGENTS.md",
       "README*.md",
       "images/styleguide/**",
-      "src/**",
-      "public/**",
-      "scripts/**",
+      "scripts/lib/locked-package-scripts.mjs",
       "package.json",
-      "vite.config.ts",
     ],
   },
 ];
@@ -328,6 +336,7 @@ export const BROWSER_RENDERER_INPUTS = {
   },
   localized: {
     "state-and-events": "docs/site/src/pages/state-and-events.tsx",
+    workflows: "docs/site/src/components/patterns/workflows.tsx",
     "app-shell": "docs/site/src/components/patterns/app-shell-demo.tsx",
     "site-shell": "docs/site/src/components/patterns/site-shell-demo.tsx",
     charts: "docs/site/src/pages/charts-gallery.tsx",
@@ -458,6 +467,7 @@ export const BROWSER_INPUT_GROUPS = [
     specs: names("nav-surface-parity"),
     owners: names("navbar toolbar hamburger-menu sidebar-nav"),
   },
+  { specs: names("workflows"), owners: names("workflows"), inputs: [...workflowInputs, "docs/site/src/data/docs-routes.ts"] },
   { specs: names("paged-media"), owners: names("paged-media") },
   {
     specs: names("llm-corpus-determinism"),
@@ -479,12 +489,14 @@ export const BROWSER_INPUT_GROUPS = [
     specs: names("readme-screenshot-settle"),
     inputs: [
       "src/**",
+      ...workflowInputs,
       "docs/site/src/examples/illustration/**",
       "scripts/*readme-screenshots*",
       "scripts/lib/readme-screenshots.mjs",
       "scripts/lib/readme-preview.mjs",
-      "vite.config.ts",
-      "index.html",
+      "scripts/lib/docs-preview.mjs",
+      "docs/vite.config.ts",
+      "docs/index.html",
       "public/**",
     ],
   },
@@ -590,17 +602,6 @@ export function classifyVerification(context, full = false) {
         website: true,
       });
       localSources.push(file);
-    } else if (matches(file, ["src/App.tsx", "src/examples/**", "src/main.tsx", "index.html"])) {
-      Object.assign(scope, {
-        unit: true,
-        fullUnit: true,
-        browser: true,
-        fullBrowser: true,
-        appBuild: true,
-        typecheck: true,
-        screenshots: true,
-        lint: true,
-      });
     } else if (file.startsWith("docs/site/") || file === "docs/index.html") {
       Object.assign(scope, {
         unit: true,
@@ -610,9 +611,12 @@ export function classifyVerification(context, full = false) {
         corpus: true,
         browser: true,
         lint: true,
-        package: true,
       });
-      if (!file.startsWith("docs/site/src/examples/")) scope.fullBrowser = true;
+      if (affectsScreenshots(file)) scope.screenshots = true;
+      if (!workflowInputs.includes(file)) {
+        scope.package = true;
+        if (!file.startsWith("docs/site/src/examples/")) scope.fullBrowser = true;
+      }
     } else if (
       file.startsWith("scripts/") ||
       file.startsWith(".agents/") ||
@@ -620,6 +624,7 @@ export function classifyVerification(context, full = false) {
       file.startsWith(".github/")
     ) {
       Object.assign(scope, { unit: true, typecheck: true, appBuild: true, lint: true });
+      if (affectsScreenshots(file)) scope.screenshots = true;
       if (matches(file, ["scripts/fix-css-font-urls.mjs", "scripts/test-package-imports.mjs", "scripts/test-packed-package.mjs", "scripts/test-next-app-router.mjs", "scripts/lib/next-build-trace-guard.cjs", "scripts/clean-library-output.mjs", "scripts/lib/package-artifact.mjs", "scripts/*docs*artifact*.mjs", "scripts/*docs*package*.mjs", "scripts/build-docs-registry.mjs", "scripts/lib/docs-*.mjs"]))
         scope.package = true;
       if (

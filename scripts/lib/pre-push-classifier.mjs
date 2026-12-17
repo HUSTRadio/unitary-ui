@@ -5,10 +5,10 @@ const SCREENSHOT_PATH_PATTERNS = [
   /^(?:vite|tailwind|postcss)\.config\.[cm]?[jt]s$/,
   /^images\/styleguide\//,
   /^scripts\/capture-readme-screenshots\.mjs$/,
-  /^scripts\/lib\/(?:readme-screenshots|readme-preview|package-command|package-script-lock)\.mjs$/,
-  /^docs\/site\/src\/(?:examples|components|i18n)\//,
+  /^scripts\/lib\/(?:readme-screenshots|readme-preview|docs-preview|package-command|package-script-lock)\.mjs$/,
+  /^docs\/(?:index\.html|package\.json|tsconfig(?:\.[^.]+)?\.json|vite\.config\.[cm]?[jt]s)$/,
+  /^docs\/site\/(?:build\/|tsconfig(?:\.[^.]+)?\.json|src\/(?!__tests__\/|content\/component-guides\/))/,
   /^(?:pnpm-workspace\.yaml|tsconfig(?:\.[^.]+)?\.json)$/,
-  /^docs\/site\/build\/example-source-plugin\.ts$/,
   /^README(?:\.en)?\.md$/,
 ];
 

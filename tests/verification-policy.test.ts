@@ -308,6 +308,33 @@ describe("verification selection", () => {
     expect(discoverBrowserRoutes(root, files, [], DOCS_ROUTE_SEQUENCE).uncovered).toEqual([]);
   });
 
+  it("selects the workflow route, screenshot and interactions for a workflow example", () => {
+    const file = "docs/site/src/components/patterns/data-table.tsx";
+    const specs = ["tests/e2e/readme-screenshot-settle.spec.ts", "tests/e2e/workflows.spec.ts"];
+    const consumers = ["tests/select-consumer-contract.test.ts", "tests/table-consumers.test.ts"];
+    const { scope } = classifyVerification(context(file));
+    expect(scope).toMatchObject({
+      browser: true, fullBrowser: false, package: false, screenshots: true, docsBuild: true, corpus: true,
+    });
+    expect(indirectTests([file], consumers)).toEqual(consumers);
+    expect(indirectTests(["docs/site/src/components/patterns/form.tsx"], consumers)).toEqual([consumers[0]]);
+    expect(selectBrowserSpecs([file], specs, []).selected).toEqual(specs);
+    expect(selectBrowserSpecs([], specs, ["/patterns/workflows"]).selected).toEqual([specs[1]]);
+    expect(selectBrowserSpecs(["docs/site/src/components/patterns/app-shell-demo.tsx"], specs, []).selected).toEqual([]);
+    expect(selectBrowserSpecs(["docs/site/src/examples/illustration/default.example.tsx"], specs, []).selected).toEqual([specs[0]]);
+    expect(classifyVerification(context(file, "docs/site/src/App.tsx")).scope.fullBrowser).toBe(true);
+    expect(classifyVerification(context("docs/site/src/App.tsx", file)).scope.package).toBe(true);
+  });
+
+  it("keeps preview scripts and README instructions in screenshot verification", () => {
+    for (const file of ["scripts/lib/readme-preview.mjs", "scripts/lib/docs-preview.mjs"]) {
+      expect(classifyVerification(context(file)).scope.screenshots).toBe(true);
+    }
+    const tests = ["tests/readme-screenshots-contract.test.ts", "tests/readme-screenshot-comparison.test.ts"];
+    expect(indirectTests(["AGENTS.md"], tests)).toEqual([tests[0]]);
+    expect(indirectTests(["scripts/lib/readme-screenshots.mjs"], tests)).toEqual([tests[1]]);
+  });
+
   it("keeps local sources narrow and shared or uncertain changes conservative", () => {
     expect(classifyVerification(context("src/components/ui/radio.tsx")).scope.fullUnit).toBe(false);
     for (const file of [
@@ -334,7 +361,7 @@ describe("verification selection", () => {
       }).scope.fullBrowser,
     ).toBe(true);
     expect(classifyVerification(context("scripts/lib/verification.mjs")).scope.fullUnit).toBe(true);
-    expect(classifyVerification(context("src/App.tsx")).scope.fullBrowser).toBe(true);
+    expect(classifyVerification(context("docs/site/src/App.tsx")).scope.fullBrowser).toBe(true);
     for (const file of [
       "LICENSE",
       "OFL.txt",
@@ -529,7 +556,8 @@ describe("verification command planning", () => {
     expect(
       steps.filter(({ command }) => command.join(" ") === "bin typescript tsc -b"),
     ).toHaveLength(1);
-    expect(steps.filter(({ command }) => command[1] === "vite")).toHaveLength(3);
+    expect(steps.filter(({ command }) => command[1] === "vite").map(({ command }) => command.at(-1)))
+      .toEqual(["docs/vite.config.ts", "vite.lib.config.ts"]);
     expect(steps.at(-1)?.command).toEqual(["node", "scripts/test-packed-package.mjs"]);
   });
 

@@ -233,7 +233,7 @@ export async function createVerificationPlan(root, options, services = {}) {
   add(
     scope.screenshots,
     "docs:readme:screenshots:check",
-    "Complete living-styleguide screenshot set",
+    "Complete docs pattern screenshot set",
   );
   add(
     scope.browser,

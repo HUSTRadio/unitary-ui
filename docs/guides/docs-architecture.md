@@ -21,7 +21,7 @@
 
 文档里的代码、类型和可复制示例统一从 `@hustradio/unitary-ui` 导入库符号。引用站点自己的模块时用相对路径。需要新 API 时，先查已有的公开类型，再看该 API 是否也适用于其他消费方。
 
-文档 CSS 引入 `@hustradio/unitary-ui/styles.css`，再用 `@hustradio/unitary-ui/tailwind-reference.css` 引用库的主题和工具类定义，只扫描自己的源码。参考文件及其配色依赖在构建时直接复制自 canonical CSS；不维护第二份 token。根 styleguide 单独扫描共享 docs 示例。站点几何常量留在 docs CSS 中。
+文档 CSS 引入 `@hustradio/unitary-ui/styles.css`，再用 `@hustradio/unitary-ui/tailwind-reference.css` 引用库的主题和工具类定义，只扫描自己的源码。参考文件及其配色依赖在构建时直接复制自 canonical CSS；不维护第二份 token。站点几何常量留在 docs CSS 中。
 
 ## 本地预览和包模式
 

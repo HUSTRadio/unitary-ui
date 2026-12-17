@@ -339,12 +339,12 @@ describe("ai-docs-pre-push.mjs adapter boundary", () => {
     const demoResult = runRunner({
       cwd: dir,
       input: pushInput(dir),
-      env: { FAKE_AGENT_TOUCH: "src/examples/UpdatedDemo.tsx" },
+      env: { FAKE_AGENT_TOUCH: "docs/site/src/examples/UpdatedDemo.tsx" },
     });
     expect(demoResult.status).toBe(2);
-    expect(demoResult.stderr).toContain("src/examples/UpdatedDemo.tsx");
+    expect(demoResult.stderr).toContain("docs/site/src/examples/UpdatedDemo.tsx");
 
-    rmSync(path.join(dir, "src", "examples"), { recursive: true, force: true });
+    rmSync(path.join(dir, "docs", "site", "src", "examples"), { recursive: true, force: true });
     const runtimeResult = runRunner({
       cwd: dir,
       input: pushInput(dir),

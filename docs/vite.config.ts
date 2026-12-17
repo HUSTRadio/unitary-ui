@@ -14,8 +14,21 @@ const packageMode = process.env.UNITARY_DOCS_MODE === "package";
 
 export default defineConfig({
   root: path.resolve(import.meta.dirname),
-  // The root styleguide has a different dependency graph. Keep its optimizer
-  // from replacing docs dependencies while both dev servers are running.
+  server: {
+    watch: {
+      // Vite does not use .gitignore for its root watcher. Local audit copies
+      // can contain thousands of files and stall Windows fs.watch setup.
+      ignored: [
+        "**/.scratch/**",
+        "**/.workbuddy/**",
+        "**/.hermes/**",
+        "**/.superpowers/**",
+        "**/.codex/**",
+        "**/.codebuddy/**",
+        "**/.pnpm-store/**",
+      ],
+    },
+  },
   cacheDir: path.resolve(import.meta.dirname, "../node_modules/.vite/docs"),
   plugins: [componentExamplesPlugin(), exampleSourcePlugin(), moduleMapPlugin(), react(), tailwindcss()],
   resolve: {

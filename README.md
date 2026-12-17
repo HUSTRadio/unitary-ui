@@ -35,16 +35,12 @@ export function App() {
 
 <!-- STYLEGUIDE_SCREENSHOTS_START -->
 
-| 页面       | Light                                                        | Dark                                                       |
-| ---------- | ------------------------------------------------------------ | ---------------------------------------------------------- |
-| 分页与媒体 | ![分页与媒体 Light](images/styleguide/paged-media-light.png) | ![分页与媒体 Dark](images/styleguide/paged-media-dark.png) |
-| 组件总览   | ![组件总览 Light](images/styleguide/components-light.png)    | ![组件总览 Dark](images/styleguide/components-dark.png)    |
-| 表单示例   | ![表单示例 Light](images/styleguide/form-light.png)          | ![表单示例 Dark](images/styleguide/form-dark.png)          |
-| 数据表格   | ![数据表格 Light](images/styleguide/table-light.png)         | ![数据表格 Dark](images/styleguide/table-dark.png)         |
-| 审批流程   | ![审批流程 Light](images/styleguide/workflow-light.png)      | ![审批流程 Dark](images/styleguide/workflow-dark.png)      |
-| 设置面板   | ![设置面板 Light](images/styleguide/settings-light.png)      | ![设置面板 Dark](images/styleguide/settings-dark.png)      |
-| 全局 Token | ![全局 Token Light](images/styleguide/tokens-light.png)      | ![全局 Token Dark](images/styleguide/tokens-dark.png)      |
-| 动效与插画 | ![动效与插画 Light](images/styleguide/motion-light.png)      | ![动效与插画 Dark](images/styleguide/motion-dark.png)      |
+| 示例     | Light                                                   | Dark                                                  |
+| -------- | ------------------------------------------------------- | ----------------------------------------------------- |
+| 成员表单 | ![成员表单 Light](images/styleguide/form-light.png)     | ![成员表单 Dark](images/styleguide/form-dark.png)     |
+| 资产表格 | ![资产表格 Light](images/styleguide/table-light.png)    | ![资产表格 Dark](images/styleguide/table-dark.png)    |
+| 借用审批 | ![借用审批 Light](images/styleguide/workflow-light.png) | ![借用审批 Dark](images/styleguide/workflow-dark.png) |
+| 偏好设置 | ![偏好设置 Light](images/styleguide/settings-light.png) | ![偏好设置 Dark](images/styleguide/settings-dark.png) |
 
 <!-- STYLEGUIDE_SCREENSHOTS_END -->
 
@@ -66,8 +62,8 @@ pnpm install --frozen-lockfile
 
 | 我想改什么 | 启动命令 | 从哪里改 |
 | --- | --- | --- |
-| 库组件、样式或示例 | `pnpm dev` | `src/components/ui/`、`src/styles/`、`src/examples/`。打开组件示例页查看效果。 |
-| 组件文档或 API 示例 | `pnpm --filter @hustradio/unitary-ui-docs dev` | `docs/site/src/`。打开对应文档页，可预览中英文。 |
+| 库组件或样式 | `pnpm dev` | `src/components/ui/`、`src/styles/`。在文档站打开对应组件。 |
+| 组件文档或 API 示例 | `pnpm dev` | `docs/site/src/`。在 `/#/patterns/workflows` 试用组合示例，切换中英文检查说明。 |
 | 产品首页 | `pnpm run dev:website` | `website/src/`。首页可以直接跳到本地文档站。 |
 
 提交组件修改前，先运行对应的测试。下面以 Button 为例。

@@ -1,7 +1,5 @@
-import { spawn, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs/promises";
-import http from "node:http";
-import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -10,6 +8,7 @@ import { chromium } from "@playwright/test";
 import { createScreenshotArtifacts, screenshotsMatch } from "./lib/readme-screenshots.mjs";
 import { packageCommand } from "./lib/package-command.mjs";
 import { withPackageLock } from "./lib/package-script-lock.mjs";
+import { proxyPreviewRequest, startDocsPreview } from "./lib/docs-preview.mjs";
 import { buildReadmePreview, cleanupReadmePreview } from "./lib/readme-preview.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -19,8 +18,8 @@ const README_EN = path.join(ROOT, "README.en.md");
 const WIDTH = 1440;
 const HEIGHT = 900;
 /**
- * 每次捕获先构建真实 styleguide，再从独立临时目录预览；导航仍使用有限预算。
- * Build the real styleguide before each capture and keep preview navigation bounded.
+ * 每次捕获先构建文档站，再从独立临时目录预览；导航仍使用有限预算。
+ * Build the docs site before each capture and keep preview navigation bounded.
  */
 const NAVIGATION_TIMEOUT_MS = 120_000;
 const CHECK = process.argv.includes("--check");
@@ -28,105 +27,34 @@ const UPDATE_ON_DRIFT = process.argv.includes("--update-on-drift");
 const BLOCK_START = "<!-- STYLEGUIDE_SCREENSHOTS_START -->";
 const BLOCK_END = "<!-- STYLEGUIDE_SCREENSHOTS_END -->";
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function isServerUp(url) {
-  return new Promise((resolve) => {
-    const request = http.get(url, (response) => {
-      response.resume();
-      resolve(response.statusCode !== undefined);
-    });
-    request.on("error", () => resolve(false));
-    request.setTimeout(2000, () => {
-      request.destroy();
-      resolve(false);
-    });
-  });
-}
-
-async function findAvailablePort(startPort) {
-  for (let port = startPort; port < startPort + 100; port += 1) {
-    const available = await new Promise((resolve) => {
-      const server = net.createServer();
-      server.once("error", () => resolve(false));
-      server.listen(port, "127.0.0.1", () => server.close(() => resolve(true)));
-    });
-    if (available) return port;
-  }
-  throw new Error(`No local preview port available in ${startPort}-${startPort + 99}`);
-}
-
-export async function startPreview({ root = ROOT, spawnProcess = spawn } = {}) {
+export async function startPreview({ root = ROOT, serve = startDocsPreview } = {}) {
   const buildDir = await buildReadmePreview(root);
-  let child;
   try {
-    const port = await findAvailablePort(5202);
-    const url = `http://127.0.0.1:${port}`;
-    child = spawnProcess(
-      process.execPath,
-      packageCommand(root, [
-        "bin",
-        "vite-plus",
-        "vp",
-        "preview",
-        "--outDir",
-        buildDir,
-        "--host",
-        "127.0.0.1",
-        "--port",
-        String(port),
-        "--strictPort",
-      ]),
-      { cwd: root, stdio: "ignore", shell: false, detached: process.platform !== "win32" },
-    );
-    let startupError;
-    child.once("error", (error) => {
-      startupError = error;
-    });
-
-    const deadline = Date.now() + 120_000;
-    while (Date.now() < deadline) {
-      if (startupError) throw startupError;
-      if (child.exitCode !== null) {
-        throw new Error(`Preview exited early with code ${child.exitCode}`);
-      }
-      const ready = await isServerUp(url);
-      if (startupError) throw startupError;
-      if (ready) return { child, url, buildDir };
-      await sleep(500);
-    }
-    throw new Error(`Preview did not become ready within 120 seconds: ${url}`);
+    const preview = await serve(buildDir);
+    let requestError;
+    return {
+      url: preview.url,
+      // 主机切换网络时 Chromium 会取消本地请求，沿用文档抓取的回环代理。
+      // Reuse the docs proxy so Chromium network changes don't cancel loopback requests.
+      async attach(page) {
+        await page.route(`${preview.url}/**`, (route) =>
+          proxyPreviewRequest(route, (error) => {
+            requestError ??= error;
+          }),
+        );
+      },
+      async close() {
+        try {
+          await preview.close();
+          if (requestError) throw requestError;
+        } finally {
+          await cleanupReadmePreview(buildDir);
+        }
+      },
+    };
   } catch (error) {
-    try {
-      stopPreview(child);
-    } finally {
-      await cleanupReadmePreview(buildDir);
-    }
+    await cleanupReadmePreview(buildDir);
     throw error;
-  }
-}
-
-export function stopPreview(child) {
-  if (!child || !Number.isSafeInteger(child.pid) || child.pid <= 0 || child.exitCode !== null)
-    return;
-  if (process.platform === "win32") {
-    const taskkill = spawnSync("taskkill.exe", ["/PID", String(child.pid), "/T", "/F"], {
-      stdio: "ignore",
-    });
-    if (!taskkill.error && (taskkill.status === 0 || taskkill.status === 128)) return;
-    try {
-      if (child.kill()) return;
-    } catch (error) {
-      if (error?.code === "ESRCH") return;
-      throw error;
-    }
-    if (taskkill.error) throw taskkill.error;
-    throw new Error(`Failed to stop preview process tree ${child.pid}`);
-  }
-  try {
-    process.kill(-child.pid, "SIGTERM");
-  } catch {
-    child.kill();
   }
 }
 
@@ -216,50 +144,35 @@ export async function useBundledCaptureFonts(page) {
 
 async function setTheme(page, theme) {
   const button = page
-    .locator('[data-slot="theme-switcher"] [role="radio"]')
+    .locator('[data-slot="docs-topbar-actions"] [data-slot="theme-switcher"] [role="radio"]')
     .nth(theme === "dark" ? 2 : 0);
   await button.waitFor({ state: "visible" });
   if ((await button.getAttribute("aria-checked")) !== "true") await button.click();
-  await page.waitForFunction(
-    (expectedTheme) =>
-      document.documentElement.classList.contains("dark") === (expectedTheme === "dark"),
-    theme,
-  );
-  await settle(page);
+  await page.waitForFunction((value) => document.documentElement.dataset.theme === value, theme);
+  await page.mouse.move(0, 0);
 }
 
-async function discoverPages(page) {
-  const pages = await page.locator("header nav button[data-styleguide-page]").evaluateAll((nodes) =>
+export async function discoverPatterns(page) {
+  const link = page.locator('[data-slot="docs-sidebar"] a[href="/patterns/workflows"]');
+  await link.click({ timeout: NAVIGATION_TIMEOUT_MS });
+  const sections = page.locator("#main-content [data-pattern]");
+  await sections.first().waitFor({ state: "visible", timeout: NAVIGATION_TIMEOUT_MS });
+  const patterns = await sections.evaluateAll((nodes) =>
     nodes.map((node) => ({
-      key: node.getAttribute("data-styleguide-page") ?? "",
-      labelZh: node.textContent?.trim() ?? "",
-      labelEn: node.getAttribute("data-styleguide-label-en") ?? "",
+      key: node.dataset.pattern ?? "",
+      labelZh: node.dataset.readmeLabelZh?.trim() ?? "",
+      labelEn: node.dataset.readmeLabelEn?.trim() ?? "",
     })),
   );
-  if (pages.length === 0) throw new Error("No styleguide pages discovered from the top navigation");
-  for (const item of pages) {
+  for (const item of patterns) {
     if (!/^[a-z0-9-]+$/.test(item.key) || !item.labelZh || !item.labelEn) {
-      throw new Error(`Invalid styleguide screenshot metadata: ${JSON.stringify(item)}`);
+      throw new Error(`Invalid docs screenshot metadata: ${JSON.stringify(item)}`);
     }
   }
-  if (new Set(pages.map((item) => item.key)).size !== pages.length) {
-    throw new Error("Duplicate data-styleguide-page values in top navigation");
+  if (new Set(patterns.map((item) => item.key)).size !== patterns.length) {
+    throw new Error("Duplicate data-pattern values on the workflows page");
   }
-  return pages;
-}
-
-async function selectPage(page, key) {
-  const button = page.locator(`header nav button[data-styleguide-page="${key}"]`);
-  await button.click();
-  await page.waitForFunction(
-    (expectedKey) =>
-      document
-        .querySelector(`header nav button[data-styleguide-page="${expectedKey}"]`)
-        ?.classList.contains("bg-selected") === true,
-    key,
-  );
-  await page.evaluate(() => scrollTo(0, 0));
-  await settle(page);
+  return patterns;
 }
 
 export function createCapturePage(browser) {
@@ -275,36 +188,34 @@ async function capture(outputDir, onPages) {
   try {
     browser = await chromium.launch();
     const page = await createCapturePage(browser);
+    await preview.attach(page);
     await page.goto(preview.url, {
       waitUntil: "networkidle",
       timeout: NAVIGATION_TIMEOUT_MS,
     });
-    await page.locator("header nav").waitFor({ state: "visible", timeout: NAVIGATION_TIMEOUT_MS });
-    const pages = await discoverPages(page);
+    const pages = await discoverPatterns(page);
     onPages(pages);
 
-    for (const item of pages) {
-      await selectPage(page, item.key);
-      for (const theme of ["light", "dark"]) {
-        await setTheme(page, theme);
-        await page.screenshot({
+    for (const theme of ["light", "dark"]) {
+      await setTheme(page, theme);
+      for (const item of pages) {
+        const section = page.locator(`#main-content [data-pattern="${item.key}"]`);
+        await section.scrollIntoViewIfNeeded();
+        await settle(page);
+        await section.screenshot({
           path: path.join(outputDir, `${item.key}-${theme}.png`),
           animations: "disabled",
-          fullPage: false,
         });
       }
     }
+    await page.unrouteAll({ behavior: "wait" });
     await page.close();
     return pages;
   } finally {
     try {
       if (browser) await browser.close();
     } finally {
-      try {
-        stopPreview(preview.child);
-      } finally {
-        await cleanupReadmePreview(preview.buildDir);
-      }
+      await preview.close();
     }
   }
 }
@@ -314,7 +225,7 @@ function escapeCell(value) {
 }
 
 function renderTable(pages, locale) {
-  const header = locale === "zh" ? "| 页面 | Light | Dark |" : "| Page | Light | Dark |";
+  const header = locale === "zh" ? "| 示例 | Light | Dark |" : "| Example | Light | Dark |";
   const alignment = "| --- | --- | --- |";
   const rows = pages.map((item) => {
     const label = locale === "zh" ? item.labelZh : item.labelEn;

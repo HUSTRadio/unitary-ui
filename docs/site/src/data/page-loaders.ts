@@ -16,6 +16,7 @@ export const DOCS_PAGE_RESOURCES = {
   "color-schemes": createPrefetch(() => import("../color-schemes/page")),
   "color-scheme-api": createPrefetch(() => import("../pages/color-scheme-api")),
   charts: createPrefetch(() => import("../pages/charts-gallery")),
+  workflows: createPrefetch(() => import("../components/patterns/workflows")),
   "app-shell": createPrefetch(() => import("../components/patterns/app-shell-demo")),
   "site-shell": createPrefetch(() => import("../components/patterns/site-shell-demo")),
 };

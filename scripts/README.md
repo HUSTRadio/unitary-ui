@@ -89,32 +89,35 @@ These commands cover every route in both languages without calling a model. The 
 
 ## README 截图 / README screenshots
 
-每次 README 捕获都从当前真实 living styleguide 源码创建新的独立临时生产构建，
-再启动 preview。生成、只读检查与 pre-push 截图门禁共用这条路径，不复用旧构建。
-构建或预览启动失败会停止后续捕获，推送门禁不放行；成功和失败时均清理临时产物，
-不覆盖组件库发布输出。
+在仓库根目录运行以下命令，更新两份 README 的示例表格和 `images/styleguide/` 下的截图，再只读检查一次。
 
-页面仍从真实导航的 `data-styleguide-page` 元数据动态发现，每页捕获浅色与深色主题，
-视口为 1440×900。页面创建及捕获前均应用减少动画偏好，让 JS 动画停止并呈现静态插画。
-既有像素规则保留：最多 16 个不同像素，每个 RGB 通道差值最多 10/255，尺寸与 alpha
-必须完全一致；漂移、缺失或损坏文件仍会阻止检查通过。
-
-Every README capture creates a fresh, isolated temporary production build from the current real
-living styleguide source, then starts a preview. Generation, read-only checks and the pre-push
-screenshot gate share this path without reusing old builds. Build or preview-startup failures stop
-capture and block the push gate. Temporary artifacts are cleaned up on success and failure without
-overwriting library release output.
-
-Pages remain dynamically discovered from the real navigation's `data-styleguide-page` metadata.
-Every page has light and dark captures at 1440×900. Reduced motion is applied at page creation and
-before capture, stopping JavaScript animation and showing static illustrations. Existing pixel
-rules remain: at most 16 differing pixels, at most 10/255 difference per RGB channel, and exactly
-matching dimensions and alpha. Drift, missing files and corrupt files still fail the check.
+Run these commands from the repository root to update the example tables in both READMEs and
+the screenshots under `images/styleguide/`, then check them without writing changes.
 
 ```sh
 pnpm run docs:readme:screenshots
 pnpm run docs:readme:screenshots:check
 ```
+
+生成、检查和 pre-push 钩子都会将当前文档站构建到独立的临时目录。浏览器从侧栏进入
+[业务流程](../docs/site/src/components/patterns/workflows.tsx)（`/#/patterns/workflows`），
+按页面顺序截取带有 `data-pattern` 的各个示例。新增示例时，为它指定唯一的 ID，用
+`data-readme-label-zh` 和 `data-readme-label-en` 提供中英文标题。每个示例在 1440×900
+视口下分别截取浅色和深色主题，只保留示例区域。浏览器开启减少动画并使用随库提供的字体。
+
+检查要求图片尺寸和 alpha 完全一致。最多允许 16 个像素不同，每个 RGB 通道的差值不能超过
+10/255。构建、预览或截图失败，文件缺失、损坏或超出容差，都会阻止推送。预览结束后清理临时构建。
+
+Generation, checks and the pre-push hook each build the current docs site in a fresh temporary
+directory. The browser opens [Workflows](../docs/site/src/components/patterns/workflows.tsx)
+(`/#/patterns/workflows`) from the sidebar and captures sections marked with `data-pattern` in
+page order. Give each new example a unique ID and supply both titles with `data-readme-label-zh`
+and `data-readme-label-en`. The browser uses a 1440×900 viewport, reduced motion and bundled
+fonts, cropping each light and dark capture to the example.
+
+Dimensions and alpha must match exactly. At most 16 pixels may differ, by at most 10/255 per RGB
+channel. Build, preview or capture failures, missing or corrupt files and drift beyond that
+tolerance block the push. The temporary build is removed after preview.
 
 ## Task completion / 任务收尾
 

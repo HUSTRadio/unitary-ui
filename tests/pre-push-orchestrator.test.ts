@@ -139,7 +139,7 @@ afterEach(() => {
 describe("统一 pre-push 编排", () => {
   it("并发 hooks 等待完整检查链完成，并保留各自的 stdin", async () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "fix(ui): concurrent gates");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "fix(ui): concurrent gates");
     const screenshot = path.join(dir, "serialized-screenshot.mjs");
     const docs = path.join(dir, "serialized-docs.mjs");
     writeFileSync(
@@ -217,7 +217,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("漂移更新无改动且只读复核通过时继续推送，不要求空提交", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "fix(ui): adjust page");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "fix(ui): adjust page");
     const { result, docsMarker } = runHook({
       dir,
       remoteSha,
@@ -234,7 +234,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("漂移更新无改动且复核仍漂移时明确报告不稳定，不要求空提交", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "fix(ui): adjust page");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "fix(ui): adjust page");
     const { result, docsMarker } = runHook({
       dir,
       remoteSha,
@@ -250,7 +250,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("在截图更新前拒绝未提交的已跟踪文件，保留用户修改", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "fix(ui): adjust page");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "fix(ui): adjust page");
     writeFileSync(path.join(dir, "README.md"), "user edits\n");
     const { result, screenshotCalled, docsMarker } = runHook({
       dir,
@@ -267,7 +267,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("在任一 gate 前拒绝会被读取的未跟踪输入文件", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "fix(ui): adjust page");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "fix(ui): adjust page");
     mkdirSync(path.join(dir, "public"));
     writeFileSync(path.join(dir, "public", "gallery.svg"), "uncommitted image");
     const { result, screenshotCalled, docsMarker } = runHook({
@@ -284,8 +284,8 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("待推送提交与 HEAD 不一致时拒绝用当前工作区验证", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "fix(ui): first page");
-    addCommit(dir, "src/App.tsx", "fix(ui): another page");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "fix(ui): first page");
+    addCommit(dir, "docs/site/src/App.tsx", "fix(ui): another page");
     const { result, screenshotCalled, docsMarker } = runHook({
       dir,
       remoteSha,
@@ -300,8 +300,8 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("拒绝包含不同受影响提交的多 ref push", () => {
     const { dir, remoteSha } = makeRepo();
-    const otherSha = addCommit(dir, "src/App.tsx", "fix(ui): first page");
-    const localSha = addCommit(dir, "src/App.tsx", "fix(ui): another page");
+    const otherSha = addCommit(dir, "docs/site/src/App.tsx", "fix(ui): first page");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "fix(ui): another page");
     const { result, screenshotCalled } = runHook({
       dir,
       remoteSha,
@@ -316,7 +316,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("显式跳过时不调用 gate，且不宣称验证通过", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "fix(ui): adjust page");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "fix(ui): adjust page");
     const { result, screenshotCalled, docsMarker } = runHook({
       dir,
       remoteSha,
@@ -332,7 +332,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("截图漂移时生成受管文件、给出固定提交信息，并阻止后续检查", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "feat(ui): add page");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "feat(ui): add page");
     const { result, screenshotMarker, docsMarker } = runHook({
       dir,
       remoteSha,
@@ -349,7 +349,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("截图检查异常时说明缺失步骤和恢复命令", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "fix(ui): adjust page");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "fix(ui): adjust page");
     const { result, docsMarker } = runHook({
       dir,
       remoteSha,
@@ -366,7 +366,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("截图无漂移时继续执行现有文档 gate", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "fix(component): correct button");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "fix(component): correct button");
     const { result, screenshotMarker, docsMarker } = runHook({
       dir,
       remoteSha,
@@ -381,7 +381,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("文档 gate 失败时说明未完成的校验和恢复步骤", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "fix(component): correct button");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "fix(component): correct button");
     const { result, docsMarker } = runHook({
       dir,
       remoteSha,
@@ -516,7 +516,7 @@ appendFileSync('gates.txt', 'docs:' + process.env.GATE_NAME + ':' + readFileSync
 
   it("在执行任一 gate 前拒绝格式错误的 ref 记录", () => {
     const { dir, remoteSha } = makeRepo();
-    const localSha = addCommit(dir, "src/App.tsx", "feat(ui): add page");
+    const localSha = addCommit(dir, "docs/site/src/App.tsx", "feat(ui): add page");
     const { result, screenshotMarker, docsMarker } = runHook({
       dir,
       remoteSha,

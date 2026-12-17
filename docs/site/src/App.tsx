@@ -67,6 +67,9 @@ const ColorSchemeApiPage = lazy(() =>
 const ChartsGalleryPage = lazy(() =>
   DOCS_PAGE_RESOURCES.charts.load().then((module) => ({ default: module.ChartsGalleryPage })),
 );
+const WorkflowsPage = lazy(() =>
+  DOCS_PAGE_RESOURCES.workflows.load().then((module) => ({ default: module.WorkflowsPage })),
+);
 const AppShellDemo = lazy(() =>
   DOCS_PAGE_RESOURCES["app-shell"].load().then((module) => ({ default: module.AppShellDemo })),
 );
@@ -82,6 +85,7 @@ const STATIC_PAGE_COMPONENTS = {
 
 const LOCALIZED_PAGE_COMPONENTS = {
   "state-and-events": StateAndEventsPage,
+  workflows: WorkflowsPage,
   "app-shell": AppShellDemo,
   "site-shell": SiteShellDemo,
   charts: ChartsGalleryPage,

@@ -48,12 +48,12 @@ export async function cleanupReadmePreview(directory) {
 async function build(root, directory) {
   const child = spawn(
     process.execPath,
-    packageCommand(root, ["bin", "vite-plus", "vp", "build", "--outDir", directory]),
+    packageCommand(root, ["bin", "vite", "vite", "build", "--config", "docs/vite.config.ts", "--outDir", directory]),
     {
       cwd: root,
       shell: false,
       stdio: ["ignore", "pipe", "pipe"],
-      env: packageLockEnvironment(),
+      env: { ...packageLockEnvironment(), UNITARY_DOCS_MODE: "source", UNITARY_DOCS_TEST_FIXTURES: "0" },
     },
   );
   const release = child.pid ? leasePackageLockProcess(child.pid) : () => {};
@@ -86,7 +86,7 @@ async function build(root, directory) {
   }
 }
 
-/** Build the living styleguide afresh without touching app or library distribution output. */
+/** Build the docs site afresh without touching app or library distribution output. */
 export async function buildReadmePreview(root) {
   if (typeof root !== "string" || !path.isAbsolute(root)) {
     throw new Error("README preview build requires an absolute repository root");

@@ -56,10 +56,10 @@ async function cssOutput(config: UserConfig) {
 }
 
 describe("library and documentation build boundaries", () => {
-  it("loads the production library configuration without any docs or styleguide configuration dependency", async () => {
+  it("loads the production library configuration without any docs configuration dependency", async () => {
     const loaded = await libraryConfig();
     expect(loaded.dependencies.some(file => /[\\/]docs[\\/]/.test(file))).toBe(false);
-    expect(loaded.dependencies).not.toContain(path.join(ROOT, "vite.config.ts"));
+    expect(loaded.dependencies).not.toContain(path.join(ROOT, "docs/vite.config.ts"));
     // 根入口保持单文件构建；子路径门面由 fix-css-font-urls 生成（M1-03）。
     expect(loaded.config.build?.lib).toMatchObject({
       entry: path.join(ROOT, "src/lib/bundle.ts"),
@@ -135,14 +135,13 @@ describe("library and documentation build boundaries", () => {
     }
   }, 30_000);
 
-  it("includes docs demo utilities only in the living styleguide stylesheet", async () => {
+  it("excludes docs example utilities from the library stylesheet", async () => {
     const root = fixture();
     const docs = path.join(root, "docs/site/src/examples");
     mkdirSync(docs, { recursive: true });
     symlinkSync(path.join(ROOT, "node_modules"), path.join(root, "node_modules"), process.platform === "win32" ? "junction" : "dir");
     writeFileSync(path.join(root, "package.json"), '{"type":"module"}\n');
     for (const name of ["index.css", "color-schemes.css"]) copyFileSync(path.join(ROOT, "src/styles", name), path.join(root, "src/styles", name));
-    copyFileSync(path.join(ROOT, "src/styleguide.css"), path.join(root, "src/styleguide.css"));
     writeFileSync(path.join(root, "src/library.tsx"), 'export const library = <div className="m-[617px]" />;\n');
     writeFileSync(path.join(docs, "demo.example.tsx"), 'export const docs = <div className="p-[619px]" />;\n');
     const entry = path.join(root, "src/entry.js");
@@ -165,8 +164,5 @@ describe("library and documentation build boundaries", () => {
     for (const shape of ["circle", "circular", "pill", "capsule", "continuous"]) {
       expect(selectors.has(`.rounded-${shape}`), `Missing public shape utility: ${shape}`).toBe(true);
     }
-    const styleguide = await run("./styleguide.css");
-    expect(styleguide).toContain("margin:617px");
-    expect(styleguide).toContain("padding:619px");
   });
 });

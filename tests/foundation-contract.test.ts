@@ -106,9 +106,6 @@ describe("Geist foundation and docs shell contract", () => {
     expect(metrics).toContain("--font-metric-cjk-ratio");
     expect(metrics).toContain("MutationObserver");
     expect(metrics).toContain('attributeFilter: ["data-font-tier", "style"]');
-    // 主 App 与 docs 站都挂载探针
-    const app = await read("src/App.tsx");
-    expect(app).toContain("useFontMetrics");
     const docsApp = await read("docs/site/src/App.tsx");
     expect(docsApp).toContain("useFontMetrics");
   });
