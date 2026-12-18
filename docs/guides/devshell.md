@@ -4,10 +4,14 @@
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm dev:shell --backend codex
+pnpm dev:shell
 ```
 
-打开 `http://127.0.0.1:5274`，首次使用时填写显示名称。预览区默认显示中文「业务流程」。在桌面上按住 Ctrl 点击「重置表单」，输入复现步骤，再按 Ctrl+Enter 入队。窄屏可长按元素并打开浮球。入队不会调用模型。
+打开 `http://127.0.0.1:5274`，首次使用时填写显示名称，选择新会话使用的 Agent。检测到 Codex 后，工作台会优先推荐它。
+
+已有工作台可在控制栏点击 **Agent**，选择 **Codex**。工作台会记住选择，所有协作者的新会话都使用它。已有会话和草稿不受影响。如需在启动时覆盖上次选择，运行 `pnpm dev:shell --backend codex`。
+
+预览区默认显示中文「业务流程」。在桌面上按住 Ctrl 点击「重置表单」，输入复现步骤，再按 Ctrl+Enter 入队。窄屏可长按元素并打开浮球。入队不会调用模型。
 
 **直接按 Enter 会新建模型会话**，需要已登录的 CLI，可能消耗额度。后端可选 `codex`、`codebuddy` 或 `opencode-v2`。先在设置里检查权限，Codex 默认只读。委托修改代码时才选 `acceptEdits`。派发前检查队列与资源租约，避免和外部编辑器重复处理同一项。
 
@@ -17,7 +21,7 @@ pnpm dev:shell --backend codex
 pnpm dev:shell --route /components/button --lang en-US --docs-port 5174
 ```
 
-脚本按文档路由表检查页面，固定当前仓库为工作区。默认文档端口为 5173，工作台端口可用 `--port` 指定。端口冲突时会退出。Ctrl+C 同时关闭两个服务。如果已经在 5173 运行了本项目的文档站，另开终端运行 `pnpm start:shell --backend codex`，它只启动工作台。
+脚本按文档路由表检查页面，固定当前仓库为工作区。默认文档端口为 5173，工作台端口可用 `--port` 指定。端口冲突时会退出。Ctrl+C 同时关闭两个服务。如果已经在 5173 运行了本项目的文档站，另开终端运行 `pnpm start:shell`，它只启动工作台。
 
 默认使用锁文件固定的 npm 包。联调工作台源码时，在可信的 Frontend VibeShell 仓库安装依赖并运行 `pnpm run build`，再回到这里执行以下命令。按实际位置替换路径。
 

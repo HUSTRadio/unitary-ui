@@ -64,7 +64,7 @@ Choose a dev server for the area you want to change and open the URL printed in 
 | --- | --- | --- |
 | Library components or styles | `pnpm dev` | `src/components/ui/` and `src/styles/`. Open the component guide to see your change. |
 | Component guides or API examples | `pnpm dev` | `docs/site/src/`. Try the examples at `/#/patterns/workflows` and check both languages. |
-| Select elements and work with an agent | `pnpm dev:shell --backend codex` | Starts the docs site and [workbench](./docs/guides/devshell.en.md) together. |
+| Select elements and work with an agent | `pnpm dev:shell` | Starts the docs site and [workbench](./docs/guides/devshell.en.md) together. |
 | Product homepage | `pnpm run dev:website` | `website/src/`. The homepage links to the local docs site. |
 
 Before committing a component change, run its test. Here is the command for Button.

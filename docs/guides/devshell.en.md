@@ -4,10 +4,14 @@ Use Node.js 24 and the repository's pinned pnpm from the repository root. Run `p
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm dev:shell --backend codex
+pnpm dev:shell
 ```
 
-Open `http://127.0.0.1:5274` and enter a display name on first use. The preview opens Workflows in Chinese. Ctrl-click “重置表单” (Reset form), describe the steps and press Ctrl+Enter to queue the request. On narrow screens, long-press an element and open the floating control. Queuing does not call a model.
+Open `http://127.0.0.1:5274` and enter a display name. On first use, select an agent for new sessions. The workbench suggests Codex when it finds the CLI.
+
+To switch an existing workbench, click **Agent** in the control rail and select **Codex**. This choice applies to new sessions for everyone in the workbench. Existing sessions and drafts stay intact. Run `pnpm dev:shell --backend codex` to override the saved choice at startup.
+
+The preview opens Workflows in Chinese. Ctrl-click “重置表单” (Reset form), describe the steps and press Ctrl+Enter to queue the request. On narrow screens, long-press an element and open the floating control. Queuing does not call a model.
 
 **Enter starts a model session** and may consume quota. Sign in to your preferred CLI first. The supported backends are `codex`, `codebuddy` and `opencode-v2`. Check permissions in Settings. Codex defaults to read-only. Select `acceptEdits` only for delegated edits. Check the queue and leases before dispatching work that an external editor might already be handling.
 
@@ -17,7 +21,7 @@ Open `http://127.0.0.1:5274` and enter a display name on first use. The preview 
 pnpm dev:shell --route /components/button --lang en-US --docs-port 5174
 ```
 
-The launcher validates the route against the docs registry and binds the workspace to this checkout. Docs default to port 5173. Use `--port` for the workbench. Port conflicts stop startup. Ctrl+C closes both services. If this project's docs are already running on 5173, run `pnpm start:shell --backend codex` in another terminal to start only the workbench.
+The launcher validates the route against the docs registry and binds the workspace to this checkout. Docs default to port 5173. Use `--port` for the workbench. Port conflicts stop startup. Ctrl+C closes both services. If this project's docs are already running on 5173, run `pnpm start:shell` in another terminal to start only the workbench.
 
 The default uses the npm package pinned in the lockfile. To test a trusted local Frontend VibeShell checkout, install its dependencies and run `pnpm run build` there. Return here and adjust this path as needed.
 

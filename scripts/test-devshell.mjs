@@ -73,11 +73,14 @@ try {
   });
   await page.goto(origin);
   await page.getByLabel("你的显示名称").fill("Review");
+  await page.getByLabel("新会话 Agent", { exact: true }).selectOption("codex");
   const bootstrap = page.waitForResponse(
     (response) => response.url() === origin + "/api/bootstrap" && response.status() === 201,
   );
   await page.getByRole("button", { name: "初始化工作台" }).click();
-  const { token: owner } = await (await bootstrap).json();
+  const { token: owner, snapshot: initial } = await (await bootstrap).json();
+  assert.equal(initial.settings.backend, "codex");
+  await expect(page.getByRole("button", { name: "切换新会话 Agent，当前 Codex" })).toBeVisible();
   const frame = page.frameLocator("iframe[title='开发目标页面']");
   const reset = frame.getByRole("button", { name: "Reset form" });
   await reset.click({ modifiers: ["Control"], timeout: 30000 });

@@ -64,7 +64,7 @@ pnpm install --frozen-lockfile
 | --- | --- | --- |
 | 库组件或样式 | `pnpm dev` | `src/components/ui/`、`src/styles/`。在文档站打开对应组件。 |
 | 组件文档或 API 示例 | `pnpm dev` | `docs/site/src/`。在 `/#/patterns/workflows` 试用组合示例，切换中英文检查说明。 |
-| 选取页面元素，交给 AI 协作 | `pnpm dev:shell --backend codex` | 同时启动文档和[开发工作台](./docs/guides/devshell.md)。 |
+| 选取页面元素，交给 AI 协作 | `pnpm dev:shell` | 同时启动文档和[开发工作台](./docs/guides/devshell.md)。 |
 | 产品首页 | `pnpm run dev:website` | `website/src/`。首页可以直接跳到本地文档站。 |
 
 提交组件修改前，先运行对应的测试。下面以 Button 为例。
