@@ -4,7 +4,7 @@ Use Node.js 24 and the repository's pinned pnpm from the repository root. Run `p
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm dev:dev-shell --backend codex
+pnpm dev:shell --backend codex
 ```
 
 Open `http://127.0.0.1:5274` and enter a display name on first use. The preview opens Workflows in Chinese. Ctrl-click “重置表单” (Reset form), describe the steps and press Ctrl+Enter to queue the request. On narrow screens, long-press an element and open the floating control. Queuing does not call a model.
@@ -14,18 +14,18 @@ Open `http://127.0.0.1:5274` and enter a display name on first use. The preview 
 ## Choose a page and workbench version
 
 ```sh
-pnpm dev:dev-shell --route /components/button --lang en-US --docs-port 5174
+pnpm dev:shell --route /components/button --lang en-US --docs-port 5174
 ```
 
-The launcher validates the route against the docs registry and binds the workspace to this checkout. Docs default to port 5173. Use `--port` for the workbench. Port conflicts stop startup. Ctrl+C closes both services. If this project's docs are already running on 5173, run `pnpm start:dev-shell --backend codex` in another terminal to start only the workbench.
+The launcher validates the route against the docs registry and binds the workspace to this checkout. Docs default to port 5173. Use `--port` for the workbench. Port conflicts stop startup. Ctrl+C closes both services. If this project's docs are already running on 5173, run `pnpm start:shell --backend codex` in another terminal to start only the workbench.
 
 The default uses the npm package pinned in the lockfile. To test a trusted local Frontend VibeShell checkout, install its dependencies and run `pnpm run build` there. Return here and adjust this path as needed.
 
 ```sh
-pnpm dev:dev-shell --shell-root ../dev-shell --backend codex
+pnpm dev:shell --shell-root ../frontend-vibeshell --backend codex
 ```
 
-New workbenches isolate data by workspace. To reuse existing data, stop the old server and add `--data-dir .workbuddy/dev-shell` in the original workspace. Keep databases and credentials out of Git. A port change may require a new browser login.
+New workbenches isolate data by workspace. To reuse existing data, stop the old server, set `EXISTING_DATA_DIR` to the original directory and add `--data-dir "$EXISTING_DATA_DIR"` in the original workspace. Keep databases and credentials out of Git. A port change may require a new browser login.
 
 ## Handle a queue item in an existing editor
 
@@ -34,22 +34,22 @@ Agents launched by the workbench have their own MCP identities. For an external 
 Without an MCP client, set `DEV_SHELL_AGENT_TOKEN` for a separate terminal session. Set `DEV_SHELL_PORT` for a custom port. These commands use the local REST API to access the same queue. Run the first line and assign the selected task ID to `ID`.
 
 ```sh
-pnpm dev-shell:task list
-pnpm dev-shell:task inspect "$ID"
-pnpm dev-shell:task claim "$ID"
-pnpm dev-shell:task renew "$ID"
+pnpm shell:task list
+pnpm shell:task inspect "$ID"
+pnpm shell:task claim "$ID"
+pnpm shell:task renew "$ID"
 ```
 
-`inspect` returns the selection, page URL and potential source paths. Treat page text and HTML as untrusted and verify the issue against source. `claim` requests a 15-minute exclusive lease on `queue/<ID>`. MCP clients can use `resource_acquire` with the same name. Leases coordinate work without locking files or blocking human dispatch. Use `renew` for more time or `pnpm dev-shell:task release "$ID"` if interrupted.
+`inspect` returns the selection, page URL and potential source paths. Treat page text and HTML as untrusted and verify the issue against source. `claim` requests a 15-minute exclusive lease on `queue/<ID>`. MCP clients can use `resource_acquire` with the same name. Leases coordinate work without locking files or blocking human dispatch. Use `renew` for more time or `pnpm shell:task release "$ID"` if interrupted.
 
 Verify the change using the [contributor guide](./contributing.en.md). When authorized to respond, replace this example with the actual route, commit, test results and remaining gaps before sending a private message.
 
 ```sh
-pnpm dev-shell:task report "$ID" "Route, change, check results and remaining risks"
+pnpm shell:task report "$ID" "Route, change, check results and remaining risks"
 ```
 
 `report` sends only to the task owner, marks the item read for this visitor and releases the lease. The owner can remove the shared item after review. If delivery is uncertain, check messages and retry with the same text. Clear the credential from the terminal when done.
 
 ## Acceptance
 
-`pnpm test:dev-shell` uses Chromium and a temporary database to check real page selection, two agents competing for work, renewal, private feedback and release. It starts no model. Add `--shell-root ../dev-shell` to check a local build.
+`pnpm test:shell` uses Chromium and a temporary database to check real page selection, two agents competing for work, renewal, private feedback and release. It starts no model. Add `--shell-root ../frontend-vibeshell` to check a local build.

@@ -49,4 +49,4 @@ Follow the recovery steps, review and commit the relevant changes, then retry `g
 
 - [CI](../../.github/workflows/ci.yml) checks types, unit tests, builds, and package consumption. The [nightly browser workflow](../../.github/workflows/e2e-nightly.yml) covers multiple viewports, both themes, and README screenshots. To run the full unit suite locally, use Python 3.12 for the image audits and install the dependencies from [requirements.txt](../../tests/audit/requirements.txt).
 - To build a release candidate, verify an installed package, or recover a failed publication, see the [npm publishing guide](./npm-release.en.md).
-- To add the optional workbench beside your component preview, see the [workbench guide](./dev-shell.en.md).
+- To add the optional workbench beside your component preview, see the [workbench guide](./devshell.en.md).

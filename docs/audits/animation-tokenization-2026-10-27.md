@@ -58,7 +58,7 @@
 | P2 | `src/styles/index.css:1997`、`:3146`、`:3147` | multi-select-trigger 的 `150ms`，input-focus-ring 两处 `0.15s` 未跟随 fast=120ms；已登记例外 | 明确是否跟随 feedback，并检查 utility 与组件类的层叠后收敛 |
 | P3 | `src/styles/index.css:3167` | phone-frame 仍用 `0.2s`；虽与当前 base 同值，主题调节后不会同步 | 在保持契约前提下引用适合的时长 token |
 | P3 | `src/components/ui/search-input.tsx:92` | 同行使用 `transition-all` 与 `[animation-duration:150ms]`；后者不能指定 transition 的时长，账本描述为“缩放过渡”存在歧义 | 先确认是否需要该 animation 属性；不能机械替换后声称修复了 transition |
-| P3 | `packages/dev-shell/src/styles.css:51` | 独立应用的重连提示使用 `pulse 1s infinite alternate`，时长和默认 `ease` 未接入共享动效 token | 单独决定应用级周期/曲线标准，或记为明确例外；无需强行改成 1400ms |
+| P3 | `packages/devshell/src/styles.css:51` | 独立应用的重连提示使用 `pulse 1s infinite alternate`，时长和默认 `ease` 未接入共享动效 token | 单独决定应用级周期/曲线标准，或记为明确例外；无需强行改成 1400ms |
 
 P2/P3 表示本次整改建议次序，不是安全严重性。上述历史例外是已有技术债，不因治理测试通过就变成已完成迁移。
 
@@ -84,7 +84,7 @@ P2/P3 表示本次整改建议次序，不是安全严重性。上述历史例�
 
 ## 合理例外与不应机械 token 化的内容
 
-- reduced-motion 的 `0.01ms` 是刻意极小的全局兜底，`src/styles/index.css:1531`；dev-shell 也有对应本地兜底 `packages/dev-shell/src/styles.css:210`。
+- reduced-motion 的 `0.01ms` 是刻意极小的全局兜底，`src/styles/index.css:1531`；devshell 也有对应本地兜底 `packages/devshell/src/styles.css:210`。
 - loading spin 的 `1s linear` 是明确允许的匀速旋转。`tests/audit/motion-easing-allowlist.json` 将消费限定为 loading-icon、spinner、gauge、destructive-action-modal 四个文件。
 - `--animate-copy-check-draw` 内部的 `0.2s`、`--animate-spin` 的 `1s`、`--animate-pulse` 的 `2s` 已封装为命名 animation token，按现行 duration 政策不算调用处违规；但它们也不自动跟随四档时长。若要求所有动画整体缩放，应另行定义这种契约。
 - hamburger 的 20ms 间隔与 240ms 项动画是明确本地编排参数，见 `src/components/ui/hamburger-menu.tsx:178`。copy-button 的 60ms delay、交互 dwell、自动消失时间和拖拽即时更新不应混为过渡时长档位。
@@ -147,7 +147,7 @@ pnpm run test -- tests/duration-tokens.test.ts tests/ease-tokens.test.ts tests/m
 1. 先补 Avatar loop token 与 Calendar duration 旁路，并添加针对其实际根因的回归证据。
 2. 对 book、focus-ring、multi-select、phone 的已有例外逐项决策；当前档位已变，不能用“同值替换”掩盖节奏变化。澄清 SearchInput 属性用途并更新账本理由。
 3. 完善扫描器：覆盖 arbitrary animation、JS duration、第三方默认值，缩小 delay 排除粒度；统一消费者扫描边界并保留示例/资产例外。
-4. 在保持已有运行契约的前提下逐步增加语义别名消费；独立定义 dev-shell 本地循环是否需要共享的规范。
+4. 在保持已有运行契约的前提下逐步增加语义别名消费；独立定义 devshell 本地循环是否需要共享的规范。
 
 ## 首批整改结果（2026-10-27）
 
@@ -159,7 +159,7 @@ pnpm run test -- tests/duration-tokens.test.ts tests/ease-tokens.test.ts tests/m
 | 例外账本 | 澄清固定字面量不保证与可调 fast/base 档位同值，以及 SearchInput 的 animation-duration 用途；历史数值保留为迁移依据 |
 | 文档与消费关联 | 补充 Avatar/Calendar 双语调节契约，global-tokens 浏览器合同登记对应 component owners |
 
-本轮 runtime 改动只涉及 Avatar 和 Calendar，未改变公共 props、包入口或共享 token 数值。模板无需修改。Book、focus-ring、MultiSelect、Phone、SearchInput 和 dev-shell 的剩余事项，以及 JS duration AST/扫描范围等进一步治理工作仍保留在审计清单中，未声称全部完成。
+本轮 runtime 改动只涉及 Avatar 和 Calendar，未改变公共 props、包入口或共享 token 数值。模板无需修改。Book、focus-ring、MultiSelect、Phone、SearchInput 和 devshell 的剩余事项，以及 JS duration AST/扫描范围等进一步治理工作仍保留在审计清单中，未声称全部完成。
 
 ### 新鲜验证证据
 
@@ -185,7 +185,7 @@ pnpm run docs:llm:check
 
 浏览器命令首次在沙箱中因 Vite 读取已安装依赖的 `package.json` 被拒绝而返回 exit 1，未进入用例执行；在沙箱外运行同一命令后 8 项全部首过。相关单测另有既有 jsdom Canvas 提示，不影响成功退出码。
 
-统一计划排除 147 个其他已改路径，但当前 `.workbuddy` 归档发现问题及共享文档 owner 回退仍选出 341 个 unit 文件、61 个 browser specs、全部 layout routes，共 32 步。依仓库范围规则改用上面的等价聚焦检查，没有执行 `--full` 或 `--allow-broad`。本轮无类型签名、共享 token 数值、打包入口或依赖变化；实际浏览器已验证新增工具类的生成和消费，因此未为这些未受影响的契约运行整库 typecheck/build、package acceptance、全站布局、模板/网站/dev-shell 全套检查。Motion-only 修改保持截图捕获状态，未重新生成 README 截图。此处对这些遗漏均不作通过声明。
+统一计划排除 147 个其他已改路径，但当前 `.workbuddy` 归档发现问题及共享文档 owner 回退仍选出 341 个 unit 文件、61 个 browser specs、全部 layout routes，共 32 步。依仓库范围规则改用上面的等价聚焦检查，没有执行 `--full` 或 `--allow-broad`。本轮无类型签名、共享 token 数值、打包入口或依赖变化；实际浏览器已验证新增工具类的生成和消费，因此未为这些未受影响的契约运行整库 typecheck/build、package acceptance、全站布局、模板/网站/devshell 全套检查。Motion-only 修改保持截图捕获状态，未重新生成 README 截图。此处对这些遗漏均不作通过声明。
 
 ## 第二阶段：历史过渡时长收敛
 
@@ -202,7 +202,9 @@ pnpm run docs:llm:check
 
 新增 policy 回归首次将 owner 名当作 route 参数传入而失败，已改为真实 `/components/<owner>` 路径，并补源码路径匹配后取得 51/51。验证 dry-run 首次包含尚未修改的报告路径，被正确拒绝；本节写入后按实际任务路径重新审阅计划。
 
-## 第三阶段：dev-shell 复用公共循环动画
+## 第三阶段：devshell 复用公共循环动画
+
+> 工作台已迁至 Frontend VibeShell 仓库。本文中的工作台路径已按当前目录名更新，审计结果仍对应原提交。
 
 第二阶段已签名提交为 `2530fdea`。
 
@@ -211,8 +213,8 @@ pnpm run docs:llm:check
 独立复核命令与结果：
 
 ```sh
-node node_modules/@playwright/test/cli.js test --config packages/dev-shell/playwright.config.ts --grep "reconnecting feedback"
-node node_modules/vite/bin/vite.js build --config packages/dev-shell/vite.config.ts
+node node_modules/@playwright/test/cli.js test --config packages/devshell/playwright.config.ts --grep "reconnecting feedback"
+node node_modules/vite/bin/vite.js build --config packages/devshell/vite.config.ts
 ```
 
 浏览器 **8 passed，exit 0**，涵盖 1280/1024/1023/390px × light/dark；通过真实 WebSocket 中断验证重连状态，检查公共周期、中点 keyframe、局部 token/easing 覆盖、动态减少动画及恢复。生产构建 **exit 0**，实际发射公共 pulse token；仅剩库内 50% opacity=.5 的定义。测试主动中断连接产生的 proxy reset 日志及构建 chunk 大小提示不影响成功退出码。分工实现后由主代理重新运行上述命令复核。
@@ -223,12 +225,12 @@ node node_modules/vite/bin/vite.js build --config packages/dev-shell/vite.config
 
 第三阶段已签名提交为 `87c0c8db`。
 
-- duration/easing 扫描覆盖核心 `src`、完整 docs shell/page/CSS、website、动态发现的模板 `src` 和 dev-shell UI；排除测试、生成镜像及纯文案/代码展示的字面值，运行配置仍接受 AST 检查。
+- duration/easing 扫描覆盖核心 `src`、完整 docs shell/page/CSS、website、动态发现的模板 `src` 和 devshell UI；排除测试、生成镜像及纯文案/代码展示的字面值，运行配置仍接受 AST 检查。
 - JS duration 检查 Motion transition、属性级/default 嵌套配置、类型标记配置、导入的 animate 调用及原生 WAAPI timing。按 seconds/ms 归一化；零时长、delay/dwell、toast 自动消失和媒体 duration 保留独立语义。
 - JS/CSS 固定 Bezier、数值 curve tuple 和固定缓动关键词不能绕过共享来源。CSS 标准关键词坐标仅豁免 parser 的指定 declaration；Hitu 带 frame 的作者片段保留非线性数值曲线（含 shorthand frame），生成表仍由原有确定性检查保护。
 - 剩余历史 Grid debug 2s 基线同时冻结 literal、文件和 6 次实例上限，不能借同 literal 扩展文件或在原文件增加实例；已迁移的历史 literal 不能以旧基线身份返回。
-- reduced-motion 明确登记库与 dev-shell 两处兜底。最终账本为 **5 个 literal、6 个 literal-file 配对、4 个文件**：3 个 token 编辑演示值、2 处极短减少动画兜底及 Grid debug。没有为新的产品固定时长添加例外。
-- 新增源码输入关联，网站、模板和 dev-shell UI 修改会选择对应治理测试。
+- reduced-motion 明确登记库与 devshell 两处兜底。最终账本为 **5 个 literal、6 个 literal-file 配对、4 个文件**：3 个 token 编辑演示值、2 处极短减少动画兜底及 Grid debug。没有为新的产品固定时长添加例外。
+- 新增源码输入关联，网站、模板和 devshell UI 修改会选择对应治理测试。
 
 最终治理聚焦验证：
 
@@ -237,7 +239,7 @@ pnpm run test -- tests/motion-duration-governance.test.ts tests/motion-easing-go
 pnpm run typecheck:tests
 ```
 
-结果：**3 文件、96 用例通过，exit 0；typecheck:tests exit 0**。前述 20 项组件浏览器与 8 项 dev-shell 浏览器、token catalog、完整 248 页语料确定性证据均保留；本阶段只改治理和报告，没有 runtime/文档应用输入变化，因此没有重复运行已通过的运行检查。
+结果：**3 文件、96 用例通过，exit 0；typecheck:tests exit 0**。前述 20 项组件浏览器与 8 项 devshell 浏览器、token catalog、完整 248 页语料确定性证据均保留；本阶段只改治理和报告，没有 runtime/文档应用输入变化，因此没有重复运行已通过的运行检查。
 
 边界：此处是直接语法与约定上下文检查，不是完整 TypeScript 符号/数据流证明；作者资产、帧数、delay/dwell 继续遵循各自契约。reduced-motion 的新增节点仍需维护合同并做运行验收，不能仅由文件名单推断全覆盖。首次审计已确认的运行硬编码及本报告列出的治理缺口已收敛，不由此推导任意未来代码都无法绕过规范。
 

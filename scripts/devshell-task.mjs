@@ -1,4 +1,4 @@
-import { task } from "./lib/dev-shell.mjs";
+import { task } from "./lib/devshell.mjs";
 
 try {
   const [action = "list", id, ...notes] = process.argv.slice(2);

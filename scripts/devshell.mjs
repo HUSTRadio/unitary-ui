@@ -1,11 +1,11 @@
 import { fork } from "node:child_process";
 import { once } from "node:events";
-import { realpathSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { createServer } from "vite";
 import { packageCommand } from "./lib/package-command.mjs";
-import { portNumber, root } from "./lib/dev-shell.mjs";
+import { portNumber, root } from "./lib/devshell.mjs";
 
 const { values } = parseArgs({
   options: {
@@ -35,6 +35,10 @@ const [installed] = packageCommand(root, [
 const cli = realpathSync(
   values["shell-root"] ? path.resolve(values["shell-root"], "dist/server/cli.js") : installed,
 );
+// Each supported release names its IPC shutdown message after its short CLI alias.
+const manifest = JSON.parse(readFileSync(path.resolve(cli, "../../../package.json"), "utf8"));
+const alias = Object.keys(manifest.bin).find((name) => name !== "frontend-vibeshell");
+if (!alias) throw Error("Missing workbench CLI alias");
 const target = `http://127.0.0.1:${docsPort}/?lang=${values.lang}#${values.route}`;
 const args = ["--workspace", root, "--target", target, "--port", String(port)];
 for (const option of ["backend", "data-dir"]) {
@@ -53,7 +57,7 @@ function stop() {
   if (stopping) return;
   stopping = true;
   if (child?.connected)
-    child.send("dev-shell:shutdown", (error) => {
+    child.send(`${alias}:shutdown`, (error) => {
       if (error && child.exitCode === null) child.kill();
     });
 }

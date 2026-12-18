@@ -49,4 +49,4 @@ pnpm run docs:llm:check
 
 - [CI](../../.github/workflows/ci.yml) 检查类型、单测、构建和包消费等契约。[夜间浏览器工作流](../../.github/workflows/e2e-nightly.yml)检查多视口、两种主题和 README 截图。若要在本地跑全量单测，图像审计需要 Python 3.12，依赖见 [requirements.txt](../../tests/audit/requirements.txt)。
 - 若要构建待发布的库、验证安装后的行为或恢复失败的发布，见 [npm 发布指南](./npm-release.md)。
-- 若要在组件预览旁使用开发工作台，见[工作台接入指南](./dev-shell.md)。
+- 若要在组件预览旁使用开发工作台，见[工作台接入指南](./devshell.md)。

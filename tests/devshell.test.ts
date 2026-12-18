@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { portNumber, root, sourceHints, task } from "../scripts/lib/dev-shell.mjs";
+import { portNumber, root, sourceHints, task } from "../scripts/lib/devshell.mjs";
 
 afterEach(() => vi.unstubAllGlobals());
 

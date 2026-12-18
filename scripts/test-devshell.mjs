@@ -6,7 +6,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { chromium, expect } from "@playwright/test";
-import { root, task } from "./lib/dev-shell.mjs";
+import { root, task } from "./lib/devshell.mjs";
 
 async function freePort() {
   const server = createServer().listen(0, "127.0.0.1");
@@ -30,7 +30,7 @@ if (local.length && (local.length !== 2 || local[0] !== "--shell-root"))
   throw Error("Expected --shell-root PATH");
 const scratch = await mkdtemp(path.join(tmpdir(), "unitary-shell-"));
 const child = fork(
-  path.join(root, "scripts/dev-shell.mjs"),
+  path.join(root, "scripts/devshell.mjs"),
   ["--port", port, "--docs-port", docsPort, "--data-dir", scratch, "--lang", "en-US", ...local],
   { cwd: root, env, silent: true },
 );
@@ -72,7 +72,11 @@ try {
   });
   await page.goto(origin);
   await page.getByLabel("你的显示名称").fill("Review");
+  const bootstrap = page.waitForResponse(
+    (response) => response.url() === origin + "/api/bootstrap" && response.status() === 201,
+  );
   await page.getByRole("button", { name: "初始化工作台" }).click();
+  const { token: owner } = await (await bootstrap).json();
   const frame = page.frameLocator("iframe[title='开发目标页面']");
   const reset = frame.getByRole("button", { name: "Reset form" });
   await reset.click({ modifiers: ["Control"], timeout: 30000 });
@@ -81,12 +85,7 @@ try {
   await composer.fill("Verify reset");
   await composer.press("Control+Enter");
   await expect(page.getByText("Verify reset", { exact: true })).toBeVisible();
-  const { workbenchId } = await (await page.request.get(origin + "/api/health")).json();
-  const owner = await page.evaluate(
-    (id) => localStorage.getItem(`dev-shell:owner-token:v2:${id}`),
-    workbenchId,
-  );
-  const headers = { authorization: `Bearer ${owner}`, "x-dev-shell-web": "1" };
+  const headers = { authorization: `Bearer ${owner}`, "x-devshell-web": "1" };
   async function agent(displayName) {
     const response = await page.request.post(origin + "/api/visitors", {
       headers,
