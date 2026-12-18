@@ -146,7 +146,7 @@
     "@commitlint/cli": "21.2.4",
     "@commitlint/config-conventional": "21.2.4",
     "@commitlint/types": "21.2.3",
-    "@leonhardthust/frontend-vibeshell": "0.1.0",
+    "@leonhardthust/frontend-vibeshell": "0.2.0",
     "@playwright/test": "1.62.1",
     "@rive-app/canvas-lite": "2.45.0",
     "@tailwindcss/vite": "^4.3.3",

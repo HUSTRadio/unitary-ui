@@ -37,6 +37,7 @@ const child = fork(
 child.stderr.pipe(process.stderr);
 const exited = once(child, "exit");
 let browser;
+let page;
 try {
   // Wait for our child, never bootstrap a workbench that already owns the port.
   await Promise.race([
@@ -53,7 +54,7 @@ try {
     new Promise((_, reject) => setTimeout(() => reject(Error("Startup timeout")), 30000).unref()),
   ]);
   browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
   // Chromium may cancel local module loads on host network changes. Keep
   // navigations, authentication, WebSockets and all mutations in the browser.
   await page.route("http://127.0.0.1:*/**", async (route) => {
@@ -125,8 +126,13 @@ try {
     "Verified docs selection, queue, Agent leases and private handoff without launching a model.",
   );
 } finally {
-  await browser?.close();
-  if (child.connected) child.disconnect();
+  // Late font requests still need the browser's request context during teardown.
+  try {
+    await page?.unrouteAll({ behavior: "wait" });
+  } finally {
+    await browser?.close();
+    if (child.connected) child.disconnect();
+  }
   const [code] = await exited;
   await rm(scratch, { recursive: true, force: true });
   assert.equal(code, 0);

@@ -244,8 +244,8 @@ importers:
         specifier: 21.2.3
         version: 21.2.3
       '@leonhardthust/frontend-vibeshell':
-        specifier: 0.1.0
-        version: 0.1.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: 0.2.0
+        version: 0.2.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@playwright/test':
         specifier: 1.62.1
         version: 1.62.1
@@ -1096,8 +1096,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@leonhardthust/frontend-vibeshell@0.1.0':
-    resolution: {integrity: sha512-l9W8qnrRMR2IIisSii67N90pU53vFKP8bbAVRp1y8uhMeu09Zz9O8l/Ik/Ag7hk0JiucG9anFvdX1VIHODz3ZQ==}
+  '@leonhardthust/frontend-vibeshell@0.2.0':
+    resolution: {integrity: sha512-LlG1tEITgn3yolBygrFvpd5mRzHA449bUPBkpKDmhaTD46tAjKnMeuqF198STb4FZFNTsOOkc5XBW7dwLYgNEQ==}
     engines: {node: '>=22.13'}
     hasBin: true
 
@@ -5255,7 +5255,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@leonhardthust/frontend-vibeshell@0.1.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@leonhardthust/frontend-vibeshell@0.2.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(supports-color@8.1.1)(zod@3.25.76)
       express: 5.3.0(supports-color@8.1.1)
