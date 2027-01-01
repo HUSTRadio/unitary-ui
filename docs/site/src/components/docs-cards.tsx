@@ -171,7 +171,7 @@ const COLOR_BARS: { name: string; value: string }[] = [
 
 function ColorsPreview() {
   return (
-    <div className="mx-auto flex items-center gap-[8.4px]">
+    <div className="mx-auto flex min-w-0 items-center gap-[8.4px]">
       {COLOR_BARS.map((bar) => (
         <div
           key={bar.name}

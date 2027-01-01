@@ -16,6 +16,26 @@ async function holdPanelMidpoint(panel: Locator) {
 }
 
 for (const theme of ["light", "dark"] as const) {
+  test(`introduction palette fits a narrow scroll area (${theme})`, async ({ page }) => {
+    await page.addInitScript(value => localStorage.setItem("unitary-theme-preference", value), theme);
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/");
+    const card = page.locator('[data-slot="docs-card"][href="#/colors"]');
+    const bars = card.locator("[title]");
+    await expect(bars).toHaveCount(8);
+    // A persistent scrollbar can consume 10px of a 320px viewport.
+    for (const width of [320, 310]) {
+      await page.setViewportSize({ width, height: 700 });
+      const bounds = await card.boundingBox();
+      expect(bounds).not.toBeNull();
+      for (const bar of await bars.all()) {
+        const box = await bar.boundingBox();
+        expect(box!.x).toBeGreaterThanOrEqual(bounds!.x);
+        expect(box!.x + box!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width);
+      }
+    }
+  });
+
   test.describe(`Paged media and mobile navigation (${theme})`, () => {
     test.beforeEach(async ({ page }) => {
       await page.addInitScript((value) => {
