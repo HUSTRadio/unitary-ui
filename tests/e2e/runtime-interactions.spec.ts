@@ -1,16 +1,21 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { artifactMode, artifactModule } from "./docs-artifact";
 
-async function chooseColumn(page: Page, field: string, column: string) {
+async function chooseColumn(page: Page, field: string, column: "Person" | "Address") {
   const trigger = page.getByRole("combobox", { name: field, exact: true });
-  await trigger.press("Enter");
+  await trigger.focus();
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(page.getByRole("listbox")).toBeVisible();
   // Radix hides the rest of the page while the listbox is open.
   await expect(page.locator('[data-slot="import-mapper"]').getByRole("status")).toHaveCount(1);
-  await page.keyboard.press("Home");
-  await page.keyboard.press("ArrowDown");
-  if (column === "Address") await page.keyboard.press("ArrowDown");
-  await expect(page.getByRole("option", { name: column, exact: true })).toBeFocused();
+  // Radix moves focus asynchronously. Each key must start on the previous option.
+  await expect(page.getByRole("option", { name: "—", exact: true })).toBeFocused();
+  for (const name of ["Person", "Address"]) {
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("option", { name, exact: true })).toBeFocused();
+    if (name === column) break;
+  }
   await page.keyboard.press("Enter");
   await expect(trigger).toBeFocused();
 }
