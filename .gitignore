@@ -58,3 +58,6 @@ Desktop.ini
 # Playwright artifacts
 playwright-report/
 test-results/
+
+# Local agent instructions
+/AGENTS.local.md

@@ -7,6 +7,9 @@ Keep changes focused, verifiable, and consistent with the repository's existing 
 Do not treat generated documentation as the source of truth.
 
 Keep instructions for AI agents in this file and its versioned tasks and policies under `.agents/`.
+If `AGENTS.local.md` exists at the repository root, read and follow it before starting work.
+The file is excluded by `.gitignore` and can contain developer-specific local instructions.
+
 Write README files, application guides, contributor documentation, and maintenance records for the
 people who need them. The generated files in `docs/llm/pages/` are a separate machine-readable copy
 of the docs site.
