@@ -59,9 +59,23 @@
         document.documentElement.dataset.texture = supported ? texture : "solid";
       })();
     </script>
+    <style>
+      html.dark { color-scheme: dark; }
+      #startup { margin: 2rem; font: 1rem system-ui, sans-serif; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <p id="startup" role="status">正在加载…</p>
+      <script>
+        try {
+          if (localStorage.getItem("unitary-template-dashboard-language") === "en") {
+            document.documentElement.lang = "en";
+            document.getElementById("startup").textContent = "Loading…";
+          }
+        } catch {}
+      </script>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

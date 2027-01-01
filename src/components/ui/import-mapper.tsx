@@ -18,8 +18,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { DataTable } from "./data-table";
 import { ErrorCard } from "./error-card";
-import { Field } from "./field";
-import { Select, SelectItem } from "./select";
+import { Select, SelectErrorAnnouncements, SelectItem } from "./select";
 
 /**
  * ImportMapper — 列映射与预览（M3-05）。
@@ -73,7 +72,7 @@ function ImportMapper({
   emptyLabel,
   ...props
 }: ImportMapperProps) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const issues = React.useMemo(
     () => validateImportMapping(source, fields, mapping),
     [source, fields, mapping],
@@ -89,7 +88,20 @@ function ImportMapper({
   );
   const empty = source.columns.length === 0;
   const submittable = !pending && canSubmitImport(source, fields, mapping);
-  const state = pending ? "pending" : empty ? "empty" : issues.length > 0 ? "invalid" : "ready";
+  const noData = empty || source.records.length === 0 || fields.length === 0;
+  const state = pending ? "pending" : noData ? "empty" : submittable ? "ready" : "invalid";
+
+  let summary: React.ReactNode;
+  if (empty) summary = emptyLabel ?? t("Nothing to import");
+  else if (pending) summary = t("Loading...");
+  else if (noData) summary = t("Nothing to import");
+  else if (issues.length) {
+    const labels = fields.filter((field) => issuesByField.has(field.id)).map((field) => field.label);
+    summary = t("Check the mapping for {fields}", {
+      fields: new Intl.ListFormat(locale).format(labels),
+    });
+  } else if (!submittable) summary = t("Map at least one field");
+  else if (!error) summary = t("Ready to import");
 
   const setColumn = (fieldId: string, value: string) => {
     onMappingChange({ ...mapping, [fieldId]: value === UNMAPPED ? null : Number(value) });
@@ -113,51 +125,58 @@ function ImportMapper({
         </div>
       ) : null}
 
-      {empty ? (
-        <div data-slot="import-mapper-empty" className="text-copy-13 text-gray-700">
-          {emptyLabel ?? t("Nothing to import")}
+      {summary != null && (
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          data-slot={empty ? "import-mapper-empty" : "import-mapper-status"}
+          className="text-copy-13 text-gray-700"
+        >
+          {summary}
         </div>
-      ) : (
+      )}
+      {!empty && (
         <>
-          <div data-slot="import-mapper-fields" className="flex flex-col gap-3">
-            {fields.map((field) => {
-              const column = mapping[field.id];
-              const issue = issuesByField.get(field.id);
-              return (
-                <div key={field.id} data-slot="import-mapper-field" data-field-id={field.id}>
-                  <Field
-                    label={`${field.label}${field.required ? " *" : ""}`}
-                    error={issue ? issueMessage(issue, t) : undefined}
-                  >
+          <SelectErrorAnnouncements.Provider value={false}>
+            <div data-slot="import-mapper-fields" className="flex flex-col gap-3">
+              {fields.map((field) => {
+                const column = mapping[field.id];
+                const issue = issuesByField.get(field.id);
+                return (
+                  <div key={field.id} data-slot="import-mapper-field" data-field-id={field.id}>
                     <Select
+                      label={<>{field.label}{field.required && <span aria-hidden> *</span>}</>}
+                      required={field.required}
+                      error={issue ? issueMessage(issue, t) : undefined}
                       value={column === null || column === undefined ? UNMAPPED : String(column)}
                       onValueChange={(value) => setColumn(field.id, value)}
                       placeholder={t("Choose a column for this field")}
                     >
                       <SelectItem value={UNMAPPED}>—</SelectItem>
                       {source.columns.map((column, index) => (
-                        <SelectItem key={`${field.id}-${column}`} value={String(index)}>
+                        <SelectItem key={index} value={String(index)}>
                           {column}
                         </SelectItem>
                       ))}
                     </Select>
-                  </Field>
-                </div>
-              );
-            })}
-          </div>
+                  </div>
+                );
+              })}
+            </div>
+          </SelectErrorAnnouncements.Provider>
 
           {preview.fields.length > 0 ? (
             <div data-slot="import-mapper-preview">
               <DataTable<readonly string[]>
                 caption={`${t("Preview")} · ${preview.total}`}
-              columns={preview.fields.map((field, index) => ({
-                id: field.id,
-                header: field.label,
-                cell: (record) => record[index] ?? "",
-              }))}
-              rows={preview.rows}
-              getRowKey={(_record, index) => index}
+                columns={preview.fields.map((field, index) => ({
+                  id: field.id,
+                  header: field.label,
+                  cell: (record) => record[index] ?? "",
+                }))}
+                rows={preview.rows}
+                getRowKey={(_record, index) => index}
                 empty={t("Nothing to import")}
                 colorScheme="striped"
                 headerRow
@@ -166,7 +185,7 @@ function ImportMapper({
           ) : null}
 
           {error ? (
-            <ErrorCard data-slot="import-mapper-error">
+            <ErrorCard role="alert" data-slot="import-mapper-error">
               <div className="text-copy-13">{error}</div>
             </ErrorCard>
           ) : null}

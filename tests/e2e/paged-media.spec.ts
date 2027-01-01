@@ -114,15 +114,17 @@ for (const theme of ["light", "dark"] as const) {
 
 test("touch threshold and horizontal carousel gestures work on a touch device", async ({
   browser,
+  baseURL,
 }) => {
   const context = await browser.newContext({
+    baseURL,
     viewport: { width: 390, height: 844 },
     hasTouch: true,
     isMobile: true,
   });
   const page = await context.newPage();
   await page.addInitScript(() => localStorage.setItem("unitary-docs-language", "en-US"));
-  await page.goto("http://127.0.0.1:5211/#/components/full-page-scroller");
+  await page.goto("/#/components/full-page-scroller");
   const session = await context.newCDPSession(page);
   const region = page.locator('[data-slot="full-page-scroller"]').first();
   await region.scrollIntoViewIfNeeded();
@@ -141,7 +143,7 @@ test("touch threshold and horizontal carousel gestures work on a touch device", 
   await expect(region).toHaveAttribute("data-index", "0");
   await swipe(0, -90);
   await expect(region).toHaveAttribute("data-index", "1");
-  await page.goto("http://127.0.0.1:5211/#/components/carousel");
+  await page.goto("/#/components/carousel");
   await region.scrollIntoViewIfNeeded();
   await swipe(-90, 0);
   await expect(region).toHaveAttribute("data-index", "1");

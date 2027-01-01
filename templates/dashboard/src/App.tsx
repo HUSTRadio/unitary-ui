@@ -38,7 +38,7 @@ import {
 } from "@hustradio/unitary-ui";
 import { Layers } from "lucide-react";
 import { copy, navigation } from "./content";
-import { activity, projects, selectProjects, workspace, type Project } from "./data";
+import { activity, projects, selectProjects, summarizeProjects, workspace, type Project } from "./data";
 import { LanguageSwitcher, useLocale } from "./locale";
 
 export default function App() {
@@ -46,6 +46,53 @@ export default function App() {
     <HashRouter>
       <Dashboard />
     </HashRouter>
+  );
+}
+
+function DeliveryTrend() {
+  const { locale } = useLocale();
+  const text = copy[locale];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const period = new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" });
+  const numbers = new Intl.NumberFormat(locale);
+  const rows = activity.map((item) => ({
+    date: new Date(`${item.month}-01T00:00:00Z`),
+    completed: item.completed,
+  }));
+  return (
+    <section className="template-panel">
+      <h2 className="text-heading-20">{text.activity}</h2>
+      {rows.length ? (
+        <>
+          <p className="mt-2 mb-5 text-copy-13 text-muted-foreground">
+            {period.formatRange(rows[0].date, rows[rows.length - 1].date)}
+          </p>
+          <LineChart
+            data={rows.map((row) => ({
+              month: month.format(row.date),
+              [text.completed]: row.completed,
+            }))}
+            index="month"
+            categories={[text.completed]}
+            xAxisLabel={text.month}
+            valueFormatter={numbers.format}
+          />
+          <details className="mt-4 text-copy-14">
+            <summary className="focus-ring cursor-pointer">{text.monthlyTotals}</summary>
+            <dl className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
+              {rows.map((row) => (
+                <div key={row.date.toISOString()}>
+                  <dt className="text-muted-foreground">{month.format(row.date)}</dt>
+                  <dd>{numbers.format(row.completed)}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        </>
+      ) : (
+        <p className="mt-3 text-copy-14 text-muted-foreground">{text.noActivity}</p>
+      )}
+    </section>
   );
 }
 
@@ -68,7 +115,11 @@ function Dashboard() {
     setSelected(null);
   }, [pathname]);
   const navItems = navigation.map((item) => ({ label: text[item.id], to: `#${item.to}` }));
+  const summary = summarizeProjects(projects);
+  const numbers = new Intl.NumberFormat(locale);
+  const dates = new Intl.DateTimeFormat(locale, { timeZone: "UTC" });
   const result = selectProjects(projects, query, status, sort, page);
+  const singular = new Intl.PluralRules(locale).select(result.total) === "one";
   const showDetails = (item: Project, button: HTMLButtonElement) => {
     detailTrigger.current = button;
     setSelected(item);
@@ -98,15 +149,13 @@ function Dashboard() {
                   {item.name}
                 </Button>
               </TableCell>
-              <TableCell>{item.owner}</TableCell>
+              <TableCell>{item.owner.trim() || text.unassigned}</TableCell>
               <TableCell>
                 <Badge>{text[item.status]}</Badge>
               </TableCell>
-              <TableCell align="right">{item.resources}</TableCell>
+              <TableCell align="right">{numbers.format(item.resources)}</TableCell>
               <TableCell className="whitespace-nowrap">
-                {new Intl.DateTimeFormat(locale, { timeZone: "UTC" }).format(
-                  new Date(`${item.updated}T00:00:00Z`),
-                )}
+                {dates.format(new Date(`${item.updated}T00:00:00Z`))}
               </TableCell>
             </TableRow>
           ))}
@@ -172,33 +221,14 @@ function Dashboard() {
                   <h1 className="text-heading-32">{text.title}</h1>
                   <p className="mt-3 text-copy-16 text-muted-foreground">{text.lead}</p>
                   <dl className="my-8 grid gap-4 sm:grid-cols-3">
-                    {[
-                      [
-                        text.activeProjects,
-                        projects.filter((item) => item.status === "active").length,
-                      ],
-                      [text.resources, projects.reduce((sum, item) => sum + item.resources, 0)],
-                      [text.members, new Set(projects.map((item) => item.owner)).size],
-                    ].map(([label, value]) => (
-                      <div className="template-panel" key={label}>
-                        <dt className="text-copy-13 text-muted-foreground">{label}</dt>
-                        <dd className="mt-3 text-heading-32">{value}</dd>
+                    {(["activeProjects", "resources", "owners"] as const).map((key) => (
+                      <div className="template-panel" key={key}>
+                        <dt className="text-copy-13 text-muted-foreground">{text[key]}</dt>
+                        <dd className="mt-3 text-heading-32">{numbers.format(summary[key])}</dd>
                       </div>
                     ))}
                   </dl>
-                  <section className="template-panel">
-                    <h2 className="mb-5 text-heading-20">{text.activity}</h2>
-                    <LineChart
-                      data={activity.map((item) => ({
-                        month: item.month,
-                        [text.completed]: item.completed,
-                      }))}
-                      index="month"
-                      categories={[text.completed]}
-                      xAxisLabel={text.month}
-                      valueFormatter={(value) => new Intl.NumberFormat(locale).format(value)}
-                    />
-                  </section>
+                  <DeliveryTrend />
                   <section className="mt-8">
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                       <h2 className="text-heading-20">{text.recent}</h2>
@@ -206,7 +236,7 @@ function Dashboard() {
                         {text.allProjects}
                       </ButtonLink>
                     </div>
-                    {projectTable(projects.slice(0, 3))}
+                    {summary.recent.length ? projectTable(summary.recent) : <p>{text.noProjects}</p>}
                   </section>
                 </>
               }
@@ -258,9 +288,11 @@ function Dashboard() {
                     </Select>
                   </div>
                   <p className="mb-3 text-copy-13 text-muted-foreground" role="status">
-                    {result.total} {text.result}
+                    {numbers.format(result.total)} {singular ? text.resultOne : text.resultOther}
                   </p>
-                  {result.items.length ? (
+                  {!projects.length ? (
+                    <p>{text.noProjects}</p>
+                  ) : result.items.length ? (
                     projectTable(result.items)
                   ) : (
                     <div className="template-panel text-center">
@@ -383,11 +415,11 @@ function Dashboard() {
             {selected && (
               <dl className="grid grid-cols-2 gap-4 text-copy-14">
                 <dt>{text.owner}</dt>
-                <dd>{selected.owner}</dd>
+                <dd className="wrap-anywhere">{selected.owner.trim() || text.unassigned}</dd>
                 <dt>{text.status}</dt>
                 <dd>{text[selected.status]}</dd>
                 <dt>{text.resources}</dt>
-                <dd>{selected.resources}</dd>
+                <dd>{numbers.format(selected.resources)}</dd>
               </dl>
             )}
           </ResponsiveDrawerBody>

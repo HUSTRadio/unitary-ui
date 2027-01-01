@@ -23,7 +23,7 @@ export const componentApiExceptions = {
     ContextCardTrigger: 'align="center" closeDelay=0 content render sideOffset=8',
     CopyButton: 'label="Copy"',
     DestructiveActionModal: "aria-describedby aria-label aria-labelledby",
-    DonutChart: "colors label showLabel=false showTooltip=true tooltipCallback",
+    DonutChart: "colors showTooltip=true tooltipCallback",
     DotsMenu: "contentClassName",
     DotsMenuItem: "active href prefix suffix type",
     DotsMenuSeparator: "asChild",

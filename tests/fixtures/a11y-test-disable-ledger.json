@@ -1,7 +1,7 @@
 {
   "$schema": "a11y-test-disable-ledger/v1",
   "version": 1,
-  "updatedAt": "2026-10-26",
+  "updatedAt": "2026-12-30",
   "boundary": "precise-test-unit",
   "rules": {
     "mixedPolicy": "同一 test 同时覆盖普通功能与无障碍断言时完整保留（retain-mixed-unit），不删除断言、不拆例、不跳过",
@@ -112,42 +112,6 @@
       "pr": "PR-00"
     },
     {
-      "id": "A11Y-SPEC-0001",
-      "file": "tests/e2e/reduced-motion.spec.ts",
-      "runner": "playwright",
-      "kind": "file",
-      "titlePath": [],
-      "action": "disable",
-      "method": "playwright-test-ignore",
-      "reason": "真实浏览器 reduced-motion 契约（modal/quick-actions/bottom-sheet/command-menu，light/dark 共 8 例）",
-      "ordinaryCoverage": "附带损失：同例 Escape 关闭与搜索过滤的浏览器级 sanity",
-      "pr": "PR-00"
-    },
-    {
-      "id": "A11Y-SPEC-0002",
-      "file": "tests/e2e/touch-targets.spec.ts",
-      "runner": "playwright",
-      "kind": "file",
-      "titlePath": [],
-      "action": "disable",
-      "method": "playwright-test-ignore",
-      "reason": "真实浏览器 44px 触控目标契约（宽/窄视口、MenuItem、MultiSelect、Toolbar 溢出）",
-      "ordinaryCoverage": "附带损失：菜单展开与溢出交互路径随测",
-      "pr": "PR-00"
-    },
-    {
-      "id": "A11Y-SPEC-0003",
-      "file": "tests/e2e/multi-select-keyboard.spec.ts",
-      "runner": "playwright",
-      "kind": "file",
-      "titlePath": [],
-      "action": "disable",
-      "method": "playwright-test-ignore",
-      "reason": "keyboard-only 浏览器用例（named dialog、Tab 进入/离开、焦点归还）",
-      "ordinaryCoverage": "none",
-      "pr": "PR-00"
-    },
-    {
       "id": "A11Y-KEEP-0001",
       "file": "tests/skeleton-motion.test.tsx",
       "runner": "vitest",
@@ -171,10 +135,7 @@
     { "id": "A11Y-TEST-0010", "file": "tests/json-view-interaction.test.tsx", "runner": "vitest", "kind": "test", "titlePath": ["JsonView interaction regressions", "falls focus back to root when the focused path disappears"], "action": "disable", "method": "test-skip", "reason": "焦点路径消失后回退到根 treeitem 的焦点归还契约", "ordinaryCoverage": "none", "pr": "PR-01" },
     { "id": "A11Y-TEST-0011", "file": "tests/json-view-interaction.test.tsx", "runner": "vitest", "kind": "test", "titlePath": ["JsonView interaction regressions", "returns focus to the root from a top-level child"], "action": "disable", "method": "test-skip", "reason": "ArrowLeft/Home 焦点回到根节点与 roving tabindex 归属，纯焦点管理契约", "ordinaryCoverage": "none", "pr": "PR-01" },
     { "id": "A11Y-TEST-0012", "file": "tests/textarea-api.test.ts", "runner": "vitest", "kind": "test", "titlePath": ["Textarea official API contract (G12 audit fixes)", "error wiring: aria-invalid + aria-describedby, role=alert, data-uni-error"], "action": "disable", "method": "test-skip", "reason": "aria-invalid/aria-describedby 关联与 role=alert 源码接线，纯无障碍错误通告契约", "ordinaryCoverage": "data-uni-error 数据钩子断言随例禁用", "pr": "PR-01" },
-    { "id": "A11Y-TEST-0013", "file": "tests/select-composite.test.tsx", "runner": "vitest", "kind": "test", "titlePath": ["Select composite API (Radix popup)", "forwards explicit and visible labels to the trigger"], "action": "disable", "method": "test-skip", "reason": "aria-label 与可见 label→aria-labelledby 的可访问名称接线", "ordinaryCoverage": "none", "pr": "PR-01" },
-    { "id": "A11Y-TEST-0014", "file": "tests/select-composite.test.tsx", "runner": "vitest", "kind": "test", "titlePath": ["Select composite API (Radix popup)", "error prop wires aria-invalid + shared alert message"], "action": "disable", "method": "test-skip", "reason": "error prop→aria-invalid + role=alert 关联，纯无障碍错误语义", "ordinaryCoverage": "none", "pr": "PR-01" },
     { "id": "A11Y-TEST-0015", "file": "tests/toast-timer.test.tsx", "runner": "vitest", "kind": "test", "titlePath": ["Toasts visibility & timers", "hidden stack items leave the tab order and the a11y tree"], "action": "disable", "method": "test-skip", "reason": "隐藏栈项 inert + aria-hidden 移出 Tab 序与无障碍树，纯 AT 契约", "ordinaryCoverage": "none", "pr": "PR-01" },
-    { "id": "A11Y-TEST-0016", "file": "tests/command-menu-api.test.tsx", "runner": "vitest", "kind": "test", "titlePath": ["CommandMenu official runtime contract", "restores focus to the external trigger after Escape closes the controlled menu"], "action": "disable", "method": "test-skip", "reason": "Escape 关闭后焦点归还外部触发器，纯焦点归还契约", "ordinaryCoverage": "none", "pr": "PR-01" },
     { "id": "A11Y-TEST-0017", "file": "tests/bottom-sheet.test.tsx", "runner": "vitest", "kind": "test", "titlePath": ["BottomSheet", "HIG-AUD-040：aria-label / aria-labelledby 透传到面板 Content"], "action": "disable", "method": "test-skip", "reason": "aria-label/aria-labelledby 透传与 IDREF 可解析，纯可访问名称契约", "ordinaryCoverage": "none", "pr": "PR-01" },
     { "id": "A11Y-TEST-0018", "file": "tests/bottom-sheet.test.tsx", "runner": "vitest", "kind": "test", "titlePath": ["BottomSheet", "受控弹层关闭后把焦点归还给外部触发器"], "action": "disable", "method": "test-skip", "reason": "受控关闭后焦点归还外部触发器，纯焦点归还契约", "ordinaryCoverage": "none", "pr": "PR-01" },
     { "id": "A11Y-TEST-0019", "file": "tests/foundation-contract.test.ts", "runner": "vitest", "kind": "test", "titlePath": ["Geist foundation and docs shell contract", "focus ring uses the live Geist theme-specific blue in light and dark"], "action": "disable", "method": "test-skip", "reason": "focus-ring 焦点可见性颜色 token（键盘焦点指示）纯无障碍样式契约", "ordinaryCoverage": "none", "pr": "PR-01" },

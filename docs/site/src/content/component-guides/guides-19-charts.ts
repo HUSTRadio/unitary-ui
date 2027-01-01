@@ -4,6 +4,11 @@ import type {
   GuideLocale,
 } from "../component-guide-schema";
 
+const LEGEND_KEYS_ZH = "传入 onValueChange 后，按 Tab 聚焦图例按钮，再按 Enter 或空格键选中系列。选中项带下划线，按钮的 aria-pressed 为 true。再次按键可取消选择。图例可滚动时，按左右方向键在系列之间移动焦点。";
+const LEGEND_KEYS_EN = "With onValueChange set, Tab to a legend button and press Enter or Space to select a series. The selected label is underlined and its button has aria-pressed set to true. Press Enter or Space again to clear the selection. In a scrolling legend, use the left and right arrow keys to move between series.";
+const CHART_SELECTION_ZH = "图表在内部管理高亮状态。onValueChange 返回用户选中的内容，取消选择时返回 null。";
+const CHART_SELECTION_EN = "The chart manages highlighting internally. onValueChange reports the selected item or null when the user clears the selection.";
+
 /**
  * 图表分组（Tremor Raw 内置）双语组件指南。
  * demoKey 对应 examples/registry.ts 中登记的 demo id。
@@ -25,11 +30,11 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       examples: [
         { id: "area-chart-default", kind: "minimal", title: "默认面积图", description: "双系列渐变填充，valueFormatter 统一货币格式。" },
         { id: "area-chart-stacked", kind: "variant", title: "堆叠面积", description: "type=\"stacked\" 表达渠道构成的总访问量。" },
-        { id: "area-chart-custom-tooltip", kind: "advanced", title: "自定义提示", description: "customTooltip 汇总两系列为合计卡片。" },
+        { id: "area-chart-custom-tooltip", kind: "advanced", title: "自定义提示", description: "用 customTooltip 显示线上和门店的订单总数。" },
         { id: "area-chart-chart-card", kind: "advanced", title: "图表卡模式", description: "卡片头部承载标题与区间筛选，图表用 customTooltip 输出合计卡片。", demoKey: "chart-card" },
       ],
-      accessibility: { status: "covered", content: ["数值经由 tooltip 与 valueFormatter 提供，不单靠颜色承载语义。", "图表容器保留语义化容器类名，可被读屏跳过或标注 aria-label。"] },
-      controlledBehavior: { status: "not-applicable", reason: "图表为展示型组件，内部状态仅用于交互高亮，不提供受控值。" },
+      accessibility: { status: "covered", content: [LEGEND_KEYS_ZH, "用 valueFormatter 给坐标轴和提示框中的数值加上单位。"] },
+      controlledBehavior: { status: "not-applicable", reason: CHART_SELECTION_ZH },
       responsiveBehavior: { status: "covered", content: ["宽度随 ResponsiveContainer 自适应父容器；示例容器需显式高度（默认 h-80）。"] },
       themeBehavior: { status: "covered", content: ["坐标轴、网格与提示卡片使用语义 token，明暗主题自动适配；系列色为固定 9 色调色板。", "提示卡位移使用 --uni-motion-feedback（默认 120ms）与 --ease-snap，减少动画时直接定位；图例按钮滚动使用 --uni-motion-state（默认 200ms）与 --ease-in-out，并允许用户输入中断。"] },
     },
@@ -48,11 +53,11 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       examples: [
         { id: "area-chart-default", kind: "minimal", title: "Default area", description: "Two gradient-filled series with a shared currency formatter." },
         { id: "area-chart-stacked", kind: "variant", title: "Stacked areas", description: "type=\"stacked\" shows channel composition of total visits." },
-        { id: "area-chart-custom-tooltip", kind: "advanced", title: "Custom tooltip", description: "customTooltip aggregates both series into a total card." },
+        { id: "area-chart-custom-tooltip", kind: "advanced", title: "Custom tooltip", description: "Use customTooltip to show the total number of online and in-store orders." },
         { id: "area-chart-chart-card", kind: "advanced", title: "Chart card pattern", description: "The card header carries the title and range filter while the chart renders a total card via customTooltip.", demoKey: "chart-card" },
       ],
-      accessibility: { status: "covered", content: ["Values flow through the tooltip and valueFormatter, so color never carries meaning alone.", "The chart container keeps semantic class names and can be labeled with aria-label."] },
-      controlledBehavior: { status: "not-applicable", reason: "Display-only component; internal state exists solely for interaction highlighting." },
+      accessibility: { status: "covered", content: [LEGEND_KEYS_EN, "Use valueFormatter to include units in axis labels and tooltips."] },
+      controlledBehavior: { status: "not-applicable", reason: CHART_SELECTION_EN },
       responsiveBehavior: { status: "covered", content: ["Width adapts to the parent via ResponsiveContainer; example containers need an explicit height (default h-80)."] },
       themeBehavior: { status: "covered", content: ["Axes, grid, and tooltip card use semantic tokens for automatic light/dark adaptation; series colors come from the fixed 9-color palette.", "Tooltip movement uses --uni-motion-feedback (120ms by default) and --ease-snap, positioning immediately under reduced motion. Legend-button scrolling uses --uni-motion-state (200ms by default) and --ease-in-out, and user input can interrupt it."] },
     },
@@ -69,8 +74,8 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
         { id: "bar-chart-stacked", kind: "variant", title: "堆叠柱状", description: "type=\"stacked\" 表达平台构成。" },
         { id: "bar-chart-vertical", kind: "variant", title: "垂直布局", description: "layout=\"vertical\" 适配长类目标签。" },
       ],
-      accessibility: { status: "covered", content: ["图例与 tooltip 提供数值；颜色仅用于区分系列。", "柱体与图例均可键盘访问。" ] },
-      controlledBehavior: { status: "not-applicable", reason: "展示型组件；onValueChange 仅回报交互选择，不提供受控值。" },
+      accessibility: { status: "covered", content: [LEGEND_KEYS_ZH, "图例用于选择整个系列。需要逐项读取柱形数值时，请在图旁提供数据表。"] },
+      controlledBehavior: { status: "not-applicable", reason: CHART_SELECTION_ZH },
       responsiveBehavior: { status: "covered", content: ["宽度自适应；类目过多时建议减少类目或开启 startEndOnly。"] },
       themeBehavior: { status: "covered", content: ["网格、坐标轴与提示卡片走语义 token，明暗主题自动适配。", "提示卡位移使用 --uni-motion-feedback（默认 120ms）与 --ease-snap，减少动画时直接定位；图例按钮滚动使用 --uni-motion-state（默认 200ms）与 --ease-in-out，并允许用户输入中断。"] },
     },
@@ -85,8 +90,8 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
         { id: "bar-chart-stacked", kind: "variant", title: "Stacked bars", description: "type=\"stacked\" shows platform composition." },
         { id: "bar-chart-vertical", kind: "variant", title: "Vertical layout", description: "layout=\"vertical\" fits long category labels." },
       ],
-      accessibility: { status: "covered", content: ["Legend and tooltip carry the values; color only distinguishes series.", "Bars and legend items are keyboard accessible."] },
-      controlledBehavior: { status: "not-applicable", reason: "Display-only component; onValueChange reports interaction selection only." },
+      accessibility: { status: "covered", content: [LEGEND_KEYS_EN, "Legend buttons select whole series. Include a data table alongside the chart when readers need individual bar values."] },
+      controlledBehavior: { status: "not-applicable", reason: CHART_SELECTION_EN },
       responsiveBehavior: { status: "covered", content: ["Width adapts to the container; reduce categories or enable startEndOnly when crowded."] },
       themeBehavior: { status: "covered", content: ["Grid, axes, and tooltip card use semantic tokens for both themes.", "Tooltip movement uses --uni-motion-feedback (120ms by default) and --ease-snap, positioning immediately under reduced motion. Legend-button scrolling uses --uni-motion-state (200ms by default) and --ease-in-out, and user input can interrupt it."] },
     },
@@ -99,11 +104,11 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       whenToUse: ["连续趋势且不希望面积填充带来量感干扰。", "需要标注坐标轴语义（xAxisLabel / yAxisLabel）。"],
       whenNotToUse: ["强调构成或总量——用面积图。", "类目比较——用柱状图。"],
       examples: [
-        { id: "line-chart-default", kind: "minimal", title: "默认折线", description: "双指标趋势带坐标轴标题。" },
+        { id: "line-chart-default", kind: "minimal", title: "默认折线", description: "比较两座城市的月降水量，单位为毫米。" },
         { id: "line-chart-custom-tooltip", kind: "advanced", title: "自定义提示", description: "customTooltip 输出自定义样式的数值卡。" },
       ],
-      accessibility: { status: "covered", content: ["数值由 tooltip 与格式化器提供，颜色不单独承载语义。"] },
-      controlledBehavior: { status: "not-applicable", reason: "展示型组件。" },
+      accessibility: { status: "covered", content: [LEGEND_KEYS_ZH, "用 valueFormatter 给坐标轴和提示框中的数值加上单位。"] },
+      controlledBehavior: { status: "not-applicable", reason: CHART_SELECTION_ZH },
       responsiveBehavior: { status: "covered", content: ["宽度自适应父容器；容器需显式高度。"] },
       themeBehavior: { status: "covered", content: ["坐标轴、网格与提示卡片使用语义 token。", "提示卡位移使用 --uni-motion-feedback（默认 120ms）与 --ease-snap，减少动画时直接定位；图例按钮滚动使用 --uni-motion-state（默认 200ms）与 --ease-in-out，并允许用户输入中断。"] },
     },
@@ -114,11 +119,11 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       whenToUse: ["Continuous trends where area fills would add visual noise.", "Annotating axis semantics via xAxisLabel / yAxisLabel."],
       whenNotToUse: ["Emphasizing composition or totals — use the area chart.", "Category comparison — use the bar chart."],
       examples: [
-        { id: "line-chart-default", kind: "minimal", title: "Default lines", description: "Two-metric trend with axis titles." },
+        { id: "line-chart-default", kind: "minimal", title: "Default lines", description: "Compare monthly rainfall in two cities, measured in millimeters." },
         { id: "line-chart-custom-tooltip", kind: "advanced", title: "Custom tooltip", description: "customTooltip renders a custom value card." },
       ],
-      accessibility: { status: "covered", content: ["Values flow through the tooltip and formatter; color never carries meaning alone."] },
-      controlledBehavior: { status: "not-applicable", reason: "Display-only component." },
+      accessibility: { status: "covered", content: [LEGEND_KEYS_EN, "Use valueFormatter to include units in axis labels and tooltips."] },
+      controlledBehavior: { status: "not-applicable", reason: CHART_SELECTION_EN },
       responsiveBehavior: { status: "covered", content: ["Width adapts to the parent; the container needs an explicit height."] },
       themeBehavior: { status: "covered", content: ["Axes, grid, and tooltip card use semantic tokens.", "Tooltip movement uses --uni-motion-feedback (120ms by default) and --ease-snap, positioning immediately under reduced motion. Legend-button scrolling uses --uni-motion-state (200ms by default) and --ease-in-out, and user input can interrupt it."] },
     },
@@ -134,8 +139,8 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
         { id: "combo-chart-default", kind: "minimal", title: "默认组合", description: "柱（收入）+ 线（成本）共轴。" },
         { id: "combo-chart-biaxial", kind: "variant", title: "双轴", description: "enableBiaxial 让金额与百分比共存。" },
       ],
-      accessibility: { status: "covered", content: ["图例形状区分柱与线；数值经 tooltip 提供。"] },
-      controlledBehavior: { status: "not-applicable", reason: "展示型组件。" },
+      accessibility: { status: "covered", content: [LEGEND_KEYS_ZH, "图例中的方块代表柱形，短线代表折线。"] },
+      controlledBehavior: { status: "not-applicable", reason: CHART_SELECTION_ZH },
       responsiveBehavior: { status: "covered", content: ["宽度自适应；双轴时右轴标签占位，注意窄屏留白。" ] },
       themeBehavior: { status: "covered", content: ["网格、轴与提示卡片走语义 token。", "提示卡位移使用 --uni-motion-feedback（默认 120ms）与 --ease-snap，减少动画时直接定位；图例按钮滚动使用 --uni-motion-state（默认 200ms）与 --ease-in-out，并允许用户输入中断。"] },
     },
@@ -149,8 +154,8 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
         { id: "combo-chart-default", kind: "minimal", title: "Default combo", description: "Bars (revenue) plus a line (costs) on a shared axis." },
         { id: "combo-chart-biaxial", kind: "variant", title: "Biaxial", description: "enableBiaxial puts currency and percent side by side." },
       ],
-      accessibility: { status: "covered", content: ["Legend shapes distinguish bars from lines; values flow through the tooltip."] },
-      controlledBehavior: { status: "not-applicable", reason: "Display-only component." },
+      accessibility: { status: "covered", content: [LEGEND_KEYS_EN, "Squares represent bars in the legend. Short lines represent line series."] },
+      controlledBehavior: { status: "not-applicable", reason: CHART_SELECTION_EN },
       responsiveBehavior: { status: "covered", content: ["Width adapts; with biaxial mode the right axis reserves space on narrow screens."] },
       themeBehavior: { status: "covered", content: ["Grid, axes, and tooltip card use semantic tokens.", "Tooltip movement uses --uni-motion-feedback (120ms by default) and --ease-snap, positioning immediately under reduced motion. Legend-button scrolling uses --uni-motion-state (200ms by default) and --ease-in-out, and user input can interrupt it."] },
     },
@@ -166,10 +171,10 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
         { id: "donut-chart-default", kind: "minimal", title: "默认环形", description: "四城访客占比带中心合计。" },
         { id: "donut-chart-pie", kind: "variant", title: "饼形", description: "variant=\"pie\" 去除中心留白。" },
       ],
-      accessibility: { status: "covered", content: ["扇区与图例均可交互，tooltip 提供精确值。"] },
+      accessibility: { status: "covered", content: ["提示框显示扇区数值。图表没有内置图例，建议在图旁列出各项名称和数值，方便键盘和读屏用户查阅。"] },
       controlledBehavior: { status: "not-applicable", reason: "展示型组件。" },
       responsiveBehavior: { status: "covered", content: ["固定 h-40 w-40 方形容器，横向排列时注意留白。"] },
-      themeBehavior: { status: "covered", content: ["提示卡片与图例走语义 token；扇区色为固定调色板。"] },
+      themeBehavior: { status: "covered", content: ["提示卡片使用语义 token，扇区颜色来自固定调色板。"] },
     },
     "en-US": {
       slug: "donut-chart",
@@ -181,10 +186,10 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
         { id: "donut-chart-default", kind: "minimal", title: "Default donut", description: "Four-city visitor share with a center total." },
         { id: "donut-chart-pie", kind: "variant", title: "Pie", description: "variant=\"pie\" removes the center hole." },
       ],
-      accessibility: { status: "covered", content: ["Slices and legend are interactive; the tooltip provides exact values."] },
+      accessibility: { status: "covered", content: ["Tooltips show slice values. The chart has no built-in legend. List the names and values alongside it for keyboard and screen reader users."] },
       controlledBehavior: { status: "not-applicable", reason: "Display-only component." },
       responsiveBehavior: { status: "covered", content: ["Fixed h-40 w-40 square container; mind spacing in horizontal layouts."] },
-      themeBehavior: { status: "covered", content: ["Tooltip card and legend follow semantic tokens; slice colors come from the fixed palette."] },
+      themeBehavior: { status: "covered", content: ["The tooltip card uses semantic tokens. Slice colors come from the fixed palette."] },
     },
   },
   "spark-chart": {
@@ -229,7 +234,7 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       examples: [
         { id: "category-bar-default", kind: "minimal", title: "默认分类条", description: "三段占比加目标标记。" },
       ],
-      accessibility: { status: "covered", content: ["标签显示累计值。设置 marker.tooltip 后，悬停在标记上可查看说明。"] },
+      accessibility: { status: "covered", content: ["values 中的每个值都必须是非负有限数，总和也必须有限。空数组显示“暂无数据”，全为零时显示“合计为零”。这两种情况下都不绘制分段和标记。", "标签显示累计值。有效标记以 meter 表示，位置和读屏数值都限制在 0 到总和之间。悬停可查看 marker.tooltip。标记值非有限时隐藏标记。"] },
       controlledBehavior: { status: "not-applicable", reason: "纯展示组件。" },
       responsiveBehavior: { status: "covered", content: ["宽度自适应父容器。"] },
       themeBehavior: { status: "covered", content: ["分段色为调色板色；标签文字用语义 token。"] },
@@ -243,7 +248,7 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       examples: [
         { id: "category-bar-default", kind: "minimal", title: "Default category bar", description: "Three segments plus a target marker." },
       ],
-      accessibility: { status: "covered", content: ["Labels show cumulative values. Set marker.tooltip to show an explanation when users hover over the marker."] },
+      accessibility: { status: "covered", content: ["Use finite, non-negative values with a finite total. An empty array shows “No data”. An all-zero array shows “Total is zero”. Both states omit the segments and marker.", "Labels show cumulative values. A finite marker uses the meter role. Its position and accessible value stay between 0 and the total. Hover to read marker.tooltip. A non-finite marker is hidden."] },
       controlledBehavior: { status: "not-applicable", reason: "Static display component." },
       responsiveBehavior: { status: "covered", content: ["Width adapts to the parent container."] },
       themeBehavior: { status: "covered", content: ["Segments use palette colors, and labels use semantic text tokens."] },
@@ -259,7 +264,7 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       examples: [
         { id: "bar-list-default", kind: "minimal", title: "默认条形列表", description: "页面访问量排行，数值格式化输出。" },
       ],
-      accessibility: { status: "covered", content: ["名称与数值均为文本，读屏可读；颜色仅装饰。"] },
+      accessibility: { status: "covered", content: ["每行都显示名称和数值。数值为零时保留该行，条形宽度为零。", "value 必须是非负有限数。任意一项无效时，列表显示错误提示，整组数据都不绘制。空数组显示“暂无数据”。"] },
       controlledBehavior: { status: "not-applicable", reason: "数据由调用方提供。设置 onValueChange 后，点击条形会返回对应条目。" },
       responsiveBehavior: { status: "covered", content: ["宽度自适应；名称过长自动截断省略。"] },
       themeBehavior: { status: "covered", content: ["文字使用主题前景色，条形在浅色和深色主题中使用不同深浅的蓝色。"] },
@@ -273,7 +278,7 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       examples: [
         { id: "bar-list-default", kind: "minimal", title: "Default bar list", description: "Page-visit ranking with formatted values." },
       ],
-      accessibility: { status: "covered", content: ["Screen readers can read the names and values as text. Color is decorative."] },
+      accessibility: { status: "covered", content: ["Each row shows a name and value. Zero values keep their rows and have zero-width bars.", "Each value must be finite and non-negative. If any value is invalid, the list shows an error and draws no bars. An empty array shows “No data”."] },
       controlledBehavior: { status: "not-applicable", reason: "Your page supplies the data. When a user clicks a bar, onValueChange receives the corresponding item." },
       responsiveBehavior: { status: "covered", content: ["The list fits its container and truncates long names with an ellipsis."] },
       themeBehavior: { status: "covered", content: ["Text uses the theme foreground color. The bars use different shades of blue in light and dark modes."] },
@@ -289,7 +294,7 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       examples: [
         { id: "tracker-default", kind: "minimal", title: "默认跟踪条", description: "29 天状态块序列。" },
       ],
-      accessibility: { status: "covered", content: ["每块颜色必须搭配 tooltip 文本，避免仅靠颜色传达语义。"] },
+      accessibility: { status: "covered", content: ["在提示框中说明日期和状态，并在图表旁列出异常日期，方便键盘和读屏用户查阅。"] },
       controlledBehavior: { status: "not-applicable", reason: "纯展示组件。" },
       responsiveBehavior: { status: "covered", content: ["按容器宽度控制状态块数量。历史记录过多时，由外层容器提供横向滚动。"] },
       themeBehavior: { status: "covered", content: ["状态色沿用功能色 token；空槽使用低对比色。"] },
@@ -303,7 +308,7 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       examples: [
         { id: "tracker-default", kind: "minimal", title: "Default tracker", description: "A 29-day sequence of status blocks." },
       ],
-      accessibility: { status: "covered", content: ["Describe each status in a tooltip so users can interpret the blocks without relying on color."] },
+      accessibility: { status: "covered", content: ["Include the day and status in each tooltip. List incidents next to the chart for keyboard and screen reader users."] },
       controlledBehavior: { status: "not-applicable", reason: "Static display component." },
       responsiveBehavior: { status: "covered", content: ["Choose a block count that fits the available width. For longer histories, let the surrounding container scroll horizontally."] },
       themeBehavior: { status: "covered", content: ["Use semantic color tokens for status blocks and a muted color for empty slots."] },
@@ -319,7 +324,7 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       examples: [
         { id: "progress-circle-default", kind: "minimal", title: "默认进度环", description: "显示带宽使用率，并在中心标注百分比。" },
       ],
-      accessibility: { status: "covered", content: ["具体数值作为 children 渲染为文本，不依赖颜色读数。"] },
+      accessibility: { status: "covered", content: ["进度环和读屏数值都限制在 0 到 max 之间。max 非正或非有限时按 100 处理。省略 value 或传入非有限值时显示 0。", "组件只显示确定的进度。请在 children 中显示与圆环一致的数值。"] },
       controlledBehavior: { status: "not-applicable", reason: "纯展示组件，进度由 value/max props 决定。" },
       responsiveBehavior: { status: "covered", content: ["尺寸由 radius 与 strokeWidth 决定，配合布局容器使用。"] },
       themeBehavior: { status: "covered", content: ["用 variant 选择进度环的配色，轨道颜色比进度线浅。"] },
@@ -333,7 +338,7 @@ export const CHARTS_GUIDES: Partial<ComponentGuideRegistry> = {
       examples: [
         { id: "progress-circle-default", kind: "minimal", title: "Default progress circle", description: "Show bandwidth usage with a percentage in the center." },
       ],
-      accessibility: { status: "covered", content: ["Pass the value as text in children so users can read it without relying on color."] },
+      accessibility: { status: "covered", content: ["The ring and its accessible value use the same range from 0 to max. A nonpositive or non-finite max defaults to 100. A missing or non-finite value defaults to 0.", "The ring always shows determinate progress. Keep the text in children consistent with the ring."] },
       controlledBehavior: { status: "not-applicable", reason: "The value and max props determine progress." },
       responsiveBehavior: { status: "covered", content: ["Set radius and strokeWidth to size the ring for its container."] },
       themeBehavior: { status: "covered", content: ["Use variant to choose the ring colors. The track is lighter than the progress arc."] },

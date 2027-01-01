@@ -222,6 +222,19 @@ describe("standalone documentation consumer", () => {
       await expect(runConsumerCommand(process.execPath, ["-e", "console.error('fixture failure');process.exit(7)"], root)).rejects.toThrow("fixture failure");
     });
   });
+
+  it("replaces a previous successful import log with output from the failed run", async () => {
+    const root = temp();
+    const logFile = path.join(root, "imports.log");
+    const run = (code: string) => runConsumerCommand(process.execPath, ["-e", code], root, {}, { logFile });
+    await run("console.log('previous result')");
+    expect(readFileSync(logFile, "utf8")).toContain("previous result");
+    await expect(run("console.log('current run');console.error('failed import');process.exit(7)")).rejects.toThrow("failed import");
+    const log = readFileSync(logFile, "utf8");
+    expect(log).toContain("current run");
+    expect(log).toContain("failed import");
+    expect(log).not.toContain("previous result");
+  });
 });
 
 describe("published-package documentation receipts", () => {

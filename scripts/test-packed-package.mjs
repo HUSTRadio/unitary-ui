@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
-import { packageIntegrity, validateInstalledPackage, validatePackageFiles } from "./lib/package-artifact.mjs";
+import { consumerPeerIdentity, packageIntegrity, validateInstalledPackage, validatePackageFiles } from "./lib/package-artifact.mjs";
 import { buildDocsConsumer, checkDocsConsumer, checkoutCommit, pnpmCommand, runConsumerCommand } from "./lib/docs-package-consumer.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -20,6 +20,10 @@ try {
   const tarball = path.join(output, filename);
   const packed = JSON.parse(await runConsumerCommand(pnpm[0], [...pnpm.slice(1), "--config.ignore-scripts=true", "pack", "--json", "--out", tarball], root));
   const files = validatePackageFiles(packed.files, manifest);
+  const bytes = readFileSync(tarball);
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  // A local filename makes the recorded consumer lock replayable with these exact bytes.
+  writeFileSync(path.join(consumer, filename), bytes);
   const versionOf = name => JSON.parse(readFileSync(path.join(root, "node_modules", name, "package.json"), "utf8")).version;
   const requireFromReactTypes = createRequire(realpathSync(path.join(root, "node_modules/@types/react/package.json")));
   const cssTypesVersion = requireFromReactTypes("csstype/package.json").version;
@@ -28,15 +32,34 @@ try {
   writeFileSync(path.join(consumer, "pnpm-workspace.yaml"), `overrides:\n  csstype: ${cssTypesVersion}\n`);
   writeFileSync(path.join(consumer, "package.json"), JSON.stringify({
     private: true, type: "module", dependencies: {
-      [manifest.name]: `file:${tarball.replaceAll("\\", "/")}`,
+      [manifest.name]: `file:${filename}`,
       react: versionOf("react"), "react-dom": versionOf("react-dom"),
       "@types/react": versionOf("@types/react"), "@types/react-dom": versionOf("@types/react-dom"),
     },
   }, null, 2));
   console.log("Installing the tarball into an independent consumer...");
-  await runConsumerCommand(pnpm[0], [...pnpm.slice(1), "install", "--ignore-scripts", "--prefer-offline", "--config.manage-package-manager-versions=false"], consumer);
+  const diagnostics = path.join(output, "consumer");
+  mkdirSync(diagnostics, { recursive: true });
+  await runConsumerCommand(pnpm[0], [...pnpm.slice(1), "install", "--ignore-scripts", "--prefer-offline", "--config.manage-package-manager-versions=false"], consumer, {},
+    { logFile: path.join(diagnostics, "install.log") });
   const installed = path.join(consumer, "node_modules", manifest.name);
   validateInstalledPackage(installed, readdirSync(path.join(root, "public/fonts")));
+  for (const file of ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]) {
+    writeFileSync(path.join(diagnostics, file), readFileSync(path.join(consumer, file)));
+  }
+  const app = createRequire(path.join(consumer, "package.json"));
+  const peers = consumerPeerIdentity(consumer, manifest.exports);
+  const runtime = {
+    commit: checkoutCommit(root), filename, sha256, bytes: bytes.length,
+    node: process.version, platform: process.platform, arch: process.arch,
+    pnpm: (await runConsumerCommand(pnpm[0], [...pnpm.slice(1), "--version"], root)).trim(),
+    playwright: versionOf("@playwright/test"),
+    react: app("react/package.json").version, reactDom: app("react-dom/package.json").version, peers,
+  };
+  writeFileSync(path.join(diagnostics, "runtime.json"), JSON.stringify(runtime, null, 2) + "\n");
+  for (const [entry, shared] of Object.entries(peers)) {
+    for (const [peer, same] of Object.entries(shared)) assert.ok(same, `${entry} resolved a separate ${peer} instance`);
+  }
   writeFileSync(path.join(consumer, "consumer.tsx"), `
 import { Button, ThemeProvider, motion, Illustration, IllustrationBox, type ButtonProps, type IllustrationProps } from '${manifest.name}';
 import '${manifest.name}/styles.css';
@@ -49,9 +72,10 @@ export const app = <ThemeProvider><Button {...button}/><motion.div/><Illustratio
     noEmit: true, skipLibCheck: false, types: ["react", "react-dom"],
   }, include: ["consumer.tsx"] }));
   await runConsumerCommand(process.execPath, [path.join(root, "node_modules/typescript/bin/tsc"), "-p", path.join(consumer, "tsconfig.json")], consumer);
-  console.log(await runConsumerCommand(process.execPath, ["--test", path.join(root, "scripts/test-package-imports.mjs")], root, { UNITARY_PACKAGE_CONSUMER_ROOT: consumer }));
-  const bytes = readFileSync(tarball);
-  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const imports = await runConsumerCommand(process.execPath, ["--test", path.join(root, "scripts/test-package-imports.mjs")], root,
+    { UNITARY_PACKAGE_CONSUMER_ROOT: consumer, UNITARY_PACKAGE_EVIDENCE: diagnostics },
+    { logFile: path.join(diagnostics, "imports.log") });
+  console.log(imports);
   console.log("Building the complete docs application in an independent, frozen consumer...");
   const docsEvidence = path.join(output, "docs-consumer");
   const { evidence } = await buildDocsConsumer({ root, consumerRoot: docsConsumer, libraryManifest: manifest, bytes, evidenceDirectory: docsEvidence });

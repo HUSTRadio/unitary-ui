@@ -310,16 +310,16 @@ export const GUIDES_06_ZH: Record<string, ComponentGuide> = {
     accessibility: {
       status: "covered",
       content: [
-        "每个可展开的文件夹节点应使用 button 元素并维护 aria-expanded 状态，以便屏幕阅读器识别当前展开/折叠状态。",
-        "文件夹触发器是原生 button，可通过 Tab 聚焦并用 Enter 或 Space 展开/折叠；当前组件未实现树形方向键导航。",
-        "文件名称文本应作为焦点元素的唯一可读标签，避免依赖颜色或图标传递有意义的信息。",
+        "按 Tab 进入文件树。上、下方向键在可见节点间移动焦点，Home 和 End 分别跳到首项和末项。",
+        "按右方向键展开文件夹，再按一次进入第一个子项。按左方向键收起文件夹，或从文件和已收起的文件夹返回父目录。",
+        "按 Enter 或空格键切换文件夹的展开状态或打开文件链接。每个节点以本行文字命名，文件夹用 aria-expanded 表示展开状态。",
       ],
     },
     controlledBehavior: {
       status: "covered",
       content: [
         "FileTreeItem 用 open 和 onOpenChange 控制展开状态；defaultOpen 设置初始状态。",
-        "组件不提供选中值或多选 API；需要选择功能时由页面自行组合。",
+        "如需选择文件，在叶节点的 onClick 中更新页面状态，并用 aria-selected 标记选中项。方向键只移动焦点或展开、收起文件夹，不改变选中项。",
         "onOpenChange 在展开或收起时通知新状态，可用于保存展开记录。",
       ],
     },
@@ -666,16 +666,16 @@ export const GUIDES_06_EN: Record<string, ComponentGuide> = {
     accessibility: {
       status: "covered",
       content: [
-        "Each expandable folder node should use a button element with aria-expanded to indicate current expand/collapse state for screen readers.",
-        "Folder triggers are native buttons: use Tab to focus them and Enter or Space to expand or collapse. The component does not implement tree-style arrow-key navigation.",
-        "File names should serve as the sole readable label of focusable elements — avoid relying on color or icons for conveying meaningful information.",
+        "Press Tab to enter the tree. Up and Down move focus between visible items. Home and End jump to the first and last items.",
+        "Press Right to expand a folder, then Right again to reach its first child. Left collapses a folder or moves from a file or collapsed folder to its parent.",
+        "Press Enter or Space to toggle a folder or open a file link. Each item takes its name from its own row. Folders expose their state through aria-expanded.",
       ],
     },
     controlledBehavior: {
       status: "covered",
       content: [
         "Control FileTreeItem expansion with open and onOpenChange; use defaultOpen for the initial state.",
-        "The component has no selection value or multi-select API; compose selection behavior in the page when needed.",
+        "To support file selection, update page state in the leaf's onClick handler and mark the selected item with aria-selected. Arrow keys move focus or expand and collapse folders without changing the selection.",
         "onOpenChange reports the new expanded state and can be used to persist it.",
       ],
     },

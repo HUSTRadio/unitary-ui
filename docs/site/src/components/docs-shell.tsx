@@ -102,7 +102,7 @@ function DocsBanner({ onSearchOpen }: { onSearchOpen: () => void }) {
       {/* Navbar 容器本身即 1220px 居中 sticky 块（官方架构，回退 f08fd84 全宽化）：
           留白区透出页面底色；内层只做内容布局，不再重复 mx-auto/max-w。
           品牌区宽 = sidebar 宽(260) − 内容容器左 padding(22) = 238 → border-r 与 sidebar 右缘对齐 */}
-      <div className="flex h-full w-full pl-[var(--uni-doc-layout-shell-gutter)] border-gray-alpha-400 lg:border-l lg:border-r max-lg:border-l-0 max-lg:border-r-0 max-md:grid max-md:grid-cols-[44px_1fr_44px] max-md:items-center max-md:px-3">
+      <div className="flex h-full w-full pl-[var(--uni-doc-layout-shell-gutter)] border-gray-alpha-400 lg:border-l lg:border-r max-lg:border-l-0 max-lg:border-r-0 max-md:grid max-md:grid-cols-[44px_minmax(0,1fr)_44px] max-md:items-center max-md:px-3">
         {/* 左区块：汉堡按钮（<lg 可见）+ Logo */}
         <div className="border-gray-alpha-400 flex grow items-center gap-2 py-4 pl-px lg:w-[var(--uni-doc-layout-brand-width)] lg:grow-0 lg:border-r max-md:contents">
           {/* max-md:contents —— 左区块解体为 grid item：汉堡占第1列、品牌占第2列（居中） */}
@@ -125,7 +125,7 @@ function DocsBanner({ onSearchOpen }: { onSearchOpen: () => void }) {
                  一个 X 会与它垂直相邻、功能重复。
                  md 起整行隐藏工具行：≥md 时 topbar 已提供搜索/主题/语言入口，
                  slots 在该区间无内容，不隐藏会留下 64px 空行。 */
-              className="[&>[data-slot=panel-toolbar]]:md:hidden"
+              className="docs-menu-panel min-w-0 [&>[data-slot=panel-toolbar]]:md:hidden"
               disableSearch={searchMode === "toolbar"}
               searchMode={searchMode}
               maxExpandedHeight="100dvh"
@@ -189,13 +189,13 @@ function DocsBanner({ onSearchOpen }: { onSearchOpen: () => void }) {
           <a
             href="#/"
             data-slot="docs-topbar-brand"
-            className="flex shrink-0 items-center max-md:justify-self-center"
+            className="flex shrink-0 items-center max-md:max-w-full max-md:justify-self-center max-md:px-1"
             aria-label={copy.homeAria}
           >
             {/* 横版品牌 Logo：mark 蓝块 + D-DIN Pro "Unitary" 轮廓一体成型，
                 替代原先「三角图标 + 文字」组合；高 24px 时 cap 高 ≈16.6px，
                 与原 text-heading-16 视觉字号衔接 */}
-            <UnitaryLogoHorizontal className="h-6 w-auto" />
+            <UnitaryLogoHorizontal className="h-6 w-auto max-w-full" />
           </a>
         </div>
         {/* 右区块：Search + ThemeSwitcher */}
@@ -230,7 +230,7 @@ function DocsBanner({ onSearchOpen }: { onSearchOpen: () => void }) {
               type="button"
               onClick={onSearchOpen}
               aria-label={copy.searchAria}
-              className="group -m-1.5 shrink-0 rounded-md p-1.5 focus-ring max-md:mr-0 lg:hidden"
+              className="group -m-1.5 shrink-0 rounded-md p-1.5 focus-ring max-md:m-0 lg:hidden"
             >
               {/* 视觉保持 32px，命中区扩到 44px（Apple HIG ≥44pt / WCAG 2.5.8） */}
               <span className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors group-hover:bg-gray-alpha-100 group-hover:text-foreground">

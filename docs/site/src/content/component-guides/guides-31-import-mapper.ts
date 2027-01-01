@@ -11,7 +11,7 @@ const IMPORT_MAPPER_ZH: ComponentGuide = {
     "必填字段与重复映射需要逐字段提示，而不是等到提交后才知道。",
   ],
   whenNotToUse: [
-    "还没解析文件时，先用 Upload/文件选择把内容读进来。",
+    "如果还没有表头和数据行，先在页面中读取并解析文件。",
     "只是展示一个普通表单，用 Field 组合即可。",
     "需要在预览中直接编辑单元格或粘贴修正时，由调用方另行组合 DataTable；ImportMapper 的预览只展示映射结果。",
   ],
@@ -21,15 +21,18 @@ const IMPORT_MAPPER_ZH: ComponentGuide = {
       kind: "stateful",
       title: "映射、校验与预览",
       description:
-        "受控 mapping 决定预览列；把两个字段映射到同一列会立刻报重复，清空必填列则禁止提交。",
+        "用示例数据试填，或选择、拖入一个不超过 1 MB 的 .json 文件。示例页面读取由字符串数组组成的表格。首行至少有两个非空且不重复的列名，后面至少有一行数据，每行列数相同。为每个必填字段选择不同的列，核对预览后提交。",
       demoKey: "mapping",
       showDescriptionInDemo: true,
     },
   ],
   accessibility: {
-    status: "not-applicable",
-    reason:
-      "本轮不含无障碍增强：字段错误通过可见文案与 Field 的 error 区域表达，未添加 aria-describedby/aria-invalid 等关联；播报策略由调用方决定。",
+    status: "covered",
+    content: [
+      "按 Tab 依次聚焦字段，用方向键选择源列，按 Enter 确认。每个下拉框通过 aria-labelledby 关联字段名，必填项带有 aria-required。",
+      "映射有误时，aria-invalid 标记对应的下拉框，aria-describedby 关联具体错误。更正映射后，两项标记随错误一起移除。",
+      "状态区列出需要检查的字段。映射有效且有数据可导入时，状态区会提示可以导入。",
+    ],
   },
   controlledBehavior: {
     status: "covered",
@@ -67,7 +70,7 @@ const IMPORT_MAPPER_EN: ComponentGuide = {
     "Required fields and duplicate columns need per-field feedback instead of a submit-time surprise.",
   ],
   whenNotToUse: [
-    "Nothing has been parsed yet: read the file first with Upload or a file input.",
+    "If you have no headers or data rows yet, read and parse the file in your application first.",
     "You only need a plain form: compose Field directly.",
     "For cell editing or paste correction in a preview, compose DataTable separately; ImportMapper's preview only displays mapped results.",
   ],
@@ -77,15 +80,18 @@ const IMPORT_MAPPER_EN: ComponentGuide = {
       kind: "stateful",
       title: "Mapping, validation and preview",
       description:
-        "The controlled mapping decides the preview columns; mapping two fields to one column reports duplicates immediately, and clearing a required column blocks submission.",
+        "Try the sample data or choose or drop a .json file up to 1 MB. The example page reads an array of string arrays. Include at least two unique, nonempty headers in the first row and at least one data row. Keep the same number of columns in every row. Map each required field to a different column and check the preview before submitting.",
       demoKey: "mapping",
       showDescriptionInDemo: true,
     },
   ],
   accessibility: {
-    status: "not-applicable",
-    reason:
-      "Accessibility work is out of scope this round: field errors are visible copy inside the Field error area without aria-describedby or aria-invalid wiring, and announcement strategy stays with the caller.",
+    status: "covered",
+    content: [
+      "Tab to each field, use the arrow keys to choose a source column and press Enter to confirm. Each combobox references its field name through aria-labelledby. Required fields have aria-required.",
+      "An invalid mapping sets aria-invalid on the affected combobox and links its error message through aria-describedby. Correcting the mapping removes both attributes and the error.",
+      "The status message lists the fields to check. It announces when the mapping is valid and there are data rows to import.",
+    ],
   },
   controlledBehavior: {
     status: "covered",

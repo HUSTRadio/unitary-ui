@@ -44,7 +44,7 @@ const COMPONENT_BEST_PRACTICES_ZH: Record<string, string[]> = {
   ],
   "donut-chart": [
     "扇区控制在 5 个以内，其余合并为「其他」。",
-    "中心内容（数值 + 标签）让主指标无需悬停即可读出。",
+    "开启 showLabel 可在环形图中心显示合计值。设置 label 可改为显示自定义文本。",
     "仅在不需要中心指标时使用 variant=\"pie\"。",
   ],
   "spark-chart": [

@@ -14,11 +14,6 @@ export default defineConfig({
     "**/*.tmp.*",
     "**/.*.spec.ts",
     "**/templates/**",
-    // 无障碍测试精确禁用（A11Y-00，台账 tests/fixtures/a11y-test-disable-ledger.json；
-    // 仅锚定文件名的精确路径，禁止关键词 glob）
-    "**/tests/e2e/reduced-motion.spec.ts",
-    "**/tests/e2e/touch-targets.spec.ts",
-    "**/tests/e2e/multi-select-keyboard.spec.ts",
   ],
   timeout: 15 * 60_000,
   expect: { timeout: 10_000 },
@@ -30,16 +25,30 @@ export default defineConfig({
   outputDir: ".scratch/playwright-results",
   use: {
     baseURL: "http://127.0.0.1:5211",
-    browserName: "chromium",
-    // 使用完整 Chromium 的新无头模式，以实际浏览器合成管线审计材质性能。
-    channel: "chromium",
+    actionTimeout: 10_000,
+    navigationTimeout: 30_000,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
-    contextOptions: {
-      // /colors Clipboard 真值断言需要剪贴板权限
-      permissions: ["clipboard-read", "clipboard-write"],
-    },
   },
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        browserName: "chromium",
+        // 默认用完整 Chromium 的无头模式。部分 Linux 主机需要显示器才能启用硬件合成。
+        channel: "chromium",
+        // Some Linux hosts only expose hardware compositing through a display.
+        ...(process.env.UNITARY_DOCS_CHROMIUM_HEADED === "1" ? { headless: false } : {}),
+        // /colors Clipboard 真值断言需要剪贴板权限
+        contextOptions: { permissions: ["clipboard-read", "clipboard-write"] },
+      },
+    },
+    ...(["firefox", "webkit"] as const).map(browserName => ({
+      name: browserName,
+      testMatch: "**/runtime-interactions.spec.ts",
+      use: { browserName },
+    })),
+  ],
   webServer: {
     // vp（vite-plus@0.x）是单点依赖：启动失败时回退到原生 vite dev
     command:

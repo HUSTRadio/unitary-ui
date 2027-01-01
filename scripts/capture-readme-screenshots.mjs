@@ -8,7 +8,7 @@ import { chromium } from "@playwright/test";
 import { createScreenshotArtifacts, screenshotsMatch } from "./lib/readme-screenshots.mjs";
 import { packageCommand } from "./lib/package-command.mjs";
 import { withPackageLock } from "./lib/package-script-lock.mjs";
-import { proxyPreviewRequest, startDocsPreview } from "./lib/docs-preview.mjs";
+import { createPreviewProxy, startDocsPreview } from "./lib/docs-preview.mjs";
 import { buildReadmePreview, cleanupReadmePreview } from "./lib/readme-preview.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -37,11 +37,9 @@ export async function startPreview({ root = ROOT, serve = startDocsPreview } = {
       // 主机切换网络时 Chromium 会取消本地请求，沿用文档抓取的回环代理。
       // Reuse the docs proxy so Chromium network changes don't cancel loopback requests.
       async attach(page) {
-        await page.route(`${preview.url}/**`, (route) =>
-          proxyPreviewRequest(route, (error) => {
-            requestError ??= error;
-          }),
-        );
+        await page.route(`${preview.url}/**`, createPreviewProxy((error) => {
+          requestError ??= error;
+        }));
       },
       async close() {
         try {

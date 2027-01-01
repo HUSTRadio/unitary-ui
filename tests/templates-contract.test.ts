@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { projects, selectProjects } from "../templates/dashboard/src/data";
+import { projects, selectProjects, summarizeProjects } from "../templates/dashboard/src/data";
 import { copy as dashboardCopy } from "../templates/dashboard/src/content";
 import {
   copy as homepageCopy,
@@ -16,6 +16,29 @@ import { copy as docsCopy, documents, searchDocuments } from "../templates/docs/
 import { templateApplications } from "../scripts/lib/templates.mjs";
 
 describe("dynamic template consumers", () => {
+  it("counts distinct assigned owners and finds the newest updates without reordering projects", () => {
+    const sample = [
+      { ...projects[3], owner: "  Alex " },
+      { ...projects[1], owner: "" },
+      { ...projects[2], owner: "   " },
+      projects[0],
+    ];
+    const original = sample.map((item) => item.id);
+    expect(summarizeProjects(sample)).toEqual({
+      activeProjects: 3,
+      resources: 86,
+      owners: 1,
+      recent: [projects[0], sample[1], sample[2]],
+    });
+    expect(sample.map((item) => item.id)).toEqual(original);
+    expect(summarizeProjects([])).toEqual({
+      activeProjects: 0,
+      resources: 0,
+      owners: 0,
+      recent: [],
+    });
+    expect(summarizeProjects([sample[1], sample[2]]).owners).toBe(0);
+  });
   it("searches owners and projects, filters status, sorts and clamps pagination without mutating fixtures", () => {
     const original = projects.map((item) => item.id);
     expect(

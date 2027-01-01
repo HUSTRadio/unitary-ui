@@ -128,6 +128,32 @@ describe("fresh production README previews", () => {
     await expect(fs.stat(args.at(-1)!)).rejects.toMatchObject({ code: "ENOENT" });
   });
 
+  it("bounds simultaneous module fetches across the README capture", async () => {
+    const server = await startPreview({ root });
+    let pending = 0;
+    let peak = 0;
+    const request = {
+      async fetch() {
+        peak = Math.max(peak, ++pending);
+        await new Promise(resolve => setImmediate(resolve));
+        pending--;
+        return { dispose() {} };
+      },
+      async fulfill() {},
+    };
+    try {
+      await server.attach({
+        route: async (_url: string, handle: (route: typeof request) => Promise<void>) => {
+          await Promise.all(Array.from({ length: 64 }, () => handle(request)));
+        },
+      });
+      expect(peak).toBe(16);
+      expect(pending).toBe(0);
+    } finally {
+      await server.close();
+    }
+  });
+
   it("closes the server and removes only its own build on success or startup failure", async () => {
     const first = await preview();
     const previewServer = await startPreview({ root });

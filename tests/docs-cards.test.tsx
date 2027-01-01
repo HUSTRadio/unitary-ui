@@ -62,6 +62,13 @@ describe("Introduction Components preview", () => {
     expect(preview?.textContent).toContain("unitary-docs");
   });
 
+  test("gives every introduction card a second-level heading", async () => {
+    await render();
+    const cards = container.querySelectorAll('[data-slot="docs-card"]');
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) expect(card.querySelector("h2")?.textContent?.trim()).toBeTruthy();
+  });
+
   test("stacks the three typeface names as full-width horizontal rows", async () => {
     await render();
 

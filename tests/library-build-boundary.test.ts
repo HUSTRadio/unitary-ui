@@ -56,6 +56,30 @@ async function cssOutput(config: UserConfig) {
 }
 
 describe("library and documentation build boundaries", () => {
+  it("packs each poster once for both module formats without changing its bytes", async () => {
+    const entry = path.join(fixture(), "entry.js");
+    const poster = path.join(ROOT, "src/vendor/illustration/characters/wave/poster.png");
+    writeFileSync(entry, `export { default as wave } from ${JSON.stringify(poster.replaceAll("\\", "/") + "?inline")};`);
+    const { config } = await libraryConfig();
+    const bundles = await build(mergeConfig(config, {
+      configFile: false,
+      logLevel: "silent",
+      build: { lib: { entry }, write: false },
+    }));
+    if (!Array.isArray(bundles)) throw new Error("Expected ESM and CJS outputs");
+    expect(bundles).toHaveLength(2);
+    const url = "data:image/png;base64," + readFileSync(poster).toString("base64");
+    const files = bundles.flatMap(bundle => bundle.output);
+    const payloads = files.filter(file => file.type === "asset").filter(file => file.fileName.endsWith(".png.json"));
+    expect(payloads).toHaveLength(1);
+    expect(JSON.parse(String(payloads[0].source))).toBe(url);
+    for (const { output } of bundles) {
+      const code = output.map(file => file.type === "chunk" ? file.code : "").join("\n");
+      expect(code).toContain("poster.png.json");
+      expect(code).not.toContain(url);
+    }
+  });
+
   it("loads the production library configuration without any docs configuration dependency", async () => {
     const loaded = await libraryConfig();
     expect(loaded.dependencies.some(file => /[\\/]docs[\\/]/.test(file))).toBe(false);

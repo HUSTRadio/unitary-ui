@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 
 export const PACKAGE_NAME = "@hustradio/unitary-ui";
@@ -18,6 +19,17 @@ export function characterAsset(pathname) {
 
 export function packageIntegrity(buffer) {
   return `sha512-${createHash("sha512").update(buffer).digest("base64")}`;
+}
+
+// Compare actual modules from the installed entries. Two copies can have identical versions.
+export function consumerPeerIdentity(consumer, exports) {
+  const app = createRequire(path.join(consumer, "package.json"));
+  const peers = ["react", "react/jsx-runtime", "react-dom", "react-dom/client"];
+  const entries = Object.entries(exports).filter(([, target]) => target.require);
+  return Object.fromEntries(entries.map(([key]) => {
+    const fromEntry = createRequire(app.resolve(PACKAGE_NAME + key.slice(1)));
+    return [key, Object.fromEntries(peers.map(peer => [peer, fromEntry(peer) === app(peer)]))];
+  }));
 }
 
 /** Next 使用已校验的候选包副本。The Next fixture installs a private copy of the verified bytes. */

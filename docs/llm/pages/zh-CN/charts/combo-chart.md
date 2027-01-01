@@ -34,11 +34,12 @@ enableBiaxial 让金额与百分比共存。
 
 ## 无障碍
 
-- 图例形状区分柱与线；数值经 tooltip 提供。
+- 传入 onValueChange 后，按 Tab 聚焦图例按钮，再按 Enter 或空格键选中系列。选中项带下划线，按钮的 aria-pressed 为 true。再次按键可取消选择。图例可滚动时，按左右方向键在系列之间移动焦点。
+- 图例中的方块代表柱形，短线代表折线。
 
 ## 受控行为
 
-不适用: 展示型组件。
+不适用: 图表在内部管理高亮状态。onValueChange 返回用户选中的内容，取消选择时返回 null。
 
 ## 响应式行为
 
@@ -51,36 +52,49 @@ enableBiaxial 让金额与百分比共存。
 
 ## 实时示例
 
-- revenue
-
-- operatingCosts
+1.  营收
+2.  运营成本
 
 ```tsx
-import { ComboChart } from "@hustradio/unitary-ui";
+import { useI18n, ComboChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", revenue: 4400, operatingCosts: 2205 },
-  { month: "Feb", revenue: 4305, operatingCosts: 2310 },
-  { month: "Mar", revenue: 5230, operatingCosts: 2144 },
-  { month: "Apr", revenue: 5490, operatingCosts: 2360 },
-  { month: "May", revenue: 6102, operatingCosts: 2278 },
-  { month: "Jun", revenue: 6204, operatingCosts: 2465 },
+const sample = [
+  [4400, 2205],
+  [4305, 2310],
+  [5230, 2144],
+  [5490, 2360],
+  [6102, 2278],
+  [6204, 2465],
 ];
 
 export function ComboChartDefault37A8EEC1Example() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["营收", "运营成本"] : ["Revenue", "Operating costs"];
+  const currency = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  });
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+  }));
   return (
     <ComboChart
       data={chartData}
       index="month"
       barSeries={{
-        categories: ["revenue"],
+        categories: [categories[0]],
         colors: ["blue"],
-        valueFormatter: (value) => `$${Intl.NumberFormat("us").format(value).toString()}`,
+        valueFormatter: currency.format,
       }}
       lineSeries={{
-        categories: ["operatingCosts"],
+        categories: [categories[1]],
         colors: ["amber"],
-        valueFormatter: (value) => `$${Intl.NumberFormat("us").format(value).toString()}`,
+        valueFormatter: currency.format,
       }}
     />
   );
@@ -89,37 +103,50 @@ export function ComboChartDefault37A8EEC1Example() {
 
 ## 双轴
 
-- revenue
-
-- margin
+1.  营收
+2.  利润率
 
 ```tsx
-import { ComboChart } from "@hustradio/unitary-ui";
+import { useI18n, ComboChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", revenue: 4400, margin: 0.18 },
-  { month: "Feb", revenue: 4305, margin: 0.16 },
-  { month: "Mar", revenue: 5230, margin: 0.21 },
-  { month: "Apr", revenue: 5490, margin: 0.24 },
-  { month: "May", revenue: 6102, margin: 0.26 },
-  { month: "Jun", revenue: 6204, margin: 0.25 },
+const sample = [
+  [4400, 0.18],
+  [4305, 0.16],
+  [5230, 0.21],
+  [5490, 0.24],
+  [6102, 0.26],
+  [6204, 0.25],
 ];
 
 export function ComboChartBiaxial2A9F5C3EExample() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["营收", "利润率"] : ["Revenue", "Margin"];
+  const currency = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  });
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+  }));
   return (
     <ComboChart
       data={chartData}
       index="month"
       enableBiaxial
       barSeries={{
-        categories: ["revenue"],
+        categories: [categories[0]],
         colors: ["blue"],
-        valueFormatter: (value) => `$${Intl.NumberFormat("us").format(value).toString()}`,
+        valueFormatter: currency.format,
       }}
       lineSeries={{
-        categories: ["margin"],
+        categories: [categories[1]],
         colors: ["emerald"],
-        valueFormatter: (value) => `${(value * 100).toFixed(0)}%`,
+        valueFormatter: new Intl.NumberFormat(locale, { style: "percent" }).format,
       }}
     />
   );

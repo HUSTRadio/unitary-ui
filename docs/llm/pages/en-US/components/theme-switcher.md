@@ -34,9 +34,9 @@ Demonstrates the compact-size variant, ideal for dense chrome areas like footers
 
 ## Accessibility
 
-- Each option in Theme Switcher carries its own aria-label describing the three theme states so screen-reader users understand their choices clearly.
-- The control exposes the current preference via role=radiogroup / role=radio + aria-checked; option labels are localized through the framework i18n (t()) to match the UI language.
-- The currently selected option must have a clear focus ring and visual selection marker so keyboard users see the active choice.
+- Press Tab to focus the selected option. Use the arrow keys to cycle through themes, Home to select Light, or End to select Dark. Press Tab again to leave.
+- The radio group and its options use localized aria-label values. The checked radio exposes the current preference, including System, through aria-checked.
+- With disabled set, Tab skips the group and users cannot change the theme here.
 
 ## Controlled behavior
 

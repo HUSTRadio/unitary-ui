@@ -19,6 +19,27 @@ import {
   INDIRECT_INPUT_GROUPS,
 } from "../scripts/lib/verification-policy.mjs";
 
+it.each([
+  ["theme-switcher", "runtime-interactions"],
+  ["file-tree", "runtime-interactions"],
+  ["import-mapper", "runtime-interactions"],
+  ["charts/chart-legend", "runtime-interactions"],
+  ["theme-switcher", "touch-targets"],
+  ["multi-select", "multi-select-keyboard"],
+  ["command-menu", "reduced-motion"],
+  ["context-menu", "reduced-motion"],
+  ["activity-view", "reduced-motion"],
+])("selects the restored or cross-browser contract for %s (%s)", (owner, name) => {
+  const spec = `tests/e2e/${name}.spec.ts`;
+  expect(selectBrowserSpecs([`src/components/ui/${owner}.tsx`], [spec], []).selected).toEqual([spec]);
+});
+
+it("checks the collapsed toolbar hit area when the app shell changes", () => {
+  const spec = "tests/e2e/touch-targets.spec.ts";
+  expect(selectBrowserSpecs(["docs/site/src/components/patterns/app-shell-demo.tsx"], [spec], []).selected).toEqual([spec]);
+  expect(selectBrowserSpecs([], [spec], ["/patterns/app-shell"]).selected).toEqual([spec]);
+});
+
 it("maps leaf motion CSS and component owners to their token consumer browser contract", () => {
   const spec = "tests/e2e/motion-token-consumers.spec.ts";
   for (const input of ["src/styles/index.css", "src/components/ui/book.module.css"]) {

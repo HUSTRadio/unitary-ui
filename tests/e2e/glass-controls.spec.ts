@@ -657,6 +657,8 @@ for (const theme of ["light", "dark"] as const) {
         "Acrylic retains the original option-card fills and indicator semantics").toEqual(solid);
       await picker.locator('label:has([data-texture-option="aero"])').click();
       await expect(page.locator("html")).toHaveAttribute("data-texture", "aero");
+      // Reduced motion still leaves a one-frame color transition after the attribute changes.
+      await frames(page);
       for (const card of await cards.all()) {
         expect(await alpha(card), "Standalone cards must transmit their backdrop").toBeLessThan(.85);
         expect((await paintStyle(card)).filter).toBe("blur(6px)");

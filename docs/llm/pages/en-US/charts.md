@@ -6,19 +6,18 @@
 
 Charts based on Tremor Raw for trends, comparisons, proportions, and small visualizations, with light and dark themes.
 
-Visitor analytics
+## Visitor analytics
 
-Visitors and pageviews over the last 6 months (AreaChart live demo)
+Sample data from January to June 2025
 
-- visitors
-
-- pageviews
+1.  Visitors
+2.  Pageviews
 
 [
 
 area-chart
 
-### Area Chart
+## Area Chart
 
 Show trends over time with filled areas, stacking, percentage mode, and custom tooltips.
 
@@ -26,7 +25,7 @@ Show trends over time with filled areas, stacking, percentage mode, and custom t
 
 bar-chart
 
-### Bar Chart
+## Bar Chart
 
 Compare values across categories with bars, stacking, percentage mode, and horizontal bars.
 
@@ -34,7 +33,7 @@ Compare values across categories with bars, stacking, percentage mode, and horiz
 
 bar-list
 
-### Bar List
+## Bar List
 
 Rank items with bars and values. Each name can link to a details page.
 
@@ -42,7 +41,7 @@ Rank items with bars and values. Each name can link to a details page.
 
 category-bar
 
-### Category Bar
+## Category Bar
 
 Show proportions in a segmented bar, with optional threshold markers and tooltips.
 
@@ -50,7 +49,7 @@ Show proportions in a segmented bar, with optional threshold markers and tooltip
 
 combo-chart
 
-### Combo Chart
+## Combo Chart
 
 Combine bars and lines in one chart, with optional dual axes for different units.
 
@@ -58,7 +57,7 @@ Combine bars and lines in one chart, with optional dual axes for different units
 
 donut-chart
 
-### Donut Chart
+## Donut Chart
 
 Show proportions as a donut or pie; the donut center can display a main metric.
 
@@ -66,7 +65,7 @@ Show proportions as a donut or pie; the donut center can display a main metric.
 
 line-chart
 
-### Line Chart
+## Line Chart
 
 Compare continuous trends with lines, axis labels, and custom tooltips.
 
@@ -74,7 +73,7 @@ Compare continuous trends with lines, axis labels, and custom tooltips.
 
 progress-circle
 
-### Progress Circle
+## Progress Circle
 
 Show completion or capacity as a ring, with a value and description in the center.
 
@@ -82,7 +81,7 @@ Show completion or capacity as a ring, with a value and description in the cente
 
 spark-chart
 
-### Spark Chart
+## Spark Chart
 
 Show trends inside cards or tables with a small area, line, or bar chart.
 
@@ -90,7 +89,7 @@ Show trends inside cards or tables with a small area, line, or bar chart.
 
 tracker
 
-### Tracker
+## Tracker
 
 Show event history, such as uptime or build results, as a sequence of status blocks.
 

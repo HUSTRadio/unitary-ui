@@ -30,7 +30,8 @@ Show bandwidth usage with a percentage in the center.
 
 ## Accessibility
 
-- Pass the value as text in children so users can read it without relying on color.
+- The ring and its accessible value use the same range from 0 to max. A nonpositive or non-finite max defaults to 100. A missing or non-finite value defaults to 0.
+- The ring always shows determinate progress. Keep the text in children consistent with the ring.
 
 ## Controlled behavior
 
@@ -53,17 +54,23 @@ Bandwidth used
 375 GB of 500 GB
 
 ```tsx
-import { ProgressCircle } from "@hustradio/unitary-ui";
+import { useI18n, ProgressCircle } from "@hustradio/unitary-ui";
 
 export function ProgressCircleDefault37A8EEC1Example() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
   return (
     <div className="flex items-center gap-3">
-      <ProgressCircle value={75} max={100} radius={40} strokeWidth={6} color="blue">
+      <ProgressCircle value={75} max={100} radius={40} strokeWidth={6}>
         <p className="text-copy-14 font-medium text-foreground">75%</p>
       </ProgressCircle>
       <div className="flex flex-col">
-        <p className="text-copy-14 font-medium text-foreground">Bandwidth used</p>
-        <p className="text-copy-13 text-muted-foreground">375 GB of 500 GB</p>
+        <p className="text-copy-14 font-medium text-foreground">
+          {zh ? "已用流量" : "Bandwidth used"}
+        </p>
+        <p className="text-copy-13 text-muted-foreground">
+          {zh ? "已用 375 GB，共 500 GB" : "375 GB of 500 GB"}
+        </p>
       </div>
     </div>
   );

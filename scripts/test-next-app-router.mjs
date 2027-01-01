@@ -220,6 +220,7 @@ try {
   console.log("Hydration and client interaction assertions passed (count 0 -> 1).");
   const character = page.getByTestId("next-client-character");
   assert.equal(await character.getAttribute("data-state"), "static");
+  await character.locator("img").evaluate(image => image.decode());
   assert.deepEqual(characterResources, []);
   await character.scrollIntoViewIfNeeded();
   await page.getByTestId("next-character-play").click();

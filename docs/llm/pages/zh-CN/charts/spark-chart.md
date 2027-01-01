@@ -50,20 +50,20 @@ spark-chart
 
 ## 实时示例
 
-Visitors
+访客数
 
-+15.3% vs last half
+6 月 · 4,510
 
-Revenue
+营收
 
-$4,012 this month
+6 月 · US$4,012
 
-Orders
+订单数
 
-1,705 orders
+6 月 · 1,705
 
 ```tsx
-import { SparkAreaChart, SparkBarChart, SparkLineChart } from "@hustradio/unitary-ui";
+import { useI18n, SparkAreaChart, SparkBarChart, SparkLineChart } from "@hustradio/unitary-ui";
 
 const visitorsData = [
   { month: "Jan", visitors: 3911 },
@@ -93,37 +93,50 @@ const ordersData = [
 ];
 
 export function SparkChartDefault37A8EEC1Example() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const money = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  });
   return (
     <div className="grid w-full gap-6 sm:grid-cols-3">
       <div className="flex flex-col gap-1">
-        <p className="text-copy-13 font-medium text-foreground">Visitors</p>
+        <p className="text-copy-13 font-medium text-foreground">{zh ? "访客数" : "Visitors"}</p>
         <SparkAreaChart
           data={visitorsData}
           index="month"
           categories={["visitors"]}
           colors={["blue"]}
         />
-        <p className="text-copy-13 text-muted-foreground tabular-nums">+15.3% vs last half</p>
+        <p className="text-copy-13 text-muted-foreground tabular-nums">
+          {zh ? "6 月" : "June"} · {visitorsData.at(-1)!.visitors.toLocaleString(locale)}
+        </p>
       </div>
       <div className="flex flex-col gap-1">
-        <p className="text-copy-13 font-medium text-foreground">Revenue</p>
+        <p className="text-copy-13 font-medium text-foreground">{zh ? "营收" : "Revenue"}</p>
         <SparkLineChart
           data={revenueData}
           index="month"
           categories={["revenue"]}
           colors={["emerald"]}
         />
-        <p className="text-copy-13 text-muted-foreground tabular-nums">$4,012 this month</p>
+        <p className="text-copy-13 text-muted-foreground tabular-nums">
+          {zh ? "6 月" : "June"} · {money.format(revenueData.at(-1)!.revenue)}
+        </p>
       </div>
       <div className="flex flex-col gap-1">
-        <p className="text-copy-13 font-medium text-foreground">Orders</p>
+        <p className="text-copy-13 font-medium text-foreground">{zh ? "订单数" : "Orders"}</p>
         <SparkBarChart
           data={ordersData}
           index="month"
           categories={["orders"]}
           colors={["violet"]}
         />
-        <p className="text-copy-13 text-muted-foreground tabular-nums">1,705 orders</p>
+        <p className="text-copy-13 text-muted-foreground tabular-nums">
+          {zh ? "6 月" : "June"} · {ordersData.at(-1)!.orders.toLocaleString(locale)}
+        </p>
       </div>
     </div>
   );
@@ -132,27 +145,27 @@ export function SparkChartDefault37A8EEC1Example() {
 
 ## 指标卡组合
 
-Monthly recurring revenue
+第 6 周营收
 
-$48,120
+US$4,812
 
-+12.4%vs. last month
++1.9%与第 5 周相比
 
-New signups
+第 6 周新增注册
 
 351
 
-+9.1%vs. last month
++9%与第 5 周相比
 
-Spend by service
+各项服务支出占比
 
-- Compute62%
-- Storage38%
+- 计算62%
+- 存储38%
 
 ```tsx
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
-import { DonutChart } from "@hustradio/unitary-ui";
+import { useI18n, DonutChart } from "@hustradio/unitary-ui";
 import { SparkAreaChart, SparkBarChart } from "@hustradio/unitary-ui";
 import { cn } from "@hustradio/unitary-ui";
 
@@ -179,12 +192,9 @@ const SIGNUPS = [
   { week: "W6", signups: 351 },
 ];
 
-const STORAGE = [
-  { name: "Compute", value: 62 },
-  { name: "Storage", value: 38 },
-];
-
-function Trend({ delta }: { delta: number }) {
+function Trend({ current, previous }: { current: number; previous: number }) {
+  const { locale } = useI18n();
+  const delta = current / previous - 1;
   const positive = delta >= 0;
   return (
     <p
@@ -199,40 +209,67 @@ function Trend({ delta }: { delta: number }) {
         <ArrowDownRight className="size-4" aria-hidden />
       )}
       <span className="tabular-nums">
-        {positive ? "+" : "−"}
-        {Math.abs(delta)}%
+        {delta.toLocaleString(locale, {
+          style: "percent",
+          maximumFractionDigits: 1,
+          signDisplay: "always",
+        })}
       </span>
-      <span className="font-normal text-muted-foreground">vs. last month</span>
+      <span className="font-normal text-muted-foreground">
+        {locale === "zh-CN" ? "与第 5 周相比" : "vs. week 5"}
+      </span>
     </p>
   );
 }
 
 export function SparkChartKpiCardC3F1A8D4Example() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const storage = [
+    { name: zh ? "计算" : "Compute", value: 62 },
+    { name: zh ? "存储" : "Storage", value: 38 },
+  ];
+  const revenue = REVENUE.at(-1)!.revenue;
+  const signups = SIGNUPS.at(-1)!.signups;
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <article className="rounded-lg border border-border bg-background-100 p-4">
-        <p className="text-copy-13 text-muted-foreground">Monthly recurring revenue</p>
-        <p className="mt-1 text-heading-24 font-semibold tabular-nums text-foreground">$48,120</p>
-        <Trend delta={12.4} />
+        <p className="text-copy-13 text-muted-foreground">
+          {zh ? "第 6 周营收" : "Week 6 revenue"}
+        </p>
+        <p className="mt-1 text-heading-24 font-semibold tabular-nums text-foreground">
+          {revenue.toLocaleString(locale, {
+            style: "currency",
+            currency: "USD",
+            maximumFractionDigits: 0,
+          })}
+        </p>
+        <Trend current={revenue} previous={REVENUE.at(-2)!.revenue} />
         <div className="mt-3 h-12">
           <SparkAreaChart data={REVENUE} index="week" categories={["revenue"]} colors={["blue"]} />
         </div>
       </article>
 
       <article className="rounded-lg border border-border bg-background-100 p-4">
-        <p className="text-copy-13 text-muted-foreground">New signups</p>
-        <p className="mt-1 text-heading-24 font-semibold tabular-nums text-foreground">351</p>
-        <Trend delta={9.1} />
+        <p className="text-copy-13 text-muted-foreground">
+          {zh ? "第 6 周新增注册" : "Week 6 signups"}
+        </p>
+        <p className="mt-1 text-heading-24 font-semibold tabular-nums text-foreground">
+          {signups.toLocaleString(locale)}
+        </p>
+        <Trend current={signups} previous={SIGNUPS.at(-2)!.signups} />
         <div className="mt-3 h-12">
           <SparkBarChart data={SIGNUPS} index="week" categories={["signups"]} colors={["violet"]} />
         </div>
       </article>
 
       <article className="rounded-lg border border-border bg-background-100 p-4">
-        <p className="text-copy-13 text-muted-foreground">Spend by service</p>
+        <p className="text-copy-13 text-muted-foreground">
+          {zh ? "各项服务支出占比" : "Spend by service"}
+        </p>
         <div className="mt-2 flex items-center gap-4">
           <DonutChart
-            data={STORAGE}
+            data={storage}
             category="name"
             value="value"
             colors={["blue", "violet"]}
@@ -240,7 +277,7 @@ export function SparkChartKpiCardC3F1A8D4Example() {
             className="h-20 w-20 shrink-0"
           />
           <ul className="min-w-0 space-y-1 text-copy-13">
-            {STORAGE.map((slice, index) => (
+            {storage.map((slice, index) => (
               <li key={slice.name} className="flex items-center gap-2">
                 <span
                   aria-hidden

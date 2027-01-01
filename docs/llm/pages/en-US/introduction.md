@@ -10,13 +10,13 @@ Unitary is a React component library built on the Vercel Geist design language.
 
 [
 
-### Icons
+## Icons
 
 Icon set tailored for developer tools.
 
 ](#/icons)[
 
-### Colors
+## Colors
 
 A high contrast, accessible color system.
 
@@ -28,13 +28,13 @@ HarmonyOS Sans SC
 
 JetBrains Maple Mono
 
-### Typeface
+## Typeface
 
 Specifically designed for developers and designers.
 
 ](#/layout/typography)[
 
-### Materials
+## Materials
 
 Presets for radii, fills, strokes, and shadows.
 
@@ -48,7 +48,7 @@ Project name
 
 unitary-docs
 
-### Components
+## Components
 
 Building blocks for React applications.
 

@@ -49,13 +49,13 @@ export const GUIDES_04_ZH: Record<string, ComponentGuide> = {
       content: [
         "桌面和移动端的面板与遮罩统一为 200ms 入场、120ms 退场，保留现有缩放和减少动画策略。",
         "CommandMenu 要求父级传入 open 和 setOpen 控制可见性；全局 ⌘K / Ctrl+K 监听也由应用层按需实现。",
+        "给 CommandMenuInput 传入 value 和 onValueChange 即可控制搜索词。没有匹配项时，CommandMenuList 会在状态提示中显示当前搜索词。自定义提示时，避免用第二个状态区域重复播报。",
         "命令项激活后执行调用方提供的动作；组件不把当前命令作为受控 value 暴露。",
       ],
     },
     responsiveBehavior: {
-      status: "not-applicable",
-      reason:
-        "CommandMenu 为模态覆盖层，在不同屏幕尺寸下保持相似的表现形式，没有显著的响应式布局变化。",
+      status: "covered",
+      content: ["在窄屏上，命令面板从屏幕底部打开。没有匹配项时，提示中的长搜索词会自动换行。"],
     },
     themeBehavior: {
       status: "not-applicable",
@@ -347,13 +347,13 @@ export const GUIDES_04_EN: Record<string, ComponentGuide> = {
       content: [
         "Desktop and mobile panels and backdrops use synchronized 200ms entrances and 120ms exits, retaining their scale effects and reduced-motion policy.",
         "CommandMenu requires the parent to provide open and setOpen; any global ⌘K / Ctrl+K listener is also implemented at the application layer.",
+        "Pass value and onValueChange to CommandMenuInput to control the query. When nothing matches, CommandMenuList includes the current query in its status message. Avoid repeating it in a second live region if you add custom content.",
         "Activating a command runs the caller-provided action; the component does not expose the current command as a controlled value.",
       ],
     },
     responsiveBehavior: {
-      status: "not-applicable",
-      reason:
-        "CommandMenu is a modal overlay that maintains a similar appearance across different screen sizes, without significant responsive layout changes.",
+      status: "covered",
+      content: ["On narrow screens the panel opens at the bottom of the viewport. Long queries wrap in the no-results message."],
     },
     themeBehavior: {
       status: "not-applicable",

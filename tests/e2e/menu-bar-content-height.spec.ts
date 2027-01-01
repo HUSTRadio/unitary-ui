@@ -33,7 +33,7 @@ async function openMenuBarDemo(page: Page) {
     window.localStorage.setItem("unitary-theme-preference", "light");
   });
   await page.goto("/#/components/menu-bar");
-  await page.waitForSelector('[data-slot="navbar"]');
+  await page.waitForSelector('[data-slot="navbar"]', { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await new Promise<void>((resolve) =>

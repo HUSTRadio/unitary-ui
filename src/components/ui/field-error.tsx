@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * - 消息到控件的间距统一为 **4px（mt-1）**；标签到控件保持 8px（各组件 label mb-2 不变）。
  * - 图标：16×16 圆形感叹号（本地绘制 SVG，非 lucide，对齐官方 inline error 结构）。
  * - 排版：13px/20px（large 16px/24px），颜色走 --error-foreground 语义 token。
- * - 无障碍：role="alert" + aria-atomic，由各组件把消息 id 接到 aria-describedby。
+ * - 默认用 role="alert" 播报。表单统一播报摘要时，仍通过 aria-describedby 关联每一项。
  */
 
 export const ERROR_ICON = (
@@ -26,6 +26,7 @@ export const FIELD_ERROR_RING = cn(
 );
 
 interface FieldErrorProps {
+  announce?: boolean;
   /** 消息元素 id（供 aria-describedby 关联） */
   id?: string;
   /** large 尺寸控件配套 16px/24px 文本 */
@@ -35,15 +36,15 @@ interface FieldErrorProps {
 }
 
 /** 字段下方统一错误消息（4px 间距、图标、排版、ARIA 全部收敛于此） */
-function FieldError({ id, large, className, children }: FieldErrorProps) {
+function FieldError({ id, large, className, children, announce = true }: FieldErrorProps) {
   if (children === null || children === undefined || children === false || children === "") {
     return null;
   }
   return (
     <p
       id={id}
-      role="alert"
-      aria-atomic="true"
+      role={announce ? "alert" : undefined}
+      aria-atomic={announce || undefined}
       data-slot="field-error"
       data-uni-error=""
       className={cn(

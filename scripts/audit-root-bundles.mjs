@@ -3,14 +3,46 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { gzipSync } from "node:zlib";
+import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
 import { build } from "vite";
 import { chromium } from "@playwright/test";
-import { pnpmCommand, runConsumerCommand } from "./lib/docs-package-consumer.mjs";
+import { CONSUMER_TARBALL, pnpmCommand, runConsumerCommand } from "./lib/docs-package-consumer.mjs";
 import { startDocsPreview } from "./lib/docs-preview.mjs";
 import { rootBundleFixtures, rootBundleSource } from "./lib/root-bundle-fixtures.mjs";
 import { characterAsset, validateInstalledPackage } from "./lib/package-artifact.mjs";
+
+// Compress individual responses. Summing the tarball or all emitted assets would
+// include unused fonts and lazy illustrations in the initial download.
+export function resourceSizes(bytes) {
+  return {
+    bytes: bytes.length,
+    gzip: gzipSync(bytes).length,
+    brotli: brotliCompressSync(bytes, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }).length,
+  };
+}
+
+export function verifyCachedReload(resources, reload) {
+  const entries = [...reload.initial, ...reload.play];
+  assert.ok(resources.length, "No assets measured");
+  assert.deepEqual(entries.map(entry => entry.file).sort(), resources.map(asset => asset.file).sort(), "Reload asset inventory changed");
+  for (const asset of resources) {
+    assert.match(asset.cacheControl ?? "", /\bimmutable\b/, asset.file);
+  }
+  for (const entry of entries) assert.equal(entry.transferSize, 0, `Reload downloaded ${entry.file}`);
+}
+
+async function measuredResources(page) {
+  return page.evaluate(() => performance.getEntriesByType("resource")
+    .filter(entry => entry.name.startsWith(location.origin + "/"))
+    .map(entry => ({ file: new URL(entry.name).pathname, transferSize: entry.transferSize })));
+}
+
+async function waitForConsumer(page) {
+  await page.waitForFunction(() => window.consumerReady === true);
+  await page.waitForFunction(() => Number.parseFloat(document.documentElement.style.getPropertyValue("--font-metric-cjk-ratio")) > 0);
+  await page.evaluate(() => document.fonts.ready);
+}
 
 export function compareRootBundles(results, before) {
   for (const result of results) {
@@ -39,18 +71,23 @@ export async function auditRootBundles({ artifact, output, baseline }) {
   const results = [];
   let browser;
   try {
+    // Use the same relative specifier for both builds so the two locks can be compared.
+    fs.writeFileSync(path.join(consumer, CONSUMER_TARBALL), archive);
     fs.writeFileSync(path.join(consumer, "package.json"), JSON.stringify({
       private: true, type: "module", dependencies: {
-        "@hustradio/unitary-ui": `file:${path.resolve(artifact).replaceAll("\\", "/")}`,
+        "@hustradio/unitary-ui": `file:${CONSUMER_TARBALL}`,
         react: version("react"), "react-dom": version("react-dom"),
       },
-    }));
+    }, null, 2));
     const pnpm = pnpmCommand();
-    const install = await runConsumerCommand(pnpm[0], [...pnpm.slice(1), "install", "--ignore-workspace", "--ignore-scripts", "--prefer-offline", "--config.manage-package-manager-versions=false"], consumer);
-    fs.writeFileSync(path.join(output, "install.log"), install);
+    await runConsumerCommand(pnpm[0], [...pnpm.slice(1), "install", "--ignore-workspace", "--ignore-scripts", "--prefer-offline", "--config.manage-package-manager-versions=false"], consumer, {},
+      { logFile: path.join(output, "install.log") });
+    const lock = fs.readFileSync(path.join(consumer, "pnpm-lock.yaml"));
+    fs.writeFileSync(path.join(output, "pnpm-lock.yaml"), lock);
+    fs.copyFileSync(path.join(consumer, "package.json"), path.join(output, "package.json"));
     validateInstalledPackage(path.join(consumer, "node_modules/@hustradio/unitary-ui"), fs.readdirSync(path.join(root, "public/fonts")));
-    const imports = await runConsumerCommand(process.execPath, ["--test", path.join(root, "scripts/test-package-imports.mjs")], root, { UNITARY_PACKAGE_CONSUMER_ROOT: consumer });
-    fs.writeFileSync(path.join(output, "package-imports.log"), imports);
+    await runConsumerCommand(process.execPath, ["--test", path.join(root, "scripts/test-package-imports.mjs")], root, { UNITARY_PACKAGE_CONSUMER_ROOT: consumer },
+      { logFile: path.join(output, "package-imports.log") });
     browser = await chromium.launch({ headless: true });
     for (const fixture of rootBundleFixtures) {
       const directory = path.join(consumer, fixture.id);
@@ -77,26 +114,51 @@ export async function auditRootBundles({ artifact, output, baseline }) {
         const name = matches.at(-1)?.[1];
         if (name && name !== ".pnpm") packageNames.add(name);
       }
-      const preview = await startDocsPreview(path.join(directory, "dist"));
+      // Each fixture uses Vite's content-hashed asset URLs. Only this audit enables caching.
+      const preview = await startDocsPreview(path.join(directory, "dist"), 0, { cacheAssets: true });
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
       const errors = [], failures = [], requested = [];
       try {
         const page = await context.newPage();
+        const assets = new Map();
         page.on("pageerror", error => errors.push(error.message));
         page.on("request", request => requested.push(new URL(request.url()).pathname));
         page.on("requestfailed", request => failures.push(request.failure()?.errorText));
-        page.on("response", response => { if (response.status() >= 400) failures.push(`${response.status()} ${new URL(response.url()).pathname}`); });
-        await page.goto(preview.url);
-        await page.waitForFunction(() => window.consumerReady === true);
-        await page.waitForFunction(() => Number.parseFloat(document.documentElement.style.getPropertyValue("--font-metric-cjk-ratio")) > 0);
-        const fontMetricCjkRatio = await page.evaluate(() => Number.parseFloat(document.documentElement.style.getPropertyValue("--font-metric-cjk-ratio")));
-        const firstPaintRequests = [...requested];
-        assert.equal(requested.filter(characterAsset).length, 0);
-        if (fixture.id === "illustration-character") {
-          await page.getByRole("button", { name: "Play", exact: true }).click();
-          await page.locator('[data-slot="illustration-character"][data-state="ready"]').waitFor();
-          assert.deepEqual(requested.map(characterAsset).filter(Boolean), ["wave-scene"]);
+        page.on("response", response => {
+          const { pathname, origin } = new URL(response.url());
+          if (response.status() >= 400) failures.push(`${response.status()} ${pathname}`);
+          if (origin === preview.url && /\.(js|css|json|woff2?|ttf)$/.test(pathname)) assets.set(pathname, response);
+        });
+        async function measureVisit() {
+          await waitForConsumer(page);
+          const firstPaintRequests = [...requested];
+          assert.equal(firstPaintRequests.filter(characterAsset).length, 0);
+          const initial = await measuredResources(page);
+          if (fixture.id === "illustration-character") {
+            await page.getByRole("button", { name: "Play", exact: true }).click();
+            await page.locator('[data-slot="illustration-character"][data-state="ready"]').waitFor();
+            assert.deepEqual(requested.map(characterAsset).filter(Boolean), ["wave-scene"]);
+          }
+          const play = (await measuredResources(page)).filter(entry => !firstPaintRequests.includes(entry.file));
+          return { initial, play, firstPaintRequests };
         }
+        await page.goto(preview.url);
+        const cold = await measureVisit();
+        const fontMetricCjkRatio = await page.evaluate(() => Number.parseFloat(document.documentElement.style.getPropertyValue("--font-metric-cjk-ratio")));
+        const { firstPaintRequests } = cold;
+        const resources = [];
+        for (const [file, response] of assets) {
+          resources.push({
+            file, phase: firstPaintRequests.includes(file) ? "initial" : "play",
+            cacheControl: response.headers()["cache-control"],
+            ...resourceSizes(await response.body()),
+          });
+        }
+        const requests = [...requested];
+        requested.length = 0;
+        await page.reload();
+        const reload = await measureVisit();
+        verifyCachedReload(resources, reload);
         assert.deepEqual(errors, [], `${fixture.id} page errors`);
         assert.deepEqual(failures, [], `${fixture.id} failed requests`);
         const result = {
@@ -105,7 +167,8 @@ export async function auditRootBundles({ artifact, output, baseline }) {
           initialGzipBytes: initialChunks.reduce((sum, chunk) => sum + gzipSync(chunk.code).length, 0),
           asyncBytes: chunks.filter(chunk => !initial.has(chunk.fileName)).reduce((sum, chunk) => sum + Buffer.byteLength(chunk.code), 0),
           inlineImageBytes: [...initialCode.matchAll(/data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+/g)].reduce((sum, match) => sum + match[0].length, 0),
-          packages: [...packageNames].sort(), fontMetricCjkRatio, firstPaintRequests, requests: requested, errors, failures,
+          packages: [...packageNames].sort(), fontMetricCjkRatio, firstPaintRequests, requests, errors, failures,
+          resources, cold, reload,
         };
         results.push(result);
         console.log(`${result.id}: ${result.initialBytes} bytes / ${result.initialGzipBytes} gzip`);
@@ -114,8 +177,12 @@ export async function auditRootBundles({ artifact, output, baseline }) {
         await preview.close();
       }
     }
-    const report = { artifactSha256: createHash("sha256").update(archive).digest("hex"), artifactBytes: archive.length,
-      runtime: process.version, browser: browser.version(), fixtures: results };
+    const report = {
+      artifactSha256: createHash("sha256").update(archive).digest("hex"), artifactBytes: archive.length,
+      lockSha256: createHash("sha256").update(lock).digest("hex"),
+      pnpm: (await runConsumerCommand(pnpm[0], [...pnpm.slice(1), "--version"], root)).trim(),
+      runtime: process.version, vite: version("vite"), browser: browser.version(), fixtures: results,
+    };
     fs.writeFileSync(path.join(output, "summary.json"), JSON.stringify(report, null, 2) + "\n");
     if (baseline) {
       const before = JSON.parse(fs.readFileSync(baseline));

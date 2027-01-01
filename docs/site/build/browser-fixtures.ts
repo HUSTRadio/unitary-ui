@@ -7,6 +7,7 @@ export { React };
 export { mountMotionRegressionFixture } from "./motion-regression-fixture";
 export { mountSelectLifecycleFixture } from "./select-lifecycle-fixture";
 export * as ReactDOM from "react-dom/client";
+export { AreaChart, BarChart, BarList, CategoryBar, ComboChart, I18nProvider, LineChart, ProgressCircle } from "@hustradio/unitary-ui";
 export { Button, ButtonLink, Toolbar, Radio, RadioGroup, RadioGroupItem } from "@hustradio/unitary-ui";
 export { setTokens, resetTokens } from "@hustradio/unitary-ui";
 

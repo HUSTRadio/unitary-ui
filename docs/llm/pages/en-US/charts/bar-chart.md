@@ -39,12 +39,12 @@ layout="vertical" fits long category labels.
 
 ## Accessibility
 
-- Legend and tooltip carry the values; color only distinguishes series.
-- Bars and legend items are keyboard accessible.
+- With onValueChange set, Tab to a legend button and press Enter or Space to select a series. The selected label is underlined and its button has aria-pressed set to true. Press Enter or Space again to clear the selection. In a scrolling legend, use the left and right arrow keys to move between series.
+- Legend buttons select whole series. Include a data table alongside the chart when readers need individual bar values.
 
 ## Controlled behavior
 
-Not applicable: Display-only component; onValueChange reports interaction selection only.
+Not applicable: The chart manages highlighting internally. onValueChange reports the selected item or null when the user clears the selection.
 
 ## Responsive behavior
 
@@ -57,29 +57,43 @@ Not applicable: Display-only component; onValueChange reports interaction select
 
 ## Live Demo
 
-- sales
-
-- profit
+1.  Sales
+2.  Profit
 
 ```tsx
-import { BarChart } from "@hustradio/unitary-ui";
+import { useI18n, BarChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", sales: 4400, profit: 2605 },
-  { month: "Feb", sales: 4305, profit: 2410 },
-  { month: "Mar", sales: 5230, profit: 3215 },
-  { month: "Apr", sales: 5490, profit: 3460 },
-  { month: "May", sales: 6102, profit: 3922 },
-  { month: "Jun", sales: 6204, profit: 4015 },
+const sample = [
+  [4400, 2605],
+  [4305, 2410],
+  [5230, 3215],
+  [5490, 3460],
+  [6102, 3922],
+  [6204, 4015],
 ];
 
 export function BarChartDefault37A8EEC1Example() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["销售额", "利润"] : ["Sales", "Profit"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+  }));
   return (
     <BarChart
       data={chartData}
       index="month"
-      categories={["sales", "profit"]}
-      valueFormatter={(value) => `$${Intl.NumberFormat("us").format(value).toString()}`}
+      categories={categories}
+      valueFormatter={
+        new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0,
+        }).format
+      }
     />
   );
 }
@@ -87,32 +101,41 @@ export function BarChartDefault37A8EEC1Example() {
 
 ## Stacked
 
-- desktop
-
-- mobile
-
-- embedded
+1.  Desktop
+2.  Mobile
+3.  Embedded
 
 ```tsx
-import { BarChart } from "@hustradio/unitary-ui";
+import { useI18n, BarChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", desktop: 1243, mobile: 954, embedded: 312 },
-  { month: "Feb", desktop: 1101, mobile: 1001, embedded: 367 },
-  { month: "Mar", desktop: 1452, mobile: 1213, embedded: 420 },
-  { month: "Apr", desktop: 1390, mobile: 1345, embedded: 452 },
-  { month: "May", desktop: 1612, mobile: 1490, embedded: 511 },
-  { month: "Jun", desktop: 1705, mobile: 1621, embedded: 598 },
+const sample = [
+  [1243, 954, 312],
+  [1101, 1001, 367],
+  [1452, 1213, 420],
+  [1390, 1345, 452],
+  [1612, 1490, 511],
+  [1705, 1621, 598],
 ];
 
 export function BarChartStacked6B2E8D3AExample() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["桌面端", "移动端", "嵌入式"] : ["Desktop", "Mobile", "Embedded"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+    [categories[2]]: row[2],
+  }));
   return (
     <BarChart
       className="h-72"
       data={chartData}
       index="month"
-      categories={["desktop", "mobile", "embedded"]}
+      categories={categories}
       type="stacked"
+      valueFormatter={new Intl.NumberFormat(locale).format}
     />
   );
 }
@@ -120,10 +143,10 @@ export function BarChartStacked6B2E8D3AExample() {
 
 ## Vertical
 
-- visits
+1.  Visits
 
 ```tsx
-import { BarChart } from "@hustradio/unitary-ui";
+import { useI18n, BarChart } from "@hustradio/unitary-ui";
 
 const verticalData = [
   { browser: "Chrome", visits: 4245 },
@@ -133,14 +156,19 @@ const verticalData = [
 ];
 
 export function BarChartVertical9F0A3C5EExample() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
   return (
     <BarChart
       className="h-64"
-      data={verticalData}
+      data={verticalData.map(({ browser, visits }) => ({
+        browser,
+        [zh ? "访问量" : "Visits"]: visits,
+      }))}
       index="browser"
-      categories={["visits"]}
+      categories={[zh ? "访问量" : "Visits"]}
       layout="vertical"
-      valueFormatter={(value) => `${Intl.NumberFormat("us").format(value).toString()} visits`}
+      valueFormatter={new Intl.NumberFormat(locale).format}
     />
   );
 }

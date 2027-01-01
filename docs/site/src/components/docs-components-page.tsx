@@ -253,10 +253,10 @@ function ComponentsOverview() {
             >
               {component.name}
             </p>
-            <h3 className="mt-1 flex flex-wrap items-center gap-1.5 text-label-16 font-medium text-foreground">
+            <h2 className="mt-1 flex flex-wrap items-center gap-1.5 text-label-16 font-medium text-foreground">
               {language === "zh-CN" ? (component.labelZh ?? component.label) : component.label}
               {component.mobileOnly && <MobileOnlyMark language={language} />}
-            </h3>
+            </h2>
             <p className="mt-1 text-copy-13 text-muted-foreground">
               {language === "zh-CN"
                 ? (component.descriptionZh ?? component.description)

@@ -24,6 +24,37 @@ async function visibleTruncateText(item: Locator) {
 }
 
 for (const locale of ["zh-CN", "en-US"] as const) {
+  test(`Chart examples keep their units, dates and text alternatives (${locale})`, async ({ page }) => {
+    const zh = locale === "zh-CN";
+    await page.goto(`/?lang=${locale}#/charts/area-chart`);
+    const main = page.locator("#main-content");
+    const card = main.locator("article").filter({ hasText: zh ? "各类设备的会话数" : "Sessions by device" }).last();
+    await expect(card).toContainText(zh ? "2025 年 3月至8月" : "Mar to Aug 2025");
+    await card.getByRole("button", { name: zh ? "3 个月" : "3 months" }).click();
+    await expect(card).toContainText(zh ? "2025 年 6月至8月" : "Jun to Aug 2025");
+    await expect(card.locator(".recharts-legend-wrapper")).toContainText(zh ? "桌面端" : "Desktop");
+
+    await page.goto(`/?lang=${locale}#/charts/line-chart`);
+    const line = main.locator('[data-slot="line-chart"]').first();
+    await expect(line.locator(".recharts-legend-wrapper")).toContainText(zh ? "乙市" : "City B");
+    await expect(line.locator(".recharts-yAxis")).toContainText("mm");
+    await expect(line.locator(".recharts-yAxis")).toContainText(zh ? "降水量" : "Rainfall");
+
+    await page.goto(`/?lang=${locale}#/charts/donut-chart`);
+    const cities = main.getByRole("list", { name: zh ? "各城市访客数" : "Visitors by city" }).first();
+    await expect(cities.getByRole("listitem")).toHaveCount(4);
+    await expect(cities).toContainText(zh ? "纽约" : "New York");
+    await expect(main.locator('[data-slot="donut-chart"] svg text')).toHaveText("222,707");
+
+    await page.goto(`/?lang=${locale}#/charts/tracker`);
+    const tracker = main.locator('[data-slot="tracker"]').first();
+    await expect(tracker.locator("..")).toContainText(zh ? "第 6 天，中断" : "Day 6, outage");
+    const colors = await tracker.locator(":scope > div > div").evaluateAll(blocks =>
+      [...new Set(blocks.map(block => getComputedStyle(block).backgroundColor))]);
+    expect(colors).toHaveLength(3);
+    expect(colors).not.toContain("rgba(0, 0, 0, 0)");
+  });
+
   for (const theme of ["light", "dark"] as const) {
     for (const viewport of VIEWPORTS) {
       const combination = `${locale}, ${theme}, ${viewport.width}px`;
@@ -50,20 +81,25 @@ for (const locale of ["zh-CN", "en-US"] as const) {
           await plot.scrollIntoViewIfNeeded();
           const tooltip = plot.locator(".recharts-tooltip-wrapper");
           const legend = plot.locator(".recharts-legend-wrapper");
-          await expect(legend).toContainText("visitors");
-          await expect(legend).toContainText("pageviews");
+          const zh = locale === "zh-CN";
+          const series = zh ? ["访客数", "浏览量"] : ["Visitors", "Pageviews"];
+          await expect(legend).toContainText(series[0]);
+          await expect(legend).toContainText(series[1]);
           await page.mouse.move(0, 0);
           await expect(tooltip).toBeEmpty();
           const baseline = await extractMarkdown(page);
           expect(baseline.markdown).toContain(`# ${heading}`);
-          expect(baseline.markdown).toContain("Visitor analytics");
-          expect(baseline.markdown).toContain("visitors");
-          expect(baseline.markdown).toContain("pageviews");
+          expect(baseline.markdown).toContain(zh ? "## 网站访问统计" : "## Visitor analytics");
+          expect(baseline.markdown).toContain(zh ? "2025 年 1 月至 6 月" : "January to June 2025");
+          for (const label of series) expect(baseline.markdown).toContain(label);
+          await test.info().attach("gallery", {
+            body: await plot.screenshot(), contentType: "image/png",
+          });
 
           const payloads: string[] = [];
           for (const { month, visitors, pageviews } of [
-            { month: "Jan", visitors: "2.9K", pageviews: "4.2K" },
-            { month: "Jun", visitors: "3.8K", pageviews: "5.9K" },
+            { month: zh ? "1月" : "Jan", visitors: "2,890", pageviews: "4,210" },
+            { month: zh ? "6月" : "Jun", visitors: "3,822", pageviews: "5,890" },
           ]) {
             const tick = plot
               .locator(".recharts-xAxis .recharts-cartesian-axis-tick-value")
@@ -78,12 +114,13 @@ for (const locale of ["zh-CN", "en-US"] as const) {
             );
             await expect(tooltip).toBeVisible();
             await expect(tooltip).toContainText(month);
+            for (const label of series) await expect(tooltip).toContainText(label);
             await expect(tooltip).toContainText(visitors);
             await expect(tooltip).toContainText(pageviews);
             payloads.push((await tooltip.textContent())!);
             expect((await extractMarkdown(page)).markdown).toBe(baseline.markdown);
-            await expect(legend).toContainText("visitors");
-            await expect(legend).toContainText("pageviews");
+            await expect(legend).toContainText(series[0]);
+            await expect(legend).toContainText(series[1]);
           }
           expect(payloads[0]).not.toBe(payloads[1]);
           await page.mouse.move(0, 0);

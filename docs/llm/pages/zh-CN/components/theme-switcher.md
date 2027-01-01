@@ -34,9 +34,9 @@ theme-switcher
 
 ## 无障碍
 
-- Theme Switcher 的每个选项都配有独立的 aria-label 描述，确保屏幕阅读器用户能准确了解可选的三种主题状态。
-- 组件以 role=radiogroup / role=radio + aria-checked 公开当前偏好，选项标签经框架 i18n（t()）本地化，与界面语言保持一致。
-- 当前激活的主题选项应有明确的焦点环和视觉选中状态标记，让键盘用户清楚看到当前的选择。
+- 按 Tab 聚焦当前选项。用方向键循环切换主题，或按 Home 选择浅色、End 选择深色。再次按 Tab 离开。
+- 单选组和选项的 aria-label 使用界面语言。aria-checked 标记当前偏好，包括「跟随系统」。
+- 设置 disabled 后，Tab 会跳过整组，用户无法更改主题。
 
 ## 受控行为
 

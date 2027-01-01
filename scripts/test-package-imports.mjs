@@ -9,6 +9,7 @@ import { startDocsPreview } from "./lib/docs-preview.mjs";
 // Run from the repository after build:lib, or from an unpacked-package consumer.
 // No bundler, DOM shim, custom loader, or require.extensions hook in the child.
 const consumerRoot = process.env.UNITARY_PACKAGE_CONSUMER_ROOT ?? process.cwd();
+const evidence = process.env.UNITARY_PACKAGE_EVIDENCE;
 const requireFromConsumer = createRequire(path.join(consumerRoot, "package.json"));
 const packageName = "@hustradio/unitary-ui";
 // M1-03: each subpath must resolve to the same module instances as the root entry,
@@ -49,7 +50,7 @@ for (const format of ["CJS", "ESM"]) for (const preset of [
   const { build } = await import("vite");
   const { chromium } = await import("@playwright/test");
   const directory = mkdtempSync(path.join(consumerRoot, ".hitu-cjs-"));
-  let server, browser;
+  let server, browser, tracing;
   try {
     const entry = format === "CJS" ? requireFromConsumer.resolve(packageName).replaceAll("\\", "/") : packageName;
     writeFileSync(path.join(directory, "index.html"), '<div id="root"></div><script type="module" src="./main.js"></script>');
@@ -67,6 +68,11 @@ for (const format of ["CJS", "ESM"]) for (const preset of [
     server = await startDocsPreview(path.join(directory, "dist"));
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
+    if (evidence) {
+      writeFileSync(path.join(evidence, "chromium.txt"), browser.version() + "\n");
+      tracing = page.context().tracing;
+      await tracing.start({ screenshots: true, snapshots: true });
+    }
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     const resources = [];
@@ -80,6 +86,7 @@ for (const format of ["CJS", "ESM"]) for (const preset of [
     await character.waitFor().catch(error => assert.fail(`${error.message}\nBrowser errors: ${JSON.stringify(errors)}`));
     assert.deepEqual(errors, []);
     assert.equal(await character.getAttribute("data-state"), "static");
+    await character.locator("img").evaluate(image => image.decode());
     await page.evaluate(async () => {
       document.dispatchEvent(new Event("DOMContentLoaded"));
       await new Promise(requestAnimationFrame);
@@ -99,6 +106,13 @@ for (const format of ["CJS", "ESM"]) for (const preset of [
     if (preset.props.scene) assert.ok(resources[0].includes(`${preset.props.scene}-scene`));
     assert.ok(resources.every(url => new URL(url).hostname === "127.0.0.1"));
     assert.deepEqual(forbidden, []);
+    await tracing?.stop();
+  } catch (error) {
+    if (tracing) {
+      const name = Object.values(preset.props).join("-");
+      await tracing.stop({ path: path.join(evidence, `${format}-${name}.zip`) }).catch(console.error);
+    }
+    throw error;
   } finally {
     await browser?.close();
     await server?.close();
@@ -143,18 +157,19 @@ function consume(mode) {
     assert.ok(api.Illustration, 'Illustration is available from the package root');
     assert.ok(api.IllustrationCharacter, 'IllustrationCharacter is available from the package root');
     assert.ok(api.IllustrationScene, 'IllustrationScene is available from the package root');
-    for (const scene of ['analytics', 'security', 'message', 'reading', 'searching']) {
+    for (const scene of ['analytics', 'security', 'message', 'reading', 'searching', 'empty']) {
       const artwork = render(h(api.IllustrationScene, {scene, width: 320, height: 180, 'aria-label': scene}));
       assert.match(artwork, /data-slot="illustration-scene"/);
       assert.match(artwork, /data-playing="false"/);
-      assert.match(artwork, scene === 'reading' || scene === 'message' || scene === 'searching' ? /<img/ : /<path/);
+      if (['analytics', 'security'].includes(scene)) assert.match(artwork, /<path/);
+      else assert.ok(artwork.includes('src="data:image/png;base64,'), scene + ' should render the poster inline');
       assert.match(artwork, /height:180px/);
     }
     for (const action of ['wave', 'walk']) {
       const character = render(h(api.IllustrationCharacter, {action, defaultPlay: true, 'aria-label': action}));
       assert.match(character, /data-slot="illustration-character"/);
       assert.match(character, /data-playing="false"/);
-      assert.match(character, /<img/);
+      assert.ok(character.includes('src="data:image/png;base64,'), action + ' should render the poster inline');
       assert.equal(render(h(api.IllustrationCharacter, {action, defaultPlay: true, 'aria-label': action})), character);
     }
     assert.equal(api.IllustrationBox.width, 1024);

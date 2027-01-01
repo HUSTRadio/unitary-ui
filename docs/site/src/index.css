@@ -19,12 +19,43 @@
   --uni-doc-layout-sidebar-width: 260px;
   --uni-doc-layout-shell-gutter: 22px;
   --uni-doc-layout-brand-width: calc(var(--uni-doc-layout-sidebar-width) - var(--uni-doc-layout-shell-gutter));
-  --uni-doc-layout-mobile-nav-width: 292px;
+  --uni-doc-layout-mobile-nav-width: min(292px, 100vw);
 }
 
 /* 媒体查询使用构建期常量；CSS var() 不能充当媒体查询条件。
    Media queries need a build-time constant rather than a runtime CSS variable. */
 @custom-variant docs-feedback-compact (@media (width < 480px));
+
+/* 放大页面时，抽屉可能比一行工具按钮还窄。按抽屉宽度让工具和完整菜单名称换行。
+   At high zoom the drawer can be narrower than its tools. Wrap controls and labels at that size. */
+.docs-menu-panel {
+  container: docs-menu / inline-size;
+}
+
+@container docs-menu (width < 16rem) {
+  .docs-menu-panel [data-slot="panel-toolbar"],
+  .docs-menu-panel [data-slot="menu-nav"] a {
+    height: auto;
+    min-height: var(--uni-nav-item-height-touch);
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding-block: 0.5rem;
+  }
+
+  .docs-menu-panel [data-slot="menu-nav"] {
+    padding-inline: 0.75rem;
+  }
+
+  .docs-menu-panel :is([data-slot="menu-group-heading"], [data-slot="menu-subgroup-heading"]) {
+    height: auto;
+    min-height: 2rem;
+  }
+
+  .docs-menu-panel .truncate {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 
 /* 视口加载前预留插画区高度；站点几何不进入组件库 token。
    Reserve the illustration height before viewport loading; keep this geometry local. */

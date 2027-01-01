@@ -6,7 +6,7 @@ async function openHome(page: Page, lang: "zh-CN" | "en-US") {
     window.localStorage.setItem("unitary-theme-preference", "light");
   }, lang);
   await page.goto("/#/components");
-  await page.waitForSelector('[data-slot="navbar"]');
+  await page.waitForSelector('[data-slot="navbar"]', { timeout: 30_000 });
 }
 
 async function openCommandMenu(page: Page) {
@@ -75,3 +75,22 @@ test("unknown term shows an empty state and escapes cleanly", async ({ page }) =
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
 });
+
+for (const locale of ["zh-CN", "en-US"] as const) {
+  test(`search announces the query once and returns focus on Escape (${locale})`, async ({ page }) => {
+    await openHome(page, locale);
+    const zh = locale === "zh-CN";
+    const trigger = page.getByRole("textbox", { name: zh ? "搜索文档" : "Search documentation" });
+    await trigger.press("Enter");
+    const input = page.getByRole("combobox");
+    await input.fill("missing-4242");
+    const status = page.getByRole("status");
+    await expect(status).toHaveCount(1);
+    await expect(status).toHaveText(zh ? "未找到“missing-4242”的结果。" : 'No results found for "missing-4242".');
+    await input.press("Escape");
+    await expect(trigger).toBeFocused();
+    await trigger.press("Enter");
+    await expect(input).toHaveValue("");
+    await expect(status).toHaveCount(0);
+  });
+}

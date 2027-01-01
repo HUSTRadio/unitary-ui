@@ -183,7 +183,7 @@ export function pnpmCommand(env = process.env) {
 }
 
 /** Captured subprocesses inherit verified lock identities and keep their owner's lease alive. */
-export async function runConsumerCommand(command, args, cwd, environment = {}, { timeoutMs = 600_000 } = {}) {
+export async function runConsumerCommand(command, args, cwd, environment = {}, { timeoutMs = 600_000, logFile = "" } = {}) {
   const child = spawn(command, args, {
     cwd, env: { ...packageLockEnvironment(), ...environment }, stdio: ["ignore", "pipe", "pipe"],
     detached: process.platform !== "win32",
@@ -212,7 +212,11 @@ export async function runConsumerCommand(command, args, cwd, environment = {}, {
         `Docs package command failed (${code ?? signal}): ${[command, ...args].join(" ")}\n${stdout}\n${stderr}`,
       )));
     });
+    if (logFile) writeFileSync(logFile, stdout);
     return stdout;
+  } catch (error) {
+    if (logFile) writeFileSync(logFile, error.message + "\n");
+    throw error;
   } finally {
     clearTimeout(timer);
     process.removeListener("SIGINT", interrupt);
@@ -305,13 +309,8 @@ export async function buildDocsConsumer({ root, consumerRoot, libraryManifest, b
     writeFileSync(path.join(evidenceDirectory, "pnpm-workspace.yaml"), policy);
   }
   const pnpm = pnpmCommand();
-  try {
-    const installation = await runConsumerCommand(pnpm[0], [...pnpm.slice(1), ...installationOptions.args], docs);
-    writeFileSync(path.join(evidenceDirectory, "install.log"), installation);
-  } catch (error) {
-    writeFileSync(path.join(evidenceDirectory, "install.log"), error.message + "\n");
-    throw error;
-  }
+  await runConsumerCommand(pnpm[0], [...pnpm.slice(1), ...installationOptions.args], docs, {},
+    { logFile: path.join(evidenceDirectory, "install.log") });
   assert.equal(readFileSync(path.join(docs, "pnpm-lock.yaml"), "utf8"), consumer.text, "Frozen docs installation changed the lockfile");
   const installed = realpathSync(path.join(docs, "node_modules", PACKAGE_NAME));
   assert.ok(installed.startsWith(realpathSync(docs) + path.sep), "Docs resolved a package outside its independent consumer");

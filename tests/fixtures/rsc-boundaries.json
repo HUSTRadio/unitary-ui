@@ -1,7 +1,7 @@
 {
   "$schema": "rsc-boundaries/v1",
   "version": 1,
-  "updatedAt": "2026-11-07",
+  "updatedAt": "2026-12-30",
   "policy": {
     "clientRule": "client 指标模块必须以 \"use client\" 指令开头；纯展示/纯逻辑模块保持 Server Component 可导入",
     "barrels": "src/lib/index.ts 与 src/lib/bundle.ts 保持无指令（barrel 不得整体 client）",
@@ -185,15 +185,11 @@
       "file": "src/components/ui/charts/area-chart.tsx",
       "classification": "client",
       "indicators": [
+        "event:onCategoryClick",
         "event:onClick",
-        "event:onClickLegendItem",
-        "event:onMouseDown",
-        "event:onMouseUp",
-        "hook:useCallback",
-        "hook:useEffect",
+        "event:onHeightChange",
         "hook:useId",
         "hook:useMotionReduced",
-        "hook:useOnWindowResize",
         "hook:useRef",
         "hook:useState"
       ],
@@ -203,14 +199,10 @@
       "file": "src/components/ui/charts/bar-chart.tsx",
       "classification": "client",
       "indicators": [
+        "event:onCategoryClick",
         "event:onClick",
-        "event:onClickLegendItem",
-        "event:onMouseDown",
-        "event:onMouseUp",
-        "hook:useCallback",
-        "hook:useEffect",
+        "event:onHeightChange",
         "hook:useMotionReduced",
-        "hook:useOnWindowResize",
         "hook:useRef",
         "hook:useState"
       ],
@@ -221,6 +213,8 @@
       "classification": "client",
       "indicators": [
         "event:onClick",
+        "hook:useI18n",
+        "hook:useId",
         "hook:useMemo"
       ],
       "reason": "client indicators: event, hook"
@@ -229,8 +223,7 @@
       "file": "src/components/ui/charts/category-bar.tsx",
       "classification": "client",
       "indicators": [
-        "hook:useI18n",
-        "hook:useMemo"
+        "hook:useI18n"
       ],
       "reason": "client indicators: hook"
     },
@@ -239,6 +232,28 @@
       "classification": "server-pure",
       "indicators": [],
       "reason": "no client indicators; renderable from Server Components"
+    },
+    {
+      "file": "src/components/ui/charts/chart-legend.tsx",
+      "classification": "client",
+      "indicators": [
+        "event:onBlur",
+        "event:onClick",
+        "event:onFocus",
+        "event:onKeyDown",
+        "event:onMouseDown",
+        "event:onMouseLeave",
+        "event:onMouseUp",
+        "event:onMove",
+        "event:onScroll",
+        "hook:useCallback",
+        "hook:useEffect",
+        "hook:useI18n",
+        "hook:useOnWindowResize",
+        "hook:useRef",
+        "hook:useState"
+      ],
+      "reason": "client indicators: event, hook"
     },
     {
       "file": "src/components/ui/charts/chart-utils.ts",
@@ -250,14 +265,10 @@
       "file": "src/components/ui/charts/combo-chart.tsx",
       "classification": "client",
       "indicators": [
+        "event:onCategoryClick",
         "event:onClick",
-        "event:onClickLegendItem",
-        "event:onMouseDown",
-        "event:onMouseUp",
-        "hook:useCallback",
-        "hook:useEffect",
+        "event:onHeightChange",
         "hook:useMotionReduced",
-        "hook:useOnWindowResize",
         "hook:useRef",
         "hook:useState"
       ],
@@ -277,14 +288,10 @@
       "file": "src/components/ui/charts/line-chart.tsx",
       "classification": "client",
       "indicators": [
+        "event:onCategoryClick",
         "event:onClick",
-        "event:onClickLegendItem",
-        "event:onMouseDown",
-        "event:onMouseUp",
-        "hook:useCallback",
-        "hook:useEffect",
+        "event:onHeightChange",
         "hook:useMotionReduced",
-        "hook:useOnWindowResize",
         "hook:useRef",
         "hook:useState"
       ],
@@ -428,15 +435,13 @@
         "event:onOpenAutoFocus",
         "event:onOpenChange",
         "event:onSelect",
-        "event:onValueChange",
         "hook:useCallback",
         "hook:useCommandMenu",
+        "hook:useCommandState",
         "hook:useContext",
-        "hook:useEffect",
         "hook:useI18n",
         "hook:useId",
-        "hook:useRef",
-        "hook:useState"
+        "hook:useRef"
       ],
       "reason": "client indicators: dom, event, hook"
     },
@@ -673,6 +678,13 @@
       "classification": "client",
       "indicators": [
         "event:onClick",
+        "event:onFocus",
+        "event:onKeyDown",
+        "hook:useI18n",
+        "hook:useId",
+        "hook:useImperativeHandle",
+        "hook:useLayoutEffect",
+        "hook:useRef",
         "hook:useState"
       ],
       "reason": "client indicators: event, hook"
@@ -836,10 +848,12 @@
       "file": "src/components/ui/import-mapper.tsx",
       "classification": "client",
       "indicators": [
+        "event:onClick",
+        "event:onValueChange",
         "hook:useI18n",
         "hook:useMemo"
       ],
-      "reason": "client indicators: hook"
+      "reason": "client indicators: event, hook"
     },
     {
       "file": "src/lib/import-mapping.ts",
@@ -1194,6 +1208,7 @@
       "file": "src/components/ui/select.tsx",
       "classification": "client",
       "indicators": [
+        "hook:useContext",
         "hook:useI18n",
         "hook:useId"
       ],
@@ -1436,7 +1451,10 @@
       "classification": "client",
       "indicators": [
         "event:onClick",
+        "event:onKeyDown",
         "hook:useI18n",
+        "hook:useRef",
+        "hook:useSyncExternalStore",
         "hook:useTheme"
       ],
       "reason": "client indicators: event, hook"

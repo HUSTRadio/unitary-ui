@@ -206,13 +206,24 @@ function CollapseContent({
     const mutationObserver = new MutationObserver(syncState);
     mutationObserver.observe(content, { attributes: true, attributeFilter: ["data-state"] });
 
+    // 测量时临时设置的 auto 高度会改变祖先尺寸，等本轮观察回调结束后再测量。
+    // Measuring with auto height briefly resizes ancestors during observer delivery.
+    let frame: number | null = null;
+    const scheduleMeasure = () => {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        measure();
+      });
+    };
     const resizeObserver =
-      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(scheduleMeasure);
     for (const child of content.children) resizeObserver?.observe(child);
 
     return () => {
       mutationObserver.disconnect();
       resizeObserver?.disconnect();
+      if (frame !== null) cancelAnimationFrame(frame);
     };
   }, []);
 

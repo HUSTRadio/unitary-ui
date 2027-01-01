@@ -131,6 +131,9 @@ describe("ComponentsPage canonical route input", () => {
     await render();
 
     expect(container.querySelector("h1")?.textContent).toBe("组件");
+    const cards = container.querySelectorAll('[data-slot="docs-card"]');
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) expect(card.querySelector("h2")?.textContent?.trim()).toBeTruthy();
     expect(container.querySelector('a[href="#/components/avatar"]')).not.toBeNull();
     expect(container.querySelector('a[href="#/components"]')).toBeNull();
   });
@@ -193,7 +196,7 @@ describe("component id badges", () => {
       const card = container.querySelector(`a[href="#/charts/${id}"]`);
       expect(card).not.toBeNull();
       expect(card?.querySelector('[data-slot="component-id"]')?.textContent?.trim()).toBe(id);
-      expect(card?.querySelector("h3")?.textContent?.trim()).toBeTruthy();
+      expect(card?.querySelector("h2")?.textContent?.trim()).toBeTruthy();
     }
   });
 });

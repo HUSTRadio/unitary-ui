@@ -30,7 +30,8 @@ bar-list
 
 ## 无障碍
 
-- 名称与数值均为文本，读屏可读；颜色仅装饰。
+- 每行都显示名称和数值。数值为零时保留该行，条形宽度为零。
+- value 必须是非负有限数。任意一项无效时，列表显示错误提示，整组数据都不绘制。空数组显示“暂无数据”。
 
 ## 受控行为
 
@@ -48,26 +49,26 @@ bar-list
 
 /home
 
-/discover
-
-/checkout
-
-/search
-
-/account
-
 123,456
+
+/discover
 
 98,765
 
+/checkout
+
 76,543
 
+/search
+
 54,321
+
+/account
 
 23,456
 
 ```tsx
-import { BarList } from "@hustradio/unitary-ui";
+import { useI18n, BarList } from "@hustradio/unitary-ui";
 
 const pagesData = [
   { name: "/home", value: 123456 },
@@ -78,13 +79,8 @@ const pagesData = [
 ];
 
 export function BarListDefault37A8EEC1Example() {
-  return (
-    <BarList
-      data={pagesData}
-      color="gray"
-      valueFormatter={(value) => Intl.NumberFormat("us").format(value).toString()}
-    />
-  );
+  const { locale } = useI18n();
+  return <BarList data={pagesData} valueFormatter={new Intl.NumberFormat(locale).format} />;
 }
 ```
 
@@ -102,7 +98,7 @@ import { BarList } from "@hustradio/unitary-ui";
 
 ### 属性与回调
 
-<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">名称</th><th class="px-3 py-2 font-medium">类型</th><th class="px-3 py-2 font-medium">说明</th><th class="px-3 py-2 font-medium">默认值</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">data</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">{ name: string; value: number; href?: string; key?: string }[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">待渲染的排名条目。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onValueChange</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(item: { name: string; value: number; href?: string; key?: string }) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">点击条目时返回该条目的完整数据。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">valueFormatter</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number) =&gt; string</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">格式化行尾数值。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">showAnimation</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">条形宽度改变时使用较长的过渡时间。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">sortOrder</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"ascending" | "descending" | "none"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">按数值排序条目。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"descending"</td></tr></tbody></table>
+<table class="w-full min-w-[640px] text-left"><thead class="border-b border-border"><tr class="text-label-13 text-foreground"><th class="px-3 py-2 font-medium">名称</th><th class="px-3 py-2 font-medium">类型</th><th class="px-3 py-2 font-medium">说明</th><th class="px-3 py-2 font-medium">默认值</th></tr></thead><tbody><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">data</code><span class="ml-1 text-destructive">*</span></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">{ name: string; value: number; href?: string; key?: string }[]</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">排名条目的数值必须是非负有限数。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">onValueChange</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(item: { name: string; value: number; href?: string; key?: string }) =&gt; void</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">点击条目时返回该条目的完整数据。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">valueFormatter</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">(value: number) =&gt; string</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">格式化行尾数值。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">—</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">showAnimation</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">boolean</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">条形宽度改变时使用较长的过渡时间。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">false</td></tr><tr class="border-b border-border last:border-0"><td class="px-3 py-2 align-top text-label-13 text-foreground"><code translate="no">sortOrder</code></td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"ascending" | "descending" | "none"</td><td class="px-3 py-2 align-top text-copy-13 text-muted-foreground">按数值排序条目。</td><td class="px-3 py-2 align-top font-mono text-label-12 text-muted-foreground" translate="no">"descending"</td></tr></tbody></table>
 
 ## 最佳实践
 

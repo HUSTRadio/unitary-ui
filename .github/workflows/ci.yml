@@ -103,6 +103,22 @@ jobs:
       - name: Verify package contracts
         run: pnpm run test:package
 
+      - name: Retain the tested tarball, consumer resolution and browser evidence
+        if: "!cancelled()"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: package-runtime-evidence
+          path: |
+            .scratch/npm-release/*.tgz
+            .scratch/npm-release/consumer
+            .scratch/npm-release/docs-consumer/pnpm-lock.yaml
+            .scratch/npm-release/docs-consumer/*.json
+            .scratch/npm-release/docs-consumer/browser-results
+            .scratch/npm-release/summary.json
+          retention-days: 7
+          include-hidden-files: true
+          if-no-files-found: warn
+
       - name: Build template consumers
         run: pnpm run build:templates
 

@@ -47,7 +47,7 @@ export const INDIRECT_INPUT_GROUPS = [
   },
   {
     tests: unitFiles("motion-browser-tooling.test.ts playwright-discovery.test.ts"),
-    inputs: ["playwright.motion.config.ts", "playwright.config.ts", "tsconfig.motion-tests.json", "scripts/test-motion-browsers.mjs", "scripts/lib/motion-browsers.mjs", "scripts/lib/locked-package-scripts.mjs", "scripts/lib/package-command.mjs", ".github/workflows/motion-browsers.yml", "tests/e2e/fade-motion.spec.ts", "tests/e2e/carousel-variants.spec.ts", "tests/e2e/motion-chromium.spec.ts", "tests/e2e/helpers/motion.ts", "docs/site/build/motion-regression*", "docs/vite.config.ts", "package.json"],
+    inputs: ["playwright.motion.config.ts", "playwright.config.ts", "tsconfig.motion-tests.json", "scripts/test-motion-browsers.mjs", "scripts/lib/motion-browsers.mjs", "scripts/lib/locked-package-scripts.mjs", "scripts/lib/package-command.mjs", ".github/workflows/motion-browsers.yml", "tests/e2e/runtime-interactions.spec.ts", "tests/e2e/multi-select-keyboard.spec.ts", "tests/e2e/touch-targets.spec.ts", "tests/e2e/reduced-motion.spec.ts", "tests/e2e/fade-motion.spec.ts", "tests/e2e/carousel-variants.spec.ts", "tests/e2e/motion-chromium.spec.ts", "tests/e2e/helpers/motion.ts", "docs/site/build/motion-regression*", "docs/vite.config.ts", "package.json"],
   },
   {
     tests: unitFiles("glass-performance.test.ts"),
@@ -369,7 +369,6 @@ export const BROWSER_INPUT_GROUPS = [
   },
   {
     specs: names(
-      // reduced-motion / touch-targets 专用 spec 已按 A11Y-00 从台账精确禁用。
       "docs-layout component-geometry continuous-surface-review scroll-owner-bounds",
     ),
     inputs: ["src/**", "docs/site/**"],
@@ -401,10 +400,21 @@ export const BROWSER_INPUT_GROUPS = [
     owners: names("area-chart bar-chart line-chart combo-chart"),
     inputs: ["src/components/ui/charts/**", "src/lib/motion-policy.tsx", "src/styles/**"],
   },
+  {
+    specs: names("runtime-interactions"),
+    owners: names("theme-switcher file-tree import-mapper select area-chart bar-chart line-chart combo-chart"),
+    inputs: ["docs/site/build/browser-fixtures.ts", "src/lib/import-mapping.ts", "src/components/ui/charts/**"],
+  },
+  { specs: names("multi-select-keyboard"), owners: names("multi-select") },
+  { specs: names("reduced-motion"), owners: names("modal context-menu activity-view bottom-sheet command-menu"), inputs: ["src/styles/**"] },
+  {
+    specs: names("touch-targets"),
+    owners: names("toolbar menu-bar multi-select select theme-switcher dots-menu menu app-shell"),
+    inputs: ["src/styles/**", "docs/site/src/components/patterns/app-shell-demo.tsx"],
+  },
   { specs: names("choicebox-custom-content"), owners: names("choicebox") },
   { specs: names("color-schemes"), inputs: ["docs/site/src/color-schemes/**"] },
   {
-    // multi-select-keyboard spec 已按 A11Y-00 从台账精确禁用。
     specs: names("combobox-panel-material"),
     owners: names("combobox multi-select command-menu"),
   },
@@ -428,7 +438,7 @@ export const BROWSER_INPUT_GROUPS = [
   {
     specs: names("illustration-character illustration-character-review"),
     owners: names("illustration"),
-    inputs: ["src/components/ui/illustration-character*", "src/vendor/hitu/characters/**", "scripts/hitu/**", "scripts/build-illustration-characters.mjs", "scripts/test-illustration-characters.mjs", "playwright.illustration.config.ts", "docs/site/src/examples/illustration/characters.example.tsx"],
+    inputs: ["src/components/ui/illustration-character*", "src/vendor/hitu/characters/**", "scripts/hitu/**", "scripts/build-illustration-characters.mjs", "scripts/test-illustration-characters.mjs", "scripts/render-hitu-previews.mjs", "playwright.illustration.config.ts", "docs/site/src/examples/illustration/characters.example.tsx"],
   },
   {
     specs: names("motion-illustration"),

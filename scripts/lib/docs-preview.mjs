@@ -12,7 +12,7 @@ const TYPES = {
 };
 
 /** Serve only a built artifact. Missing assets fail instead of falling back to source. */
-export async function startDocsPreview(directory, port = 0) {
+export async function startDocsPreview(directory, port = 0, { cacheAssets = false } = {}) {
   const root = await realpath(directory);
   if (!(await stat(path.join(root, "index.html"))).isFile()) throw new Error("Missing built docs index.html");
   const inside = (file) => {
@@ -40,7 +40,8 @@ export async function startDocsPreview(directory, port = 0) {
       response.writeHead(range ? 206 : 200, {
         "Content-Type": TYPES[path.extname(file)] ?? "application/octet-stream",
         "Content-Length": range ? end - start + 1 : info.size,
-        "Accept-Ranges": "bytes", "Cache-Control": "no-store",
+        "Accept-Ranges": "bytes",
+        "Cache-Control": cacheAssets && pathname.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "no-store",
         ...(range ? { "Content-Range": `bytes ${start}-${end}/${info.size}` } : {}),
       });
       if (request.method === "HEAD") { response.end(); return; }
@@ -81,4 +82,22 @@ export async function proxyPreviewRequest(route, reportFailure) {
     reportFailure(error);
     await route.abort().catch(() => undefined);
   }
+}
+
+// The dev entry imports hundreds of modules at once. route.fetch bypasses Chromium's
+// connection pool and can exhaust the preview server's listen queue on a cold start.
+export function createPreviewProxy(reportFailure) {
+  const waiting = [];
+  let active = 0;
+  return async (route) => {
+    if (active < 16) active++;
+    else await new Promise(resolve => waiting.push(resolve));
+    try {
+      await proxyPreviewRequest(route, reportFailure);
+    } finally {
+      const next = waiting.shift();
+      if (next) next();
+      else active--;
+    }
+  };
 }

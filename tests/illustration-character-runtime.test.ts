@@ -41,6 +41,33 @@ async function create(action: Parameters<typeof createCharacter>[1], rate: 1 | 0
   const player = await createCharacter(canvas, action, rate, complete, signal); instances.push(player);
   return { player, complete, canvas, paint: paints.at(-1)! };
 }
+for (const rate of [1, 0.25] as const) {
+  it.each(["wave", "walk", "walk-man"] as const)(`finishes %s after exactly ${4000 / rate} ms of active playback`, async action => {
+    const canvas = surface();
+    const complete = vi.fn(() => {
+      expect(player.progress()).toBe(1);
+      expect(pending.size).toBe(0);
+      expect(paints.at(-1)!.goToAndStop).toHaveBeenLastCalledWith(
+        action === "wave" ? json("wave").op - .0001 : expect.any(Number), true,
+      );
+      if (action !== "wave") expect(canvas.style.opacity).toBe("0");
+    });
+    const player = await createCharacter(
+      canvas, action === "wave" ? "wave" : "walk", rate, complete,
+      new AbortController().signal, action === "walk-man" ? "man" : "default",
+    );
+    instances.push(player);
+    const duration = 4000 / rate;
+    player.play();
+    tick(100);
+    tick(100 + duration - 1);
+    expect(complete).not.toHaveBeenCalled();
+    tick(100 + duration);
+    expect(complete).toHaveBeenCalledTimes(1);
+    tick(100 + duration * 2);
+    expect(complete).toHaveBeenCalledTimes(1);
+  });
+}
 it.each(["wave", "walk"] as const)("plays %s and completes exactly once at its final pose", async action => {
   const { player, complete, canvas, paint } = await create(action);
   expect(canvas.width).toBe(512); expect(pending.size).toBe(0);

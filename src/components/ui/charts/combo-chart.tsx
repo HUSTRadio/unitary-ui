@@ -8,7 +8,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import React from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
 import {
   Bar,
   CartesianGrid,
@@ -26,7 +25,6 @@ import type { AxisDomain } from "recharts/types/util/types"
 
 import { cn } from "@/lib/utils"
 import { useMotionReduced } from "@/lib/motion-policy"
-import { animateScroll, inlineScrollLeft, inlineScrollPosition, type ScrollAnimation } from "@/lib/scroll-animation"
 
 import {
   AvailableChartColors,
@@ -35,7 +33,7 @@ import {
   getColorClassName,
 } from "./chart-colors"
 import { getYAxisDomain, hasOnlyOneValueForKey } from "./chart-utils"
-import { useOnWindowResize } from "./use-on-window-resize"
+import { ChartLegend } from "./chart-legend"
 
 //#region Shape
 function deepEqual<T>(obj1: T, obj2: T): boolean {
@@ -89,366 +87,6 @@ const renderShape = (
           : fillOpacity
       }
     />
-  )
-}
-
-//#region Legend
-
-interface LegendItemProps {
-  name: string
-  color: AvailableChartColorsKeys
-  onClick?: (name: string, color: AvailableChartColorsKeys) => void
-  activeLegend?: string
-  chartType: "bar" | "line"
-}
-
-const LegendItem = ({
-  name,
-  color,
-  onClick,
-  activeLegend,
-  chartType,
-}: LegendItemProps) => {
-  const hasOnValueChange = !!onClick
-  const colorClass = getColorClassName(color, "bg")
-
-  return (
-    <li
-      className={cn(
-        // base
-        "group inline-flex flex-nowrap items-center gap-1.5 whitespace-nowrap rounded-sm px-2 py-1 transition",
-        hasOnValueChange
-          ? "cursor-pointer hover:bg-gray-alpha-200"
-          : "cursor-default",
-      )}
-      onClick={(e) => {
-        e.stopPropagation()
-        onClick?.(name, color)
-      }}
-    >
-      <span
-        className={cn(
-          { "size-2 rounded-xs": chartType === "bar" },
-          {
-            "h-[3px] w-3.5 shrink-0 rounded-full": chartType === "line",
-          },
-          "shrink-0",
-          colorClass,
-          activeLegend && activeLegend !== name ? "opacity-40" : "opacity-100",
-        )}
-        aria-hidden={true}
-      />
-      <p
-        className={cn(
-          // base
-          "truncate text-copy-13 whitespace-nowrap",
-          // text color
-          "text-muted-foreground",
-          hasOnValueChange && "group-hover:text-foreground",
-          activeLegend && activeLegend !== name ? "opacity-40" : "opacity-100",
-        )}
-      >
-        {name}
-      </p>
-    </li>
-  )
-}
-
-interface ScrollButtonProps {
-  icon: React.ElementType
-  onClick?: () => void
-  disabled?: boolean
-}
-
-const ScrollButton = ({ icon, onClick, disabled }: ScrollButtonProps) => {
-  const Icon = icon
-  const [isPressed, setIsPressed] = React.useState(false)
-  const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null)
-
-  React.useEffect(() => {
-    if (isPressed) {
-      intervalRef.current = setInterval(() => {
-        onClick?.()
-      }, 300)
-    } else {
-      clearInterval(intervalRef.current as ReturnType<typeof setInterval>)
-    }
-    return () => clearInterval(intervalRef.current as ReturnType<typeof setInterval>)
-  }, [isPressed, onClick])
-
-  React.useEffect(() => {
-    if (disabled) {
-      clearInterval(intervalRef.current as ReturnType<typeof setInterval>)
-      setIsPressed(false)
-    }
-  }, [disabled])
-
-  return (
-    <button
-      type="button"
-      className={cn(
-        // base
-        "group inline-flex size-5 items-center truncate rounded-sm transition",
-        disabled
-          ? "cursor-not-allowed text-muted-foreground/60"
-          : "cursor-pointer text-muted-foreground hover:bg-gray-alpha-200 hover:text-foreground",
-      )}
-      disabled={disabled}
-      onClick={(e) => {
-        e.stopPropagation()
-        onClick?.()
-      }}
-      onMouseDown={(e) => {
-        e.stopPropagation()
-        setIsPressed(true)
-      }}
-      onMouseUp={(e) => {
-        e.stopPropagation()
-        setIsPressed(false)
-      }}
-    >
-      <Icon className="size-full" aria-hidden="true" />
-    </button>
-  )
-}
-
-interface LegendProps extends React.OlHTMLAttributes<HTMLOListElement> {
-  categories: { name: string; chartType: "bar" | "line" }[]
-  barCategoryColors: Map<string, AvailableChartColorsKeys>
-  lineCategoryColors: Map<string, AvailableChartColorsKeys>
-  onClickLegendItem?: (
-    category: string,
-    color: AvailableChartColorsKeys,
-  ) => void
-  activeLegend?: string
-  enableLegendSlider?: boolean
-}
-
-type HasScrollProps = {
-  left: boolean
-  right: boolean
-}
-
-const Legend = React.forwardRef<HTMLOListElement, LegendProps>((props, ref) => {
-  const {
-    categories,
-    barCategoryColors,
-    lineCategoryColors,
-    onClickLegendItem,
-    activeLegend,
-    enableLegendSlider = false,
-    className,
-    ...other
-  } = props
-  const scrollableRef = React.useRef<HTMLInputElement>(null)
-  const scrollAnimationRef = React.useRef<ScrollAnimation | null>(null)
-  React.useEffect(() => () => scrollAnimationRef.current?.cancel(), [])
-  const [hasScroll, setHasScroll] = React.useState<HasScrollProps | null>(null)
-  const [isKeyDowned, setIsKeyDowned] = React.useState<string | null>(null)
-  const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null)
-
-  const checkScroll = React.useCallback(() => {
-    const scrollable = scrollableRef?.current
-    if (!scrollable) return
-
-    const position = inlineScrollPosition(scrollable)
-    const hasLeftScroll = position > 0.5
-    const hasRightScroll =
-      scrollable.scrollWidth - scrollable.clientWidth - position > 0.5
-
-    setHasScroll((previous) => previous?.left === hasLeftScroll && previous.right === hasRightScroll
-      ? previous : { left: hasLeftScroll, right: hasRightScroll })
-  }, [setHasScroll])
-
-  const scrollToTest = React.useCallback(
-    (direction: "left" | "right") => {
-      const element = scrollableRef?.current
-      const width = element?.clientWidth ?? 0
-
-      if (element && enableLegendSlider) {
-        const position = inlineScrollPosition(element)
-        const step = Math.max(0, width)
-        scrollAnimationRef.current = animateScroll(element, {
-          destination: { left: inlineScrollLeft(element, position + (direction === "left" ? -step : step)) },
-          onUpdate: checkScroll,
-          onFinish: checkScroll,
-        })
-      }
-    },
-    [enableLegendSlider, checkScroll],
-  )
-
-  React.useEffect(() => {
-    const keyDownHandler = (key: string) => {
-      if (key === "ArrowLeft") {
-        scrollToTest("left")
-      } else if (key === "ArrowRight") {
-        scrollToTest("right")
-      }
-    }
-    if (isKeyDowned) {
-      keyDownHandler(isKeyDowned)
-      intervalRef.current = setInterval(() => {
-        keyDownHandler(isKeyDowned)
-      }, 300)
-    } else {
-      clearInterval(intervalRef.current as ReturnType<typeof setInterval>)
-    }
-    return () => clearInterval(intervalRef.current as ReturnType<typeof setInterval>)
-  }, [isKeyDowned, scrollToTest])
-
-  const keyDown = (e: KeyboardEvent) => {
-    e.stopPropagation()
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      e.preventDefault()
-      setIsKeyDowned(e.key)
-    }
-  }
-  const keyUp = (e: KeyboardEvent) => {
-    e.stopPropagation()
-    setIsKeyDowned(null)
-  }
-
-  React.useEffect(() => {
-    const scrollable = scrollableRef?.current
-    if (enableLegendSlider) {
-      checkScroll()
-      scrollable?.addEventListener("keydown", keyDown)
-      scrollable?.addEventListener("keyup", keyUp)
-      scrollable?.addEventListener("scroll", checkScroll, { passive: true })
-    }
-
-    return () => {
-      scrollable?.removeEventListener("keydown", keyDown)
-      scrollable?.removeEventListener("keyup", keyUp)
-      scrollable?.removeEventListener("scroll", checkScroll)
-      scrollAnimationRef.current?.cancel()
-    }
-  }, [checkScroll, enableLegendSlider])
-
-  return (
-    <ol
-      ref={ref}
-      className={cn("relative overflow-hidden", className)}
-      {...other}
-    >
-      <div
-        ref={scrollableRef}
-        tabIndex={0}
-        className={cn(
-          "flex h-full",
-          enableLegendSlider
-            ? hasScroll?.right || hasScroll?.left
-              ? "snap-mandatory items-center overflow-auto pl-4 pr-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              : ""
-            : "flex-wrap",
-        )}
-      >
-        {categories.map((category, index) => {
-          const barColor = barCategoryColors.get(category.name)
-          const lineColor = lineCategoryColors.get(category.name)
-          return (
-            <LegendItem
-              key={`item-${index}`}
-              name={category.name}
-              chartType={category.chartType}
-              onClick={onClickLegendItem}
-              activeLegend={activeLegend}
-              color={category.chartType === "bar" ? barColor! : lineColor!}
-            />
-          )
-        })}
-      </div>
-      {enableLegendSlider && (hasScroll?.right || hasScroll?.left) ? (
-        <>
-          <div
-            className={cn(
-              // base
-              "absolute bottom-0 right-0 top-0 flex h-full items-center justify-center pr-1",
-              // background color
-              "bg-background",
-            )}
-          >
-            <ScrollButton
-              icon={ChevronLeft}
-              onClick={() => {
-                setIsKeyDowned(null)
-                scrollToTest("left")
-              }}
-              disabled={!hasScroll?.left}
-            />
-            <ScrollButton
-              icon={ChevronRight}
-              onClick={() => {
-                setIsKeyDowned(null)
-                scrollToTest("right")
-              }}
-              disabled={!hasScroll?.right}
-            />
-          </div>
-        </>
-      ) : null}
-    </ol>
-  )
-})
-
-Legend.displayName = "Legend"
-
-const ChartLegend = (
-  { payload }: any,
-  barCategoryColors: Map<string, AvailableChartColorsKeys>,
-  lineCategoryColors: Map<string, AvailableChartColorsKeys>,
-  setLegendHeight: React.Dispatch<React.SetStateAction<number>>,
-  activeLegend: string | undefined,
-  onClick?: (category: string, color: AvailableChartColorsKeys) => void,
-  enableLegendSlider?: boolean,
-  legendPosition?: "left" | "center" | "right",
-  barYAxisWidth?: number,
-  lineYAxisWidth?: number,
-) => {
-  const legendRef = React.useRef<HTMLDivElement>(null)
-
-  useOnWindowResize(() => {
-    const calculateHeight = (height: number | undefined) =>
-      height ? Number(height) + 15 : 60
-    setLegendHeight(calculateHeight(legendRef.current?.clientHeight))
-  })
-
-  const filteredPayload = payload.filter((item: any) => item.type !== "none")
-
-  const paddingLeft =
-    legendPosition === "left" && barYAxisWidth ? barYAxisWidth - 8 : 0
-  const paddingRight =
-    (legendPosition === "right" || legendPosition === undefined) &&
-    lineYAxisWidth
-      ? lineYAxisWidth - 8
-      : 52
-
-  return (
-    <div
-      style={{ paddingLeft: paddingLeft, paddingRight: paddingRight }}
-      ref={legendRef}
-      className={cn(
-        "flex items-center",
-        { "justify-center": legendPosition === "center" },
-        {
-          "justify-start": legendPosition === "left",
-        },
-        { "justify-end": legendPosition === "right" },
-      )}
-    >
-      <Legend
-        categories={filteredPayload.map((entry: any) => ({
-          name: entry.value,
-          chartType: entry.type === "rect" ? "bar" : entry.type,
-        }))}
-        barCategoryColors={barCategoryColors}
-        lineCategoryColors={lineCategoryColors}
-        onClickLegendItem={onClick}
-        activeLegend={activeLegend}
-        enableLegendSlider={enableLegendSlider}
-      />
-    </div>
   )
 }
 
@@ -716,9 +354,20 @@ const ComboChart = React.forwardRef<HTMLDivElement, ComboChartProps>(
     const hasOnValueChange = !!onValueChange
     const stacked = barSeries.type === "stacked"
 
+    if (
+      activeLegend !== undefined &&
+      !barCategoryColors.has(activeLegend) &&
+      !lineCategoryColors.has(activeLegend)
+    ) {
+      setActiveLegend(undefined)
+      setActiveBar(undefined)
+      setActiveDot(undefined)
+    }
+
     function onBarClick(data: any, _: any, event: React.MouseEvent) {
       event.stopPropagation()
       if (!onValueChange) return
+      setActiveDot(undefined)
       if (deepEqual(activeBar, { ...data.payload, value: data.value })) {
         setActiveLegend(undefined)
         setActiveBar(undefined)
@@ -849,7 +498,7 @@ const ComboChart = React.forwardRef<HTMLDivElement, ComboChartProps>(
               dataKey={index}
               interval={startEndOnly ? "preserveStartEnd" : intervalType}
               ticks={
-                startEndOnly
+                startEndOnly && data.length > 0
                   ? [data[0][index], data[data.length - 1][index]]
                   : undefined
               }
@@ -1003,22 +652,20 @@ const ComboChart = React.forwardRef<HTMLDivElement, ComboChartProps>(
               <RechartsLegend
                 verticalAlign="top"
                 height={legendHeight}
-                content={({ payload }) =>
-                  ChartLegend(
-                    { payload },
-                    barCategoryColors,
-                    lineCategoryColors,
-                    setLegendHeight,
-                    activeLegend,
-                    hasOnValueChange
-                      ? (clickedLegendItem: string) =>
-                          onCategoryClick(clickedLegendItem)
-                      : undefined,
-                    enableLegendSlider,
-                    legendPosition,
-                    mergedBarSeries.yAxisWidth,
-                    mergedLineSeries.yAxisWidth,
-                  )
+                content={
+                  <ChartLegend
+                    categoryColors={barCategoryColors}
+                    lineColors={lineCategoryColors}
+                    onHeightChange={setLegendHeight}
+                    activeLegend={activeLegend}
+                    onCategoryClick={hasOnValueChange ? onCategoryClick : undefined}
+                    enableLegendSlider={enableLegendSlider}
+                    legendPosition={legendPosition}
+                    yAxisWidth={mergedBarSeries.yAxisWidth}
+                    paddingRight={legendPosition === "right" && mergedLineSeries.yAxisWidth
+                      ? mergedLineSeries.yAxisWidth - 8
+                      : 52}
+                  />
                 }
               />
             ) : null}

@@ -1,21 +1,29 @@
-import { AreaChart } from "@hustradio/unitary-ui";
+import { useI18n, AreaChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", sales: 2890, successfulPayments: 2453 },
-  { month: "Feb", sales: 2756, successfulPayments: 2381 },
-  { month: "Mar", sales: 3322, successfulPayments: 3052 },
-  { month: "Apr", sales: 3410, successfulPayments: 3270 },
-  { month: "May", sales: 3870, successfulPayments: 3621 },
-  { month: "Jun", sales: 4012, successfulPayments: 3925 },
+const sample = [
+  [2890, 2453],
+  [2756, 2381],
+  [3322, 3052],
+  [3410, 3270],
+  [3870, 3621],
+  [4012, 3925],
 ];
 
 export function AreaChartDefault37A8EEC1Example() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["销售额", "付款额"] : ["Sales", "Payments"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0], [categories[1]]: row[1],
+  }));
   return (
     <AreaChart
       data={chartData}
       index="month"
-      categories={["sales", "successfulPayments"]}
-      valueFormatter={(value) => `$${Intl.NumberFormat("us").format(value).toString()}`}
+      categories={categories}
+      valueFormatter={new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format}
     />
   );
 }

@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import config from "../playwright.config";
 import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
@@ -20,13 +21,24 @@ describe("Playwright discovery", () => {
     report.suites.forEach(visit);
     expect([...found.chromium].sort()).toEqual(["carousel-variants.spec.ts", "fade-motion.spec.ts", "motion-chromium.spec.ts"]);
     for (const name of ["firefox", "webkit"]) expect([...found[name]].sort()).toEqual(["carousel-variants.spec.ts", "fade-motion.spec.ts"]);
-    const original = JSON.parse(execFileSync(process.execPath, [path.join(root, "node_modules/@playwright/test/cli.js"), "test", "--list", "--reporter=json", "fade-motion.spec.ts", "carousel-variants.spec.ts", "motion-chromium.spec.ts"], {
+    const original = JSON.parse(execFileSync(process.execPath, [path.join(root, "node_modules/@playwright/test/cli.js"), "test", "--list", "--reporter=json", "fade-motion.spec.ts", "carousel-variants.spec.ts", "motion-chromium.spec.ts", "runtime-interactions.spec.ts", "reduced-motion.spec.ts", "touch-targets.spec.ts", "multi-select-keyboard.spec.ts"], {
       encoding: "utf8", env: { ...process.env, NODE_OPTIONS: "", PLAYWRIGHT_JSON_OUTPUT_FILE: "" },
     }));
     expect(original.errors).toEqual([]);
-    expect(original.config.projects).toHaveLength(1);
-    expect(original.suites.map((suite: { title: string }) => suite.title).sort()).toEqual(["carousel-variants.spec.ts", "fade-motion.spec.ts", "motion-chromium.spec.ts"]);
+    expect(original.config.projects.map((project: { name: string }) => project.name)).toEqual(["chromium", "firefox", "webkit"]);
+    for (const files of Object.values(found)) files.clear();
+    original.suites.forEach(visit);
+    expect([...found.chromium].sort()).toEqual([
+      "carousel-variants.spec.ts", "fade-motion.spec.ts", "motion-chromium.spec.ts", "multi-select-keyboard.spec.ts",
+      "reduced-motion.spec.ts", "runtime-interactions.spec.ts", "touch-targets.spec.ts",
+    ]);
+    for (const name of ["firefox", "webkit"]) expect([...found[name]]).toEqual(["runtime-interactions.spec.ts"]);
   }, 30_000);
+
+  test("bounds page startup and individual actions independently of the layout audit timeout", () => {
+    expect(config.use?.actionTimeout).toBe(10_000);
+    expect(config.use?.navigationTimeout).toBe(30_000);
+  });
 
   test("excludes scratch probes while retaining ordinary regression specs", () => {
     const root = process.cwd();

@@ -17,8 +17,8 @@
         "en-US": "pages/en-US/introduction.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:d61e5cbe208b983c7007b2a93e380ae438799cac54f71a7617a83368a8c32afa",
-        "en-US": "sha256:09cd98f95074652537ce089b56fcd0355fa6bd9aeb8fb6cb3d282368662cbe93"
+        "zh-CN": "sha256:2e94505f25f1c913d389fe04c7d90629d00559b91940629ed383e154686c70fe",
+        "en-US": "sha256:e68bf7820c4bf3d72afa6cad2674b3fa22ed8ba8e1f466a4ee0beaa1fde773f3"
       }
     },
     {
@@ -289,8 +289,8 @@
         "en-US": "pages/en-US/components.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:a1d8e5fd9ee2e118ee7fff26e2b7e93ebfc464486d9424a7092eb369ae035c54",
-        "en-US": "sha256:b4245001b8cb08d4a19218df45afddce5e4cc2338504c39c7c4a3fbc3f2eb8d7"
+        "zh-CN": "sha256:0d1465e5c6f5d01327e40b648e8549897a7a00d67b09564e27446011672270ec",
+        "en-US": "sha256:e103b9a4e780e2aaf16cc93c9372e0c45a96e59241691887f303cf38b57c6fd8"
       }
     },
     {
@@ -321,8 +321,8 @@
         "en-US": "pages/en-US/components/command-menu.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:1a99e371597695c642f0f9825b3852695658216a007e70f7e497aa8981696863",
-        "en-US": "sha256:d62c32da731e2038e29c1961cc819b37900f6ea73808b74f06cf0700491905b8"
+        "zh-CN": "sha256:4320722042797db1832f9ecb4db53e6643acd29d94fa9cde24524b61bd5ca735",
+        "en-US": "sha256:591e28bbd944a0fb010faac7d214bf3dbd9c428ad75fa14dd27d5c98d2fb8644"
       }
     },
     {
@@ -625,8 +625,8 @@
         "en-US": "pages/en-US/components/import-mapper.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:e08d4f801ebf680b28d9427688991ac027d93ecd3744a16ba8c951ee13c2717b",
-        "en-US": "sha256:418391482563221dd42781efc41425da0b7491ad84a0764434e0bfe9c14f13b4"
+        "zh-CN": "sha256:042748e9c6ecdd9c4ccfaac65dc65974507c4c10877fe24d50c9eb871df95e43",
+        "en-US": "sha256:b74a9d84c66fa2662e19412a723f39775fefdc38f66eded6c9d0a5598857ea0c"
       }
     },
     {
@@ -801,8 +801,8 @@
         "en-US": "pages/en-US/components/theme-switcher.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:fcc9a6dac06f87e997eb0d425f0e4e1dbe3ff22fd14715a78b0fa0222bb9ced1",
-        "en-US": "sha256:3a220c5610c74bb8c5d5c6345de27ddb18e150c7d139aa3249dd0380c63eee56"
+        "zh-CN": "sha256:ec021a0cf0b8e30919d813b6e7bcb5cd6caee01cd6814512fae709f13e063d65",
+        "en-US": "sha256:6e7bbf8115175cb2fbd5b64165997c3f5bc88556373bdc9d689d1fa5b4ebeb95"
       }
     },
     {
@@ -1057,8 +1057,8 @@
         "en-US": "pages/en-US/components/file-tree.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:c098a24c66a08e7ac6f4c8bcc2fe5572e6bf5f2f9e74ec81b0c8439c36f99479",
-        "en-US": "sha256:8aa0532656eb1de5e878eb119839f0801ad9624531b5d7155d3a985165de6fcb"
+        "zh-CN": "sha256:9c33e05ab54f2be31df10b3ee88c3cbf3dff00823339ea6822d65ba17b23c901",
+        "en-US": "sha256:843de2ef162eae225a2f748585a4137a6b3182ce2cc3e7418e093c1219c37df6"
       }
     },
     {
@@ -1889,8 +1889,8 @@
         "en-US": "pages/en-US/charts/area-chart.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:56c4baa5faf9673a2b768b6b5ff3af1c07603847a1567c18889cf0f5bfbe09a0",
-        "en-US": "sha256:ebaad91acb9762af74e9d22632b8d5c3509dae8e548b644575b67f16127dd929"
+        "zh-CN": "sha256:fbfa4bd6965eb630bb70c08cd4fcc09dfd3d9c6af168b780cf63c627472bd739",
+        "en-US": "sha256:30b9eb421b92d9bb1d886d22afbb88073a899358bd54066fc7a0d2e4f76d0154"
       }
     },
     {
@@ -1905,8 +1905,8 @@
         "en-US": "pages/en-US/charts/bar-chart.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:af73d7eb569a49c3eca648b1b42d35142106d3254a38ed7f1658923dd43c194a",
-        "en-US": "sha256:86102893cbbad378a7e500d653a1eb8520cc24dc3b14f8dd8b19d239179b9907"
+        "zh-CN": "sha256:49a282cd4caf68009ca7d44a3f054b1f7e2eb6e0326dc592ff0bc2199ebb6dac",
+        "en-US": "sha256:b27d47fd980b8dd1a8a851235d9b37d231035cc416e623cc6c80e2dfd6927114"
       }
     },
     {
@@ -1921,8 +1921,8 @@
         "en-US": "pages/en-US/charts/bar-list.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:b92e9df9826b96d82b7f4f08178318bba08fbe64b492d0bb73a6f5e537dfd8bb",
-        "en-US": "sha256:45fb0e3d9ed7eae75e2dea7284bf768a7e51c93f4a47d476b3ca52e8cd0f7009"
+        "zh-CN": "sha256:9b0fa2ef6ed5e49e23bfe67dbe913b50eaa7e8f297a86c4d53d827a59e4679b1",
+        "en-US": "sha256:a67bb6d88f7b5b3ce94c8c77157fa5b1aaa8f6cf140400c6c329a1ab60bc919d"
       }
     },
     {
@@ -1937,8 +1937,8 @@
         "en-US": "pages/en-US/charts/category-bar.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:c2be0da3dba50cd4fe84ae74cf348826a2f4db41d0ff779e06e4bc5584623166",
-        "en-US": "sha256:bca63be19ef239c3b5c357caf7c58dc99805ddc9dd2e3fc991a549525a421809"
+        "zh-CN": "sha256:22ef8de14bd3bbbde501d5a31b74b6323606df644654c7d0d8e90adc92965463",
+        "en-US": "sha256:01f688fd8a67d719bd9900e39fabcae253cb47ca5f796b72a5724376c6991df2"
       }
     },
     {
@@ -1953,8 +1953,8 @@
         "en-US": "pages/en-US/charts/combo-chart.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:a337395783c9adedc348642a7234e79c5ced9d57bdd54ee37f8514e9f4664d26",
-        "en-US": "sha256:9fcf81e890d09763a78f9fe6785eef4e10f2849a6b83fde2dce9a623c765ed2e"
+        "zh-CN": "sha256:41022974e57b6f85bee213037b920082eae197ed0a738ecec8946fd58ac8a86d",
+        "en-US": "sha256:bf11fff462b455faf97c219925a2ef62164ab897eab350d2cb43a9d688c987de"
       }
     },
     {
@@ -1969,8 +1969,8 @@
         "en-US": "pages/en-US/charts/donut-chart.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:bd06bc9c32f5b746dbcafadef0e462b16e05be693b47793e879be5e951c8b8b3",
-        "en-US": "sha256:09a856bbd4f4afb18a704c5f0577ab4a68b02daa7107cba37e54c9c9af69483a"
+        "zh-CN": "sha256:05323c03bca52ed61e15de264aaebed3754d32b53f901f68196fc8d2ab5231e2",
+        "en-US": "sha256:44445e930169655ed363b3c71ba8f885c5a8c498d427fe46c5bdfeaccd4ef5f6"
       }
     },
     {
@@ -1985,8 +1985,8 @@
         "en-US": "pages/en-US/charts/line-chart.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:f4e750908a395c7e523bc13b04d21c10ba7ffa516dd9cf3058b14e7acbd842c9",
-        "en-US": "sha256:16b09b5cc9753fd3235b2feaf3d25e8804d600c87df2554622c9b4a6cb079f5e"
+        "zh-CN": "sha256:9a1a0023b66748c57c5c651cefcafc21dbb02c889688c44dc7b8f29ef362a3f1",
+        "en-US": "sha256:c2dd08865d11695d7733a2199541b7c2f1d2c7ebec4fcb1b1961f0b9295409b9"
       }
     },
     {
@@ -2001,8 +2001,8 @@
         "en-US": "pages/en-US/charts/progress-circle.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:36cbc4b06447f3eadb3cd1732755e2cdd1040af88a45a71358e2902566211071",
-        "en-US": "sha256:edcc3ba2e7458f22883be1b0ca71e2f59039163203629eec89560e4a23ab59d7"
+        "zh-CN": "sha256:642279746e35a4726b618f224f295746f5af1001c1e92d69f893073ef8d00489",
+        "en-US": "sha256:be7b13b6e2fec0f03f31555de3e8e7d983c3afc5cd583296215fd217f6a8fbbb"
       }
     },
     {
@@ -2017,8 +2017,8 @@
         "en-US": "pages/en-US/charts/spark-chart.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:7f2f98b7defe4c7364c00be034160e246f4222715dada9099a590edbde1106e2",
-        "en-US": "sha256:dd75a25db40d820ccee6f0c8283155bd46b51edb5500d0e3e6e14427d44e7843"
+        "zh-CN": "sha256:18e43358acdf29700429001e96b0d6db86a5a2ee2c008934f8e499431dd533d2",
+        "en-US": "sha256:4e51cf1426a2676eb49580eaebb4eeba2b1e6fdfa4ad88dbe47f8d01ace43094"
       }
     },
     {
@@ -2033,8 +2033,8 @@
         "en-US": "pages/en-US/charts/tracker.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:ce3d07965bef553dd4b8d3da59e03ad9c144110deed85b9f1e0c58a6bfea6d6c",
-        "en-US": "sha256:448630d266185939737dbc3f13e7d54f22fb0fadf5a1882c00b1f8cd581ce9b8"
+        "zh-CN": "sha256:9b1351c8139f973ae8b6d2e0281e98a72dbca598f56b6887862c5e2a08ce435c",
+        "en-US": "sha256:f9cb93956705207381704c266ba2b6f02130220290312ef323fe5fe9f62f7e39"
       }
     },
     {
@@ -2049,8 +2049,8 @@
         "en-US": "pages/en-US/charts.md"
       },
       "sourceHash": {
-        "zh-CN": "sha256:156a8a961a0ee9ca692e12619ffe9cc7355cb69ba27cdb6915c2fae229c814f6",
-        "en-US": "sha256:e853a8f0bcf3b6ade8b409c44a555d1564806477a1d10f15acbb012f03e48add"
+        "zh-CN": "sha256:efc75262053b586404fc1210278f52bee311a3e5068d451c557c257e36c4e26c",
+        "en-US": "sha256:7e98a7a52f3c5e058e53a85a8a6bae6c6356e5c900a5d2d93c5362a40a467be2"
       }
     },
     {

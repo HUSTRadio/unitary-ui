@@ -135,3 +135,51 @@ for (const theme of ["light", "dark"] as const) {
     });
   });
 }
+
+for (const language of ["zh-CN", "en-US"]) for (const theme of ["light", "dark"]) {
+  test(`workflow navigation fits the available space and reports the active route (${language}, ${theme})`, async ({ page }) => {
+    await page.addInitScript(value => localStorage.setItem("unitary-theme-preference", value), theme);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`/?lang=${language}#/patterns/workflows`);
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    await expect(page.locator("#main-content h1")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const header = page.locator('[data-slot="navbar"]').first();
+    const trigger = header.locator('[data-slot="hamburger-trigger"]');
+    // 200% 浏览器缩放时，布局视口的 CSS 宽度减半。
+    // At 200% page zoom the available layout width in CSS pixels halves.
+    const widths = [390, 767, 768, 820, 900, 1024, 1440];
+    for (const width of new Set(widths.flatMap(w => [w, Math.floor(w / 2)]))) {
+      await page.setViewportSize({ width, height: 844 });
+      const fits = await header.evaluate(element => {
+        const boxes = Array.from(element.querySelectorAll("button,a,input"))
+          .map(node => node.getBoundingClientRect()).filter(box => box.width > 0);
+        return boxes.every((box, i) => box.left >= 0 && box.right <= innerWidth &&
+          (i === 0 || box.left >= boxes[i - 1].right)) &&
+          document.documentElement.scrollWidth <= innerWidth;
+      });
+      expect(fits, `header at ${width}px`).toBe(true);
+      const mobile = await trigger.isVisible();
+      if (mobile) await trigger.press("Enter");
+      const nav = page.locator(mobile ? '[data-slot="menu-nav"]' : '[data-slot="docs-sidebar"]');
+      const current = nav.locator('[aria-current="page"]');
+      await expect(current).toHaveAccessibleName(language === "zh-CN" ? "业务流程" : "Workflows");
+      await expect(current).toHaveAttribute("href", "/patterns/workflows");
+      if (mobile) {
+        const panel = page.locator('[data-slot="expand-panel"]');
+        await expect(panel).toHaveAttribute("data-motion-state", "open");
+        expect(await panel.evaluate(el => el.clientWidth >= el.scrollWidth &&
+          el.getBoundingClientRect().width <= innerWidth), `drawer at ${width}px`).toBe(true);
+        expect(await nav.evaluate(el => el.scrollWidth <= el.clientWidth), `menu at ${width}px`).toBe(true);
+        expect(await current.locator("span:not([aria-hidden])").first().evaluate(el =>
+          el.scrollWidth <= el.clientWidth), `current page at ${width}px`).toBe(true);
+        await page.keyboard.press("Escape");
+        await expect(panel).toHaveCount(0);
+      }
+    }
+    await trigger.press("Enter");
+    await page.locator('[data-slot="menu-nav"] a[href="/patterns/app-shell"]').press("Enter");
+    await expect(page).toHaveURL(/#\/patterns\/app-shell$/);
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
+}

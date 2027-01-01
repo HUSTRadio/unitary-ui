@@ -212,7 +212,8 @@ const O = {
       row("variant", '"donut" | "pie"', "Ring or full pie rendering.", "环形或完整饼形渲染。", { defaultValue: '"donut"' }),
       row("valueFormatter", "(value: number) => string", "Formats tooltip values.", "格式化提示数值。"),
       row("onValueChange", "(value: DonutChartEventProps) => void", "Receives the selected slice or null when the user clears the selection.", "点击扇区时返回所选数据，取消选择时返回 null。"),
-      row("children", "React.ReactNode", "Center metric (donut variant only).", "中心指标（仅 donut 形态）。"),
+      row("showLabel", "boolean", "Displays the formatted total in the center of a donut.", "在环形图中心显示格式化后的合计值。", { defaultValue: "false" }),
+      row("label", "string", "Replaces the total when showLabel is enabled.", "开启 showLabel 后，用此文本替代合计值。"),
       row("customTooltip", "React.ComponentType<TooltipProps>", "Replaces the built-in tooltip card.", "替换内置提示卡片。"),
     ],
   ),
@@ -229,9 +230,9 @@ const O = {
   "category-bar": component(
     ["CategoryBar"],
     [
-      row("values", "number[]", "Segment values; widths are proportional to the total.", "分段数值；宽度按总和等比分配。", { required: true }),
+      row("values", "number[]", "Finite, non-negative values with a finite total. Each width represents its share of the total.", "各分段值必须是非负有限数，总和也必须有限。宽度按各段占比分配。", { required: true }),
       row("colors", "AvailableChartColorsKeys[]", "Colors in segment order.", "各分段依次使用的颜色。", { defaultValue: "AvailableChartColors" }),
-      row("marker", "{ value: number; tooltip?: string; showAnimation?: boolean }", "Sets the marker position, tooltip and animation.", "设置标记的位置、悬停提示和动画。"),
+      row("marker", "{ value: number; tooltip?: string; showAnimation?: boolean }", "Clamps the marker to the range from 0 to the total. Hides it for a non-finite value or zero total.", "标记位置限制在 0 到总和之间。标记值非有限或总和为零时隐藏标记。"),
       row("showLabels", "boolean", "Shows cumulative value labels.", "显示累计数值标签。", { defaultValue: "true" }),
     ],
     "React.HTMLAttributes<HTMLDivElement>",
@@ -239,7 +240,7 @@ const O = {
   "bar-list": component(
     ["BarList"],
     [
-      row("data", "{ name: string; value: number; href?: string; key?: string }[]", "Ranked entries to render.", "待渲染的排名条目。", { required: true }),
+      row("data", "{ name: string; value: number; href?: string; key?: string }[]", "Ranked entries with finite, non-negative values.", "排名条目的数值必须是非负有限数。", { required: true }),
       row("onValueChange", "(item: { name: string; value: number; href?: string; key?: string }) => void", "Receives the full item when the user clicks a row.", "点击条目时返回该条目的完整数据。"),
       row("valueFormatter", "(value: number) => string", "Formats the trailing value.", "格式化行尾数值。"),
       row("showAnimation", "boolean", "Extends the transition when bar widths change.", "条形宽度改变时使用较长的过渡时间。", { defaultValue: "false" }),
@@ -250,7 +251,7 @@ const O = {
   tracker: component(
     ["Tracker"],
     [
-      row("data", "TrackerBlockProps[]", "Status blocks rendered left to right.", "从左到右渲染的状态块。", { required: true }),
+      row("data", "TrackerBlockProps[]", "Status blocks in order. Pass a background class in color and a text description in tooltip.", "状态块按顺序排列。color 接受背景类名，tooltip 提供状态说明。", { required: true }),
       row("defaultBackgroundColor", "string", "Background class for blocks without a color.", "状态块未指定颜色时使用的背景类名。", { defaultValue: '"bg-gray-400"' }),
       row("hoverEffect", "boolean", "Dims a block on hover.", "悬停时降低状态块的不透明度。"),
     ],

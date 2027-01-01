@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { LAYOUT_THEMES, LAYOUT_VIEWPORTS } from "../helpers/layout-matrix";
 
 export { LAYOUT_THEMES, LAYOUT_VIEWPORTS };
@@ -12,6 +12,36 @@ export async function preferences(page: Page, template: string, locale: string, 
     },
     { template, locale, theme },
   );
+}
+export async function slowStartup(page: Page, template: string, locale: string) {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await preferences(page, template, locale, "dark");
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route(/\/(src\/main\.tsx|assets\/index-[^/]+\.js)(\?|$)/, async (route) => {
+    await pending;
+    await route.continue();
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  const loading = page
+    .getByRole("status")
+    .filter({ hasText: locale === "en" ? "Loading" : "正在加载" });
+  try {
+    await expect(loading).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  } finally {
+    release();
+  }
+  await page.waitForLoadState("load");
+  await expect(loading).toHaveCount(0);
+  await layout(page, locale, "dark");
+}
+export async function fitsHorizontally(element: Locator) {
+  expect(await element.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
 }
 export async function layout(page: Page, locale: string, theme: string) {
   await expect(page.locator("html")).toHaveAttribute("lang", locale);

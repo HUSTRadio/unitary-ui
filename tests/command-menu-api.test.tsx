@@ -31,17 +31,17 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
-function renderMenu(options?: { open?: boolean; callback?: () => void }) {
+function renderMenu(options?: { open?: boolean; callback?: () => void; input?: React.ReactNode }) {
   const setOpen = vi.fn();
   const callback = options?.callback ?? vi.fn();
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
 
-  act(() => {
+  const render = (open: boolean) => act(() => {
     root.render(
-      <CommandMenu open={options?.open ?? true} setOpen={setOpen}>
-        <CommandMenuInput placeholder="What do you need?" />
+      <CommandMenu open={open} setOpen={setOpen}>
+        {options?.input ?? <CommandMenuInput placeholder="What do you need?" />}
         <CommandMenuList>
           <CommandMenuGroup heading="Suggestions">
             <CommandMenuItem callback={callback}>Figma Import</CommandMenuItem>
@@ -55,13 +55,14 @@ function renderMenu(options?: { open?: boolean; callback?: () => void }) {
       </CommandMenu>,
     );
   });
+  render(options?.open ?? true);
 
   cleanups.push(() => {
     act(() => root.unmount());
     container.remove();
   });
 
-  return { callback, container, setOpen };
+  return { callback, container, render, setOpen };
 }
 
 function keydown(element: Element, key: string) {
@@ -153,6 +154,63 @@ describe("CommandMenu official runtime contract", () => {
     expect(setOpen).toHaveBeenCalledWith(false);
   });
 
+  test("announces the controlled query, including external updates, without stale results", () => {
+    let changeQuery!: (query: string) => void;
+    function ControlledInput() {
+      const [value, setValue] = React.useState("missing initial");
+      changeQuery = setValue;
+      return <CommandMenuInput value={value} onValueChange={setValue} />;
+    }
+    renderMenu({ input: <ControlledInput /> });
+    const input = document.querySelector<HTMLInputElement>("[cmdk-input]")!;
+    const status = () => document.querySelector("[role='status']")?.textContent;
+    expect(status()).toBe('No results found for "missing initial".');
+    setNativeValue(input, "unknown query");
+    expect(status()).toBe('No results found for "unknown query".');
+    act(() => changeQuery("Figma Import"));
+    expect(input.value).toBe("Figma Import");
+    expect(status()).toBeUndefined();
+    expect(document.querySelector("[cmdk-item]")?.textContent).toBe("Figma Import");
+  });
+
+  test("observing an uncontrolled query leaves typing and filtering intact", () => {
+    const onValueChange = vi.fn();
+    renderMenu({ input: <CommandMenuInput onValueChange={onValueChange} /> });
+    const input = document.querySelector<HTMLInputElement>("[cmdk-input]")!;
+    setNativeValue(input, "not-a-command");
+    expect(onValueChange).toHaveBeenCalledWith("not-a-command");
+    expect(input.value).toBe("not-a-command");
+    expect(document.querySelector("[role='status']")?.textContent).toBe(
+      'No results found for "not-a-command".',
+    );
+  });
+
+  test("clears an uncontrolled search when reopened during the exit animation", () => {
+    // jsdom has no live computed animation names. Keep the closing Radix dialog mounted.
+    const nativeStyle = window.getComputedStyle;
+    const styleSpy = vi.spyOn(window, "getComputedStyle").mockImplementation((element, pseudo) => {
+      const style = nativeStyle(element, pseudo);
+      if (element.getAttribute("data-slot") === "command-menu-content") {
+        Object.defineProperty(style, "animationName", {
+          get: () => element.getAttribute("data-state") === "closed" ? "exit" : "enter",
+        });
+      }
+      return style;
+    });
+    try {
+      const { render } = renderMenu();
+      const input = document.querySelector<HTMLInputElement>("[cmdk-input]")!;
+      setNativeValue(input, "not-a-command");
+      render(false);
+      expect(input.isConnected).toBe(true);
+      render(true);
+      expect(input.value).toBe("");
+      expect(document.querySelectorAll("[cmdk-item]")).toHaveLength(3);
+    } finally {
+      styleSpy.mockRestore();
+    }
+  });
+
   test("renders Esc close affordance and closes the menu", () => {
     const { setOpen } = renderMenu();
     const input = document.querySelector<HTMLInputElement>("[cmdk-input]")!;
@@ -169,8 +227,7 @@ describe("CommandMenu official runtime contract", () => {
     expect(setOpen).toHaveBeenCalledWith(false);
   });
 
-  // A11Y-TEST-0016
-  test.skip("restores focus to the external trigger after Escape closes the controlled menu", async () => {
+  test("restores focus to the external trigger after Escape closes the controlled menu", async () => {
     function Harness() {
       const [open, setOpen] = React.useState(false);
       return (

@@ -5,7 +5,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parseDocument } from "yaml";
 import { cleanLibraryOutput } from "../scripts/clean-library-output.mjs";
-import { characterAsset, packageIntegrity, stageNextCandidate, validateInstalledPackage, validatePackageFiles } from "../scripts/lib/package-artifact.mjs";
+import { characterAsset, consumerPeerIdentity, packageIntegrity, stageNextCandidate, validateInstalledPackage, validatePackageFiles } from "../scripts/lib/package-artifact.mjs";
 import { PUBLICATION_WAIT_MS, readPackument, validateArtifact, validateBeta, validateProvenance, validatePublished, validateRelease, waitForPublishedVersion } from "../scripts/lib/npm-release.mjs";
 
 const manifest = { ...JSON.parse(readFileSync("package.json", "utf8")), version: "0.1.0" };
@@ -33,6 +33,24 @@ const fixture = () => {
 afterEach(() => { for (const root of directories.splice(0)) rmSync(root, { recursive: true, force: true }); });
 
 describe("npm release validation", () => {
+  it("detects a second React instance even when its version matches the consumer", () => {
+    const consumer = fixture();
+    const library = path.join(consumer, "node_modules", manifest.name);
+    const write = (base: string, file: string, body = 'module.exports = {version: "19"}') => {
+      const target = path.join(base, file);
+      mkdirSync(path.dirname(target), { recursive: true });
+      writeFileSync(target, body);
+    };
+    const entries = { ".": { require: "./root.cjs" }, "./charts": { require: "./charts/index.cjs" }, "./styles.css": "./styles.css" };
+    write(library, "package.json", JSON.stringify({ name: manifest.name, exports: entries }));
+    for (const file of ["root.cjs", "charts/index.cjs"]) write(library, file);
+    for (const file of ["react/index.js", "react/jsx-runtime.js", "react-dom/index.js", "react-dom/client.js"])
+      write(consumer, "node_modules/" + file);
+    write(library, "charts/node_modules/react/index.js");
+    const shared = { react: true, "react/jsx-runtime": true, "react-dom": true, "react-dom/client": true };
+    expect(consumerPeerIdentity(consumer, entries)).toEqual({ ".": shared, "./charts": { ...shared, react: false } });
+  });
+
   const input = () => ({ event: structuredClone(event), manifest: structuredClone(manifest), onMaster: true, packument: null });
   it("allows the missing 0.1.0 package to bootstrap and existing packages to use OIDC", () => {
     expect(validateRelease(input())).toBe("bootstrap");
@@ -284,7 +302,7 @@ describe("publishing workflow gates", () => {
   it("publishes only after every required validation and scopes the bootstrap credential to one step", () => {
     const parsed = parseDocument(readFileSync(".github/workflows/publish.yml", "utf8"));
     expect(parsed.errors).toEqual([]);
-    type Step = { uses?: string; run?: string; if?: string; env?: Record<string, string>; "working-directory"?: string };
+    type Step = { uses?: string; run?: string; if?: string; with?: Record<string, unknown>; env?: Record<string, string>; "working-directory"?: string };
     const workflow = parsed.toJS() as {
       on: unknown;
       concurrency: Record<string, unknown>;
@@ -299,6 +317,10 @@ describe("publishing workflow gates", () => {
     expect(workflow.jobs.package.needs).toEqual(["guard", "ci", "browsers"]);
     expect(workflow.jobs.package["timeout-minutes"]).toBe(90);
     expect(workflow.jobs.package.steps.filter(step => step.run === "pnpm run test:package")).toHaveLength(1);
+    const uploads = workflow.jobs.package.steps.filter(step => step.uses?.startsWith("actions/upload-artifact@"));
+    expect(uploads.map(step => [step.with?.name, step.if])).toEqual([
+      ["failed-package-evidence", "failure()"], ["npm-package", undefined],
+    ]);
     for (const [id, command] of [
       ["package", "pnpm run test:package"],
       ["docs-static", "pnpm run build:docs:registry -- --receipt .scratch/npm-release/published.json"],

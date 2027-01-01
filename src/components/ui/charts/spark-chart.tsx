@@ -106,8 +106,8 @@ const SparkAreaChart = React.forwardRef<HTMLDivElement, SparkAreaChartProps>(
             <XAxis hide dataKey={index} />
             <YAxis hide={true} domain={yAxisDomain as AxisDomain} />
 
-            {categories.map((category) => {
-              const categoryId = `${areaId}-${category.replace(/[^a-zA-Z0-9]/g, "")}`
+            {categories.map((category, seriesIndex) => {
+              const categoryId = `${areaId}-${seriesIndex}`
               return (
                 <defs key={`gradient-${category}`}>
                     <linearGradient
@@ -132,8 +132,8 @@ const SparkAreaChart = React.forwardRef<HTMLDivElement, SparkAreaChartProps>(
               )
             })}
             {/* recharts 2.15 不识别 Fragment 内层的图形子元素：defs 与 Area 分列两次遍历 */}
-            {categories.map((category) => {
-              const categoryId = `${areaId}-${category.replace(/[^a-zA-Z0-9]/g, "")}`
+            {categories.map((category, seriesIndex) => {
+              const categoryId = `${areaId}-${seriesIndex}`
               return (
                 <Area
                     className={cn(

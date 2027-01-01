@@ -32,14 +32,14 @@ Displays the default file tree component with expandable folder nodes and file i
 
 ## Accessibility
 
-- Each expandable folder node should use a button element with aria-expanded to indicate current expand/collapse state for screen readers.
-- Folder triggers are native buttons: use Tab to focus them and Enter or Space to expand or collapse. The component does not implement tree-style arrow-key navigation.
-- File names should serve as the sole readable label of focusable elements — avoid relying on color or icons for conveying meaningful information.
+- Press Tab to enter the tree. Up and Down move focus between visible items. Home and End jump to the first and last items.
+- Press Right to expand a folder, then Right again to reach its first child. Left collapses a folder or moves from a file or collapsed folder to its parent.
+- Press Enter or Space to toggle a folder or open a file link. Each item takes its name from its own row. Folders expose their state through aria-expanded.
 
 ## Controlled behavior
 
 - Control FileTreeItem expansion with open and onOpenChange; use defaultOpen for the initial state.
-- The component has no selection value or multi-select API; compose selection behavior in the page when needed.
+- To support file selection, update page state in the leaf's onClick handler and mark the selected item with aria-selected. Arrow keys move focus or expand and collapse folders without changing the selection.
 - onOpenChange reports the new expanded state and can be used to persist it.
 
 ## Responsive behavior

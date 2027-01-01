@@ -34,7 +34,7 @@ type="stacked" shows channel composition of total visits.
 
 ### Custom tooltip
 
-customTooltip aggregates both series into a total card.
+Use customTooltip to show the total number of online and in-store orders.
 
 ### Chart card pattern
 
@@ -42,12 +42,12 @@ The card header carries the title and range filter while the chart renders a tot
 
 ## Accessibility
 
-- Values flow through the tooltip and valueFormatter, so color never carries meaning alone.
-- The chart container keeps semantic class names and can be labeled with aria-label.
+- With onValueChange set, Tab to a legend button and press Enter or Space to select a series. The selected label is underlined and its button has aria-pressed set to true. Press Enter or Space again to clear the selection. In a scrolling legend, use the left and right arrow keys to move between series.
+- Use valueFormatter to include units in axis labels and tooltips.
 
 ## Controlled behavior
 
-Not applicable: Display-only component; internal state exists solely for interaction highlighting.
+Not applicable: The chart manages highlighting internally. onValueChange reports the selected item or null when the user clears the selection.
 
 ## Responsive behavior
 
@@ -60,29 +60,43 @@ Not applicable: Display-only component; internal state exists solely for interac
 
 ## Live Demo
 
-- sales
-
-- successfulPayments
+1.  Sales
+2.  Payments
 
 ```tsx
-import { AreaChart } from "@hustradio/unitary-ui";
+import { useI18n, AreaChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", sales: 2890, successfulPayments: 2453 },
-  { month: "Feb", sales: 2756, successfulPayments: 2381 },
-  { month: "Mar", sales: 3322, successfulPayments: 3052 },
-  { month: "Apr", sales: 3410, successfulPayments: 3270 },
-  { month: "May", sales: 3870, successfulPayments: 3621 },
-  { month: "Jun", sales: 4012, successfulPayments: 3925 },
+const sample = [
+  [2890, 2453],
+  [2756, 2381],
+  [3322, 3052],
+  [3410, 3270],
+  [3870, 3621],
+  [4012, 3925],
 ];
 
 export function AreaChartDefault37A8EEC1Example() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["销售额", "付款额"] : ["Sales", "Payments"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+  }));
   return (
     <AreaChart
       data={chartData}
       index="month"
-      categories={["sales", "successfulPayments"]}
-      valueFormatter={(value) => `$${Intl.NumberFormat("us").format(value).toString()}`}
+      categories={categories}
+      valueFormatter={
+        new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0,
+        }).format
+      }
     />
   );
 }
@@ -90,33 +104,41 @@ export function AreaChartDefault37A8EEC1Example() {
 
 ## Stacked
 
-- desktop
-
-- mobile
-
-- embedded
+1.  Desktop
+2.  Mobile
+3.  Embedded
 
 ```tsx
-import { AreaChart } from "@hustradio/unitary-ui";
+import { useI18n, AreaChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", desktop: 1243, mobile: 954, embedded: 312 },
-  { month: "Feb", desktop: 1101, mobile: 1001, embedded: 367 },
-  { month: "Mar", desktop: 1452, mobile: 1213, embedded: 420 },
-  { month: "Apr", desktop: 1390, mobile: 1345, embedded: 452 },
-  { month: "May", desktop: 1612, mobile: 1490, embedded: 511 },
-  { month: "Jun", desktop: 1705, mobile: 1621, embedded: 598 },
+const sample = [
+  [1243, 954, 312],
+  [1101, 1001, 367],
+  [1452, 1213, 420],
+  [1390, 1345, 452],
+  [1612, 1490, 511],
+  [1705, 1621, 598],
 ];
 
 export function AreaChartStacked5E4F2A9BExample() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["桌面端", "移动端", "嵌入式"] : ["Desktop", "Mobile", "Embedded"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+    [categories[2]]: row[2],
+  }));
   return (
     <AreaChart
       className="h-72"
       data={chartData}
       index="month"
-      categories={["desktop", "mobile", "embedded"]}
+      categories={categories}
       type="stacked"
-      valueFormatter={(value) => `${Intl.NumberFormat("us").format(value).toString()} visits`}
+      valueFormatter={new Intl.NumberFormat(locale).format}
     />
   );
 }
@@ -124,42 +146,56 @@ export function AreaChartStacked5E4F2A9BExample() {
 
 ## Custom Tooltip
 
-- sales
-
-- successfulPayments
+1.  Online orders
+2.  In-store orders
 
 ```tsx
-import { AreaChart, type AreaChartTooltipProps as TooltipProps } from "@hustradio/unitary-ui";
+import {
+  useI18n,
+  AreaChart,
+  type AreaChartTooltipProps as TooltipProps,
+} from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", sales: 2890, successfulPayments: 2453 },
-  { month: "Feb", sales: 2756, successfulPayments: 2381 },
-  { month: "Mar", sales: 3322, successfulPayments: 3052 },
-  { month: "Apr", sales: 3410, successfulPayments: 3270 },
-  { month: "May", sales: 3870, successfulPayments: 3621 },
-  { month: "Jun", sales: 4012, successfulPayments: 3925 },
+const sample = [
+  [2890, 2453],
+  [2756, 2381],
+  [3322, 3052],
+  [3410, 3270],
+  [3870, 3621],
+  [4012, 3925],
 ];
 
 function CustomTooltip({ active, payload, label }: TooltipProps) {
+  const { locale } = useI18n();
   if (!active || !payload || payload.length === 0) return null;
   const total = payload.reduce((sum, item) => sum + (item.value ?? 0), 0);
   return (
     <div className="rounded-overlay border border-border bg-background px-3 py-2 text-copy-14 shadow-(--material-shadow-base)">
       <p className="font-medium text-foreground">{label}</p>
       <p className="mt-1 text-muted-foreground tabular-nums">
-        Total:{" "}
-        <span className="font-medium text-foreground">{Intl.NumberFormat("us").format(total)}</span>
+        {locale === "zh-CN" ? "合计" : "Total"}{" "}
+        <span className="font-medium text-foreground">{total.toLocaleString(locale)}</span>
       </p>
     </div>
   );
 }
 
 export function AreaChartCustomTooltip8C1D4E7FExample() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["线上订单", "门店订单"] : ["Online orders", "In-store orders"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+  }));
   return (
     <AreaChart
       data={chartData}
       index="month"
-      categories={["sales", "successfulPayments"]}
+      categories={categories}
+      valueFormatter={new Intl.NumberFormat(locale).format}
       customTooltip={CustomTooltip}
     />
   );
@@ -170,16 +206,19 @@ export function AreaChartCustomTooltip8C1D4E7FExample() {
 
 ### Sessions by device
 
-Desktop and mobile sessions, last 6 months
+Mar to Aug 2025
 
-- desktop
-
-- mobile
+1.  Desktop
+2.  Mobile
 
 ```tsx
 import * as React from "react";
 
-import { AreaChart, type AreaChartTooltipProps as TooltipProps } from "@hustradio/unitary-ui";
+import {
+  useI18n,
+  AreaChart,
+  type AreaChartTooltipProps as TooltipProps,
+} from "@hustradio/unitary-ui";
 import { getColorClassName } from "@hustradio/unitary-ui";
 import { Button } from "@hustradio/unitary-ui";
 import { cn } from "@hustradio/unitary-ui";
@@ -200,16 +239,9 @@ const SERIES = [
   { month: "Aug", desktop: 3040, mobile: 2520 },
 ];
 
-const RANGES = [
-  { id: "3m", label: "3 months", months: 3 },
-  { id: "6m", label: "6 months", months: 6 },
-  { id: "all", label: "All time", months: SERIES.length },
-] as const;
-
-const compact = new Intl.NumberFormat("en-US", { notation: "compact" });
-
 /** 合计提示卡：把两条系列汇总成一个总量 + 明细行。 */
 function TotalTooltip({ active, payload, label }: TooltipProps) {
+  const { locale } = useI18n();
   if (!active || !payload?.length) return null;
   const total = payload.reduce((sum, item) => sum + item.value, 0);
 
@@ -217,17 +249,22 @@ function TotalTooltip({ active, payload, label }: TooltipProps) {
     <div className="rounded-overlay border border-border bg-background px-3 py-2 text-copy-13 shadow-[var(--material-shadow-menu)]">
       <p className="font-medium text-foreground">{label}</p>
       <p className="mt-1 text-muted-foreground">
-        Sessions <span className="ml-2 font-medium tabular-nums text-foreground">{total}</span>
+        {locale === "zh-CN" ? "会话数" : "Sessions"}{" "}
+        <span className="ml-2 font-medium tabular-nums text-foreground">
+          {total.toLocaleString(locale)}
+        </span>
       </p>
       <ul className="mt-1 space-y-0.5">
         {payload.map((item) => (
-          <li key={item.category} className="flex items-center gap-2">
+          <li key={item.category} className="flex flex-wrap items-center gap-2">
             <span
               aria-hidden
               className={cn("size-2 shrink-0 rounded-full", getColorClassName(item.color, "bg"))}
             />
             <span className="text-muted-foreground">{item.category}</span>
-            <span className="ml-auto tabular-nums text-foreground">{item.value}</span>
+            <span className="ml-auto tabular-nums text-foreground">
+              {item.value.toLocaleString(locale)}
+            </span>
           </li>
         ))}
       </ul>
@@ -236,42 +273,51 @@ function TotalTooltip({ active, payload, label }: TooltipProps) {
 }
 
 export function AreaChartChartCardE6B2D9F1Example() {
-  const [rangeId, setRangeId] = React.useState<(typeof RANGES)[number]["id"]>("6m");
-  const range = RANGES.find((item) => item.id === rangeId) ?? RANGES[1];
-  const data = SERIES.slice(-range.months);
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const [months, setMonths] = React.useState(6);
+  const categories = zh ? ["桌面端", "移动端"] : ["Desktop", "Mobile"];
+  const data = SERIES.map(({ month, desktop, mobile }, index) => ({
+    month: zh ? `${index + 1}月` : month,
+    [categories[0]]: desktop,
+    [categories[1]]: mobile,
+  })).slice(-months);
+  const period = zh
+    ? `2025 年 ${data[0].month}至${data.at(-1)!.month}`
+    : `${data[0].month} to ${data.at(-1)!.month} 2025`;
 
   return (
     <article className="rounded-lg border border-border bg-background-100">
       <header className="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-label-16 font-medium text-foreground">Sessions by device</h3>
-          <p className="mt-0.5 text-copy-13 text-muted-foreground">
-            Desktop and mobile sessions, last {range.months} months
-          </p>
+          <h3 className="text-label-16 font-medium text-foreground">
+            {zh ? "各类设备的会话数" : "Sessions by device"}
+          </h3>
+          <p className="mt-0.5 text-copy-13 text-muted-foreground">{period}</p>
         </div>
-        <div className="flex items-center gap-2">
-          {RANGES.map((item) => (
+        <div className="flex flex-wrap items-center gap-2">
+          {[3, 6, SERIES.length].map((count) => (
             <Button
-              key={item.id}
+              key={count}
               typeName="button"
               size="small"
-              type={item.id === rangeId ? "secondary" : "tertiary"}
-              aria-pressed={item.id === rangeId}
-              onClick={() => setRangeId(item.id)}
+              type={count === months ? "secondary" : "tertiary"}
+              aria-pressed={count === months}
+              onClick={() => setMonths(count)}
             >
-              {item.label}
+              {zh ? `${count} 个月` : `${count} months`}
             </Button>
           ))}
         </div>
       </header>
       <div className="p-4">
         <AreaChart
-          key={range.id}
+          key={months}
           data={data}
           index="month"
-          categories={["desktop", "mobile"]}
+          categories={categories}
           colors={["blue", "violet"]}
-          valueFormatter={(value) => compact.format(value)}
+          valueFormatter={new Intl.NumberFormat(locale).format}
           customTooltip={TotalTooltip}
           className="h-72"
         />

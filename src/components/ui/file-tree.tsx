@@ -3,6 +3,7 @@
 import * as React from "react";
 import { File, Folder, FolderOpen } from "lucide-react";
 
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /**
@@ -26,11 +27,81 @@ type FileTreeIconProps = React.SVGProps<SVGSVGElement> & {
   type?: FileTreeIconType;
 };
 
-function FileTree({ className, ...props }: FileTreeProps) {
+const TREE = '[data-slot="file-tree"]';
+const ITEM = '[data-slot="file-tree-item"]';
+
+function visibleItems(tree: Element, parent = tree) {
+  const visibility = new Map<Element, boolean>();
+  function visible(node: Element): boolean {
+    const cached = visibility.get(node);
+    if (cached !== undefined) return cached;
+    const style = getComputedStyle(node);
+    const shown = !node.matches('[hidden], [inert], [aria-hidden="true"]') &&
+      style.display !== "none" && style.visibility !== "hidden" &&
+      (!node.parentElement || visible(node.parentElement));
+    visibility.set(node, shown);
+    return shown;
+  }
+  return Array.from(parent.querySelectorAll<HTMLLIElement>(ITEM)).filter(
+    (item) => item.closest(TREE) === tree && visible(item),
+  );
+}
+
+function setTabStop(tree: Element, item: HTMLElement | undefined) {
+  const previous = tree.querySelector<HTMLElement>(`${ITEM}[tabindex="0"]`);
+  if (previous && previous !== item) previous.tabIndex = -1;
+  if (item) item.tabIndex = 0;
+}
+
+// 外部收起父目录时，焦点随可见层级退回。 / Keep focus in the tree on controlled collapse.
+function restoreFolderOnCollapse(group: HTMLUListElement | null) {
+  if (!group) return;
+  return () => {
+    const folder = group.parentElement;
+    if (!folder || !group.querySelector(`${ITEM}[tabindex="0"]`)) return;
+    folder.tabIndex = 0;
+    if (group.contains(group.ownerDocument.activeElement)) folder.focus();
+  };
+}
+
+function FileTree({ className, ref, onFocus, onClick, ...props }: FileTreeProps) {
+  const { t } = useI18n();
+  const treeRef = React.useRef<HTMLUListElement>(null);
+  React.useImperativeHandle(ref, () => treeRef.current!, []);
+  React.useLayoutEffect(() => {
+    const tree = treeRef.current!;
+    const reconcile = () => {
+      const items = visibleItems(tree);
+      if (items.some((item) => item.tabIndex === 0)) return;
+      setTabStop(tree, items.find((item) => item.getAttribute("aria-selected") === "true") ?? items[0]);
+    };
+    reconcile();
+    const observer = new MutationObserver(reconcile);
+    const attributeFilter = ["hidden", "inert", "aria-hidden", "class", "style"];
+    observer.observe(tree, { childList: true, subtree: true, attributeFilter });
+    // 面板展开后重新确定入口。 / A panel may reveal the tree without rerendering it.
+    for (let panel = tree.parentElement; panel; panel = panel.parentElement) {
+      observer.observe(panel, { attributeFilter });
+    }
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <ul
+      ref={treeRef}
       data-slot="file-tree"
       role="tree"
+      aria-label={props["aria-labelledby"] ? undefined : t("Files")}
+      onFocus={(event) => {
+        const item = event.target.closest<HTMLLIElement>(ITEM);
+        if (item?.closest(TREE) === event.currentTarget) setTabStop(event.currentTarget, item);
+        onFocus?.(event);
+      }}
+      onClick={(event) => {
+        const item = (event.target as Element).closest<HTMLLIElement>(ITEM);
+        if (item?.closest(TREE) === event.currentTarget) item.focus({ preventScroll: true });
+        onClick?.(event);
+      }}
       className={cn("flex flex-col gap-0.5 text-copy-13", className)}
       {...props}
     />
@@ -55,6 +126,7 @@ function FileTreeItem({
   open,
   onOpenChange,
   href,
+  onKeyDown,
   ...props
 }: FileTreeItemProps) {
   // 行内容（icon/label）与嵌套条目分离：嵌套 FileTreeItem 渲染在折叠容器中
@@ -75,11 +147,48 @@ function FileTreeItem({
   );
   const isControlled = open !== undefined;
   const isOpen = isControlled ? open : internalOpen;
+  const rowId = React.useId();
 
   const handleToggle = () => {
     const next = !isOpen;
     if (!isControlled) setInternalOpen(next);
     onOpenChange?.(next);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLLIElement>) => {
+    onKeyDown?.(event);
+    const item = event.currentTarget;
+    if (event.defaultPrevented || event.target !== item) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const tree = item.closest(TREE);
+    if (!tree) return;
+    switch (event.key) {
+      case "ArrowRight":
+        if (expandable && !isOpen) handleToggle();
+        else if (expandable) visibleItems(tree, item)[0]?.focus();
+        break;
+      case "ArrowLeft":
+        if (expandable && isOpen) handleToggle();
+        else item.parentElement?.closest<HTMLLIElement>(ITEM)?.focus();
+        break;
+      case "ArrowUp":
+      case "ArrowDown":
+      case "Home":
+      case "End": {
+        const items = visibleItems(tree);
+        if (event.key === "Home") items[0]?.focus();
+        else if (event.key === "End") items.at(-1)?.focus();
+        else items[items.indexOf(item) + (event.key === "ArrowDown" ? 1 : -1)]?.focus();
+        break;
+      }
+      case "Enter":
+      case " ":
+        (item.firstElementChild as HTMLElement).click();
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
   };
 
   // 可展开的文件夹行：图标随开合状态切换（folder ↔ folder-open）
@@ -92,6 +201,8 @@ function FileTreeItem({
   if (expandable) {
     rowElement = (
       <button
+        id={rowId}
+        tabIndex={-1}
         type="button"
         data-slot="file-tree-toggle"
         aria-expanded={isOpen}
@@ -103,13 +214,19 @@ function FileTreeItem({
     );
   } else if (href) {
     rowElement = (
-      <a href={href} data-slot="file-tree-link" className={cn("no-underline", rowClassName)}>
+      <a
+        id={rowId}
+        tabIndex={-1}
+        href={href}
+        data-slot="file-tree-link"
+        className={cn("no-underline", rowClassName)}
+      >
         {rowChildren}
       </a>
     );
   } else {
     rowElement = (
-      <div data-slot="file-tree-row" className={rowClassName}>
+      <div id={rowId} data-slot="file-tree-row" className={rowClassName}>
         {rowChildren}
       </div>
     );
@@ -119,13 +236,24 @@ function FileTreeItem({
     <li
       data-slot="file-tree-item"
       role="treeitem"
+      tabIndex={-1}
+      aria-labelledby={props["aria-label"] ? undefined : rowId}
       aria-expanded={expandable ? isOpen : undefined}
-      className={cn("flex flex-col", className)}
+      onKeyDown={handleKeyDown}
+      className={cn(
+        "flex flex-col outline-none [&:focus-visible>:first-child]:shadow-[var(--focus-ring-outline)]",
+        className,
+      )}
       {...props}
     >
       {rowElement}
       {expandable && isOpen && (
-        <ul data-slot="file-tree-nested" role="group" className="flex flex-col gap-0.5 pl-[23px]">
+        <ul
+          ref={restoreFolderOnCollapse}
+          data-slot="file-tree-nested"
+          role="group"
+          className="flex flex-col gap-0.5 pl-[23px]"
+        >
           {nested}
         </ul>
       )}

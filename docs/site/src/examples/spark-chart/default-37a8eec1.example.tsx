@@ -1,4 +1,5 @@
 import {
+  useI18n,
   SparkAreaChart,
   SparkBarChart,
   SparkLineChart,
@@ -32,22 +33,25 @@ const ordersData = [
 ];
 
 export function SparkChartDefault37A8EEC1Example() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   return (
     <div className="grid w-full gap-6 sm:grid-cols-3">
       <div className="flex flex-col gap-1">
-        <p className="text-copy-13 font-medium text-foreground">Visitors</p>
+        <p className="text-copy-13 font-medium text-foreground">{zh ? "访客数" : "Visitors"}</p>
         <SparkAreaChart data={visitorsData} index="month" categories={["visitors"]} colors={["blue"]} />
-        <p className="text-copy-13 text-muted-foreground tabular-nums">+15.3% vs last half</p>
+        <p className="text-copy-13 text-muted-foreground tabular-nums">{zh ? "6 月" : "June"} · {visitorsData.at(-1)!.visitors.toLocaleString(locale)}</p>
       </div>
       <div className="flex flex-col gap-1">
-        <p className="text-copy-13 font-medium text-foreground">Revenue</p>
+        <p className="text-copy-13 font-medium text-foreground">{zh ? "营收" : "Revenue"}</p>
         <SparkLineChart data={revenueData} index="month" categories={["revenue"]} colors={["emerald"]} />
-        <p className="text-copy-13 text-muted-foreground tabular-nums">$4,012 this month</p>
+        <p className="text-copy-13 text-muted-foreground tabular-nums">{zh ? "6 月" : "June"} · {money.format(revenueData.at(-1)!.revenue)}</p>
       </div>
       <div className="flex flex-col gap-1">
-        <p className="text-copy-13 font-medium text-foreground">Orders</p>
+        <p className="text-copy-13 font-medium text-foreground">{zh ? "订单数" : "Orders"}</p>
         <SparkBarChart data={ordersData} index="month" categories={["orders"]} colors={["violet"]} />
-        <p className="text-copy-13 text-muted-foreground tabular-nums">1,705 orders</p>
+        <p className="text-copy-13 text-muted-foreground tabular-nums">{zh ? "6 月" : "June"} · {ordersData.at(-1)!.orders.toLocaleString(locale)}</p>
       </div>
     </div>
   );

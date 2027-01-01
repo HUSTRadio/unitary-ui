@@ -11,7 +11,7 @@ const executable = process.env.HITU_FFMPEG || "ffmpeg";
 const version = spawnSync(executable, ["-version"], { encoding: "utf8" });
 if (version.status !== 0) throw new Error("Install FFmpeg or set HITU_FFMPEG to its executable.");
 const receipt = { encoder: version.stdout.split("\n")[0], captures: [] };
-for (const action of ["wave", "walk"]) for (const rate of ["normal", "quarter"]) {
+for (const action of ["wave", "walk", "walk-man"]) for (const rate of ["normal", "quarter"]) {
   const name = `${action}-${rate}`;
   const capture = JSON.parse(readFileSync(path.join(input, `${name}.json`), "utf8"));
   const frame = index => path.join(input, `${name}-${String(index).padStart(3, "0")}.png`);
@@ -27,6 +27,7 @@ for (const action of ["wave", "walk"]) for (const rate of ["normal", "quarter"])
   if (result.status !== 0) throw new Error(result.stderr);
   const sorted = capture.intervalsMs.toSorted((a, b) => a - b);
   receipt.captures.push({ name, frames: capture.frames, elapsedMs: capture.times.at(-1) - capture.times[0],
+    nominalPlaybackMs: capture.playbackMs, actualPlaybackMs: capture.elapsedMs, missedAt60Hz: capture.missedAt60Hz,
     frameIntervalMedianMs: sorted[Math.floor(sorted.length / 2)], frameIntervalP95Ms: sorted[Math.floor(sorted.length * 0.95)] });
   if (rate === "quarter") {
     const sheet = new PNG({ width: 1024, height: 768 }); sheet.data.fill(255);

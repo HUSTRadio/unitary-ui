@@ -1,6 +1,7 @@
 "use client";
 
 import { Monitor, Moon, Smartphone, Sun } from "lucide-react";
+import { useRef, useSyncExternalStore, type KeyboardEvent } from "react";
 
 import { useTheme, type ThemePreference } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,9 @@ const THEME_OPTIONS: Array<{
   { value: "dark", label: "Dark", icon: Moon },
 ];
 
+// ThemeProvider 已订阅偏好变化，此处只需同步首帧。 / The provider already owns preference updates.
+const noSubscription = () => () => {};
+
 export interface ThemeSwitcherProps {
   className?: string;
   /** 紧凑档：按钮 24px / 图标 14px，用于页脚、导航栏等空间受限区域。 */
@@ -24,8 +28,38 @@ export interface ThemeSwitcherProps {
 }
 
 function ThemeSwitcher({ className, compact = false, disabled = false }: ThemeSwitcherProps) {
-  const { preference, setPreference } = useTheme();
+  const { preference: stored, setPreference } = useTheme();
+  const preference = useSyncExternalStore(noSubscription, () => stored, () => "system");
   const { t } = useI18n();
+  const radios = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (disabled || event.defaultPrevented) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const count = THEME_OPTIONS.length;
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        next = (index + 1) % count;
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        next = (index + count - 1) % count;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = count - 1;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    radios.current[next]?.focus();
+    setPreference(THEME_OPTIONS[next].value);
+  }
 
   return (
     <div
@@ -38,18 +72,21 @@ function ThemeSwitcher({ className, compact = false, disabled = false }: ThemeSw
         className,
       )}
     >
-      {THEME_OPTIONS.map(({ value, label, icon: Icon }) => {
+      {THEME_OPTIONS.map(({ value, label, icon: Icon }, index) => {
         const localizedLabel = t(label);
         const checked = preference === value;
         return (
           <button
             key={value}
+            ref={(node) => { radios.current[index] = node; }}
             type="button"
             role="radio"
+            tabIndex={checked && !disabled ? 0 : -1}
             aria-checked={checked}
             aria-label={localizedLabel}
             title={localizedLabel}
             disabled={disabled}
+            onKeyDown={(event) => navigate(event, index)}
             onClick={() => setPreference(value)}
             className={cn(
               // pointer-coarse：触屏命中区抬到 44×44（HIG-AUD-013）；桌面维持 24/32px 视觉。

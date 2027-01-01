@@ -4,7 +4,7 @@ import { withLayerBridge } from "@/lib/layer-bridge";
 // Tremor Raw · CategoryBar [v0.0.3] —— 源码内置自 github.com/tremorlabs/tremor（Apache-2.0，© Tremor contributors）
 // 本地适配：cn 工具、语义 token（text-muted-foreground、ring-background）、排版类（text-copy-13）、
 // marker 提示改用 HoverCard（与本项目 Tracker 一致，替代上游内部 Tooltip 依赖）、动效时长 token 化
-// （duration-300 → --uni-duration-base）、移除 tremor-id 标记；分段与 marker 定位逻辑保持上游一致。
+// （duration-300 → --uni-duration-base）、移除 tremor-id 标记；分段和标记共用同一有效范围。
 
 import React from "react"
 import { HoverCard as HoverCardPrimitive } from "radix-ui"
@@ -17,6 +17,7 @@ import {
   type AvailableChartColorsKeys,
   getColorClassName,
 } from "./chart-colors"
+import { isNonNegativeFinite } from "./chart-utils"
 
 const LayerHoverCardPrimitiveContent = withLayerBridge(HoverCardPrimitive.Content);
 
@@ -46,23 +47,11 @@ const getMarkerBgColor = (
   return getColorClassName(colors[values.length - 1], "bg")
 }
 
-const getPositionLeft = (
-  value: number | undefined,
-  maxValue: number,
-): number => (value ? (value / maxValue) * 100 : 0)
-
-const sumNumericArray = (arr: number[]) =>
-  arr.reduce((prefixSum, num) => prefixSum + num, 0)
-
-const formatNumber = (num: number): string => {
-  if (Number.isInteger(num)) {
-    return num.toString()
-  }
-  return num.toFixed(1)
-}
-
-const BarLabels = ({ values }: { values: number[] }) => {
-  const sumValues = React.useMemo(() => sumNumericArray(values), [values])
+const BarLabels = ({ values, sumValues, formatNumber }: {
+  values: number[]
+  sumValues: number
+  formatNumber: (value: number) => string
+}) => {
   let prefixSum = 0
   let sumConsecutiveHiddenLabels = 0
 
@@ -76,27 +65,23 @@ const BarLabels = ({ values }: { values: number[] }) => {
       )}
     >
       <div className="absolute bottom-0 left-0 flex items-center">0</div>
-      {values.map((widthPercentage, index) => {
-        prefixSum += widthPercentage
+      {values.map((value, index) => {
+        prefixSum += value
 
         const showLabel =
-          (widthPercentage >= 0.1 * sumValues ||
+          (value >= 0.1 * sumValues ||
             sumConsecutiveHiddenLabels >= 0.09 * sumValues) &&
           sumValues - prefixSum >= 0.1 * sumValues &&
           prefixSum >= 0.1 * sumValues &&
           prefixSum < 0.9 * sumValues
 
-        sumConsecutiveHiddenLabels = showLabel
-          ? 0
-          : (sumConsecutiveHiddenLabels += widthPercentage)
-
-        const widthPositionLeft = getPositionLeft(widthPercentage, sumValues)
+        sumConsecutiveHiddenLabels = showLabel ? 0 : sumConsecutiveHiddenLabels + value
 
         return (
           <div
             key={`item-${index}`}
             className="flex items-center justify-end pr-0.5"
-            style={{ width: `${widthPositionLeft}%` }}
+            style={{ width: `${(value / sumValues) * 100}%` }}
           >
             {showLabel ? (
               <span
@@ -135,26 +120,25 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
     },
     forwardedRef,
   ) => {
-    const { t } = useI18n()
-    const markerBgColor = React.useMemo(
-      () => getMarkerBgColor(marker?.value, values, colors),
-      [marker, values, colors],
-    )
+    const { t, locale } = useI18n()
+    const maxValue = values.reduce((total, value) => total + value, 0)
+    const invalid = !Number.isFinite(maxValue) || !values.every(isNonNegativeFinite)
+    if (invalid || maxValue === 0) {
+      return (
+        <div ref={forwardedRef} data-slot="category-bar" role="status" className={className} {...props}>
+          {invalid
+            ? t("Values must be finite and non-negative")
+            : values.length ? t("Total is zero") : t("No data")}
+        </div>
+      )
+    }
 
-    const maxValue = React.useMemo(() => sumNumericArray(values), [values])
-
-    const adjustedMarkerValue = React.useMemo(() => {
-      if (marker === undefined) return undefined
-      if (marker.value < 0) return 0
-      if (marker.value > maxValue) return maxValue
-      return marker.value
-    }, [marker, maxValue])
-
-    const markerPositionLeft: number = React.useMemo(
-      () => getPositionLeft(adjustedMarkerValue, maxValue),
-      [adjustedMarkerValue, maxValue],
-    )
-
+    const markerValue = marker && Number.isFinite(marker.value)
+      ? Math.min(maxValue, Math.max(0, marker.value))
+      : undefined
+    const markerBgColor = getMarkerBgColor(markerValue, values, colors)
+    const formatNumber = new Intl.NumberFormat(locale, { maximumSignificantDigits: 15 }).format
+    const segments = new Intl.ListFormat(locale).format(values.map(formatNumber))
     const markerBar = (tooltip: boolean) => (
       <div
         aria-hidden="true"
@@ -175,11 +159,15 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
         ref={forwardedRef}
         data-slot="category-bar"
         className={cn(className)}
+        role={markerValue === undefined ? "img" : "meter"}
         aria-label={t("Category bar")}
-        aria-valuenow={marker?.value}
+        aria-description={markerValue !== undefined && marker?.tooltip ? `${segments} (${marker.tooltip})` : segments}
+        aria-valuemin={markerValue === undefined ? undefined : 0}
+        aria-valuemax={markerValue === undefined ? undefined : maxValue}
+        aria-valuenow={markerValue}
         {...props}
       >
-        {showLabels ? <BarLabels values={values} /> : null}
+        {showLabels ? <BarLabels values={values} sumValues={maxValue} formatNumber={formatNumber} /> : null}
         <div className="relative flex h-2 w-full items-center">
           <div className="flex h-full flex-1 items-center gap-0.5 overflow-hidden rounded-full">
             {values.map((value, index) => {
@@ -202,7 +190,7 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
             })}
           </div>
 
-          {marker !== undefined ? (
+          {marker && markerValue !== undefined ? (
             <div
               className={cn(
                 "absolute w-2 -translate-x-1/2",
@@ -210,7 +198,7 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
                   "transform-gpu transition-all duration-(--uni-duration-base) ease-in-out",
               )}
               style={{
-                left: `${markerPositionLeft}%`,
+                left: `${(markerValue / maxValue) * 100}%`,
               }}
             >
               {marker.tooltip ? (

@@ -136,7 +136,7 @@ const COMPONENTS_EN: ComponentMeta[] = [
     description: "Show proportions as a donut or pie; the donut center can display a main metric.",
     bestPractices: [
       "Use DonutChart with five or fewer slices; move the rest into an \"Other\" bucket.",
-      "Center children (value + label) communicate the primary metric without requiring a tooltip.",
+      "Enable showLabel to display the total in the center. Set label to replace it with custom text.",
       "Use variant=\"pie\" only when the center metric is not needed.",
     ],
   },

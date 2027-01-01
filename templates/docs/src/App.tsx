@@ -40,14 +40,13 @@ function Docs() {
   const text = copy[locale];
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState<string | null>(null);
   const main = useRef<HTMLElement>(null);
   const current = documents.find((document) => `/${document.id}` === pathname);
   const currentIndex = documents.findIndex((document) => document === current);
   const outline = useMemo(() => documentOutline(current?.content[locale] ?? ""), [current, locale]);
   useEffect(() => {
-    setSearchOpen(false);
+    setQuery(null);
     main.current?.focus();
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -74,7 +73,7 @@ function Docs() {
     const handle = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setSearchOpen(true);
+        setQuery((current) => current ?? "");
       }
     };
     window.addEventListener("keydown", handle);
@@ -96,7 +95,7 @@ function Docs() {
     documents[index]
       ? { title: documents[index].title[locale], href: `#/${documents[index].id}` }
       : undefined;
-  const searchResults = searchDocuments(query, locale);
+  const searchResults = searchDocuments(query ?? "", locale);
   return (
     <>
       <a
@@ -130,10 +129,7 @@ function Docs() {
             type="tertiary"
             size="small"
             aria-label={text.search}
-            onClick={() => {
-              setQuery("");
-              setSearchOpen(true);
-            }}
+            onClick={() => setQuery("")}
           >
             <Search aria-hidden />
             <span className="hidden sm:inline">{text.search}</span>
@@ -208,32 +204,23 @@ function Docs() {
           />
         </main>
       </div>
-      <CommandMenu open={searchOpen} setOpen={setSearchOpen}>
+      <CommandMenu open={query !== null} setOpen={(open) => setQuery(open ? "" : null)}>
         <CommandMenuInput
           aria-label={text.search}
           placeholder={text.searchPlaceholder}
-          value={query}
+          value={query ?? ""}
           onValueChange={setQuery}
         />
         <CommandMenuList>
-          {searchResults.length ? (
-            searchResults.map((document) => (
-              <CommandMenuItem
-                key={document.id}
-                value={`${document.title[locale]} ${document.content[locale]}`}
-                onSelect={() => {
-                  navigate(`/${document.id}`);
-                  setSearchOpen(false);
-                }}
-              >
-                {document.title[locale]}
-              </CommandMenuItem>
-            ))
-          ) : (
-            <p role="status" className="p-4 text-copy-14">
-              {text.noResults}
-            </p>
-          )}
+          {searchResults.map((document) => (
+            <CommandMenuItem
+              key={document.id}
+              value={`${document.title[locale]} ${document.content[locale]}`}
+              onSelect={() => navigate(`/${document.id}`)}
+            >
+              {document.title[locale]}
+            </CommandMenuItem>
+          ))}
         </CommandMenuList>
       </CommandMenu>
     </>

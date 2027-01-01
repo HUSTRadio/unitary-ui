@@ -2,7 +2,7 @@
 
 import { withLayerBridge } from "@/lib/layer-bridge";
 import * as React from "react";
-import { Command } from "cmdk";
+import { Command, useCommandState } from "cmdk";
 import { Dialog as DialogPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
@@ -13,8 +13,7 @@ const LayerDialogPrimitiveOverlay = withLayerBridge(DialogPrimitive.Overlay);
 
 const CommandMenuContext = React.createContext<{
   close: () => void;
-  query: string;
-  setQuery: (value: string) => void;
+  open: boolean;
 } | null>(null);
 
 function useCommandMenu() {
@@ -36,15 +35,10 @@ type CommandMenuDividerProps = React.ComponentPropsWithoutRef<typeof Command.Sep
 
 function CommandMenu({ children, open, setOpen }: CommandMenuProps) {
   const { t } = useI18n();
-  const [query, setQuery] = React.useState("");
   const titleId = React.useId();
   const descriptionId = React.useId();
   const lastFocusedRef = React.useRef<HTMLElement | null>(null);
   const close = React.useCallback(() => setOpen(false), [setOpen]);
-
-  React.useEffect(() => {
-    if (!open) setQuery("");
-  }, [open]);
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
@@ -80,7 +74,7 @@ function CommandMenu({ children, open, setOpen }: CommandMenuProps) {
           <p id={descriptionId} className="sr-only">
             {t("Use the command menu to navigate through available actions.")}
           </p>
-          <CommandMenuContext.Provider value={{ close, query, setQuery }}>
+          <CommandMenuContext.Provider value={{ close, open }}>
             <Command
               data-testid="cmdk/root"
               label={t("Command Menu")}
@@ -99,15 +93,16 @@ function CommandMenu({ children, open, setOpen }: CommandMenuProps) {
 const CommandMenuInput = React.forwardRef<
   React.ElementRef<typeof Command.Input>,
   CommandMenuInputProps
->(({ className, ...props }, ref) => {
-  const { close, query, setQuery } = useCommandMenu();
+>(({ className, value, ...props }, ref) => {
+  const { close, open } = useCommandMenu();
   const { t } = useI18n();
   return (
     <div className="relative flex w-full items-center gap-2 border-b border-gray-alpha-400 px-4 py-3">
       <Command.Input
         ref={ref}
-        value={query}
-        onValueChange={setQuery}
+        // 退场期间面板仍在 DOM 中。清空内部搜索词，保留调用方传入的值。
+        // The dialog stays mounted during exit. Clear only an uncontrolled query.
+        value={value ?? (open ? undefined : "")}
         className={cn(
           "h-7 flex-1 border-none bg-transparent text-base text-[var(--uni-gray-1000)] outline-hidden placeholder:text-[var(--material-texture-muted,var(--uni-gray-700))] sm:text-lg",
           className,
@@ -131,7 +126,7 @@ const CommandMenuList = React.forwardRef<
   React.ElementRef<typeof Command.List>,
   CommandMenuListProps
 >(({ className, children, ...props }, ref) => {
-  const { query } = useCommandMenu();
+  const query = useCommandState((state) => state.search);
   const { t } = useI18n();
   return (
     <Command.List
@@ -143,7 +138,7 @@ const CommandMenuList = React.forwardRef<
       )}
       {...props}
     >
-      <Command.Empty className="px-0 py-[30px] text-center text-copy-16 text-foreground">
+      <Command.Empty className="px-0 py-[30px] text-center text-copy-16 wrap-anywhere text-foreground">
         <span role="status" aria-live="polite" aria-atomic="true">
           {t('No results found for "{query}".', { query })}
         </span>

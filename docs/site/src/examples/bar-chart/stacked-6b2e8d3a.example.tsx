@@ -1,22 +1,31 @@
-import { BarChart } from "@hustradio/unitary-ui";
+import { useI18n, BarChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", desktop: 1243, mobile: 954, embedded: 312 },
-  { month: "Feb", desktop: 1101, mobile: 1001, embedded: 367 },
-  { month: "Mar", desktop: 1452, mobile: 1213, embedded: 420 },
-  { month: "Apr", desktop: 1390, mobile: 1345, embedded: 452 },
-  { month: "May", desktop: 1612, mobile: 1490, embedded: 511 },
-  { month: "Jun", desktop: 1705, mobile: 1621, embedded: 598 },
+const sample = [
+  [1243, 954, 312],
+  [1101, 1001, 367],
+  [1452, 1213, 420],
+  [1390, 1345, 452],
+  [1612, 1490, 511],
+  [1705, 1621, 598],
 ];
 
 export function BarChartStacked6B2E8D3AExample() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["桌面端", "移动端", "嵌入式"] : ["Desktop", "Mobile", "Embedded"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0], [categories[1]]: row[1], [categories[2]]: row[2],
+  }));
   return (
     <BarChart
       className="h-72"
       data={chartData}
       index="month"
-      categories={["desktop", "mobile", "embedded"]}
+      categories={categories}
       type="stacked"
+      valueFormatter={new Intl.NumberFormat(locale).format}
     />
   );
 }

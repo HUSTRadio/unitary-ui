@@ -18,7 +18,7 @@ async function openWith(page: Page, slug: string, theme: "light" | "dark") {
     localStorage.setItem("unitary-theme-preference", preference);
   }, theme);
   await page.goto(`/#${getComponentDocsPath(slug)}`);
-  await page.waitForSelector('[data-slot="navbar"]');
+  await page.waitForSelector('[data-slot="navbar"]', { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
   });

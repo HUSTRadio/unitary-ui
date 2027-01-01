@@ -26,7 +26,7 @@ line-chart
 
 ### 默认折线
 
-双指标趋势带坐标轴标题。
+比较两座城市的月降水量，单位为毫米。
 
 ### 自定义提示
 
@@ -34,11 +34,12 @@ customTooltip 输出自定义样式的数值卡。
 
 ## 无障碍
 
-- 数值由 tooltip 与格式化器提供，颜色不单独承载语义。
+- 传入 onValueChange 后，按 Tab 聚焦图例按钮，再按 Enter 或空格键选中系列。选中项带下划线，按钮的 aria-pressed 为 true。再次按键可取消选择。图例可滚动时，按左右方向键在系列之间移动焦点。
+- 用 valueFormatter 给坐标轴和提示框中的数值加上单位。
 
 ## 受控行为
 
-不适用: 展示型组件。
+不适用: 图表在内部管理高亮状态。onValueChange 返回用户选中的内容，取消选择时返回 null。
 
 ## 响应式行为
 
@@ -51,31 +52,39 @@ customTooltip 输出自定义样式的数值卡。
 
 ## 实时示例
 
-- temperature
-
-- precipitation
+1.  甲市
+2.  乙市
 
 ```tsx
-import { LineChart } from "@hustradio/unitary-ui";
+import { useI18n, LineChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", temperature: 4.5, precipitation: 68 },
-  { month: "Feb", temperature: 5.2, precipitation: 61 },
-  { month: "Mar", temperature: 9.1, precipitation: 72 },
-  { month: "Apr", temperature: 13.4, precipitation: 88 },
-  { month: "May", temperature: 17.8, precipitation: 95 },
-  { month: "Jun", temperature: 21.9, precipitation: 82 },
+const sample = [
+  [4.5, 68],
+  [5.2, 61],
+  [9.1, 72],
+  [13.4, 88],
+  [17.8, 95],
+  [21.9, 82],
 ];
 
 export function LineChartDefault37A8EEC1Example() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["甲市", "乙市"] : ["City A", "City B"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+  }));
   return (
     <LineChart
       data={chartData}
       index="month"
-      categories={["temperature", "precipitation"]}
-      valueFormatter={(value) => `${value.toFixed(1)} units`}
-      xAxisLabel="Month"
-      yAxisLabel="Measurement"
+      categories={categories}
+      valueFormatter={(value) => `${value.toLocaleString(locale, { minimumFractionDigits: 1 })} mm`}
+      xAxisLabel={zh ? "月份" : "Month"}
+      yAxisLabel={zh ? "降水量" : "Rainfall"}
     />
   );
 }
@@ -83,32 +92,43 @@ export function LineChartDefault37A8EEC1Example() {
 
 ## 自定义提示
 
-- temperature
-
-- precipitation
+1.  甲市
+2.  乙市
 
 ```tsx
-import { LineChart, type LineChartTooltipProps as TooltipProps } from "@hustradio/unitary-ui";
+import {
+  cn,
+  getColorClassName,
+  useI18n,
+  LineChart,
+  type LineChartTooltipProps as TooltipProps,
+} from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", temperature: 4.5, precipitation: 68 },
-  { month: "Feb", temperature: 5.2, precipitation: 61 },
-  { month: "Mar", temperature: 9.1, precipitation: 72 },
-  { month: "Apr", temperature: 13.4, precipitation: 88 },
-  { month: "May", temperature: 17.8, precipitation: 95 },
-  { month: "Jun", temperature: 21.9, precipitation: 82 },
+const sample = [
+  [4.5, 68],
+  [5.2, 61],
+  [9.1, 72],
+  [13.4, 88],
+  [17.8, 95],
+  [21.9, 82],
 ];
 
 function CustomTooltip({ active, payload, label }: TooltipProps) {
+  const { locale } = useI18n();
   if (!active || !payload || payload.length === 0) return null;
   return (
     <div className="rounded-overlay border border-border bg-background px-3 py-2 text-copy-14 shadow-(--material-shadow-base)">
       <p className="font-medium text-foreground">{label}</p>
       {payload.map((item) => (
         <p key={item.category} className="mt-1 flex items-center gap-2 text-muted-foreground">
-          <span className="size-2 rounded-xs bg-blue-500" aria-hidden="true" />
+          <span
+            className={cn("size-2 rounded-xs", getColorClassName(item.color, "bg"))}
+            aria-hidden="true"
+          />
           {item.category}:{" "}
-          <span className="font-medium text-foreground tabular-nums">{item.value?.toFixed(1)}</span>
+          <span className="font-medium text-foreground tabular-nums">
+            {item.value?.toLocaleString(locale, { minimumFractionDigits: 1 })} mm
+          </span>
         </p>
       ))}
     </div>
@@ -116,11 +136,21 @@ function CustomTooltip({ active, payload, label }: TooltipProps) {
 }
 
 export function LineChartCustomTooltip4D7B2E8AExample() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["甲市", "乙市"] : ["City A", "City B"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+  }));
   return (
     <LineChart
       data={chartData}
       index="month"
-      categories={["temperature", "precipitation"]}
+      categories={categories}
+      valueFormatter={(value) => `${value.toLocaleString(locale)} mm`}
       customTooltip={CustomTooltip}
     />
   );

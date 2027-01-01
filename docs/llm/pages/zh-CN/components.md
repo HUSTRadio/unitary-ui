@@ -10,7 +10,7 @@
 
 activity-view
 
-### 活动视图
+## 活动视图
 
 底部分享面板，包含分享目标、操作列表和取消按钮。
 
@@ -18,7 +18,7 @@ activity-view
 
 avatar
 
-### 头像
+## 头像
 
 用图片、首字母或占位内容表示用户或团队。
 
@@ -26,7 +26,7 @@ avatar
 
 back-to-top
 
-### 返回顶部
+## 返回顶部
 
 Return to the top of a document or explicit scroll container.
 
@@ -34,7 +34,7 @@ Return to the top of a document or explicit scroll container.
 
 badge
 
-### 徽章
+## 徽章
 
 用简短标签显示状态、数量或元数据。
 
@@ -42,7 +42,7 @@ badge
 
 banner
 
-### 横幅
+## 横幅
 
 在容器顶部显示全宽公告或重要提示。
 
@@ -50,7 +50,7 @@ banner
 
 book
 
-### 手册
+## 手册
 
 用书籍封面造型展示文章、手册或营销内容。
 
@@ -58,7 +58,7 @@ book
 
 bottom-sheet
 
-### 底部弹层
+## 底部弹层
 
 以可拖拽高度档位展示移动端操作或辅助内容。
 
@@ -66,7 +66,7 @@ bottom-sheet
 
 breadcrumbs
 
-### 面包屑
+## 面包屑
 
 显示当前页面的层级路径，方便返回上级页面。
 
@@ -74,7 +74,7 @@ breadcrumbs
 
 browser
 
-### 浏览器
+## 浏览器
 
 用浏览器窗框展示截图、录屏或演示。
 
@@ -82,7 +82,7 @@ browser
 
 button
 
-### 按钮
+## 按钮
 
 触发保存、部署等操作，支持图标、加载态和多种尺寸。
 
@@ -90,7 +90,7 @@ button
 
 calendar
 
-### 日历
+## 日历
 
 用月历选择日期或日期范围。
 
@@ -98,7 +98,7 @@ calendar
 
 carousel
 
-### 图片轮播
+## 图片轮播
 
 通过滑动手势、方向按钮和指示器浏览图片。
 
@@ -106,7 +106,7 @@ carousel
 
 checkbox
 
-### 复选框
+## 复选框
 
 勾选多个选项、确认声明或选择表格行。
 
@@ -114,7 +114,7 @@ checkbox
 
 choicebox
 
-### 选择框
+## 选择框
 
 用带描述或图标的卡片进行单选或多选。
 
@@ -122,7 +122,7 @@ choicebox
 
 clearable-input
 
-### 可清空输入框
+## 可清空输入框
 
 带 Esc 清除按钮的输入框，可点击按钮或按 Escape 清空。
 
@@ -130,7 +130,7 @@ clearable-input
 
 code
 
-### 代码
+## 代码
 
 Code 显示可横向滚动的代码块；InlineCode 显示正文中的短代码。
 
@@ -138,7 +138,7 @@ Code 显示可横向滚动的代码块；InlineCode 显示正文中的短代码�
 
 code-block
 
-### 代码块
+## 代码块
 
 展示多行高亮代码，支持文件名、行号和变更标记。
 
@@ -146,7 +146,7 @@ code-block
 
 collapse
 
-### 折叠面板
+## 折叠面板
 
 按标题展开或收起补充内容，如常见问题和高级设置。
 
@@ -154,7 +154,7 @@ collapse
 
 combobox
 
-### 组合框
+## 组合框
 
 通过输入搜索并选择一个选项。
 
@@ -162,7 +162,7 @@ combobox
 
 command-menu
 
-### 命令菜单
+## 命令菜单
 
 搜索资源、跳转页面或执行命令的面板，支持键盘操作。
 
@@ -170,7 +170,7 @@ command-menu
 
 context-card
 
-### 上下文卡片
+## 上下文卡片
 
 悬停或聚焦时显示用户、部署等对象的补充信息。
 
@@ -178,7 +178,7 @@ context-card
 
 context-menu
 
-### 右键菜单
+## 右键菜单
 
 右键点击或长按对象，打开相关操作菜单。
 
@@ -186,7 +186,7 @@ context-menu
 
 continuous-surface
 
-### 连续曲率容器
+## 连续曲率容器
 
 按元素尺寸生成连续圆角裁切；无法生成路径时使用普通圆角。
 
@@ -194,7 +194,7 @@ continuous-surface
 
 copy-button
 
-### 复制按钮
+## 复制按钮
 
 复制指定文本，并用图标反馈复制结果。
 
@@ -202,7 +202,7 @@ copy-button
 
 data-table
 
-### 数据表格
+## 数据表格
 
 用带类型的列渲染调用方持有的行数据，并显式处理加载、空与错误状态。
 
@@ -210,7 +210,7 @@ data-table
 
 description
 
-### 描述
+## 描述
 
 以键值对显示地区、套餐等元数据。
 
@@ -218,7 +218,7 @@ description
 
 destructive-action-modal
 
-### 危险操作确认框
+## 危险操作确认框
 
 确认删除等高风险操作；输入指定短语后才能提交。
 
@@ -226,7 +226,7 @@ destructive-action-modal
 
 device
 
-### 设备外框
+## 设备外框
 
 用指定型号的手机或平板外框展示截图和录屏。
 
@@ -234,7 +234,7 @@ device
 
 dots-menu
 
-### 省略号菜单
+## 省略号菜单
 
 点击三点按钮，打开当前行或卡片的更多操作。
 
@@ -242,7 +242,7 @@ dots-menu
 
 drawer
 
-### 抽屉
+## 抽屉
 
 从底部打开面板，在当前页面中完成短表单或辅助操作。
 
@@ -250,7 +250,7 @@ drawer
 
 edit-menu
 
-### 编辑菜单
+## 编辑菜单
 
 选中文字后，在选区旁显示剪切、复制等编辑操作。
 
@@ -258,7 +258,7 @@ edit-menu
 
 empty-state
 
-### 空状态
+## 空状态
 
 在没有数据时说明原因，并提供创建、重试等下一步操作。
 
@@ -266,7 +266,7 @@ empty-state
 
 entity
 
-### 实体
+## 实体
 
 在一行中展示资源信息和主要操作。
 
@@ -274,7 +274,7 @@ entity
 
 error
 
-### 错误
+## 错误
 
 显示加载失败等错误，并说明下一步操作。
 
@@ -282,7 +282,7 @@ error
 
 error-boundary
 
-### 错误边界
+## 错误边界
 
 隔离 React 渲染失败，并以恢复界面替换出错子树。
 
@@ -290,7 +290,7 @@ error-boundary
 
 error-card
 
-### 错误卡片
+## 错误卡片
 
 在卡片内显示错误信息和恢复操作。
 
@@ -298,7 +298,7 @@ error-card
 
 feedback
 
-### 反馈
+## 反馈
 
 收集表情评分和文字反馈。
 
@@ -306,7 +306,7 @@ feedback
 
 field
 
-### 字段
+## 字段
 
 把标签、控件、说明和错误消息组合成一个字段，适用于任意表单控件。
 
@@ -314,7 +314,7 @@ field
 
 fieldset
 
-### 字段集
+## 字段集
 
 将相关表单控件分组，配上标题、说明和页脚操作。
 
@@ -322,7 +322,7 @@ fieldset
 
 file-tree
 
-### 文件树
+## 文件树
 
 显示文件和文件夹目录，支持展开文件夹。
 
@@ -330,7 +330,7 @@ file-tree
 
 footer
 
-### 页脚
+## 页脚
 
 A page footer with link columns and optional leading and trailing slots.
 
@@ -338,7 +338,7 @@ A page footer with link columns and optional leading and trailing slots.
 
 full-page-scroller
 
-### 整屏滚动
+## 整屏滚动
 
 滚轮或触摸手势达到阈值后，一次切换一个视口大小的区块。
 
@@ -346,7 +346,7 @@ full-page-scroller
 
 gauge
 
-### 仪表
+## 仪表
 
 用圆弧显示配额、利用率等百分比。
 
@@ -354,7 +354,7 @@ gauge
 
 hamburger-menu
 
-### 汉堡导航菜单
+## 汉堡导航菜单
 
 An expandable navigation menu with grouped links and built-in search.
 
@@ -362,7 +362,7 @@ An expandable navigation menu with grouped links and built-in search.
 
 illustration
 
-### 插画
+## 插画
 
 用于空状态与引导的主题化插画、产品场景和人物动作。
 
@@ -370,7 +370,7 @@ illustration
 
 import-mapper
 
-### 导入映射器
+## 导入映射器
 
 把已解析的源列映射到目标字段，校验映射并预览行，然后再提交。
 
@@ -378,7 +378,7 @@ import-mapper
 
 input
 
-### 输入框
+## 输入框
 
 输入名称、邮箱等单行文本。
 
@@ -386,7 +386,7 @@ input
 
 json-view
 
-### JSON 查看器
+## JSON 查看器
 
 以可展开的高亮树查看 JSON 对象和数组。
 
@@ -394,7 +394,7 @@ json-view
 
 keyboard-input
 
-### 键盘输入
+## 键盘输入
 
 以键帽样式显示按键或快捷键组合。
 
@@ -402,7 +402,7 @@ keyboard-input
 
 label
 
-### 标签
+## 标签
 
 为表单控件提供可见名称，并关联对应输入框。
 
@@ -410,7 +410,7 @@ label
 
 link
 
-### 链接
+## 链接
 
 导航到站内或外部目标，并按平台呈现对应图标。
 
@@ -418,7 +418,7 @@ link
 
 load-more-button
 
-### 加载更多按钮
+## 加载更多按钮
 
 点击全宽按钮，向当前列表追加下一批数据。
 
@@ -426,7 +426,7 @@ load-more-button
 
 loading-dots
 
-### 加载圆点
+## 加载圆点
 
 用三个跳动圆点表示正在保存、加载等操作。
 
@@ -434,7 +434,7 @@ loading-dots
 
 log-view
 
-### 日志视图
+## 日志视图
 
 展示调用方传入的日志：按级别过滤、复制与导出，并在用户上滚前持续跟随最新一行。
 
@@ -442,7 +442,7 @@ log-view
 
 menu
 
-### 菜单
+## 菜单
 
 点击触发按钮，打开一组相关操作。
 
@@ -450,7 +450,7 @@ menu
 
 menu-bar
 
-### 菜单栏
+## 菜单栏
 
 横向应用菜单栏，支持子菜单、勾选项和快捷键提示。
 
@@ -458,7 +458,7 @@ menu-bar
 
 middle-truncate
 
-### 中间截断
+## 中间截断
 
 用省略号缩短长文本，保留路径、URL 或标识符的首尾。
 
@@ -466,7 +466,7 @@ middle-truncate
 
 modal
 
-### 模态框
+## 模态框
 
 打开对话框，让用户先完成决策或表单再继续操作。
 
@@ -474,7 +474,7 @@ modal
 
 motion
 
-### 动效
+## 动效
 
 让 React 动画使用局部动效 token，并响应减弱动效偏好。
 
@@ -482,7 +482,7 @@ motion
 
 multi-select
 
-### 多选
+## 多选
 
 在弹出列表中勾选多个选项，选择状态由页面管理。
 
@@ -490,7 +490,7 @@ multi-select
 
 navbar
 
-### 顶部导航
+## 顶部导航
 
 A page header with static, pinned, or auto-hiding scroll behavior.
 
@@ -498,7 +498,7 @@ A page header with static, pinned, or auto-hiding scroll behavior.
 
 note
 
-### 注释
+## 注释
 
 在相关内容旁持续显示提示、警告或补充说明。
 
@@ -506,7 +506,7 @@ note
 
 pagination
 
-### 分页
+## 分页
 
 Pagination 链接上一篇和下一篇；NumberedPagination 按页码跳转。
 
@@ -514,7 +514,7 @@ Pagination 链接上一篇和下一篇；NumberedPagination 按页码跳转。
 
 pill
 
-### 胶囊标签
+## 胶囊标签
 
 点击标签，切换筛选条件或选中项。
 
@@ -522,7 +522,7 @@ pill
 
 progress
 
-### 进度条
+## 进度条
 
 显示任务完成量或已用容量占总量的比例。
 
@@ -530,7 +530,7 @@ progress
 
 project-banner
 
-### 项目横幅
+## 项目横幅
 
 在项目页面显示需要处理的通知，并提供解决操作。
 
@@ -538,7 +538,7 @@ project-banner
 
 radio
 
-### 单选按钮
+## 单选按钮
 
 从一组互斥选项中选择一个。
 
@@ -546,7 +546,7 @@ radio
 
 relative-time-card
 
-### 相对时间卡片
+## 相对时间卡片
 
 显示“5 分钟前”等相对时间，悬停或聚焦时查看精确时间。
 
@@ -554,7 +554,7 @@ relative-time-card
 
 responsive-drawer
 
-### 响应式抽屉
+## 响应式抽屉
 
 同一个抽屉在手机上从底部打开、在桌面上从右侧打开，支持底部高度档位。
 
@@ -562,7 +562,7 @@ responsive-drawer
 
 scroll-reveal
 
-### 滚动显现
+## 滚动显现
 
 Progressive section reveal with native scrolling and reduced-motion fallback.
 
@@ -570,7 +570,7 @@ Progressive section reveal with native scrolling and reduced-motion fallback.
 
 scroller
 
-### 滚动容器
+## 滚动容器
 
 在固定区域内滚动浏览溢出的内容。
 
@@ -578,7 +578,7 @@ scroller
 
 search-input
 
-### 搜索框
+## 搜索框
 
 带搜索图标的输入框，用于输入查询条件。
 
@@ -586,7 +586,7 @@ search-input
 
 select
 
-### 下拉选择器
+## 下拉选择器
 
 从下拉列表中选择一个选项。
 
@@ -594,7 +594,7 @@ select
 
 separator
 
-### 分隔线
+## 分隔线
 
 用水平或垂直分隔线区分内容组。
 
@@ -602,7 +602,7 @@ separator
 
 sheet
 
-### 侧边面板
+## 侧边面板
 
 从屏幕边缘打开面板，显示与当前页面相关的详情。
 
@@ -610,7 +610,7 @@ sheet
 
 show-more
 
-### 显示更多
+## 显示更多
 
 用按钮请求展开或收起内容；内容本身由页面管理。
 
@@ -618,7 +618,7 @@ show-more
 
 side-panel
 
-### 桌面侧板
+## 桌面侧板
 
 A controlled desktop side panel with optional non-modal behavior.
 
@@ -626,7 +626,7 @@ A controlled desktop side panel with optional non-modal behavior.
 
 sidebar-nav
 
-### 侧栏导航
+## 侧栏导航
 
 Grouped sidebar navigation with active state and optional collapsible sections.
 
@@ -634,7 +634,7 @@ Grouped sidebar navigation with active state and optional collapsible sections.
 
 site-navigation
 
-### 官网导航
+## 官网导航
 
 Grouped website links with desktop panels and a modal mobile disclosure navigation.
 
@@ -642,7 +642,7 @@ Grouped website links with desktop panels and a modal mobile disclosure navigati
 
 skeleton
 
-### 骨架屏
+## 骨架屏
 
 加载时显示与内容尺寸匹配的占位形状；SkeletonMask 可遮罩已有内容。
 
@@ -650,7 +650,7 @@ skeleton
 
 slider
 
-### 滑块
+## 滑块
 
 在给定数值范围内拖动滑块选择值。
 
@@ -658,7 +658,7 @@ slider
 
 snippet
 
-### 代码片段
+## 代码片段
 
 展示可复制的 Shell 命令或短代码。
 
@@ -666,7 +666,7 @@ snippet
 
 spinner
 
-### 加载指示器
+## 加载指示器
 
 用旋转图标表示操作仍在进行。
 
@@ -674,7 +674,7 @@ spinner
 
 split-button
 
-### 拆分按钮
+## 拆分按钮
 
 将主要操作与相关选项菜单放在同一个按钮组中。
 
@@ -682,7 +682,7 @@ split-button
 
 status-dot
 
-### 状态圆点
+## 状态圆点
 
 用小圆点和可选标签显示部署状态。
 
@@ -690,7 +690,7 @@ status-dot
 
 step-point
 
-### 步骤指示点
+## 步骤指示点
 
 标记多步流程中每个步骤的状态。
 
@@ -698,7 +698,7 @@ step-point
 
 sub-frame
 
-### 局部浮层框架
+## 局部浮层框架
 
 将浮层限制在页面内的指定区域，适合并排预览和局部演示。
 
@@ -706,7 +706,7 @@ sub-frame
 
 switch
 
-### 分段选择
+## 分段选择
 
 用分段按钮在少量互斥视图间切换。
 
@@ -714,7 +714,7 @@ switch
 
 table
 
-### 表格
+## 表格
 
 以行列显示结构化数据，便于逐项比较。
 
@@ -722,7 +722,7 @@ table
 
 tabs
 
-### 标签页
+## 标签页
 
 在同一页面内切换概览、日志等相关视图。
 
@@ -730,7 +730,7 @@ tabs
 
 task
 
-### 任务
+## 任务
 
 展示长时间运行的任务：状态、进度、当前阶段，以及取消或重试操作。
 
@@ -738,7 +738,7 @@ task
 
 text-with-copy-button
 
-### 带复制按钮的文本
+## 带复制按钮的文本
 
 显示文本，并在旁边提供复制按钮。
 
@@ -746,7 +746,7 @@ text-with-copy-button
 
 textarea
 
-### 多行文本域
+## 多行文本域
 
 输入描述、备注等多行文本。
 
@@ -754,7 +754,7 @@ textarea
 
 theme-switcher
 
-### 主题切换器
+## 主题切换器
 
 在浅色、深色和跟随系统三种主题偏好间切换。
 
@@ -762,7 +762,7 @@ theme-switcher
 
 toast
 
-### 轻提示
+## 轻提示
 
 短暂显示操作结果或通知。
 
@@ -770,7 +770,7 @@ toast
 
 toggle
 
-### 开关
+## 开关
 
 开启或关闭一个布尔设置，如密码保护。
 
@@ -778,7 +778,7 @@ toggle
 
 toolbar
 
-### 工具栏
+## 工具栏
 
 分组排列工具按钮，空间不足时将可折叠组移入更多操作菜单。
 
@@ -786,7 +786,7 @@ toolbar
 
 tooltip
 
-### 工具提示
+## 工具提示
 
 悬停或聚焦时显示简短的补充说明。
 
@@ -794,7 +794,7 @@ tooltip
 
 video
 
-### 视频
+## 视频
 
 嵌入视频，提供播放控件和延迟加载。
 

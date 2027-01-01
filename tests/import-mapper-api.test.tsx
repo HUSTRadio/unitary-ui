@@ -5,6 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { ImportMapper } from "@/components/ui/import-mapper";
+import { I18nProvider } from "@/lib/i18n";
 import type { ImportField, ImportMapping, ImportSource } from "@/lib/import-mapping";
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -52,6 +53,55 @@ afterEach(async () => {
 });
 
 describe("ImportMapper rendering", () => {
+  test("labels each combobox and links each error until its mapping is fixed", async () => {
+    const mapper = (mapping: ImportMapping) => (
+      <ImportMapper source={SOURCE} fields={FIELDS} mapping={mapping} onMappingChange={() => {}} />
+    );
+    await mount(mapper({ email: 5 }));
+    const controls = fieldRows().map((row) => row.querySelector<HTMLElement>('[role="combobox"]')!);
+    const labels = controls.map((control) => control.getAttribute("aria-labelledby"));
+    expect(labels.map((id) => document.getElementById(id!)?.textContent)).toEqual(["Name *", "Email *", "Note"]);
+    expect(controls.map((control) => control.getAttribute("aria-required"))).toEqual(["true", "true", null]);
+    const description = (control: HTMLElement) =>
+      document.getElementById(control.getAttribute("aria-describedby")!)?.textContent;
+    const summary = () => container.querySelector('[role="status"]')?.textContent;
+    expect(controls.map(description)).toEqual([
+      "Choose a column for this field", "This column is no longer available", undefined,
+    ]);
+    expect(controls.map((control) => control.getAttribute("aria-invalid"))).toEqual(["true", "true", null]);
+    expect(summary()).toBe("Check the mapping for Name and Email");
+    expect(container.querySelectorAll('[role="status"]')).toHaveLength(1);
+    expect(container.querySelectorAll('[role="alert"]')).toHaveLength(0);
+    const status = container.querySelector('[role="status"]');
+
+    await act(async () => root?.render(mapper({ name: 0, email: 0 })));
+    expect(controls.map(description)).toEqual([
+      "This column is already used", "This column is already used", undefined,
+    ]);
+    expect(controls[0].getAttribute("aria-describedby")).not.toBe(controls[1].getAttribute("aria-describedby"));
+
+    await act(async () => root?.render(mapper({ name: 0, email: 1 })));
+    expect(controls.map((control) => control.getAttribute("aria-labelledby"))).toEqual(labels);
+    expect(controls.every((control) => !control.hasAttribute("aria-invalid") && !control.hasAttribute("aria-describedby"))).toBe(true);
+    expect(summary()).toBe("Ready to import");
+    expect(container.querySelector('[role="status"]')).toBe(status);
+  });
+
+  test("reports unmapped optional fields and missing records without announcing readiness", async () => {
+    const mapper = (source: ImportSource, mapping: ImportMapping) => (
+      <I18nProvider locale="zh-CN">
+        <ImportMapper source={source} fields={[FIELDS[2]]} mapping={mapping} onMappingChange={() => {}} />
+      </I18nProvider>
+    );
+    await mount(mapper(SOURCE, {}));
+    const summary = container.querySelector('[role="status"]');
+    expect(summary?.textContent).toBe("请至少映射一个字段");
+    await act(async () => root?.render(mapper({ ...SOURCE, records: [] }, { note: 1 })));
+    expect(summary?.textContent).toBe("没有可导入的内容");
+    await act(async () => root?.render(mapper(SOURCE, { note: 1 })));
+    expect(summary?.textContent).toBe("可以导入");
+  });
+
   test("shows an empty state when the source has no columns", async () => {
     await mount(
       createElement(ImportMapper, {
@@ -156,7 +206,8 @@ describe("ImportMapper rendering", () => {
     );
 
     expect(container.querySelector('[data-slot="import-mapper-error"]')).not.toBeNull();
-    expect(container.textContent).toContain("2 rows rejected");
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain("2 rows rejected");
+    expect(container.textContent).not.toContain("Ready to import");
   });
 });
 

@@ -1,4 +1,4 @@
-import { BarList } from "@hustradio/unitary-ui";
+import { useI18n, BarList } from "@hustradio/unitary-ui";
 
 const pagesData = [
   { name: "/home", value: 123456 },
@@ -9,11 +9,11 @@ const pagesData = [
 ];
 
 export function BarListDefault37A8EEC1Example() {
+  const { locale } = useI18n();
   return (
     <BarList
       data={pagesData}
-      color="gray"
-      valueFormatter={(value) => Intl.NumberFormat("us").format(value).toString()}
+      valueFormatter={new Intl.NumberFormat(locale).format}
     />
   );
 }

@@ -34,7 +34,7 @@ type="stacked" 表达渠道构成的总访问量。
 
 ### 自定义提示
 
-customTooltip 汇总两系列为合计卡片。
+用 customTooltip 显示线上和门店的订单总数。
 
 ### 图表卡模式
 
@@ -42,12 +42,12 @@ customTooltip 汇总两系列为合计卡片。
 
 ## 无障碍
 
-- 数值经由 tooltip 与 valueFormatter 提供，不单靠颜色承载语义。
-- 图表容器保留语义化容器类名，可被读屏跳过或标注 aria-label。
+- 传入 onValueChange 后，按 Tab 聚焦图例按钮，再按 Enter 或空格键选中系列。选中项带下划线，按钮的 aria-pressed 为 true。再次按键可取消选择。图例可滚动时，按左右方向键在系列之间移动焦点。
+- 用 valueFormatter 给坐标轴和提示框中的数值加上单位。
 
 ## 受控行为
 
-不适用: 图表为展示型组件，内部状态仅用于交互高亮，不提供受控值。
+不适用: 图表在内部管理高亮状态。onValueChange 返回用户选中的内容，取消选择时返回 null。
 
 ## 响应式行为
 
@@ -60,29 +60,43 @@ customTooltip 汇总两系列为合计卡片。
 
 ## 实时示例
 
-- sales
-
-- successfulPayments
+1.  销售额
+2.  付款额
 
 ```tsx
-import { AreaChart } from "@hustradio/unitary-ui";
+import { useI18n, AreaChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", sales: 2890, successfulPayments: 2453 },
-  { month: "Feb", sales: 2756, successfulPayments: 2381 },
-  { month: "Mar", sales: 3322, successfulPayments: 3052 },
-  { month: "Apr", sales: 3410, successfulPayments: 3270 },
-  { month: "May", sales: 3870, successfulPayments: 3621 },
-  { month: "Jun", sales: 4012, successfulPayments: 3925 },
+const sample = [
+  [2890, 2453],
+  [2756, 2381],
+  [3322, 3052],
+  [3410, 3270],
+  [3870, 3621],
+  [4012, 3925],
 ];
 
 export function AreaChartDefault37A8EEC1Example() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["销售额", "付款额"] : ["Sales", "Payments"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+  }));
   return (
     <AreaChart
       data={chartData}
       index="month"
-      categories={["sales", "successfulPayments"]}
-      valueFormatter={(value) => `$${Intl.NumberFormat("us").format(value).toString()}`}
+      categories={categories}
+      valueFormatter={
+        new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0,
+        }).format
+      }
     />
   );
 }
@@ -90,33 +104,41 @@ export function AreaChartDefault37A8EEC1Example() {
 
 ## 堆叠布局
 
-- desktop
-
-- mobile
-
-- embedded
+1.  桌面端
+2.  移动端
+3.  嵌入式
 
 ```tsx
-import { AreaChart } from "@hustradio/unitary-ui";
+import { useI18n, AreaChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", desktop: 1243, mobile: 954, embedded: 312 },
-  { month: "Feb", desktop: 1101, mobile: 1001, embedded: 367 },
-  { month: "Mar", desktop: 1452, mobile: 1213, embedded: 420 },
-  { month: "Apr", desktop: 1390, mobile: 1345, embedded: 452 },
-  { month: "May", desktop: 1612, mobile: 1490, embedded: 511 },
-  { month: "Jun", desktop: 1705, mobile: 1621, embedded: 598 },
+const sample = [
+  [1243, 954, 312],
+  [1101, 1001, 367],
+  [1452, 1213, 420],
+  [1390, 1345, 452],
+  [1612, 1490, 511],
+  [1705, 1621, 598],
 ];
 
 export function AreaChartStacked5E4F2A9BExample() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["桌面端", "移动端", "嵌入式"] : ["Desktop", "Mobile", "Embedded"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+    [categories[2]]: row[2],
+  }));
   return (
     <AreaChart
       className="h-72"
       data={chartData}
       index="month"
-      categories={["desktop", "mobile", "embedded"]}
+      categories={categories}
       type="stacked"
-      valueFormatter={(value) => `${Intl.NumberFormat("us").format(value).toString()} visits`}
+      valueFormatter={new Intl.NumberFormat(locale).format}
     />
   );
 }
@@ -124,42 +146,56 @@ export function AreaChartStacked5E4F2A9BExample() {
 
 ## 自定义提示
 
-- sales
-
-- successfulPayments
+1.  线上订单
+2.  门店订单
 
 ```tsx
-import { AreaChart, type AreaChartTooltipProps as TooltipProps } from "@hustradio/unitary-ui";
+import {
+  useI18n,
+  AreaChart,
+  type AreaChartTooltipProps as TooltipProps,
+} from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", sales: 2890, successfulPayments: 2453 },
-  { month: "Feb", sales: 2756, successfulPayments: 2381 },
-  { month: "Mar", sales: 3322, successfulPayments: 3052 },
-  { month: "Apr", sales: 3410, successfulPayments: 3270 },
-  { month: "May", sales: 3870, successfulPayments: 3621 },
-  { month: "Jun", sales: 4012, successfulPayments: 3925 },
+const sample = [
+  [2890, 2453],
+  [2756, 2381],
+  [3322, 3052],
+  [3410, 3270],
+  [3870, 3621],
+  [4012, 3925],
 ];
 
 function CustomTooltip({ active, payload, label }: TooltipProps) {
+  const { locale } = useI18n();
   if (!active || !payload || payload.length === 0) return null;
   const total = payload.reduce((sum, item) => sum + (item.value ?? 0), 0);
   return (
     <div className="rounded-overlay border border-border bg-background px-3 py-2 text-copy-14 shadow-(--material-shadow-base)">
       <p className="font-medium text-foreground">{label}</p>
       <p className="mt-1 text-muted-foreground tabular-nums">
-        Total:{" "}
-        <span className="font-medium text-foreground">{Intl.NumberFormat("us").format(total)}</span>
+        {locale === "zh-CN" ? "合计" : "Total"}{" "}
+        <span className="font-medium text-foreground">{total.toLocaleString(locale)}</span>
       </p>
     </div>
   );
 }
 
 export function AreaChartCustomTooltip8C1D4E7FExample() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["线上订单", "门店订单"] : ["Online orders", "In-store orders"];
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0],
+    [categories[1]]: row[1],
+  }));
   return (
     <AreaChart
       data={chartData}
       index="month"
-      categories={["sales", "successfulPayments"]}
+      categories={categories}
+      valueFormatter={new Intl.NumberFormat(locale).format}
       customTooltip={CustomTooltip}
     />
   );
@@ -168,18 +204,21 @@ export function AreaChartCustomTooltip8C1D4E7FExample() {
 
 ## 图表卡片
 
-### Sessions by device
+### 各类设备的会话数
 
-Desktop and mobile sessions, last 6 months
+2025 年 3月至8月
 
-- desktop
-
-- mobile
+1.  桌面端
+2.  移动端
 
 ```tsx
 import * as React from "react";
 
-import { AreaChart, type AreaChartTooltipProps as TooltipProps } from "@hustradio/unitary-ui";
+import {
+  useI18n,
+  AreaChart,
+  type AreaChartTooltipProps as TooltipProps,
+} from "@hustradio/unitary-ui";
 import { getColorClassName } from "@hustradio/unitary-ui";
 import { Button } from "@hustradio/unitary-ui";
 import { cn } from "@hustradio/unitary-ui";
@@ -200,16 +239,9 @@ const SERIES = [
   { month: "Aug", desktop: 3040, mobile: 2520 },
 ];
 
-const RANGES = [
-  { id: "3m", label: "3 months", months: 3 },
-  { id: "6m", label: "6 months", months: 6 },
-  { id: "all", label: "All time", months: SERIES.length },
-] as const;
-
-const compact = new Intl.NumberFormat("en-US", { notation: "compact" });
-
 /** 合计提示卡：把两条系列汇总成一个总量 + 明细行。 */
 function TotalTooltip({ active, payload, label }: TooltipProps) {
+  const { locale } = useI18n();
   if (!active || !payload?.length) return null;
   const total = payload.reduce((sum, item) => sum + item.value, 0);
 
@@ -217,17 +249,22 @@ function TotalTooltip({ active, payload, label }: TooltipProps) {
     <div className="rounded-overlay border border-border bg-background px-3 py-2 text-copy-13 shadow-[var(--material-shadow-menu)]">
       <p className="font-medium text-foreground">{label}</p>
       <p className="mt-1 text-muted-foreground">
-        Sessions <span className="ml-2 font-medium tabular-nums text-foreground">{total}</span>
+        {locale === "zh-CN" ? "会话数" : "Sessions"}{" "}
+        <span className="ml-2 font-medium tabular-nums text-foreground">
+          {total.toLocaleString(locale)}
+        </span>
       </p>
       <ul className="mt-1 space-y-0.5">
         {payload.map((item) => (
-          <li key={item.category} className="flex items-center gap-2">
+          <li key={item.category} className="flex flex-wrap items-center gap-2">
             <span
               aria-hidden
               className={cn("size-2 shrink-0 rounded-full", getColorClassName(item.color, "bg"))}
             />
             <span className="text-muted-foreground">{item.category}</span>
-            <span className="ml-auto tabular-nums text-foreground">{item.value}</span>
+            <span className="ml-auto tabular-nums text-foreground">
+              {item.value.toLocaleString(locale)}
+            </span>
           </li>
         ))}
       </ul>
@@ -236,42 +273,51 @@ function TotalTooltip({ active, payload, label }: TooltipProps) {
 }
 
 export function AreaChartChartCardE6B2D9F1Example() {
-  const [rangeId, setRangeId] = React.useState<(typeof RANGES)[number]["id"]>("6m");
-  const range = RANGES.find((item) => item.id === rangeId) ?? RANGES[1];
-  const data = SERIES.slice(-range.months);
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const [months, setMonths] = React.useState(6);
+  const categories = zh ? ["桌面端", "移动端"] : ["Desktop", "Mobile"];
+  const data = SERIES.map(({ month, desktop, mobile }, index) => ({
+    month: zh ? `${index + 1}月` : month,
+    [categories[0]]: desktop,
+    [categories[1]]: mobile,
+  })).slice(-months);
+  const period = zh
+    ? `2025 年 ${data[0].month}至${data.at(-1)!.month}`
+    : `${data[0].month} to ${data.at(-1)!.month} 2025`;
 
   return (
     <article className="rounded-lg border border-border bg-background-100">
       <header className="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-label-16 font-medium text-foreground">Sessions by device</h3>
-          <p className="mt-0.5 text-copy-13 text-muted-foreground">
-            Desktop and mobile sessions, last {range.months} months
-          </p>
+          <h3 className="text-label-16 font-medium text-foreground">
+            {zh ? "各类设备的会话数" : "Sessions by device"}
+          </h3>
+          <p className="mt-0.5 text-copy-13 text-muted-foreground">{period}</p>
         </div>
-        <div className="flex items-center gap-2">
-          {RANGES.map((item) => (
+        <div className="flex flex-wrap items-center gap-2">
+          {[3, 6, SERIES.length].map((count) => (
             <Button
-              key={item.id}
+              key={count}
               typeName="button"
               size="small"
-              type={item.id === rangeId ? "secondary" : "tertiary"}
-              aria-pressed={item.id === rangeId}
-              onClick={() => setRangeId(item.id)}
+              type={count === months ? "secondary" : "tertiary"}
+              aria-pressed={count === months}
+              onClick={() => setMonths(count)}
             >
-              {item.label}
+              {zh ? `${count} 个月` : `${count} months`}
             </Button>
           ))}
         </div>
       </header>
       <div className="p-4">
         <AreaChart
-          key={range.id}
+          key={months}
           data={data}
           index="month"
-          categories={["desktop", "mobile"]}
+          categories={categories}
           colors={["blue", "violet"]}
-          valueFormatter={(value) => compact.format(value)}
+          valueFormatter={new Intl.NumberFormat(locale).format}
           customTooltip={TotalTooltip}
           className="h-72"
         />

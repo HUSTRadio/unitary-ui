@@ -46,11 +46,12 @@ Adds suffix labels to command items to show auxiliary information such as keyboa
 
 - Desktop and mobile panels and backdrops use synchronized 200ms entrances and 120ms exits, retaining their scale effects and reduced-motion policy.
 - CommandMenu requires the parent to provide open and setOpen; any global ⌘K / Ctrl+K listener is also implemented at the application layer.
+- Pass value and onValueChange to CommandMenuInput to control the query. When nothing matches, CommandMenuList includes the current query in its status message. Avoid repeating it in a second live region if you add custom content.
 - Activating a command runs the caller-provided action; the component does not expose the current command as a controlled value.
 
 ## Responsive behavior
 
-Not applicable: CommandMenu is a modal overlay that maintains a similar appearance across different screen sizes, without significant responsive layout changes.
+- On narrow screens the panel opens at the bottom of the viewport. Long queries wrap in the no-results message.
 
 ## Theme behavior
 

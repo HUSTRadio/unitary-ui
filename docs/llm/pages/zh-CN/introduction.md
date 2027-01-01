@@ -10,13 +10,13 @@ Unitary 是一个基于 Vercel Geist 设计语言构建的 React 组件库。
 
 [
 
-### 图标
+## 图标
 
 为开发者工具定制的图标集合。
 
 ](#/icons)[
 
-### 颜色
+## 颜色
 
 兼顾对比度与可读性的颜色系统。
 
@@ -28,13 +28,13 @@ HarmonyOS Sans SC
 
 JetBrains Maple Mono
 
-### 字体
+## 字体
 
 专为开发者和设计师设计。
 
 ](#/layout/typography)[
 
-### 材质
+## 材质
 
 圆角、填充、描边与阴影的预设。
 
@@ -48,7 +48,7 @@ $ vp dev docs
 
 unitary-docs
 
-### 组件
+## 组件
 
 构建 React 应用的基础组件。
 

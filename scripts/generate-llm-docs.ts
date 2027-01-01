@@ -39,7 +39,7 @@ import { beginCorpusCheck } from "./lib/corpus-evidence.mjs";
 import { CORPUS_LOCALES as LOCALES, pagePath, planCorpusCheck } from "./lib/docs-corpus-scope";
 import { extractMainHtml } from "./lib/llm-html";
 import { withPackageLock } from "./lib/package-script-lock.mjs";
-import { proxyPreviewRequest, startDocsPreview } from "./lib/docs-preview.mjs";
+import { createPreviewProxy, startDocsPreview } from "./lib/docs-preview.mjs";
 import { packageCommand } from "./lib/package-command.mjs";
 
 import { COMPONENTS } from "../docs/site/src/data/components";
@@ -338,15 +338,16 @@ async function captureRoutes(routes: readonly DocsRoute[]): Promise<RouteOutput[
     // generated corpus; fallback behavior is covered by the component browser tests.
     const avatarHosts = new Set(["github.com", "gitlab.com", "bitbucket.org"]);
     let previewFailure: Error | undefined;
+    const proxy = createPreviewProxy((error: Error) => {
+      previewFailure ??= error;
+    });
     await context.route("**/*", async (route) => {
       const request = route.request();
       // Serve the preview's actual module graph through Playwright's HTTP client.
       // Chromium can cancel loopback requests when a host network adapter changes.
       if (new URL(request.url()).origin === baseUrl && request.method() === "GET" &&
         ["document", "script", "stylesheet"].includes(request.resourceType())) {
-        return proxyPreviewRequest(route, (error: Error) => {
-          previewFailure ??= error;
-        });
+        return proxy(route);
       }
       if (request.resourceType() === "image" && avatarHosts.has(new URL(request.url()).hostname)) {
         await route.fulfill({

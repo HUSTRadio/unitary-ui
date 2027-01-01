@@ -1,29 +1,38 @@
-import { ComboChart } from "@hustradio/unitary-ui";
+import { useI18n, ComboChart } from "@hustradio/unitary-ui";
 
-const chartData = [
-  { month: "Jan", revenue: 4400, margin: 0.18 },
-  { month: "Feb", revenue: 4305, margin: 0.16 },
-  { month: "Mar", revenue: 5230, margin: 0.21 },
-  { month: "Apr", revenue: 5490, margin: 0.24 },
-  { month: "May", revenue: 6102, margin: 0.26 },
-  { month: "Jun", revenue: 6204, margin: 0.25 },
+const sample = [
+  [4400, 0.18],
+  [4305, 0.16],
+  [5230, 0.21],
+  [5490, 0.24],
+  [6102, 0.26],
+  [6204, 0.25],
 ];
 
 export function ComboChartBiaxial2A9F5C3EExample() {
+  const { locale } = useI18n();
+  const zh = locale === "zh-CN";
+  const categories = zh ? ["营收", "利润率"] : ["Revenue", "Margin"];
+  const currency = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const chartData = sample.map((row, i) => ({
+    month: month.format(Date.UTC(2025, i, 1)),
+    [categories[0]]: row[0], [categories[1]]: row[1],
+  }));
   return (
     <ComboChart
       data={chartData}
       index="month"
       enableBiaxial
       barSeries={{
-        categories: ["revenue"],
+        categories: [categories[0]],
         colors: ["blue"],
-        valueFormatter: (value) => `$${Intl.NumberFormat("us").format(value).toString()}`,
+        valueFormatter: currency.format,
       }}
       lineSeries={{
-        categories: ["margin"],
+        categories: [categories[1]],
         colors: ["emerald"],
-        valueFormatter: (value) => `${(value * 100).toFixed(0)}%`,
+        valueFormatter: new Intl.NumberFormat(locale, { style: "percent" }).format,
       }}
     />
   );

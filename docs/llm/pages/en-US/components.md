@@ -10,7 +10,7 @@ Building blocks for React applications.
 
 activity-view
 
-### Activity View
+## Activity View
 
 A bottom sharing panel with destinations, actions, and a cancel button.
 
@@ -18,7 +18,7 @@ A bottom sharing panel with destinations, actions, and a cancel button.
 
 avatar
 
-### Avatar
+## Avatar
 
 Represent a user or team with an image, initials, or a placeholder.
 
@@ -26,7 +26,7 @@ Represent a user or team with an image, initials, or a placeholder.
 
 back-to-top
 
-### Back to Top
+## Back to Top
 
 Return to the top of a document or explicit scroll container.
 
@@ -34,7 +34,7 @@ Return to the top of a document or explicit scroll container.
 
 badge
 
-### Badge
+## Badge
 
 Show a status, count, or metadata in a short label.
 
@@ -42,7 +42,7 @@ Show a status, count, or metadata in a short label.
 
 banner
 
-### Banner
+## Banner
 
 Show a full-width announcement or important notice at the top of a container.
 
@@ -50,7 +50,7 @@ Show a full-width announcement or important notice at the top of a container.
 
 book
 
-### Book
+## Book
 
 Present an article, manual, or marketing content as a book cover.
 
@@ -58,7 +58,7 @@ Present an article, manual, or marketing content as a book cover.
 
 bottom-sheet
 
-### Bottom Sheet
+## Bottom Sheet
 
 Presents mobile actions or supporting content at draggable height detents.
 
@@ -66,7 +66,7 @@ Presents mobile actions or supporting content at draggable height detents.
 
 breadcrumbs
 
-### Breadcrumbs
+## Breadcrumbs
 
 Show the current page’s hierarchy and provide links to parent pages.
 
@@ -74,7 +74,7 @@ Show the current page’s hierarchy and provide links to parent pages.
 
 browser
 
-### Browser
+## Browser
 
 Present a screenshot, recording, or demo in a browser frame.
 
@@ -82,7 +82,7 @@ Present a screenshot, recording, or demo in a browser frame.
 
 button
 
-### Button
+## Button
 
 Trigger actions such as saving or deploying, with icons, loading states, and multiple sizes.
 
@@ -90,7 +90,7 @@ Trigger actions such as saving or deploying, with icons, loading states, and mul
 
 calendar
 
-### Calendar
+## Calendar
 
 Choose a date or date range from a monthly calendar.
 
@@ -98,7 +98,7 @@ Choose a date or date range from a monthly calendar.
 
 carousel
 
-### Carousel
+## Carousel
 
 Browses images with swipe gestures, arrow controls, and slide indicators.
 
@@ -106,7 +106,7 @@ Browses images with swipe gestures, arrow controls, and slide indicators.
 
 checkbox
 
-### Checkbox
+## Checkbox
 
 Select multiple options, confirm a statement, or select table rows.
 
@@ -114,7 +114,7 @@ Select multiple options, confirm a statement, or select table rows.
 
 choicebox
 
-### Choicebox
+## Choicebox
 
 Choose one or more options from cards with descriptions or icons.
 
@@ -122,7 +122,7 @@ Choose one or more options from cards with descriptions or icons.
 
 clearable-input
 
-### Clearable Input
+## Clearable Input
 
 Clear a text field by clicking the Esc button or pressing Escape.
 
@@ -130,7 +130,7 @@ Clear a text field by clicking the Esc button or pressing Escape.
 
 code
 
-### Code
+## Code
 
 Code displays a horizontally scrollable code block; InlineCode displays short code within text.
 
@@ -138,7 +138,7 @@ Code displays a horizontally scrollable code block; InlineCode displays short co
 
 code-block
 
-### Code Block
+## Code Block
 
 Display highlighted code with filenames, line numbers, and change markers.
 
@@ -146,7 +146,7 @@ Display highlighted code with filenames, line numbers, and change markers.
 
 collapse
 
-### Collapse
+## Collapse
 
 Expand or collapse supporting content, such as FAQs and advanced settings, under a heading.
 
@@ -154,7 +154,7 @@ Expand or collapse supporting content, such as FAQs and advanced settings, under
 
 combobox
 
-### Combobox
+## Combobox
 
 Search by typing and select one option.
 
@@ -162,7 +162,7 @@ Search by typing and select one option.
 
 command-menu
 
-### Command Menu
+## Command Menu
 
 Search resources, navigate to pages, or run commands from a panel with keyboard support.
 
@@ -170,7 +170,7 @@ Search resources, navigate to pages, or run commands from a panel with keyboard 
 
 context-card
 
-### Context Card
+## Context Card
 
 Show details about a user, deployment, or other item on hover or focus.
 
@@ -178,7 +178,7 @@ Show details about a user, deployment, or other item on hover or focus.
 
 context-menu
 
-### Context Menu
+## Context Menu
 
 Right-click or long-press an item to open its action menu.
 
@@ -186,7 +186,7 @@ Right-click or long-press an item to open its action menu.
 
 continuous-surface
 
-### Continuous Surface
+## Continuous Surface
 
 Clip an element with continuous corners based on its size, falling back to ordinary rounded corners.
 
@@ -194,7 +194,7 @@ Clip an element with continuous corners based on its size, falling back to ordin
 
 copy-button
 
-### Copy Button
+## Copy Button
 
 Copy text and show the result with an icon.
 
@@ -202,7 +202,7 @@ Copy text and show the result with an icon.
 
 data-table
 
-### Data Table
+## Data Table
 
 Render caller-owned rows through typed columns with loading, empty and error states.
 
@@ -210,7 +210,7 @@ Render caller-owned rows through typed columns with loading, empty and error sta
 
 description
 
-### Description
+## Description
 
 Display metadata, such as region or plan, as key–value pairs.
 
@@ -218,7 +218,7 @@ Display metadata, such as region or plan, as key–value pairs.
 
 destructive-action-modal
 
-### Destructive Action Modal
+## Destructive Action Modal
 
 Ask users to type a matching phrase before they can confirm a high-risk action such as deletion.
 
@@ -226,7 +226,7 @@ Ask users to type a matching phrase before they can confirm a high-risk action s
 
 device
 
-### Device
+## Device
 
 Present screenshots or recordings in a phone or tablet frame of a specified model.
 
@@ -234,7 +234,7 @@ Present screenshots or recordings in a phone or tablet frame of a specified mode
 
 dots-menu
 
-### Dots Menu
+## Dots Menu
 
 Open additional actions for a row or card from a three-dot button.
 
@@ -242,7 +242,7 @@ Open additional actions for a row or card from a three-dot button.
 
 drawer
 
-### Drawer
+## Drawer
 
 Open a bottom panel for a short form or supporting action without leaving the page.
 
@@ -250,7 +250,7 @@ Open a bottom panel for a short form or supporting action without leaving the pa
 
 edit-menu
 
-### Edit Menu
+## Edit Menu
 
 Show editing actions such as cut and copy next to selected text.
 
@@ -258,7 +258,7 @@ Show editing actions such as cut and copy next to selected text.
 
 empty-state
 
-### Empty State
+## Empty State
 
 Explain why no data is available and offer a next step, such as creating content or retrying.
 
@@ -266,7 +266,7 @@ Explain why no data is available and offer a next step, such as creating content
 
 entity
 
-### Entity
+## Entity
 
 Display a resource and its primary action in one row.
 
@@ -274,7 +274,7 @@ Display a resource and its primary action in one row.
 
 error
 
-### Error
+## Error
 
 Show an error, such as a loading failure, and explain the next step.
 
@@ -282,7 +282,7 @@ Show an error, such as a loading failure, and explain the next step.
 
 error-boundary
 
-### Error Boundary
+## Error Boundary
 
 Contains React render failures and replaces the failed subtree with recovery UI.
 
@@ -290,7 +290,7 @@ Contains React render failures and replaces the failed subtree with recovery UI.
 
 error-card
 
-### Error Card
+## Error Card
 
 Display an error and recovery actions inside a card.
 
@@ -298,7 +298,7 @@ Display an error and recovery actions inside a card.
 
 feedback
 
-### Feedback
+## Feedback
 
 Collect an emoji rating and written feedback.
 
@@ -306,7 +306,7 @@ Collect an emoji rating and written feedback.
 
 field
 
-### Field
+## Field
 
 Compose a label, control, helper text and error message around any form control.
 
@@ -314,7 +314,7 @@ Compose a label, control, helper text and error message around any form control.
 
 fieldset
 
-### Fieldset
+## Fieldset
 
 Group related form controls with a title, description, and footer actions.
 
@@ -322,7 +322,7 @@ Group related form controls with a title, description, and footer actions.
 
 file-tree
 
-### File Tree
+## File Tree
 
 Display files and folders with expandable directory entries.
 
@@ -330,7 +330,7 @@ Display files and folders with expandable directory entries.
 
 footer
 
-### Footer
+## Footer
 
 A page footer with link columns and optional leading and trailing slots.
 
@@ -338,7 +338,7 @@ A page footer with link columns and optional leading and trailing slots.
 
 full-page-scroller
 
-### Full Page Scroller
+## Full Page Scroller
 
 Changes one viewport-sized section after a wheel or touch gesture crosses its threshold.
 
@@ -346,7 +346,7 @@ Changes one viewport-sized section after a wheel or touch gesture crosses its th
 
 gauge
 
-### Gauge
+## Gauge
 
 Show a percentage, such as quota usage or utilization, as an arc.
 
@@ -354,7 +354,7 @@ Show a percentage, such as quota usage or utilization, as an arc.
 
 hamburger-menu
 
-### Hamburger Menu
+## Hamburger Menu
 
 An expandable navigation menu with grouped links and built-in search.
 
@@ -362,7 +362,7 @@ An expandable navigation menu with grouped links and built-in search.
 
 illustration
 
-### Illustration
+## Illustration
 
 Themed artwork, product scenes and character motion for empty states and onboarding.
 
@@ -370,7 +370,7 @@ Themed artwork, product scenes and character motion for empty states and onboard
 
 import-mapper
 
-### Import Mapper
+## Import Mapper
 
 Map parsed source columns onto target fields, validate the mapping and preview rows before submitting.
 
@@ -378,7 +378,7 @@ Map parsed source columns onto target fields, validate the mapping and preview r
 
 input
 
-### Input
+## Input
 
 Enter single-line text, such as a name or email address.
 
@@ -386,7 +386,7 @@ Enter single-line text, such as a name or email address.
 
 json-view
 
-### JsonView
+## JsonView
 
 Inspect JSON objects and arrays in an expandable, highlighted tree.
 
@@ -394,7 +394,7 @@ Inspect JSON objects and arrays in an expandable, highlighted tree.
 
 keyboard-input
 
-### Keyboard Input
+## Keyboard Input
 
 Display a key or shortcut combination as keycaps.
 
@@ -402,7 +402,7 @@ Display a key or shortcut combination as keycaps.
 
 label
 
-### Label
+## Label
 
 Give a form control a visible name and associate it with the input.
 
@@ -410,7 +410,7 @@ Give a form control a visible name and associate it with the input.
 
 link
 
-### Link
+## Link
 
 Navigates to internal or external destinations with platform-aware icon treatment.
 
@@ -418,7 +418,7 @@ Navigates to internal or external destinations with platform-aware icon treatmen
 
 load-more-button
 
-### Load More Button
+## Load More Button
 
 Append the next batch of data to a list with a full-width button.
 
@@ -426,7 +426,7 @@ Append the next batch of data to a list with a full-width button.
 
 loading-dots
 
-### Loading Dots
+## Loading Dots
 
 Use three animated dots to indicate an action such as saving or loading.
 
@@ -434,7 +434,7 @@ Use three animated dots to indicate an action such as saving or loading.
 
 log-view
 
-### Log View
+## Log View
 
 Render caller-owned log entries with severity filtering, copy and export, and follow the newest line until the reader scrolls up.
 
@@ -442,7 +442,7 @@ Render caller-owned log entries with severity filtering, copy and export, and fo
 
 menu
 
-### Menu
+## Menu
 
 Open a list of related actions from a trigger button.
 
@@ -450,7 +450,7 @@ Open a list of related actions from a trigger button.
 
 menu-bar
 
-### Menu Bar
+## Menu Bar
 
 An application menu bar with submenus, checkbox items, and shortcut hints.
 
@@ -458,7 +458,7 @@ An application menu bar with submenus, checkbox items, and shortcut hints.
 
 middle-truncate
 
-### Middle Truncate
+## Middle Truncate
 
 Shorten long text with an ellipsis while keeping both ends of a path, URL, or identifier.
 
@@ -466,7 +466,7 @@ Shorten long text with an ellipsis while keeping both ends of a path, URL, or id
 
 modal
 
-### Modal
+## Modal
 
 Open a dialog for a decision or form that must be completed before continuing.
 
@@ -474,7 +474,7 @@ Open a dialog for a decision or form that must be completed before continuing.
 
 motion
 
-### Motion
+## Motion
 
 Uses scoped motion tokens and reduced-motion preferences for React animations.
 
@@ -482,7 +482,7 @@ Uses scoped motion tokens and reduced-motion preferences for React animations.
 
 multi-select
 
-### Multi Select
+## Multi Select
 
 Select multiple options in a popup list, with selection managed by the page.
 
@@ -490,7 +490,7 @@ Select multiple options in a popup list, with selection managed by the page.
 
 navbar
 
-### Navbar
+## Navbar
 
 A page header with static, pinned, or auto-hiding scroll behavior.
 
@@ -498,7 +498,7 @@ A page header with static, pinned, or auto-hiding scroll behavior.
 
 note
 
-### Note
+## Note
 
 Show a persistent notice, warning, or explanation beside the relevant content.
 
@@ -506,7 +506,7 @@ Show a persistent notice, warning, or explanation beside the relevant content.
 
 pagination
 
-### Pagination
+## Pagination
 
 Pagination links to the previous and next articles; NumberedPagination navigates by page number.
 
@@ -514,7 +514,7 @@ Pagination links to the previous and next articles; NumberedPagination navigates
 
 pill
 
-### Pill
+## Pill
 
 Switch a filter or selection by clicking a pill.
 
@@ -522,7 +522,7 @@ Switch a filter or selection by clicking a pill.
 
 progress
 
-### Progress
+## Progress
 
 Show task completion or used capacity as a share of the total.
 
@@ -530,7 +530,7 @@ Show task completion or used capacity as a share of the total.
 
 project-banner
 
-### Project Banner
+## Project Banner
 
 Show a notice that needs attention on a project page, with an action to resolve it.
 
@@ -538,7 +538,7 @@ Show a notice that needs attention on a project page, with an action to resolve 
 
 radio
 
-### Radio
+## Radio
 
 Choose one option from a mutually exclusive group.
 
@@ -546,7 +546,7 @@ Choose one option from a mutually exclusive group.
 
 relative-time-card
 
-### Relative Time Card
+## Relative Time Card
 
 Show relative time, such as “5 minutes ago,” with the exact timestamp on hover or focus.
 
@@ -554,7 +554,7 @@ Show relative time, such as “5 minutes ago,” with the exact timestamp on hov
 
 responsive-drawer
 
-### Responsive Drawer
+## Responsive Drawer
 
 Use one drawer that opens from the bottom on phones and from the right on desktops, with bottom height detents.
 
@@ -562,7 +562,7 @@ Use one drawer that opens from the bottom on phones and from the right on deskto
 
 scroll-reveal
 
-### Scroll Reveal
+## Scroll Reveal
 
 Progressive section reveal with native scrolling and reduced-motion fallback.
 
@@ -570,7 +570,7 @@ Progressive section reveal with native scrolling and reduced-motion fallback.
 
 scroller
 
-### Scroller
+## Scroller
 
 Scroll through overflowing content within a bounded area.
 
@@ -578,7 +578,7 @@ Scroll through overflowing content within a bounded area.
 
 search-input
 
-### Search Input
+## Search Input
 
 A text input with a search icon for entering a query.
 
@@ -586,7 +586,7 @@ A text input with a search icon for entering a query.
 
 select
 
-### Select
+## Select
 
 Choose one option from a dropdown list.
 
@@ -594,7 +594,7 @@ Choose one option from a dropdown list.
 
 separator
 
-### Separator
+## Separator
 
 Separate groups of content with a horizontal or vertical line.
 
@@ -602,7 +602,7 @@ Separate groups of content with a horizontal or vertical line.
 
 sheet
 
-### Sheet
+## Sheet
 
 Open a panel from the screen edge to show details related to the current page.
 
@@ -610,7 +610,7 @@ Open a panel from the screen edge to show details related to the current page.
 
 show-more
 
-### Show More
+## Show More
 
 Show a button that lets users expand or collapse content. Your page controls which items appear.
 
@@ -618,7 +618,7 @@ Show a button that lets users expand or collapse content. Your page controls whi
 
 side-panel
 
-### Side Panel
+## Side Panel
 
 A controlled desktop side panel with optional non-modal behavior.
 
@@ -626,7 +626,7 @@ A controlled desktop side panel with optional non-modal behavior.
 
 sidebar-nav
 
-### Sidebar Nav
+## Sidebar Nav
 
 Grouped sidebar navigation with active state and optional collapsible sections.
 
@@ -634,7 +634,7 @@ Grouped sidebar navigation with active state and optional collapsible sections.
 
 site-navigation
 
-### Site Navigation
+## Site Navigation
 
 Grouped website links with desktop panels and a modal mobile disclosure navigation.
 
@@ -642,7 +642,7 @@ Grouped website links with desktop panels and a modal mobile disclosure navigati
 
 skeleton
 
-### Skeleton
+## Skeleton
 
 Show placeholders matching the content size while loading; SkeletonMask can mask existing content.
 
@@ -650,7 +650,7 @@ Show placeholders matching the content size while loading; SkeletonMask can mask
 
 slider
 
-### Slider
+## Slider
 
 Drag a slider to choose a value within a numeric range.
 
@@ -658,7 +658,7 @@ Drag a slider to choose a value within a numeric range.
 
 snippet
 
-### Snippet
+## Snippet
 
 Display a copyable shell command or short code snippet.
 
@@ -666,7 +666,7 @@ Display a copyable shell command or short code snippet.
 
 spinner
 
-### Spinner
+## Spinner
 
 Use a spinning icon to indicate an ongoing action.
 
@@ -674,7 +674,7 @@ Use a spinning icon to indicate an ongoing action.
 
 split-button
 
-### Split Button
+## Split Button
 
 Combine a primary action and a menu of related options in one button group.
 
@@ -682,7 +682,7 @@ Combine a primary action and a menu of related options in one button group.
 
 status-dot
 
-### Status Dot
+## Status Dot
 
 Show deployment status with a dot and an optional label.
 
@@ -690,7 +690,7 @@ Show deployment status with a dot and an optional label.
 
 step-point
 
-### Step Point
+## Step Point
 
 Mark the status of each step in a multi-step process.
 
@@ -698,7 +698,7 @@ Mark the status of each step in a multi-step process.
 
 sub-frame
 
-### Sub Frame
+## Sub Frame
 
 Keep overlays within a region of the page for side-by-side previews or local demos.
 
@@ -706,7 +706,7 @@ Keep overlays within a region of the page for side-by-side previews or local dem
 
 switch
 
-### Switch
+## Switch
 
 Switch between a few mutually exclusive views with segmented controls.
 
@@ -714,7 +714,7 @@ Switch between a few mutually exclusive views with segmented controls.
 
 table
 
-### Table
+## Table
 
 Display structured data in rows and columns for comparison.
 
@@ -722,7 +722,7 @@ Display structured data in rows and columns for comparison.
 
 tabs
 
-### Tabs
+## Tabs
 
 Switch between related views, such as overview and logs, within a page.
 
@@ -730,7 +730,7 @@ Switch between related views, such as overview and logs, within a page.
 
 task
 
-### Task
+## Task
 
 Show long-running work with explicit status, progress, stage and cancel or retry actions.
 
@@ -738,7 +738,7 @@ Show long-running work with explicit status, progress, stage and cancel or retry
 
 text-with-copy-button
 
-### Text With Copy Button
+## Text With Copy Button
 
 Display text with a copy button beside it.
 
@@ -746,7 +746,7 @@ Display text with a copy button beside it.
 
 textarea
 
-### Textarea
+## Textarea
 
 Enter multi-line text, such as a description or notes.
 
@@ -754,7 +754,7 @@ Enter multi-line text, such as a description or notes.
 
 theme-switcher
 
-### Theme Switcher
+## Theme Switcher
 
 Choose light, dark, or system theme preference.
 
@@ -762,7 +762,7 @@ Choose light, dark, or system theme preference.
 
 toast
 
-### Toast
+## Toast
 
 Briefly display an action result or notification.
 
@@ -770,7 +770,7 @@ Briefly display an action result or notification.
 
 toggle
 
-### Toggle
+## Toggle
 
 Turn a boolean setting, such as password protection, on or off.
 
@@ -778,7 +778,7 @@ Turn a boolean setting, such as password protection, on or off.
 
 toolbar
 
-### Toolbar
+## Toolbar
 
 Arrange tools in groups and move collapsible groups into an overflow menu when space is limited.
 
@@ -786,7 +786,7 @@ Arrange tools in groups and move collapsible groups into an overflow menu when s
 
 tooltip
 
-### Tooltip
+## Tooltip
 
 Show a short explanation on hover or focus.
 
@@ -794,7 +794,7 @@ Show a short explanation on hover or focus.
 
 video
 
-### Video
+## Video
 
 Embed video with playback controls and lazy loading.
 

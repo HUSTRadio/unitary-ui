@@ -135,6 +135,9 @@ function SelectItem({
   );
 }
 
+// The mapper announces all affected fields together. Standalone controls announce their own error.
+export const SelectErrorAnnouncements = React.createContext(true);
+
 const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
   (
     {
@@ -154,6 +157,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
     ref,
   ) => {
     const { t } = useI18n();
+    const announceError = React.useContext(SelectErrorAnnouncements);
     const errorId = React.useId();
     const labelId = React.useId();
     const hasPrefix = prefix != null;
@@ -249,7 +253,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
           {/* 隐藏表单 select：FormData / required / name 契约（Radix unstable_BubbleInput） */}
           <SelectPrimitive.unstable_BubbleInput />
         </SelectPrimitive.Root>
-        <FieldError id={errorId} large={size === "large"}>
+        <FieldError id={errorId} large={size === "large"} announce={announceError}>
           {error}
         </FieldError>
       </div>

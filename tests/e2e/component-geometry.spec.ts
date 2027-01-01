@@ -7,7 +7,7 @@ async function openComponent(page: Page, slug: string) {
     window.localStorage.setItem("unitary-theme-preference", "light");
   });
   await page.goto(`/#${getComponentDocsPath(slug)}`);
-  await page.waitForSelector('[data-slot="navbar"]');
+  await page.waitForSelector('[data-slot="navbar"]', { timeout: 30_000 });
   // 导航先于按需示例就绪；测量前等待真实示例挂载。
   // Navigation precedes lazy examples; wait for a real demo before measuring.
   await expect(page.locator('[data-demo-card]').first()).toBeAttached();
@@ -87,7 +87,7 @@ test("status dots stay distinct and opaque in the dark theme", async ({ page }) 
     window.localStorage.setItem("unitary-theme-preference", "dark");
   });
   await page.goto("/#/components/status-dot");
-  await page.waitForSelector('[data-slot="navbar"]');
+  await page.waitForSelector('[data-slot="navbar"]', { timeout: 30_000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
   });
@@ -793,7 +793,7 @@ async function assertNarrowOverlayFits(
   for (const item of narrowOverlayCases(page)) {
     await page.setViewportSize({ width, height: NARROW_VIEWPORT_HEIGHT });
     await page.goto(`/#${getComponentDocsPath(item.slug)}`);
-    await page.waitForSelector('[data-slot="navbar"]');
+    await page.waitForSelector('[data-slot="navbar"]', { timeout: 30_000 });
 
     await item.open(page);
 

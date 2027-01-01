@@ -237,9 +237,9 @@ export const GUIDES_14_ZH: Record<string, ComponentGuide> = {
     accessibility: {
       status: "covered",
       content: [
-        "Theme Switcher 的每个选项都配有独立的 aria-label 描述，确保屏幕阅读器用户能准确了解可选的三种主题状态。",
-        "组件以 role=radiogroup / role=radio + aria-checked 公开当前偏好，选项标签经框架 i18n（t()）本地化，与界面语言保持一致。",
-        "当前激活的主题选项应有明确的焦点环和视觉选中状态标记，让键盘用户清楚看到当前的选择。",
+        "按 Tab 聚焦当前选项。用方向键循环切换主题，或按 Home 选择浅色、End 选择深色。再次按 Tab 离开。",
+        "单选组和选项的 aria-label 使用界面语言。aria-checked 标记当前偏好，包括「跟随系统」。",
+        "设置 disabled 后，Tab 会跳过整组，用户无法更改主题。",
       ],
     },
     controlledBehavior: {
@@ -586,9 +586,9 @@ export const GUIDES_14_EN: Record<string, ComponentGuide> = {
     accessibility: {
       status: "covered",
       content: [
-        "Each option in Theme Switcher carries its own aria-label describing the three theme states so screen-reader users understand their choices clearly.",
-        "The control exposes the current preference via role=radiogroup / role=radio + aria-checked; option labels are localized through the framework i18n (t()) to match the UI language.",
-        "The currently selected option must have a clear focus ring and visual selection marker so keyboard users see the active choice.",
+        "Press Tab to focus the selected option. Use the arrow keys to cycle through themes, Home to select Light, or End to select Dark. Press Tab again to leave.",
+        "The radio group and its options use localized aria-label values. The checked radio exposes the current preference, including System, through aria-checked.",
+        "With disabled set, Tab skips the group and users cannot change the theme here.",
       ],
     },
     controlledBehavior: {

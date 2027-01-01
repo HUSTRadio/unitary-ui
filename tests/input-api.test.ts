@@ -1,4 +1,7 @@
 import { describe, expect, test } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { FieldError } from "@/components/ui/field-error";
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -69,7 +72,7 @@ describe("Input official API contract (G06 audit fixes)", () => {
     expect(shared).toMatch(/mt-1 /);
     expect(shared).not.toMatch(/\bmt-2\b/);
     expect(shared).toMatch(/text-error-foreground/);
-    expect(shared).toMatch(/role="alert"/);
+    expect(renderToStaticMarkup(createElement(FieldError, null, "Required"))).toContain('role="alert"');
   });
 
   test("slider.tsx stays compatible with the Input API change", async () => {

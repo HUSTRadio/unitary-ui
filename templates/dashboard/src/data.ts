@@ -100,16 +100,29 @@ export const projects: Project[] = [
   },
 ];
 export const activity = [
-  { month: "04", completed: 18 },
-  { month: "05", completed: 32 },
-  { month: "06", completed: 28 },
-  { month: "07", completed: 47 },
-  { month: "08", completed: 56 },
-  { month: "09", completed: 68 },
+  { month: "2026-04", completed: 18 },
+  { month: "2026-05", completed: 32 },
+  { month: "2026-06", completed: 28 },
+  { month: "2026-07", completed: 47 },
+  { month: "2026-08", completed: 56 },
+  { month: "2026-09", completed: 68 },
 ];
 
+function newestFirst(a: Project, b: Project) {
+  return b.updated.localeCompare(a.updated);
+}
+
+export function summarizeProjects(items: readonly Project[]) {
+  return {
+    activeProjects: items.filter((item) => item.status === "active").length,
+    resources: items.reduce((sum, item) => sum + item.resources, 0),
+    owners: new Set(items.map((item) => item.owner.trim()).filter(Boolean)).size,
+    recent: items.toSorted(newestFirst).slice(0, 3),
+  };
+}
+
 export function selectProjects(
-  items: Project[],
+  items: readonly Project[],
   query: string,
   status: string,
   sort: string,
@@ -122,9 +135,7 @@ export function selectProjects(
       (status === "all" || item.status === status) &&
       `${item.name} ${item.owner}`.toLocaleLowerCase().includes(needle),
   );
-  filtered.sort((a, b) =>
-    sort === "name" ? a.name.localeCompare(b.name) : b.updated.localeCompare(a.updated),
-  );
+  filtered.sort(sort === "name" ? (a, b) => a.name.localeCompare(b.name) : newestFirst);
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(Math.max(1, page), totalPages);
   return {

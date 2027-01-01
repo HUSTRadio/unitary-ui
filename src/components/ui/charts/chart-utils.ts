@@ -1,6 +1,9 @@
 // Tremor Raw · getYAxisDomain [v0.0.0] / hasOnlyOneValueForKey [v0.1.0] —— 源码内置自
 // github.com/tremorlabs/tremor（Apache-2.0，© Tremor contributors）
-// 本地适配：合并为单一 chart-utils 模块；去除 any，逻辑与上游保持一致。
+// 本地适配：合并为单一 chart-utils 模块，补充条形图的数值校验。
+
+export const isNonNegativeFinite = (value: number) =>
+  Number.isFinite(value) && value >= 0
 
 export const getYAxisDomain = (
   autoMinValue: boolean,

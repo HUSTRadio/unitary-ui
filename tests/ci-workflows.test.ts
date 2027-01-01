@@ -60,6 +60,18 @@ const ciJobs = [
 ];
 
 describe("GitHub Actions CI contracts", () => {
+  it("keeps the tested package and diagnostics even if browser acceptance fails", () => {
+    const job = workflow("ci").jobs["build-package"];
+    const index = job.steps.findIndex(step => step.with?.name === "package-runtime-evidence");
+    expect(index).toBeGreaterThan(runIndex(job, "pnpm run test:package"));
+    const upload = job.steps[index];
+    expect(upload.uses).toMatch(/^actions\/upload-artifact@/);
+    expect(upload.if).toBe("!cancelled()");
+    expect(upload.with?.["include-hidden-files"]).toBe(true);
+    for (const file of ["*.tgz", "consumer", "docs-consumer/browser-results", "docs-consumer/pnpm-lock.yaml"])
+      expect(upload.with?.path).toContain(`.scratch/npm-release/${file}\n`);
+  });
+
   it("checks source templates and portable package/browser consumers", () => {
     const ci = workflow("ci");
     expect(runIndex(ci.jobs.checks, "pnpm install --frozen-lockfile")).toBeLessThan(runIndex(ci.jobs.checks, "pnpm run typecheck:templates"));

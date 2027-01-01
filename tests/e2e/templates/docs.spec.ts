@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { documentRegistry } from "../../../templates/docs/src/documents";
 import {
+  fitsHorizontally,
   languages,
   LAYOUT_THEMES,
   LAYOUT_VIEWPORTS,
@@ -8,6 +9,7 @@ import {
   mobileNavigation,
   packageSmoke,
   preferences,
+  slowStartup,
   switchPreferences,
 } from "./helpers";
 
@@ -62,6 +64,37 @@ for (const locale of languages)
     await search.click();
     await page.keyboard.press("Escape");
     await expect(search).toBeFocused();
+  });
+for (const locale of languages)
+  test(`docs mobile empty search announces one query and restores focus ${locale}`, async ({ page }) => {
+    await slowStartup(page, "docs", locale);
+    const search = page.getByRole("button", {
+      name: locale === "en" ? "Search documentation" : "搜索文档",
+      exact: true,
+    });
+    await search.click();
+    const input = page.getByRole("combobox");
+    const query = "unmatched-" + "x".repeat(160);
+    await input.fill(query);
+    const status = page.getByRole("status");
+    await expect(status).toHaveCount(1);
+    await expect(status).toHaveText(
+      locale === "en" ? `No results found for "${query}".` : `未找到“${query}”的结果。`,
+    );
+    await fitsHorizontally(page.getByRole("listbox"));
+    await expect(input).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(search).toBeFocused();
+    await page.keyboard.press("Control+k");
+    await expect(input).toHaveValue("");
+    await expect(page.getByRole("option")).toHaveCount(documentRegistry.length);
+    await expect(status).toHaveCount(0);
+    await input.fill("weeklyDigest");
+    await expect(page.getByRole("option")).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#\/configuration$/);
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await layout(page, locale, "dark");
   });
 test("portable package docs", async ({ page }) => {
   await packageSmoke(page, "docs");

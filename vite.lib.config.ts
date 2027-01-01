@@ -7,6 +7,29 @@ import tailwindcss from "@tailwindcss/vite";
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const dependencies = Object.keys(pkg.dependencies ?? {});
 
+// Keep one data URL per poster in the package. Consumers still inline the selected
+// posters at build time, and neither module format fetches an image during SSR.
+function sharedPosters(): Plugin {
+  return {
+    name: "unitary-shared-posters",
+    renderChunk(_code, chunk, options) {
+      const id = chunk.facadeModuleId?.replaceAll("\\", "/");
+      if (!id || !/\/vendor\/(?:illustration|hitu)\/characters\/[^/]+\/poster(?:\.dark)?\.png\?inline$/.test(id)) return;
+      const file = id.split("?")[0];
+      const name = path.posix.basename(file) + ".json";
+      if (options.format === "es") {
+        this.emitFile({
+          type: "asset",
+          fileName: path.posix.join(path.posix.dirname(chunk.fileName), name),
+          source: JSON.stringify("data:image/png;base64," + readFileSync(file).toString("base64")),
+        });
+        return `export { default } from "./${name}" with { type: "json" };\n`;
+      }
+      if (options.format === "cjs") return `exports.default = require("./${name}");\n`;
+    },
+  };
+}
+
 // Both package entries share the ESM-only lazy renderer. Its import.meta.url
 // keeps assets relative to the module when a browser bundles the CJS entry.
 function characterRuntime(): Plugin {
@@ -40,7 +63,7 @@ function characterRuntime(): Plugin {
 // Library builds do not load documentation or living-styleguide plugins.
 export default defineConfig({
   base: "./",
-  plugins: [react(), tailwindcss(), characterRuntime()],
+  plugins: [react(), tailwindcss(), sharedPosters(), characterRuntime()],
   resolve: {
     alias: { "@": path.resolve(import.meta.dirname, "src") },
   },
