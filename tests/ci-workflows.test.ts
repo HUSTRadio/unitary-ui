@@ -113,7 +113,7 @@ describe("GitHub Actions CI contracts", () => {
     expect(python.with?.["python-version"]).toBe("3.12");
     expect(python.with?.cache).toBe("pip");
     expect(python.with?.["cache-dependency-path"]).toBe("tests/audit/requirements.txt");
-    expect(readFileSync("tests/audit/requirements.txt", "utf8").trim()).toBe("Pillow==12.3.0");
+    expect(readFileSync("tests/audit/requirements.txt", "utf8").trim()).toBe("Pillow==13.0.0");
     const install = runIndex(
       job,
       "python -m pip install --requirement tests/audit/requirements.txt",
