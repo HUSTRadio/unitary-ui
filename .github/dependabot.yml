@@ -1,0 +1,40 @@
+version: 2
+updates:
+  # One workspace lockfile covers the library, docs, website and templates.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(deps)"
+    exclude-paths:
+      - "tests/fixtures/next-app-router/**"
+    groups:
+      npm-patches:
+        patterns: ["*"]
+        update-types: ["patch"]
+
+  - package-ecosystem: "pip"
+    directory: "/tests/audit"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      pip-patches:
+        patterns: ["*"]
+        update-types: ["patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci(deps)"
+    groups:
+      github-actions-patches:
+        patterns: ["*"]
+        update-types: ["patch"]
