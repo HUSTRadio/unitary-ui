@@ -61,3 +61,4 @@ test-results/
 
 # Local agent instructions
 /AGENTS.local.md
+/.local/
