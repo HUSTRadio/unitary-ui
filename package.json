@@ -150,7 +150,7 @@
     "@playwright/test": "1.62.1",
     "@rive-app/canvas-lite": "2.45.0",
     "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "^24.13.3",
+    "@types/node": "^26.6.12",
     "@types/pngjs": "6.0.5",
     "@types/prismjs": "^1.26.6",
     "@types/react": "^19.2.17",
